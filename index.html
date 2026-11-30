@@ -1051,35 +1051,57 @@ const limpaEnd = (a) => String(a || "").replace(/·/g, ",").replace(/\s+/g, " ")
 async function geoEndereco(addr) {
   const a = limpaEnd(addr);
   if (!a) return null;
-  const nom = async (q) => {
+  const tira = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const nom = async (p, cid2) => {
     try {
-      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=br&limit=1&q=" + encodeURIComponent(q), { headers: { "Accept-Language": "pt-BR" } });
-      const j = await r.json();
-      return j && j[0] ? { lat: +(+j[0].lat).toFixed(6), lng: +(+j[0].lon).toFixed(6) } : null;
+      const u = "https://nominatim.openstreetmap.org/search?format=json&countrycodes=br&limit=5&addressdetails=1&" + new URLSearchParams(p).toString();
+      const j = await (await fetch(u, { headers: { "Accept-Language": "pt-BR" } })).json();
+      for (const x of j || []) {
+        const d = x.address || {};
+        if (cid2 && ![d.city, d.town, d.municipality, d.village].some((c) => tira(c) == tira(cid2))) continue;
+        return { lat: +(+x.lat).toFixed(6), lng: +(+x.lon).toFixed(6) };
+      }
     } catch (e) {
-      return null;
     }
+    return null;
   };
-  let g = await nom(a);
-  if (g) return Object.assign(g, { fonte: "endereco" });
-  const semCep = a.replace(/\d{5}-?\d{3}/, "").replace(/,\s*,/g, ",");
-  g = await nom(semCep);
-  if (g) return Object.assign(g, { fonte: "endereco" });
+  const exp = (t) => t.replace(/^R\.\s*/i, "Rua ").replace(/^Av\.\s*/i, "Avenida ").replace(/^Al\.\s*/i, "Alameda ").replace(/\bJd\.\s*/gi, "Jardim ").replace(/\bPq\.\s*/gi, "Parque ").replace(/\bVl\.\s*/gi, "Vila ");
+  const partes = a.replace(/\d{5}-?\d{3}/, "").split(",").map((x) => x.trim()).filter(Boolean), num = (a.match(/,\s*(\d+)/) || [])[1] || "";
+  const m = a.match(/([^,]+?)\s*-\s*([A-Z]{2})\b/);
+  let rua = exp(partes[0] || ""), cid = m ? m[1].trim() : "", uf = m ? m[2] : "", bairro = "", cepPt = null;
   const cep = (a.match(/\d{5}-?\d{3}/) || [])[0];
   if (cep) {
     try {
-      const r = await fetch("https://brasilapi.com.br/api/cep/v2/" + dig(cep));
-      const j = await r.json();
-      const c = j && j.location && j.location.coordinates;
-      if (c && c.latitude) return { lat: +(+c.latitude).toFixed(6), lng: +(+c.longitude).toFixed(6), fonte: "cep" };
-      if (j && j.street) {
-        g = await nom(`${j.street}, ${j.neighborhood || ""}, ${j.city} - ${j.state}`);
-        if (g) return Object.assign(g, { fonte: "cep" });
+      const j = await (await fetch("https://brasilapi.com.br/api/cep/v2/" + dig(cep))).json();
+      if (j && j.city) {
+        cid = j.city;
+        uf = j.state || uf;
+        rua = j.street || rua;
+        bairro = j.neighborhood || "";
+        const c = j.location && j.location.coordinates;
+        if (c && c.latitude) cepPt = { lat: +(+c.latitude).toFixed(6), lng: +(+c.longitude).toFixed(6) };
       }
     } catch (e) {
     }
   }
-  return null;
+  let g;
+  if (rua && cid) {
+    if (num) {
+      g = await nom({ street: num + " " + rua, city: cid, state: uf }, cid);
+      if (g) return Object.assign(g, { fonte: "endereco" });
+    }
+    g = await nom({ street: rua, city: cid, state: uf }, cid);
+    if (g) return Object.assign(g, { fonte: "rua" });
+    g = await nom({ q: [rua, bairro, cid, uf].filter(Boolean).join(", ") }, cid);
+    if (g) return Object.assign(g, { fonte: "rua" });
+  }
+  g = await nom({ q: a.replace(/\d{5}-?\d{3}/, "") }, cid);
+  if (g) return Object.assign(g, { fonte: "rua" });
+  if (bairro && cid) {
+    g = await nom({ q: [bairro, cid, uf].join(", ") }, cid);
+    if (g) return Object.assign(g, { fonte: "bairro", aprox: true });
+  }
+  return cepPt ? Object.assign(cepPt, { fonte: "cidade", aprox: true }) : null;
 }
 const minhaPosicao = () => new Promise((ok, nao) => {
   if (!navigator.geolocation) return nao(new Error("sem_gps"));
@@ -2358,7 +2380,7 @@ function viewAjustes() {
  <div class="campo" style="margin-top:10px"><label for="a-step">Intervalo entre hor\xE1rios (min)</label><input id="a-step" type="number" name="step" min="10" max="120" step="5" value="${c.step}"></div><button class="btn peq" type="submit">Salvar hor\xE1rios</button></form></section>
  ${REAL ? (() => {
     const g = c.geo, on = c.busca !== false;
-    return `<section class="painel"><h3>Aparecer para clientes perto</h3><p class="q">Quem procura barbearia na p\xE1gina inicial do app encontra a sua no mapa, com a dist\xE2ncia e o pr\xF3ximo hor\xE1rio livre. O seu link continua mostrando s\xF3 a sua barbearia.</p><label class="ck" style="margin:4px 0 12px"><input type="checkbox" data-a="busca-on" ${on ? "checked" : ""}>Mostrar minha barbearia na busca</label><p class="dica" style="margin:0 0 10px">${I("map-pin")}${g && g.lat ? g.fonte == "gps" ? "No mapa pela localiza\xE7\xE3o marcada na barbearia." : g.fonte == "endereco" ? "No mapa pelo endere\xE7o cadastrado." : 'No mapa, mas com ponto aproximado (o mapa n\xE3o achou a rua exata). Na barbearia, toque em "Estou na barbearia" para acertar.' : "Ainda n\xE3o est\xE1 no mapa. Confira o endere\xE7o acima ou use a localiza\xE7\xE3o."}</p><div class="acoes"><button class="btn sec peq" data-a="geo-end">Achar pelo endere\xE7o</button><button class="btn sec peq" data-a="geo-gps">Estou na barbearia: usar minha localiza\xE7\xE3o</button>${g && g.lat ? `<a class="btn sec peq" href="https://www.openstreetmap.org/?mlat=${g.lat}&mlon=${g.lng}#map=18/${g.lat}/${g.lng}" target="_blank" rel="noopener">${I("eye")}Ver no mapa</a>` : ""}</div><p class="dica" style="margin:10px 0 0">Busca dos clientes: <a href="/buscar" target="_blank" rel="noopener">${esc(location.host)}/buscar</a></p>${painelVitrine()}</section>${painelAval()}`;
+    return `<section class="painel"><h3>Aparecer para clientes perto</h3><p class="q">Quem procura barbearia na p\xE1gina inicial do app encontra a sua no mapa, com a dist\xE2ncia e o pr\xF3ximo hor\xE1rio livre. O seu link continua mostrando s\xF3 a sua barbearia.</p><label class="ck" style="margin:4px 0 12px"><input type="checkbox" data-a="busca-on" ${on ? "checked" : ""}>Mostrar minha barbearia na busca</label><p class="dica" style="margin:0 0 10px">${I("map-pin")}${g && g.lat ? g.fonte == "gps" ? "No mapa pela localiza\xE7\xE3o marcada na barbearia. \xC9 o ponto mais preciso." : g.fonte == "endereco" ? 'No mapa pelo endere\xE7o cadastrado. Se o pino estiver longe da porta, toque em "Estou na barbearia".' : g.fonte == "rua" ? 'No mapa pela rua do endere\xE7o (o n\xFAmero exato n\xE3o aparece no mapa). Para o cliente chegar na porta, toque em "Estou na barbearia" quando estiver l\xE1.' : '<b>Ponto aproximado:</b> o mapa n\xE3o achou a sua rua e marcou o bairro ou o centro da cidade. Na barbearia, toque em "Estou na barbearia" para acertar.' : "Ainda n\xE3o est\xE1 no mapa. Confira o endere\xE7o acima ou use a localiza\xE7\xE3o."}</p><div class="acoes"><button class="btn sec peq" data-a="geo-end">Achar pelo endere\xE7o</button><button class="btn sec peq" data-a="geo-gps">Estou na barbearia: usar minha localiza\xE7\xE3o</button>${g && g.lat ? `<a class="btn sec peq" href="https://www.openstreetmap.org/?mlat=${g.lat}&mlon=${g.lng}#map=18/${g.lat}/${g.lng}" target="_blank" rel="noopener">${I("eye")}Ver no mapa</a>` : ""}</div><p class="dica" style="margin:10px 0 0">Busca dos clientes: <a href="/buscar" target="_blank" rel="noopener">${esc(location.host)}/buscar</a></p>${painelVitrine()}</section>${painelAval()}`;
   })() : ""}<section class="painel"><h3>Link para os clientes</h3><p class="q">Mande este endere\xE7o no WhatsApp, coloque na bio do Instagram e no QR code do balc\xE3o.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:10px">${esc(location.origin + "/" + SLUG)}</p><button class="btn sec peq" data-a="copiar">Copiar link</button></section>${""}${REAL ? `<section class="painel"><h3>Seu acesso</h3><p class="q">O painel abre s\xF3 com o seu email e senha. Clientes nunca veem esta \xE1rea.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:10px">${esc(location.origin + "/" + SLUG + "/painel")}</p><button class="btn sec peq" data-a="sair">${I("x")}Sair da conta</button>${Store.adminVendo ? "" : Store.exclusao ? `<div class="excl-pedida" role="status"><b>${I("hourglass")}Exclus\xE3o pedida em ${esc(new Date(Store.exclusao).toLocaleDateString("pt-BR"))}</b><p>Sua barbearia, a agenda, os clientes, o hist\xF3rico e o seu acesso ser\xE3o apagados em at\xE9 7 dias. At\xE9 l\xE1, tudo continua funcionando.</p><button class="btn sec peq" data-a="cancelar-exclusao">Cancelar o pedido</button></div>` : `<div class="excl-zona"><p class="q" style="margin:16px 0 8px">Quer sair do app de vez? Voc\xEA pode apagar a conta e todos os dados da barbearia.</p><button class="btn perigo peq" data-a="excluir-conta">${I("trash-2")}Excluir minha conta</button></div>`}</section>` : ""}<section class="painel"><h3>Tablet no balc\xE3o</h3><p class="q">Abra este endere\xE7o no tablet da recep\xE7\xE3o. Cada cliente marca e a tela limpa sozinha para o pr\xF3ximo, sem guardar nomes.</p><a class="btn sec peq" href="${REAL ? "/" + esc(SLUG) + "#balcao" : "#balcao"}" ${REAL ? 'target="_blank" rel="noopener"' : ""}>${I("store")}Abrir modo balc\xE3o aqui</a></section><section class="painel"><h3>Barbearia</h3><p class="q">Nome e contato que o cliente v\xEA.</p><form data-f="casa"><div class="campo"><label for="a-nome">Nome</label><input id="a-nome" name="name" value="${esc(c.name)}" required></div><div class="campo"><label for="a-end">Endere\xE7o</label><input id="a-end" name="address" value="${esc(c.address)}"></div><div class="campo"><label for="a-wa">WhatsApp da barbearia</label><input id="a-wa" name="whatsapp" inputmode="tel" value="${esc(fone(c.whatsapp))}"></div><button class="btn peq" type="submit">Salvar</button></form>
  ${tem ? `<hr style="border:0;border-top:1px solid var(--linha);margin:16px 0"><p class="q">Os clientes marcados como exemplo s\xE3o fict\xEDcios. Apague antes de usar de verdade.</p><div class="acoes"><button class="btn sec peq" data-a="carregar">Carregar hist\xF3rico de exemplo</button><button class="btn perigo peq" data-a="limpar">${I("trash-2")}Apagar dados de exemplo</button></div>` : `<hr style="border:0;border-top:1px solid var(--linha);margin:16px 0"><p class="q">Quer ver o painel cheio antes de usar? Os exemplos podem ser apagados depois.</p><button class="btn sec peq" data-a="carregar">Carregar hist\xF3rico de exemplo</button>`}</section></div>`);
 }
@@ -2637,7 +2659,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261127232440";
+const VERSAO = "20261130110349";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3307,7 +3329,7 @@ const ACOES = {
     const g = await geoEndereco(c.address);
     if (!g) return toast("N\xE3o achei esse endere\xE7o. Confira rua, n\xFAmero e cidade, ou use a localiza\xE7\xE3o.");
     await protege(() => Store.salvaCfg(Object.assign({}, C(), { geo: Object.assign(g, { addr: limpaEnd(c.address) }) })));
-    toast("Pronto! Sua barbearia est\xE1 no mapa.");
+    toast(g.aprox ? 'Marquei um ponto aproximado. Na barbearia, toque em "Estou na barbearia" para acertar.' : "Pronto! Sua barbearia est\xE1 no mapa.");
     R(true);
   },
   async "geo-gps"() {

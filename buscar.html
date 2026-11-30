@@ -442,10 +442,25 @@ function desenha(){const v=visiveis();
 function marca(slug){S.sel=slug;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.sel==slug))}
 async function carrega(){try{S.lojas=await rpc('busca_barbearias',S.pos?{p_lat:S.pos.lat,p_lng:S.pos.lng,p_raio_km:60}:{})}catch(e){$('#lista').innerHTML='<div class="vazio"><b>Não foi possível carregar agora</b>Verifique a internet e tente de novo.</div>';return}
   ajustou=false;desenha();for(const l of S.lojas.slice(0,20)){if(S.prox[l.slug]!==undefined)continue;proximoLivre(l).then(p=>{S.prox[l.slug]=p;desenha()})}}
-function marcaEu(){if(euMk)euMk.remove();if(!S.pos)return;euMk=L.marker([S.pos.lat,S.pos.lng],{icon:L.divIcon({className:'',html:'<div class="eu"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:'Você',interactive:false,zIndexOffset:2000}).addTo(mapa)}
-function defineOnde(t){S.onde=t;$('#onde').innerHTML=t?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4ab5f" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perto de <b>${esc(t)}</b></span><button type="button" id="tira">Limpar</button>`:'';const b=$('#tira');if(b)b.onclick=()=>{S.pos=null;defineOnde('');$('#q').value='';marcaEu();carrega()}}
+let euCirc=null;
+function marcaEu(){if(!S.pos){if(euMk)euMk.remove();if(euCirc)euCirc.remove();euMk=euCirc=null;return}
+  if(euMk)euMk.setLatLng([S.pos.lat,S.pos.lng]);else euMk=L.marker([S.pos.lat,S.pos.lng],{icon:L.divIcon({className:'',html:'<div class="eu"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:'Você',interactive:false,keyboard:false,zIndexOffset:2000}).addTo(mapa);
+  const acc=S.gps&&S.pos.acc?Math.min(S.pos.acc,300):0;if(acc>15){if(euCirc)euCirc.setLatLng([S.pos.lat,S.pos.lng]).setRadius(acc);else euCirc=L.circle([S.pos.lat,S.pos.lng],{radius:acc,color:'#4ea1ff',weight:1,opacity:.5,fillOpacity:.08,interactive:false}).addTo(mapa)}else if(euCirc){euCirc.remove();euCirc=null}}
+function defineOnde(t){S.onde=t;$('#onde').innerHTML=t?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4ab5f" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perto de <b>${esc(t)}</b></span><button type="button" id="tira">Limpar</button>`:'';const b=$('#tira');if(b)b.onclick=()=>{paraDeAcompanhar();S.pos=null;defineOnde('');$('#q').value='';marcaEu();carrega()}}
 $('#gps').onclick=()=>{if(!navigator.geolocation)return toast('Seu navegador não libera localização. Digite o CEP.');toast('Buscando sua localização…');
-  navigator.geolocation.getCurrentPosition(p=>{S.pos={lat:p.coords.latitude,lng:p.coords.longitude};defineOnde('você');marcaEu();carrega()},()=>toast('Não foi possível pegar a localização. Libere no navegador ou digite o CEP.'),{enableHighAccuracy:true,timeout:15000,maximumAge:120000})};
+  navigator.geolocation.getCurrentPosition(p=>{S.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};S.gps=true;defineOnde('você');marcaEu();carrega();acompanha()},()=>toast('Não foi possível pegar a localização. Libere no navegador ou digite o CEP.'),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
+/* Tempo real: com o GPS ligado, a posição e as distâncias acompanham o cliente andando. */
+const kmEntre=(a,b)=>{const R=x=>x*Math.PI/180,dl=R(b.lat-a.lat),dn=R(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(R(a.lat))*Math.cos(R(b.lat))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+let vigia=null,ultCarga=null;
+function acompanha(){if(vigia!=null||!navigator.geolocation)return;ultCarga={lat:S.pos.lat,lng:S.pos.lng};
+  vigia=navigator.geolocation.watchPosition(p=>{if(!S.gps)return;const n={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};if(S.pos&&kmEntre(S.pos,n)<.04)return;S.pos=n;marcaEu();
+    if(ultCarga&&kmEntre(ultCarga,n)>2){ultCarga={lat:n.lat,lng:n.lng};carrega();return}
+    for(const l of S.lojas)if(l.lat!=null)l.dist_km=+kmEntre(n,{lat:+l.lat,lng:+l.lng}).toFixed(2);S.lojas.sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)||(a.dist_km??1e9)-(b.dist_km??1e9));desenha()},()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:30000})}
+function paraDeAcompanhar(){if(vigia!=null){navigator.geolocation.clearWatch(vigia);vigia=null}S.gps=false}
+/* Aberto ou fechado muda com o relógio: atualiza a cada minuto; horários livres e barbearias novas a cada 5 minutos. */
+setInterval(()=>{if(document.visibilityState=='visible'&&S.lojas&&S.lojas.length)desenha()},60000);
+setInterval(()=>{if(document.visibilityState=='visible'){S.prox={};carrega()}},300000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.lojas&&S.lojas.length)desenha()});
 const nom=async q=>{try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=br&limit=1&addressdetails=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'pt-BR'}})).json();return r[0]||null}catch(e){return null}};
 $('#q').addEventListener('input',e=>{const v=e.target.value;if(/^\d{5,}-?\d*$/.test(v)){const d=v.replace(/\D/g,'').slice(0,8);e.target.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d}});
 $('#fbusca').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return toast('Digite um CEP, bairro ou cidade.');$('#q').blur();toast('Procurando…');let lat=null,lng=null,nome=q;const c=q.replace(/\D/g,'');
@@ -453,7 +468,7 @@ $('#fbusca').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();
       if(lat==null&&j&&j.city){let r=await nom([j.street,j.neighborhood,j.city+' - '+j.state].filter(Boolean).join(', '));if(!r)r=await nom((j.neighborhood?j.neighborhood+', ':'')+j.city+' - '+j.state);if(r){lat=+r.lat;lng=+r.lon}}
       nome=[j&&j.neighborhood,j&&j.city].filter(Boolean).join(', ')||q}
     else{const r=await nom(q);if(r){lat=+r.lat;lng=+r.lon;const a=r.address||{};nome=[a.suburb||a.neighbourhood||a.quarter,a.city||a.town||a.municipality].filter(Boolean).join(', ')||q}}
-    if(lat==null)return toast('Não encontramos esse local. Confira e tente de novo.');S.pos={lat,lng};defineOnde(nome);marcaEu();carrega()}catch(err){toast('Não encontramos esse local. Confira e tente de novo.')}};
+    if(lat==null)return toast('Não encontramos esse local. Confira e tente de novo.');paraDeAcompanhar();S.pos={lat,lng};defineOnde(nome);marcaEu();carrega()}catch(err){toast('Não encontramos esse local. Confira e tente de novo.')}};
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f=='perto'&&!S.pos)return toast('Use sua localização ou digite o CEP para filtrar por distância.');S.filtros.has(f)?S.filtros.delete(f):S.filtros.add(f);b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));desenha()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-precos]');if(b){const k=b.dataset.precos;S.abertos.has(k)?S.abertos.delete(k):S.abertos.add(k);desenha();return}
   const c=e.target.closest('.card');if(c&&!e.target.closest('a,button')){const l=S.lojas.find(x=>x.slug==c.dataset.sel);if(l&&l.lat!=null){marca(l.slug);desenha();mapa.flyTo([l.lat,l.lng],Math.max(mapa.getZoom(),15),{duration:.5});if(innerWidth<960)document.querySelector('.mapa-w').scrollIntoView({behavior:'smooth',block:'center'})}}});
