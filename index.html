@@ -2659,7 +2659,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261202132739";
+const VERSAO = "20261202161445";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3035,7 +3035,7 @@ const slugify = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").
 function telaAcesso() {
   if (Store.mode == "sem-admin") return `<main class="acesso"><p class="eyebrow">${I("lock")} DreewSolution \xB7 dono do app</p><h1>Sem acesso</h1><p class="sub">Esta \xE1rea \xE9 s\xF3 do dono do app.</p><button class="btn sec" data-a="sair">Sair desta conta</button></main>`;
   const m = Store.mode, e = U.erroAcesso ? `<p class="err" role="alert">${esc(U.erroAcesso)}</p>` : "", ok = U.okAcesso ? `<p class="okmsg" role="status">${esc(U.okAcesso)}</p>` : "";
-  const topo = `<p class="eyebrow">${I("scissors")} Space \xB7 ${ADMIN ? "dono do app" : "painel do barbeiro"}</p>`;
+  const topo = `<p class="eyebrow">${I("scissors")} DreewSolution \xB7 ${ADMIN ? "dono do app" : "painel do barbeiro"}</p>`;
   if (!Store.ready) return `<main class="acesso">${topo}<p class="sub">Carregando\u2026</p></main>`;
   if (U.recuperar) return `<main class="acesso">${topo}<h1>Nova senha</h1><form data-f="novasenha" novalidate><div class="campo"><label for="l-ns">Nova senha</label><input id="l-ns" name="senha" type="password" autocomplete="new-password" minlength="6" required><span class="ajuda">Pelo menos 6 caracteres.</span></div>${e}<button class="btn larga" type="submit">Salvar senha</button></form></main>`;
   if (m == "criar") return `<main class="acesso">${topo}<h1>Sua barbearia</h1><p class="sub">Falta um passo: o nome e o endere\xE7o que voc\xEA vai mandar para os clientes.</p><form data-f="criar" novalidate><div class="campo"><label for="c-n">Nome da barbearia</label><input id="c-n" name="nome" required maxlength="60" value="${esc(U.cNome || "")}"></div><div class="campo"><label for="c-s">Endere\xE7o do link</label><div class="slug-l"><span>${esc(location.host)}/</span><input id="c-s" name="slug" required maxlength="40" value="${esc(U.cSlug || "")}" autocapitalize="off" spellcheck="false"></div><span class="ajuda">S\xF3 letras min\xFAsculas, n\xFAmeros e h\xEDfen.</span></div><div class="campo"><label for="c-w">WhatsApp da barbearia</label><input id="c-w" name="wa" inputmode="tel" placeholder="(11) 90000-0000" required value="${esc(U.cWa || "")}"><span class="ajuda">Os clientes usam este n\xFAmero para falar com voc\xEA.</span></div>${e}<button class="btn larga" type="submit">Criar minha barbearia</button></form><button class="link" data-a="sair">Sair desta conta</button></main>`;
