@@ -2659,7 +2659,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261130110349";
+const VERSAO = "20261202132739";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3896,7 +3896,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     }
     const p = pii(x);
     let jan = null;
-    if (REAL && p.phone) {
+    if (REAL && p.phone && !Store.zapAuto) {
       const lk = wa(p.phone, msgConfirma(x, p));
       if (CEL) {
         jan = 1;
@@ -3914,7 +3914,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     if (jan) {
       toast("Aceito. No WhatsApp que abriu, toque em enviar para o cliente receber.");
     } else {
-      toast("Aceito. O cliente v\xEA na hora.");
+      toast(Store.zapAuto && p.phone ? "Aceito. O cliente recebe a confirma\xE7\xE3o no WhatsApp dele." : "Aceito. O cliente v\xEA na hora.");
       avisar(x, "ok");
     }
   },

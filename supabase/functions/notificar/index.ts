@@ -41,7 +41,7 @@ async function loja(id: string) {
   const { data } = await sb.from("shops").select("id,slug,name,config").eq("id", id).single();
   return data!;
 }
-// WhatsApp automático: só por um número próprio do app (Z-API). O robô do WhatsApp pessoal do dono não envia para barbearias.
+// WhatsApp automático: sai só por um número próprio do app (chip do app no robô, ou Z-API). Nunca pelo WhatsApp pessoal do dono.
 const brl = (v: number) => "R$ " + Number(v || 0).toFixed(2).replace(".", ",").replace(",00", "");
 const dataBR = (d: string) => d.split("-").reverse().join("/");
 const fone = (t: string) => String(t || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
@@ -51,22 +51,29 @@ function telZap(t: string) {
   if (d.length === 9) d = "11" + d;
   return /^[1-9][1-9]9\d{8}$/.test(d) ? d : "";
 }
-// O robô só manda mensagem para o BARBEIRO. Com o cliente, quem fala é o próprio barbeiro,
-// pelo WhatsApp dele: o painel abre a conversa com a mensagem pronta (confirmar, recusar, cancelar).
-async function zapCliente(_tel: string, _texto: string) { return 0; }
+// Sem número próprio do app, quem fala com o cliente é o barbeiro, pelo WhatsApp dele (o painel abre a mensagem pronta).
+// Com número próprio do app (chip só do app ou Z-API), o cliente recebe a confirmação no WhatsApp dele automaticamente.
+async function zapCliente(tel: string, texto: string) { return (await numeroApp()) ? zap(tel, texto) : 0; }
 const linkZap = (tel: string) => { const d = String(tel || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return d.length >= 10 ? `https://wa.me/55${d}` : ""; };
 
-const ROBO_SO_PARA = "11940039508";
+const ROBO_SO_PARA = "11940039508"; // WhatsApp pessoal do dono: o robô nele só manda para ele mesmo
+// Número próprio do app (platform_config.zap_numero_app). Vazio = o robô ainda está no WhatsApp pessoal do dono.
+async function numeroApp() {
+  const { data: s } = await sb.rpc("segredos_notificacao");
+  if (s?.zapi_instancia && s?.zapi_token) return true;
+  const { data } = await sb.from("platform_config").select("valor").eq("chave", "zap_numero_app").maybeSingle();
+  return String(data?.valor || "").replace(/\D/g, "").length >= 10;
+}
 async function zap(tel: string, texto: string) {
   await segredos();
   const { data: s } = await sb.rpc("segredos_notificacao"); // sempre a chave mais nova
   const n = telZap(tel);
   if (!s || !n) return 0;
   if (!s.zapi_instancia || !s.zapi_token) {
-    // Sem Z-API: o robô roda no WhatsApp pessoal do dono da plataforma.
-    // Ele NUNCA envia para barbearias ou clientes: só para o próprio dono (testes).
-    // As barbearias recebem os avisos pela notificação do app (push).
-    if (!s.robo_chave || n !== ROBO_SO_PARA) return 0;
+    // Sem Z-API: o robô envia pela fila. Enquanto ele estiver no WhatsApp pessoal do dono
+    // (zap_numero_app vazio), só manda para o próprio dono. Com o chip do app, manda para todos.
+    if (!s.robo_chave) return 0;
+    if (n !== ROBO_SO_PARA && !(await numeroApp())) return 0;
     const { error } = await sb.from("zap_fila").insert({ phone: "55" + n, texto });
     if (error) { console.error("fila", error); return 0; }
     return 1;
