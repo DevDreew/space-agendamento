@@ -95,9 +95,11 @@ const subsBarbeiro = async (shopId: string) => (await sb.from("push_subs").selec
 const subsCliente = async (token: string) => (await sb.from("push_subs").select("id,endpoint,p256dh,auth").eq("papel", "cliente").contains("tokens", [token])).data || [];
 
 const SITE = "https://dreewsolution.vercel.app";
+// O número do app só envia: para falar com alguém, o cliente vai direto no WhatsApp da barbearia.
+const falar = (shop: any, barbeiro: string) => { const l = linkZap(zapDoBarbeiro(shop, barbeiro)); return l ? `\nFalar com a barbearia: ${l}` : ""; };
 function confirmacao(r: any, shop: any, quem: string) {
   const end = shop.config?.address ? `\n📍 Endereço: ${shop.config.address}` : "";
-  return `✅ *Horário confirmado · ${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! Te espero:\n\n${linhas(r, shop, quem)}${end}\n\nSe não puder vir, é só responder esta mensagem ou cancelar em ${SITE}/${shop.slug}#meus`;
+  return `✅ *Horário confirmado · ${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! Te espero:\n\n${linhas(r, shop, quem)}${end}\n\nNão pode vir? Cancele aqui: ${SITE}/${shop.slug}#meus${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`;
 }
 async function mudanca(tipo: string, r: any, old: any) {
   const shop = await loja(r.shop_id);
@@ -119,13 +121,13 @@ async function mudanca(tipo: string, r: any, old: any) {
     res.zap = await zapCliente(r.client_phone, confirmacao(r, shop, quem));
   }
   if (r.status === "recusado" && old.status !== "recusado")
-    res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}/${shop.slug}`);
+    res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}/${shop.slug}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "recusado")
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: `/${shop.slug}`, tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
     res.zap = await zap(zapDoBarbeiro(shop, r.barber_id), `❌ *Horário cancelado · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}\n\nO horário já está livre na agenda.`);
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
-    res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}/${shop.slug}`);
+    res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}/${shop.slug}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "cancelado" && r.cancelado_por === "cliente")
     res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: "Cliente cancelou", body: `${r.client_name} cancelou ${r.svc_name} ${q}. O horário ficou livre.`, url: linkPro });
   if (r.status === "cancelado" && r.cancelado_por !== "cliente")
@@ -178,7 +180,7 @@ async function lembretesHoje() {
     (porLoja[r.shop_id] ||= []).push(r);
     const shop = await loja(r.shop_id);
     const end = shop.config?.address ? ` ${shop.config.address}.` : "";
-    await zapCliente(r.client_phone, `⏰ *Lembrete · ${shop.name}*\n\nBom dia, ${String(r.client_name || "").split(" ")[0]}! Seu horário é *hoje*:\n\n${linhas(r, shop, nomeBarbeiro(shop, r.barber_id))}${shop.config?.address ? `\n📍 Endereço: ${shop.config.address}` : ""}\n\nNão pode vir? Responda esta mensagem.`);
+    await zapCliente(r.client_phone, `⏰ *Lembrete · ${shop.name}*\n\nBom dia, ${String(r.client_name || "").split(" ")[0]}! Seu horário é *hoje*:\n\n${linhas(r, shop, nomeBarbeiro(shop, r.barber_id))}${shop.config?.address ? `\n📍 Endereço: ${shop.config.address}` : ""}\n\nNão pode vir? Cancele aqui: ${SITE}/${shop.slug}#meus${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
     clientes += await enviar(await subsCliente(r.manage_token), { title: `Hoje é dia de ${r.svc_name.toLowerCase()}!`, body: `${shop.name}, hoje às ${hm(r.start_min)} com ${nomeBarbeiro(shop, r.barber_id)}.${end} Não pode ir? Toque para cancelar.`, url: `/${shop.slug}#meus`, tag: "hoje-" + r.id });
     await sb.from("bookings").update({ lembrete_hoje: true }).eq("id", r.id);
   }
