@@ -3053,7 +3053,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261204114501";
+const VERSAO = "20261204115410";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3319,7 +3319,7 @@ function telaAdmin() {
  <dl class="dl"><dt>Mensalidade</dt><dd class="num">${brl(l.mensalidade)}</dd><dt>Vencimento</dt><dd${venc(l) ? ' style="color:var(--ruim)"' : ""}>${esc(brData(l.vence))}${venc(l) ? ` \xB7 vencida h\xE1 ${dias(l)} dias` : ""}</dd><dt>Pedidos (30 dias)</dt><dd class="num">${l.pedidos_30d}</dd><dt>Faturou (30 dias)</dt><dd class="num">${brl(l.faturado_30d)}</dd><dt>WhatsApp</dt><dd>${l.whatsapp ? esc(fone(l.whatsapp)) : "n\xE3o cadastrado"}</dd><dt>\xDAltimo pagamento</dt><dd>${l.ultimo_pagamento ? esc(new Date(l.ultimo_pagamento).toLocaleDateString("pt-BR")) + " \xB7 " + brl(l.ultimo_valor) : "nenhum pelo app"}</dd><dt>D\xE9bito autom\xE1tico</dt><dd>${l.debito_auto == "authorized" ? "Ativo no cart\xE3o" : l.debito_auto == "pending" ? "Esperando cart\xE3o" : "N\xE3o"}</dd><dt>Avisos no celular</dt><dd>${l.avisos_ativos > 0 ? "Ativados" : "N\xE3o ativou"}</dd><dt>Avalia\xE7\xF5es</dt><dd>${+l.avaliacoes > 0 ? esc(String(l.nota).replace(".", ",")) + " de 5 \xB7 " + l.avaliacoes : "nenhuma"}</dd><dt>Selo</dt><dd>${l.verificada ? "Verificada" : "N\xE3o verificada"}</dd>${l.destaque_pedido && !(l.destaque_ate && l.destaque_ate >= hoje()) ? `<dt>Destaque</dt><dd style="color:var(--ouro-claro)">Pediu em ${esc(new Date(l.destaque_pedido).toLocaleDateString("pt-BR"))}</dd>` : ""}<dt>Busca perto</dt><dd>${!l.na_busca ? "Escondida pelo barbeiro" : l.tem_mapa ? l.destaque_ate && l.destaque_ate >= hoje() ? "No mapa \xB7 destaque at\xE9 " + esc(brData(l.destaque_ate)) : "No mapa" : "Sem endere\xE7o no mapa"}</dd></dl>
  ${l.aviso ? `<p class="dica" style="margin:0 0 10px">Aviso atual: ${esc(l.aviso)}</p>` : ""}
  <div class="acoes adm-rapido"><a class="btn peq" href="/${esc(l.slug)}/painel" target="_blank" rel="noopener">${I("settings")}Abrir painel e editar</a><a class="btn sec peq" href="/${esc(l.slug)}" target="_blank" rel="noopener">${I("external-link")}Ver p\xE1gina</a><button class="btn sec peq" data-a="adm-link" data-v="${esc(l.slug)}">${I("copy")}Copiar link</button></div>
- <div class="acoes"><button class="btn sec peq" data-a="adm-loja" data-v="${l.id}">${I("chart-column")}Ver an\xE1lise</button><button class="btn peq" data-a="adm-pago" data-v="${l.id}">${I("check")}Marcar como pago</button><button class="btn sec peq" data-a="adm-aviso" data-v="${l.id}">${I("bell")}Enviar aviso</button><button class="btn sec peq" data-a="adm-verificar" data-v="${l.id}">${I("badge-check")}${l.verificada ? "Remover selo" : "Verificar"}</button><button class="btn sec peq" data-a="adm-destaque" data-v="${l.id}">${I("crown")}${l.destaque_ate && l.destaque_ate >= hoje() ? "Destaque at\xE9 " + esc(brData(l.destaque_ate)) : "P\xF4r em destaque"}</button>${l.status == "suspenso" ? `<button class="btn sec peq" data-a="adm-status" data-v="${l.id}|ativo">Reativar</button>` : `<button class="btn perigo peq" data-a="adm-status" data-v="${l.id}|suspenso">Suspender</button>`}<button class="btn sec peq" data-a="adm-editar" data-v="${l.id}">${I("pencil")}Valor e vencimento</button><button class="btn sec peq" data-a="adm-senha" data-v="${l.id}">Nova senha</button>${zapOk(l.whatsapp || "") ? `<a class="btn sec peq" href="${wa(telZap(l.whatsapp), msgCobranca(l))}" target="_blank" rel="noopener">${I("message-circle")}Cobrar no WhatsApp</a>` : ""}</div></article>`;
+ <div class="acoes"><button class="btn sec peq" data-a="adm-loja" data-v="${l.id}">${I("chart-column")}Ver an\xE1lise</button><button class="btn peq" data-a="adm-cobrar" data-v="${l.id}">${I("wallet")}Cobrar mensalidade</button><button class="btn sec peq" data-a="adm-pago" data-v="${l.id}">${I("check")}Marcar como pago</button><button class="btn sec peq" data-a="adm-aviso" data-v="${l.id}">${I("bell")}Enviar aviso</button><button class="btn sec peq" data-a="adm-verificar" data-v="${l.id}">${I("badge-check")}${l.verificada ? "Remover selo" : "Verificar"}</button><button class="btn sec peq" data-a="adm-destaque" data-v="${l.id}">${I("crown")}${l.destaque_ate && l.destaque_ate >= hoje() ? "Destaque at\xE9 " + esc(brData(l.destaque_ate)) : "P\xF4r em destaque"}</button>${l.status == "suspenso" ? `<button class="btn sec peq" data-a="adm-status" data-v="${l.id}|ativo">Reativar</button>` : `<button class="btn perigo peq" data-a="adm-status" data-v="${l.id}|suspenso">Suspender</button>`}<button class="btn sec peq" data-a="adm-editar" data-v="${l.id}">${I("pencil")}Valor e vencimento</button><button class="btn sec peq" data-a="adm-senha" data-v="${l.id}">Nova senha</button>${zapOk(l.whatsapp || "") ? `<a class="btn sec peq" href="${wa(telZap(l.whatsapp), msgCobranca(l))}" target="_blank" rel="noopener">${I("message-circle")}Cobrar no WhatsApp</a>` : ""}</div></article>`;
   const aba = Store.admAba || "inicio", abas = [["inicio", "house", "In\xEDcio"], ["lojas", "store", "Barbearias"], ["analise", "chart-column", "An\xE1lise"], ["financeiro", "wallet", "Mensalidades"], ["contas", "users", "Contas"], ["ajustes", "settings", "Ajustes"]];
   const tit = { inicio: "Vis\xE3o geral", lojas: "Barbearias", analise: "An\xE1lise", financeiro: "Mensalidades", contas: "Contas", ajustes: "Ajustes do app" }[aba];
   const pend = L.filter((l) => l.destaque_pedido && !(l.destaque_ate && l.destaque_ate >= hj)).length + L.filter((l) => l.status != "suspenso" && l.vence < hj).length;
@@ -3420,6 +3420,12 @@ function dlgAviso(id) {
   const mods = [`Oi! Sua mensalidade do app (${brl(l.mensalidade)}) vence em ${v}. Toque em Pagar mensalidade para n\xE3o ter a agenda pausada.`, `Sua mensalidade do app est\xE1 em aberto desde ${v}. Pague at\xE9 3 dias para evitar a suspens\xE3o da agenda.`, `\xDAltima chamada: sem o pagamento, a agenda online ser\xE1 pausada amanh\xE3.`];
   abre(`<h2>Aviso para ${esc(l.name)}</h2><p class="dica" style="margin:0 0 12px">Aparece no topo do painel e chega como notifica\xE7\xE3o no celular do barbeiro.</p><form data-f="admaviso"><input type="hidden" name="id" value="${l.id}"><div class="filtros">${mods.map((m, i) => `<button type="button" class="chip" data-a="adm-modelo" data-v="${i}">${["Lembrete", "Atrasada", "\xDAltima chamada"][i]}</button>`).join("")}</div><div class="campo"><label for="av-t">Mensagem</label><textarea id="av-t" name="txt" maxlength="400">${esc(l.aviso || mods[0])}</textarea></div><div class="campo"><label for="av-l">Link de pagamento s\xF3 desta barbearia (opcional)</label><input id="av-l" name="link" type="url" value="${esc(l.link_pagamento || "")}" placeholder="Usa o link padr\xE3o se ficar vazio"></div><div class="fim"><button class="btn" type="submit">Enviar aviso</button>${l.aviso ? `<button class="btn sec" type="button" data-a="adm-tira-aviso" data-v="${l.id}">Tirar aviso</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
   U.mods = mods;
+}
+function dlgCobrar(id) {
+  const l = Store.lojas.find((x) => x.id == id);
+  if (!l) return;
+  const v = l.vence || hoje();
+  abre(`<h2>Cobrar ${esc(l.name)}</h2><p class="q">Defina o valor e o vencimento. O barbeiro v\xEA o aviso no topo do painel com o bot\xE3o Pagar agora (Pix, d\xE9bito ou cr\xE9dito) e recebe a notifica\xE7\xE3o no celular.</p><form data-f="admcobrar"><input type="hidden" name="id" value="${l.id}"><div class="sn-2"><div class="campo"><label for="cb-m">Valor (R$)</label><input id="cb-m" name="m" type="number" min="1" step="0.01" value="${+l.mensalidade || 80}" required></div><div class="campo"><label for="cb-v">Vencimento</label><input id="cb-v" name="v" type="date" value="${esc(v)}" required></div></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="agora" checked>Avisar o barbeiro agora</label><p class="dica" style="margin:0 0 12px">Sem marcar, o app avisa sozinho 3 dias antes do vencimento. Depois de vencer, a agenda pausa em ${+((Store.pconf || {}).dias_suspensao || 5)} dias sem pagamento.</p><div class="fim"><button class="btn" type="submit">${I("wallet")}Salvar cobran\xE7a</button><button class="btn sec" type="button" data-a="fecha">Cancelar</button></div></form>`);
 }
 function dlgEditar(id) {
   const l = Store.lojas.find((x) => x.id == id);
@@ -3816,8 +3822,14 @@ const ACOES = {
   fechar(v) {
     dlgFechar(v || U.ad || hoje());
   },
-  async "adm-pago"(id) {
+  async "adm-pago"(id, ok) {
     const l = Store.lojas.find((x) => x.id == id);
+    if (ok !== true) {
+      const b0 = l.vence > hoje() ? l.vence : hoje(), d0 = D(b0);
+      d0.setMonth(d0.getMonth() + 1);
+      return abre(`<h2>Registrar pagamento?</h2><p class="q">${esc(l.name)} pagou ${brl(l.mensalidade)}. O pr\xF3ximo vencimento passa para <b>${esc(brData(K(d0)))}</b>.</p><div class="fim"><button class="btn" data-a="adm-pago-ok" data-v="${l.id}">${I("check")}Confirmar pagamento</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
+    }
+    fecha();
     const base = l.vence > hoje() ? l.vence : hoje(), d = D(base);
     d.setMonth(d.getMonth() + 1);
     await Store.sb.rpc("admin_registrar_pagamento", { p_shop: id, p_valor: +l.mensalidade || 0 });
@@ -3849,6 +3861,12 @@ const ACOES = {
   },
   "adm-aviso"(id) {
     dlgAviso(id);
+  },
+  "adm-cobrar"(id) {
+    dlgCobrar(id);
+  },
+  "adm-pago-ok"(id) {
+    return ACOES["adm-pago"](id, true);
   },
   async "adm-robo-ligar"() {
     if ((Store.robo || {}).ligado && !confirm("Trocar a chave? O rob\xF4 para at\xE9 voc\xEA colar a chave nova no config.json.")) return;
@@ -4546,6 +4564,18 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   }
 };
 const FORMS = {
+  async admcobrar(f) {
+    const l = Store.lojas.find((x) => x.id == f.id.value);
+    if (!l) return;
+    const m = Math.round((+f.m.value || 0) * 100) / 100, v = f.v.value;
+    if (!(m > 0)) return toast("Coloque o valor da mensalidade.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return toast("Escolha a data de vencimento.");
+    const venc = v < hoje(), perto = v <= soma(hoje(), 3), aviso = f.agora.checked ? venc ? `Sua mensalidade do app est\xE1 em aberto desde ${brData(v)}. Toque em Pagar agora para n\xE3o ter a agenda pausada.` : `Sua mensalidade do app (${brl(m)}) vence em ${brData(v)}. Toque em Pagar agora para n\xE3o ter a agenda pausada.` : "";
+    const st = l.status == "suspenso" ? "suspenso" : aviso || perto || venc ? "aviso" : "ativo";
+    if (await protege(() => Store.adminAtualiza(l.id, { mensalidade: m, vence: v, status: st, aviso: aviso || (st == "aviso" ? l.aviso : "") })) === false) return;
+    const l2 = Store.lojas.find((x) => x.id == l.id) || l;
+    abre(`<h2>Cobran\xE7a salva</h2><p class="q">${esc(l.name)}: ${brl(m)} com vencimento em ${esc(brData(v))}.${aviso ? " O barbeiro j\xE1 v\xEA o aviso no painel." : " O app avisa sozinho 3 dias antes."}</p>${zapOk(l.whatsapp || "") ? `<a class="btn larga" href="${wa(telZap(l.whatsapp), msgCobranca(l2))}" target="_blank" rel="noopener" data-a="fecha">${I("message-circle")}Mandar tamb\xE9m no WhatsApp</a>` : ""}<div class="fim"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
+  },
   async sinal(f) {
     const tipo = f.tipo.value, ch = pixChave(tipo, f.pix.value), valor = Math.round(+f.valor.value || 0), faltas = Math.max(1, Math.min(10, parseInt(f.faltas.value) || 2));
     if (f.ativo.checked) {
