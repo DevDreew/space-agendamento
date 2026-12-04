@@ -213,15 +213,20 @@ async function baixa() {
 // 30 dias depois de levar um produto: lembra o cliente de separar de novo no próximo corte.
 async function recompra() {
   const dia = new Date(Date.parse(hojeBR() + "T12:00:00Z") - 30 * 864e5).toISOString().slice(0, 10);
-  const { data: vs } = await sb.from("vendas").select("shop_id,itens,booking_id").eq("day", dia).not("booking_id", "is", null);
+  const { data: vs } = await sb.from("vendas").select("id,shop_id,itens,booking_id,cliente_nome,cliente_tel").eq("day", dia);
   let n = 0;
   for (const v of vs || []) {
-    const { data: b } = await sb.from("bookings").select("manage_token,client_name,client_phone").eq("id", v.booking_id).maybeSingle();
+    let b: any = null;
+    if (v.booking_id) ({ data: b } = await sb.from("bookings").select("manage_token,client_name,client_phone").eq("id", v.booking_id).maybeSingle());
+    else if (v.cliente_tel) {
+      const { data: ult } = await sb.from("bookings").select("manage_token,client_name,client_phone").eq("shop_id", v.shop_id).eq("client_phone", v.cliente_tel).order("created_at", { ascending: false }).limit(1);
+      b = (ult || [])[0] || { manage_token: null, client_name: v.cliente_nome, client_phone: v.cliente_tel };
+    }
     if (!b) continue;
     const shop = await loja(v.shop_id);
     const nomes = (v.itens || []).map((i: any) => i.name).join(", ");
     const primeiro = String(b.client_name || "").split(" ")[0];
-    n += await enviar(await subsCliente(b.manage_token), { title: `${nomes} está acabando?`, body: `Faz um mês que você levou na ${shop.name}. Separe para pegar no próximo corte.`, url: `/${shop.slug}`, tag: "recompra-" + v.booking_id });
+    if (b.manage_token) n += await enviar(await subsCliente(b.manage_token), { title: `${nomes} está acabando?`, body: `Faz um mês que você levou na ${shop.name}. Separe para pegar no próximo corte.`, url: `/${shop.slug}`, tag: "recompra-" + (v.booking_id || v.id) });
     await zapCliente(b.client_phone, `🧴 *${shop.name}*\n\nOi, ${primeiro}! Faz um mês que você levou ${nomes}. Está acabando? Separe para pegar no seu próximo corte: ${SITE}/${shop.slug}${falar(shop, "")}\n\n_Mensagem automática. Este número não recebe respostas._`);
   }
   return { recompra: n };
@@ -238,6 +243,12 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${body.nome} acabando`, body: body.qtd > 0 ? `Restam ${body.qtd} ${body.qtd == 1 ? "unidade" : "unidades"}. Hora de repor o estoque.` : "Esgotou. Ele saiu da vitrine até você repor.", url: `/${shop.slug}/painel#ajustes`, tag: "estoque-" + body.nome }) });
     }
     if (body.type === "RECOMPRA") return Response.json({ ok: true, ...(await recompra()) });
+    if (body.type === "SEPAROU") {
+      const r = body.record, shop = await loja(r.shop_id);
+      const itens = (r.produtos || []).map((i: any) => `${i.q || 1}× ${i.name}`).join(", ");
+      const quando = r.day === hojeBR() ? `para ${hm(r.start_min)}` : `para ${dataBR(r.day)} às ${hm(r.start_min)}`;
+      return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} separou ${itens}`, body: `Deixe separado ${quando}, com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "separou-" + r.id }) });
+    }
     if (body.type === "CHEGOU") {
       const r = body.record, shop = await loja(r.shop_id);
       return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} chegou`, body: `Horário das ${hm(r.start_min)} · ${r.svc_name} com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "chegou-" + r.id }) });

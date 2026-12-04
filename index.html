@@ -830,6 +830,9 @@ input,select,textarea{font-size:16px}
 .vitrine .filtros{margin:0 0 12px}
 .est-f{border:1px solid var(--linha)!important;border-radius:10px;padding:10px 12px 4px!important;margin:4px 0 12px}
 .est-f legend{padding:0 4px;font-weight:600}
+
+.cli-compras{display:flex;align-items:center;gap:6px;color:var(--ouro,#c9a227);margin-top:2px}.cli-compras svg{width:14px;height:14px;flex:none}
+.adv-l{list-style:none;margin:0;padding:0}.adv-l li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linha,rgba(255,255,255,.08))}.adv-l li:first-child{border-top:0}.adv-l li>div{min-width:0}.adv-l small{display:block;color:var(--cinza);overflow-wrap:anywhere}.adv-v{text-align:right;flex:none}
 </style></head>
 <body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1860,6 +1863,12 @@ const StoreSB = {
         this.exclusoes = [];
       }
       this.resumo = g && g.data || null;
+      try {
+        const vv = await this.sb.rpc("admin_vendas");
+        this.admVendas = vv && vv.data || [];
+      } catch (e) {
+        this.admVendas = [];
+      }
       this.assins = h && h.data || null;
       this.analise = an && an.data || null;
       this.contas = ct && ct.data || null;
@@ -2417,9 +2426,24 @@ function selos(x, curto) {
 const btnSinal = (x) => x.sg > 0 && !x.sp && ["pendente", "confirmado"].includes(x.st) ? `<button class="btn sec peq" data-a="sinal-ok" data-v="${esc(x.id)}">${I("wallet")}Sinal recebido</button>` : "";
 const vendas = () => (Store.vendas || []).filter((v) => U.pb == "todos" || v.barber_id == U.pb);
 const totVendas = (l) => l.reduce((t, v) => t + (+v.total || 0), 0);
+const guardaCli = () => {
+  const i = $("#vd-cl");
+  if (i) U.vendaCli = i.value;
+};
+function cliVenda(v) {
+  v = String(v || "").trim();
+  if (!v) return {};
+  const t = dig(v), nome = v.replace(/[·()\-\d]/g, " ").replace(/\s+/g, " ").trim();
+  if (t.length >= 10) {
+    const c = clientesDados().find((x) => x.tel == t || x.tel.endsWith(t.slice(-9)));
+    return { cliente_tel: c ? c.tel : t, cliente_nome: c ? c.nome : nome || null };
+  }
+  const ms = clientesDados().filter((x) => x.nome.toLowerCase() == nome.toLowerCase());
+  return ms.length == 1 ? { cliente_tel: ms[0].tel, cliente_nome: ms[0].nome } : { cliente_nome: nome || null };
+}
 function dlgVenda() {
   const l = produtos(), q = U.venda || (U.venda = {}), tot = l.reduce((t, p) => t + (q[p.id] || 0) * p.price, 0), bs = ativos();
-  abre(`<h2>Vender produto</h2><p class="q">Some o que o cliente levou. Entra no faturamento de hoje.</p><div class="vd-l">${l.map((p) => `<div class="vd-i"><span><b>${esc(p.name)}</b><small class="num">${brl(p.price)}${est(p.id) ? ` \xB7 ${est(p.id).qtd <= 0 ? "esgotado" : est(p.id).qtd + " em estoque"}` : ""}</small></span>${stepper(q[p.id] || 0, "vd-menos", "vd-mais", p.id, p.name)}</div>`).join("")}</div><div class="campo" style="margin-top:12px"><label for="vd-b">Quem vendeu</label><select id="vd-b">${bs.map((b) => `<option value="${esc(b.id)}" ${U.vendaB == b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><div class="vd-tot"><span>Total</span><b class="num">${brl(tot)}</b></div><div class="fim"><button class="btn" data-a="vd-ok" ${tot ? "" : "disabled"}>${I("check")}Registrar venda</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
+  abre(`<h2>Vender produto</h2><p class="q">Some o que o cliente levou. Entra no faturamento de hoje.</p><div class="vd-l">${l.map((p) => `<div class="vd-i"><span><b>${esc(p.name)}</b><small class="num">${brl(p.price)}${est(p.id) ? ` \xB7 ${est(p.id).qtd <= 0 ? "esgotado" : est(p.id).qtd + " em estoque"}` : ""}</small></span>${stepper(q[p.id] || 0, "vd-menos", "vd-mais", p.id, p.name)}</div>`).join("")}</div><div class="campo" style="margin-top:12px"><label for="vd-cl">Cliente (opcional)</label><input id="vd-cl" list="vd-cls" autocomplete="off" value="${esc(U.vendaCli || "")}" placeholder="Nome ou WhatsApp\u2026"><datalist id="vd-cls">${clientesDados().slice(0, 300).map((c) => `<option value="${esc(c.nome + " \xB7 " + fone(c.tel))}"></option>`).join("")}</datalist><span class="ajuda">Entra no hist\xF3rico do cliente e no lembrete de recompra em 30 dias.</span></div><div class="campo"><label for="vd-b">Quem vendeu</label><select id="vd-b">${bs.map((b) => `<option value="${esc(b.id)}" ${U.vendaB == b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><div class="vd-tot"><span>Total</span><b class="num">${brl(tot)}</b></div><div class="fim"><button class="btn" data-a="vd-ok" ${tot ? "" : "disabled"}>${I("check")}Registrar venda</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
 }
 function dlgProd(id) {
   const p = id ? (C().produtos || []).find((x) => x.id == id) : { id: "", name: "", price: "", desc: "", foto: "", ativo: true };
@@ -2619,6 +2643,24 @@ function viewAgenda() {
  <div class="dias" style="margin-bottom:14px">${dias.map((d) => `<button class="dia ${d == k ? "on" : ""}" data-a="adset" data-v="${d}"><small>${semana(d)}</small><b class="num">${D(d).getDate()}</b></button>`).join("")}</div>
  ${h ? g : fz ? `<div class="vazio"><h3>Fechado</h3><p>${esc(fz.motivo || "Barbearia fechada neste dia.")}</p><button class="btn sec" data-a="reabrir" data-v="${esc(fz.d + "|" + fz.b)}">Reabrir este dia</button></div>` : `<div class="vazio"><h3>Fechado</h3><p>A barbearia n\xE3o abre neste dia da semana. Mude em Ajustes, Hor\xE1rio da casa.</p></div>`}`);
 }
+function comprasPorTel() {
+  const tb = {}, o = {};
+  todos().forEach((x) => {
+    const t = dig(pii(x).phone);
+    if (t) tb[x.id] = t;
+  });
+  (Store.vendas || []).forEach((v) => {
+    const t = dig(v.cliente_tel || "") || tb[v.booking_id];
+    if (!t) return;
+    const c = o[t] = o[t] || { itens: {}, total: 0, ult: "" };
+    c.total += +v.total || 0;
+    if (v.day > c.ult) c.ult = v.day;
+    (v.itens || []).forEach((i) => {
+      c.itens[i.name] = (c.itens[i.name] || 0) + (+i.q || 1);
+    });
+  });
+  return o;
+}
 function clientesDados() {
   const m = {};
   todos().filter((x) => x.st != "bloqueado").forEach((x) => {
@@ -2636,16 +2678,17 @@ function clientesDados() {
     }
     if (["pendente", "confirmado"].includes(x.st) && x.d >= hoje()) c.fut = true;
   });
+  const CP = comprasPorTel();
   return Object.values(m).map((c) => {
     const d = [...new Set(c.datas)].sort(), gaps = d.slice(1).map((v, i) => Math.round((D(v) - D(d[i])) / 864e5)).filter((g) => g >= 5);
     const ritmo = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : C().retorno || 21;
     const dias = c.ult ? Math.round((D(hoje()) - D(c.ult)) / 864e5) : null;
     const volta = c.ult ? soma(c.ult, ritmo) : null;
-    return Object.assign(c, { ritmo, volta, dias, proprio: gaps.length > 0, sumido: dias != null && dias >= Math.max(30, ritmo * 2) && !c.fut, naHora: !!volta && !c.fut && volta <= soma(hoje(), 2) && dias < Math.max(30, ritmo * 2), plano: planoDe(c.tel) });
+    return Object.assign(c, { compras: CP[c.tel] || null, ritmo, volta, dias, proprio: gaps.length > 0, sumido: dias != null && dias >= Math.max(30, ritmo * 2) && !c.fut, naHora: !!volta && !c.fut && volta <= soma(hoje(), 2) && dias < Math.max(30, ritmo * 2), plano: planoDe(c.tel) });
   }).sort((a, b) => (b.ult || "").localeCompare(a.ult || ""));
 }
 const msgRetorno = (c) => `Fala, ${c.nome.replace(" (exemplo)", "")}! J\xE1 faz ${c.dias} dias do seu \xFAltimo ${(c.ultSvc || "corte").toLowerCase()}. Bora deixar na r\xE9gua? Marca aqui em 1 minuto: ${location.origin}/${SLUG}`;
-const linhaCli = (c) => `<div class="cli-l"><div><b>${esc(c.nome)}</b>${c.plano ? `<span class="tag ok">${esc(c.plano.name)}</span>` : ""}${(Store.contas || /* @__PURE__ */ new Set()).has(telZap(c.tel || "")) ? `<span class="tag ok">tem conta</span>` : ""}${c.tel ? `<a class="tel-cli tel-zap" href="${wa(c.tel, `Oi, ${String(c.nome || "").split(" ")[0]}!`)}" target="_blank" rel="noopener">${esc(fone(c.tel))}</a>` : ""}${c.naHora ? `<span class="tag">hora de voltar</span>` : c.sumido ? `<span class="tag">sumido h\xE1 ${c.dias} dias</span>` : ""}<small>${c.vis} ${c.vis == 1 ? "visita" : "visitas"} \xB7 ${brl(c.gasto)}${c.ult ? " \xB7 \xFAltima em " + esc(D(c.ult).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })) : ""}${c.ult ? ` \xB7 volta a cada ${c.ritmo} dias${c.proprio ? "" : " (padr\xE3o)"}` : ""}</small></div><div class="acoes" style="margin:0;justify-content:flex-end">${c.naHora || c.sumido ? `<a class="btn peq" href="${wa(c.tel, msgRetorno(c))}" target="_blank" rel="noopener" aria-label="Lembrar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Lembrar</a>` : `<a class="btn sec peq" href="${wa(c.tel, `Oi, ${c.nome.replace(" (exemplo)", "")}!`)}" target="_blank" rel="noopener" aria-label="Chamar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Chamar</a>`}<button class="btn sec peq" data-a="assin" data-v="${esc(c.tel + "|" + c.nome)}">${c.plano ? "Plano" : "Clube"}</button></div></div>`;
+const linhaCli = (c) => `<div class="cli-l"><div><b>${esc(c.nome)}</b>${c.plano ? `<span class="tag ok">${esc(c.plano.name)}</span>` : ""}${(Store.contas || /* @__PURE__ */ new Set()).has(telZap(c.tel || "")) ? `<span class="tag ok">tem conta</span>` : ""}${c.tel ? `<a class="tel-cli tel-zap" href="${wa(c.tel, `Oi, ${String(c.nome || "").split(" ")[0]}!`)}" target="_blank" rel="noopener">${esc(fone(c.tel))}</a>` : ""}${c.naHora ? `<span class="tag">hora de voltar</span>` : c.sumido ? `<span class="tag">sumido h\xE1 ${c.dias} dias</span>` : ""}<small>${c.vis} ${c.vis == 1 ? "visita" : "visitas"} \xB7 ${brl(c.gasto)}${c.ult ? " \xB7 \xFAltima em " + esc(D(c.ult).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })) : ""}${c.ult ? ` \xB7 volta a cada ${c.ritmo} dias${c.proprio ? "" : " (padr\xE3o)"}` : ""}</small>${c.compras ? `<small class="cli-compras">${I("shopping-bag")}Comprou ${esc(Object.entries(c.compras.itens).sort((a, b) => b[1] - a[1]).map(([n, q]) => q + "\xD7 " + n).join(", "))} \xB7 ${brl(c.compras.total)} \xB7 \xFAltima em ${esc(D(c.compras.ult).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }))}</small>` : ""}</div><div class="acoes" style="margin:0;justify-content:flex-end">${c.naHora || c.sumido ? `<a class="btn peq" href="${wa(c.tel, msgRetorno(c))}" target="_blank" rel="noopener" aria-label="Lembrar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Lembrar</a>` : `<a class="btn sec peq" href="${wa(c.tel, `Oi, ${c.nome.replace(" (exemplo)", "")}!`)}" target="_blank" rel="noopener" aria-label="Chamar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Chamar</a>`}<button class="btn sec peq" data-a="assin" data-v="${esc(c.tel + "|" + c.nome)}">${c.plano ? "Plano" : "Clube"}</button></div></div>`;
 function listaClientes() {
   let l = clientesDados();
   if (U.filtro == "sumidos") l = l.filter((c) => c.sumido);
@@ -3053,7 +3096,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261204115410";
+const VERSAO = "20261204134923";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3358,6 +3401,17 @@ function listaAdm(L, card) {
   const v = L.filter(f).filter((l) => !q || [l.name, l.slug, l.email].some((x) => String(x || "").toLowerCase().includes(q)) || qd.length >= 4 && dig(l.whatsapp || "").includes(qd));
   return v.length ? `<p class="adm-cont">${v.length} de ${L.length} ${L.length == 1 ? "barbearia" : "barbearias"}</p><div class="lojas">${v.map(card).join("")}</div>` : `<div class="vazio"><h3>Nenhuma barbearia encontrada</h3><p>Tente outro nome ou tire o filtro.</p></div>`;
 }
+function admVendasSec(L) {
+  const V = (Store.admVendas || []).filter((v) => +v.mes > 0 || +v.mes_ant > 0);
+  if (!V.length) return `<section class="painel adm-vendas"><div class="adm-sec-t"><h3>Produtos vendidos no m\xEAs</h3></div><p class="q">Nenhuma barbearia vendeu produto neste m\xEAs ainda. As vendas aparecem aqui quando o barbeiro registra no balc\xE3o ou o cliente leva o que separou.</p></section>`;
+  const tot = V.reduce((t, v) => t + +v.mes, 0), nm = (/* @__PURE__ */ new Date()).toLocaleDateString("pt-BR", { month: "long" });
+  V.sort((a, b) => b.mes - a.mes);
+  return `<section class="painel adm-vendas"><div class="adm-sec-t"><h3>Produtos vendidos em ${esc(nm)}</h3><span class="num">${brl(tot)} no total</span></div><ul class="adv-l">${V.map((v) => {
+    const l = L.find((x) => x.id == v.shop_id) || { name: "Barbearia" };
+    const top = (v.top || []).map((t) => `${t.q}\xD7 ${t.name}`).join(", ");
+    return `<li><div><b>${esc(l.name)}</b><small>${+v.mes_qtd} ${+v.mes_qtd == 1 ? "venda" : "vendas"}${top ? " \xB7 mais saem: " + esc(top) : ""}</small></div><div class="adv-v"><b class="num">${brl(v.mes)}</b>${+v.mes_ant > 0 ? `<small class="num">m\xEAs passado ${brl(v.mes_ant)}</small>` : ""}</div></li>`;
+  }).join("")}</ul></section>`;
+}
 function telaAdmInicio(L) {
   const hj = hoje(), at = L.filter((l) => l.status != "suspenso"), mrr = at.reduce((t, l) => t + +l.mensalidade, 0), ped = L.reduce((t, l) => t + +l.pedidos_30d, 0), fat = L.reduce((t, l) => t + +l.faturado_30d, 0), av = L.filter((l) => +l.avaliacoes > 0), na = av.reduce((t, l) => t + +l.avaliacoes, 0), nm = na ? av.reduce((t, l) => t + +l.nota * +l.avaliacoes, 0) / na : 0;
   const dd = (l) => Math.round((D(l.vence) - D(hj)) / 864e5);
@@ -3381,6 +3435,7 @@ function telaAdmInicio(L) {
   const cor = ["at-ruim", "at-aviso", "at-aviso", "at-neutro", "at-bom"];
   return `<section class="kpis adm-kpis"><div class="kpi"><span>Barbearias ativas</span><b>${at.length}</b><em>${L.length - at.length} suspensa${L.length - at.length == 1 ? "" : "s"}</em></div><div class="kpi"><span>Receita mensal prevista</span><b>${brl(mrr)}</b><em>soma das mensalidades</em></div><div class="kpi"><span>Pedidos em 30 dias</span><b>${ped.toLocaleString("pt-BR")}</b><em>em todas as barbearias</em></div><div class="kpi"><span>Faturamento das barbearias</span><b>${brl(fat)}</b><em>atendimentos conclu\xEDdos em 30 dias</em></div><div class="kpi"><span>Nota m\xE9dia</span><b>${na ? String(Math.round(nm * 10) / 10).replace(".", ",") : "\u2013"}</b><em>${na} ${na == 1 ? "avalia\xE7\xE3o" : "avalia\xE7\xF5es"}</em></div></section>
  <section class="painel adm-atencao"><div class="adm-sec-t"><h3>Precisa de aten\xE7\xE3o</h3><span>${lst.length} ${lst.length == 1 ? "item" : "itens"}</span></div>${lst.length ? `<ul>${lst.map(([n, l, t, b]) => `<li class="${cor[n]}"><span class="adm-dot" aria-hidden="true"></span><div><b>${esc(l.name)}</b><small>${esc(t)}</small></div><div class="acoes">${b}</div></li>`).join("")}</ul>` : `<p class="push-ok">${I("check")}Tudo em dia. Nenhuma barbearia precisa de voc\xEA agora.</p>`}</section>
+ ${admVendasSec(L)}
  <section class="painel"><div class="adm-sec-t"><h3>Atalhos</h3></div><div class="adm-atalhos"><button data-a="adm-aba" data-v="lojas">${I("store")}<b>Barbearias</b><small>Buscar, editar, verificar e cobrar</small></button><button data-a="adm-aba" data-v="financeiro">${I("wallet")}<b>Mensalidades</b><small>Quem pagou e quanto entrou</small></button><button data-a="adm-aba" data-v="analise">${I("chart-column")}<b>An\xE1lise</b><small>Atendimentos, cancelamentos e clubes</small></button><a href="/painel#cadastro" target="_blank" rel="noopener">${I("plus")}<b>Nova barbearia</b><small>Abrir o cadastro de teste gr\xE1tis</small></a><a href="/" target="_blank" rel="noopener">${I("map-pin")}<b>P\xE1gina inicial do app</b><small>Como o cliente v\xEA o mapa e a busca</small></a><button data-a="adm-aba" data-v="ajustes">${I("settings")}<b>Ajustes do app</b><small>Cobran\xE7a, WhatsApp autom\xE1tico e rob\xF4</small></button></div></section>`;
 }
 function assinaturasApp() {
@@ -4499,12 +4554,14 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   },
   vender() {
     U.venda = {};
+    U.vendaCli = "";
     U.vendaB = U.pb != "todos" ? U.pb : (ativos()[0] || {}).id || "";
     dlgVenda();
   },
   "vd-mais"(v) {
     const b = $("#vd-b");
     if (b) U.vendaB = b.value;
+    guardaCli();
     const e = est(v);
     if (e && (U.venda[v] || 0) >= e.qtd) return toast(e.qtd <= 0 ? "Esse produto est\xE1 esgotado. Reponha em Ajustes ou no aviso de estoque." : `S\xF3 tem ${e.qtd} em estoque.`);
     U.venda[v] = Math.min(20, (U.venda[v] || 0) + 1);
@@ -4513,6 +4570,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   "vd-menos"(v) {
     const b = $("#vd-b");
     if (b) U.vendaB = b.value;
+    guardaCli();
     U.venda[v] = Math.max(0, (U.venda[v] || 0) - 1);
     dlgVenda();
   },
@@ -4521,9 +4579,12 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     const itens = produtos().filter((p) => U.venda[p.id] > 0).map((p) => ({ id: p.id, name: p.name, price: +p.price, q: U.venda[p.id] }));
     if (!itens.length) return;
     const total = itens.reduce((t, i) => t + i.price * i.q, 0);
-    if (await protege(() => Store.vender({ barber_id: b ? b.value : null, itens, total, day: hoje() })) === false) return;
+    guardaCli();
+    const cl = cliVenda(U.vendaCli);
+    if (await protege(() => Store.vender(Object.assign({ barber_id: b ? b.value : null, itens, total, day: hoje() }, cl))) === false) return;
+    U.vendaCli = "";
     fecha();
-    toast(`Venda de ${brl(total)} registrada.`);
+    toast(`Venda de ${brl(total)} registrada${cl.cliente_nome ? " para " + cl.cliente_nome.split(" ")[0] : ""}.`);
   },
   "imprimir-qr"() {
     let w = null;
