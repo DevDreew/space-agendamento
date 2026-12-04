@@ -210,12 +210,34 @@ async function baixa() {
   return { baixa: avisos };
 }
 
+// 30 dias depois de levar um produto: lembra o cliente de separar de novo no próximo corte.
+async function recompra() {
+  const dia = new Date(Date.parse(hojeBR() + "T12:00:00Z") - 30 * 864e5).toISOString().slice(0, 10);
+  const { data: vs } = await sb.from("vendas").select("shop_id,itens,booking_id").eq("day", dia).not("booking_id", "is", null);
+  let n = 0;
+  for (const v of vs || []) {
+    const { data: b } = await sb.from("bookings").select("manage_token,client_name,client_phone").eq("id", v.booking_id).maybeSingle();
+    if (!b) continue;
+    const shop = await loja(v.shop_id);
+    const nomes = (v.itens || []).map((i: any) => i.name).join(", ");
+    const primeiro = String(b.client_name || "").split(" ")[0];
+    n += await enviar(await subsCliente(b.manage_token), { title: `${nomes} está acabando?`, body: `Faz um mês que você levou na ${shop.name}. Separe para pegar no próximo corte.`, url: `/${shop.slug}`, tag: "recompra-" + v.booking_id });
+    await zapCliente(b.client_phone, `🧴 *${shop.name}*\n\nOi, ${primeiro}! Faz um mês que você levou ${nomes}. Está acabando? Separe para pegar no seu próximo corte: ${SITE}/${shop.slug}${falar(shop, "")}\n\n_Mensagem automática. Este número não recebe respostas._`);
+  }
+  return { recompra: n };
+}
+
 Deno.serve(async (req) => {
   try {
     const s = await segredos();
     if (req.headers.get("x-space-secret") !== s.webhook) return new Response("nao autorizado", { status: 401 });
     const body = await req.json();
     if (body.type === "TESTE_ZAP") return Response.json({ ok: true, zap: await zap(body.phone, "✅ *DreewSolution*\n\nWhatsApp automático ligado. A partir de agora os agendamentos chegam sozinhos. 💈") });
+    if (body.type === "ESTOQUE") {
+      const shop = await loja(body.shop_id);
+      return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${body.nome} acabando`, body: body.qtd > 0 ? `Restam ${body.qtd} ${body.qtd == 1 ? "unidade" : "unidades"}. Hora de repor o estoque.` : "Esgotou. Ele saiu da vitrine até você repor.", url: `/${shop.slug}/painel#ajustes`, tag: "estoque-" + body.nome }) });
+    }
+    if (body.type === "RECOMPRA") return Response.json({ ok: true, ...(await recompra()) });
     if (body.type === "CHEGOU") {
       const r = body.record, shop = await loja(r.shop_id);
       return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} chegou`, body: `Horário das ${hm(r.start_min)} · ${r.svc_name} com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "chegou-" + r.id }) });

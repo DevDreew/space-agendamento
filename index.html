@@ -809,6 +809,27 @@ input,select,textarea{font-size:16px}
 }
 .cli.compacto .marca .capa{display:none}
 .cli.compacto .marca.tem-capa{padding-top:calc(14px + var(--topo))}
+/* oferta na hora de marcar, combo e mais vendido */
+.levar{margin:6px 0 18px;padding:14px;border:1px solid var(--ouro-apagado);border-radius:var(--r);background:color-mix(in srgb,var(--ouro) 6%,var(--carvao))}
+.levar h3{font-size:22px;margin:0 0 2px}
+.lv-l{display:grid;gap:8px}
+.lv-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;min-height:68px;border:1px solid var(--linha);border-radius:12px;background:var(--grafite);color:var(--texto);cursor:pointer}
+.lv-i img,.lv-ic{width:52px;height:52px;flex:none;border-radius:10px;object-fit:cover;background:var(--carvao);display:grid;place-items:center;color:var(--ouro)}
+.lv-tx{flex:1;min-width:0;display:grid;gap:2px}
+.lv-tx b{font-size:16px;overflow-wrap:anywhere}
+.lv-tx small{color:var(--cinza);font-size:13.5px}
+.lv-tx s{color:var(--cinza)}.lv-tx em{font-style:normal;color:var(--ouro-claro);font-weight:700}
+.lv-ck{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ouro-apagado);color:var(--ouro)}
+.lv-i.on{border-color:var(--ouro)}
+.lv-i.on .lv-ck{background:var(--ouro);color:var(--sobre-ouro);border-color:var(--ouro)}
+.vt-c{position:relative}
+.vt-top{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro);z-index:1}
+.vt-top svg.i{width:12px;height:12px}
+.vt-p s{font-size:13px;color:var(--cinza);font-weight:500}
+.vt-combo{color:var(--ouro-claro)!important;font-weight:600}
+.vitrine .filtros{margin:0 0 12px}
+.est-f{border:1px solid var(--linha)!important;border-radius:10px;padding:10px 12px 4px!important;margin:4px 0 12px}
+.est-f legend{padding:0 4px;font-weight:600}
 </style></head>
 <body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1555,6 +1576,7 @@ const StoreSB = {
     } catch (e) {
       this.tokens = [];
     }
+    if ((this.cfg.produtos || []).length) this.carregaVit();
     await this.recarregaCliente();
     this.ready = true;
     atualiza();
@@ -1617,9 +1639,19 @@ const StoreSB = {
     this.slots = sl;
     this.cli = cli;
   },
+  carregaVit() {
+    return this.sb.rpc("vitrine_info", { p_slug: SLUG }).then((r) => {
+      if (r && !r.error) {
+        this.vit = r.data || {};
+        R();
+      }
+    }).catch(() => {
+    });
+  },
   async reservar(tk, itens) {
     const { data, error } = await this.sb.rpc("reservar_produtos", { p_token: tk, p_itens: itens });
     if (error) throw this.falha(error);
+    this.carregaVit();
     await this.recarregaCliente();
     return data;
   },
@@ -1634,6 +1666,14 @@ const StoreSB = {
       if (!error) {
         const r = (data || [])[0];
         this.tokens = [r.manage_token, ...this.tokens.filter((t) => t != r.manage_token)].slice(0, 50);
+        const lv = itensLevar();
+        if (lv.length) {
+          try {
+            await this.sb.rpc("reservar_produtos", { p_token: r.manage_token, p_itens: lv.map((i) => ({ id: i.id, q: 1 })) });
+          } catch (e) {
+          }
+          U.levar = {};
+        }
         if (!U.balcao) {
           try {
             localStorage.setItem(this.chave(), JSON.stringify(this.tokens));
@@ -1747,6 +1787,7 @@ const StoreSB = {
       this.erro = "N\xE3o consegui atualizar a agenda. Verifique a internet.";
       return;
     }
+    this.carregaEstoque();
     this.sb.from("vendas").select("*").eq("shop_id", this.shop.id).gte("day", soma(hoje(), -180)).order("day").limit(3e3).then((r) => {
       if (r && !r.error) {
         const n = (r.data || []).length, mudou = !this.vendas || n != this.vendas.length;
@@ -1901,6 +1942,28 @@ const StoreSB = {
     await this.carregaAssinantes();
     atualiza();
   },
+  carregaEstoque() {
+    return this.sb.from("produto_estoque").select("*").eq("shop_id", this.shop.id).then((r) => {
+      if (r && !r.error) {
+        const m = {};
+        (r.data || []).forEach((e) => m[e.produto_id] = { qtd: e.qtd, minimo: e.minimo });
+        const mudou = JSON.stringify(m) != JSON.stringify(this.estoque || null);
+        this.estoque = m;
+        if (mudou) atualiza();
+      }
+    }).catch(() => {
+    });
+  },
+  async salvaEstoque(id, qtd, minimo) {
+    const { error } = await this.sb.from("produto_estoque").upsert({ shop_id: this.shop.id, produto_id: id, qtd, minimo, atualizado: (/* @__PURE__ */ new Date()).toISOString() });
+    if (error) throw this.falha(error);
+    await this.carregaEstoque();
+  },
+  async tiraEstoque(id) {
+    const { error } = await this.sb.from("produto_estoque").delete().eq("shop_id", this.shop.id).eq("produto_id", id);
+    if (error) throw this.falha(error);
+    await this.carregaEstoque();
+  },
   async sinalPago(id) {
     const { error } = await this.sb.from("bookings").update({ sinal_pago: true }).eq("id", id);
     if (error) throw this.falha(error);
@@ -1912,6 +1975,7 @@ const StoreSB = {
     if (error) throw this.falha(error);
     const r = await this.sb.from("vendas").select("*").eq("shop_id", this.shop.id).gte("day", soma(hoje(), -180)).order("day").limit(3e3);
     if (r && !r.error) this.vendas = r.data || [];
+    await this.carregaEstoque();
     atualiza();
   },
   async travar() {
@@ -2175,7 +2239,8 @@ function passo3() {
   const s = servico(U.svc), e = U.erros;
   const bn = U.barber == "any" ? "Primeiro dispon\xEDvel" : barbeiro(U.barber).name;
   return `${trilho()}<h2 class="h-etapa">Sua comanda</h2><p class="sub">Confira e pe\xE7a o hor\xE1rio.</p>
- ${comanda({ n: s.name, b: bn, d: U.date, s: U.time, dur: s.dur, p: s.price })}
+ ${comanda({ n: s.name, b: bn, d: U.date, s: U.time, dur: s.dur, p: s.price, pr: itensLevar() })}
+ ${levarJunto()}
  <form data-f="pedir" novalidate>
  <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" value="${esc(U.nome || Store.conta && Store.conta.nome || "")}" required>${e.nome ? `<span class="err">${e.nome}</span>` : ""}</div>
  <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(fone(U.tel || Store.conta && Store.conta.phone || ""))}" required>${e.tel ? `<span class="err">${e.tel}</span>` : ""}<span class="ajuda">N\xFAmero com WhatsApp. Se n\xE3o colocar DDD, usamos o 11.</span>${cobre(U.tel, U.svc) ? `<span class="ajuda" style="color:var(--ok)">${I("check")} Este servi\xE7o est\xE1 incluso no seu ${esc(cobre(U.tel, U.svc).name)}.</span>` : ""}</div>
@@ -2325,11 +2390,12 @@ function blocoSinal(x) {
 const produtos = () => (C().produtos || []).filter((p) => p.ativo !== false);
 const proxMeu = () => todos().filter((x) => x.o == Store.uid && x.tk && ["pendente", "confirmado"].includes(x.st) && (x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin() - 30)).sort((a, b) => (a.d + pad(a.s)).localeCompare(b.d + pad(b.s)))[0];
 function vitrine(onde) {
-  const l = produtos();
-  if (!l.length) return "";
   const px = REAL ? proxMeu() : null, res = {};
   (px && px.pr || []).forEach((i) => res[i.id] = i.q);
-  return `<section class="vitrine" aria-labelledby="vt-${onde}"><h2 class="h-etapa" id="vt-${onde}" style="font-size:32px">Produtos da casa</h2><p class="sub">${px ? `Separe para pegar no seu hor\xE1rio de ${esc(dataCurta(px.d))} \xE0s ${hm(px.s)}. Voc\xEA paga na barbearia.` : "Pe\xE7a no balc\xE3o. Voc\xEA paga na barbearia."}</p><div class="vt-grade">${l.map((p) => `<article class="vt-c">${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" width="160" height="160">` : `<span class="vt-ic">${I("shopping-bag")}</span>`}<b>${esc(p.name)}</b>${p.desc ? `<small>${esc(p.desc)}</small>` : ""}<span class="num vt-p">${brl(p.price)}</span>${px ? res[p.id] ? `<button class="btn sec peq" data-a="separar" data-v="${esc(p.id)}|0">${I("check")}Separado \xB7 tirar</button>` : `<button class="btn peq" data-a="separar" data-v="${esc(p.id)}|1">${I("plus")}Separar</button>` : ""}</article>`).join("")}</div></section>`;
+  const t = topsProd(), todos_ = produtos().filter((p) => !esgotado(p.id) || res[p.id]).sort((a, b) => (t.includes(b.id) ? 1 : 0) - (t.includes(a.id) ? 1 : 0));
+  if (!todos_.length) return "";
+  const cats = [...new Set(todos_.map((p) => p.cat || "Outros"))], cat = cats.includes(U.vtCat) ? U.vtCat : "todas", l = cat == "todas" ? todos_ : todos_.filter((p) => (p.cat || "Outros") == cat);
+  return `<section class="vitrine" aria-labelledby="vt-${onde}"><h2 class="h-etapa" id="vt-${onde}" style="font-size:32px">Produtos da casa</h2><p class="sub">${px ? `Separe para pegar no seu hor\xE1rio de ${esc(dataCurta(px.d))} \xE0s ${hm(px.s)}. Voc\xEA paga na barbearia.` : "Pe\xE7a no balc\xE3o. Voc\xEA paga na barbearia."}</p>${cats.length > 1 && todos_.length > 3 ? `<div class="filtros" role="group" aria-label="Categorias">${["todas", ...cats].map((c) => `<button class="chip ${cat == c ? "on" : ""}" data-a="vt-cat" data-v="${esc(c)}" aria-pressed="${cat == c}">${c == "todas" ? "Todos" : esc(c)}</button>`).join("")}</div>` : ""}<div class="vt-grade">${l.map((p) => `<article class="vt-c">${t.includes(p.id) ? `<span class="vt-top">${I("star")}Mais vendido</span>` : ""}${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" width="160" height="160">` : `<span class="vt-ic">${I("shopping-bag")}</span>`}<b>${esc(p.name)}</b>${p.desc ? `<small>${esc(p.desc)}</small>` : ""}${precoCombo(p) < +p.price ? `<span class="num vt-p">${px ? brl(precoCombo(p)) : brl(p.price)}${px ? ` <s>${brl(p.price)}</s>` : ""}</span><small class="vt-combo">${px ? "Pre\xE7o de combo com o seu hor\xE1rio" : `${brl(precoCombo(p))} levando junto com o corte`}</small>` : `<span class="num vt-p">${brl(p.price)}</span>`}${px ? res[p.id] ? `<button class="btn sec peq" data-a="separar" data-v="${esc(p.id)}|0">${I("check")}Separado \xB7 tirar</button>` : `<button class="btn peq" data-a="separar" data-v="${esc(p.id)}|1">${I("plus")}Separar</button>` : ""}</article>`).join("")}</div></section>`;
 }
 function telaChegou() {
   const r = U.chk, hj = todos().filter((x) => x.o == Store.uid && x.d == hoje() && ["pendente", "confirmado"].includes(x.st)).sort((a, b) => Math.abs(a.s - agoraMin()) - Math.abs(b.s - agoraMin()))[0];
@@ -2353,13 +2419,16 @@ const vendas = () => (Store.vendas || []).filter((v) => U.pb == "todos" || v.bar
 const totVendas = (l) => l.reduce((t, v) => t + (+v.total || 0), 0);
 function dlgVenda() {
   const l = produtos(), q = U.venda || (U.venda = {}), tot = l.reduce((t, p) => t + (q[p.id] || 0) * p.price, 0), bs = ativos();
-  abre(`<h2>Vender produto</h2><p class="q">Some o que o cliente levou. Entra no faturamento de hoje.</p><div class="vd-l">${l.map((p) => `<div class="vd-i"><span><b>${esc(p.name)}</b><small class="num">${brl(p.price)}</small></span>${stepper(q[p.id] || 0, "vd-menos", "vd-mais", p.id, p.name)}</div>`).join("")}</div><div class="campo" style="margin-top:12px"><label for="vd-b">Quem vendeu</label><select id="vd-b">${bs.map((b) => `<option value="${esc(b.id)}" ${U.vendaB == b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><div class="vd-tot"><span>Total</span><b class="num">${brl(tot)}</b></div><div class="fim"><button class="btn" data-a="vd-ok" ${tot ? "" : "disabled"}>${I("check")}Registrar venda</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
+  abre(`<h2>Vender produto</h2><p class="q">Some o que o cliente levou. Entra no faturamento de hoje.</p><div class="vd-l">${l.map((p) => `<div class="vd-i"><span><b>${esc(p.name)}</b><small class="num">${brl(p.price)}${est(p.id) ? ` \xB7 ${est(p.id).qtd <= 0 ? "esgotado" : est(p.id).qtd + " em estoque"}` : ""}</small></span>${stepper(q[p.id] || 0, "vd-menos", "vd-mais", p.id, p.name)}</div>`).join("")}</div><div class="campo" style="margin-top:12px"><label for="vd-b">Quem vendeu</label><select id="vd-b">${bs.map((b) => `<option value="${esc(b.id)}" ${U.vendaB == b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><div class="vd-tot"><span>Total</span><b class="num">${brl(tot)}</b></div><div class="fim"><button class="btn" data-a="vd-ok" ${tot ? "" : "disabled"}>${I("check")}Registrar venda</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
 }
 function dlgProd(id) {
   const p = id ? (C().produtos || []).find((x) => x.id == id) : { id: "", name: "", price: "", desc: "", foto: "", ativo: true };
   if (!p) return;
   U.prodFoto = p.foto || "";
-  abre(`<h2>${id ? "Editar produto" : "Novo produto"}</h2><form data-f="prod"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="pd-n">Nome</label><input id="pd-n" name="name" value="${esc(p.name)}" placeholder="Pomada modeladora" required></div><div class="campo"><label for="pd-p">Pre\xE7o (R$)</label><input id="pd-p" type="number" name="price" min="0" step="0.5" value="${p.price}" required></div><div class="campo"><label for="pd-d">Descri\xE7\xE3o curta (opcional)</label><input id="pd-d" name="desc" maxlength="60" value="${esc(p.desc || "")}" placeholder="Efeito matte, 120 g"></div><div class="img-campo" style="margin-bottom:12px"><p class="rotulo" style="margin-top:0">Foto</p><div class="img-prev" id="pd-prev">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto atual">` : "<span>Sem foto</span>"}</div><label class="btn sec peq" for="up-prod">Enviar foto</label><input class="sr" id="up-prod" type="file" accept="image/*"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="ativo" ${p.ativo !== false ? "checked" : ""}>\xC0 venda</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-prod" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
+  abre(`<h2>${id ? "Editar produto" : "Novo produto"}</h2><form data-f="prod"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="pd-n">Nome</label><input id="pd-n" name="name" value="${esc(p.name)}" placeholder="Pomada modeladora" required></div><div class="campo"><label for="pd-p">Pre\xE7o (R$)</label><input id="pd-p" type="number" name="price" min="0" step="0.5" value="${p.price}" required></div><div class="campo"><label for="pd-d">Descri\xE7\xE3o curta (opcional)</label><input id="pd-d" name="desc" maxlength="60" value="${esc(p.desc || "")}" placeholder="Efeito matte, 120 g"></div><div class="sn-2"><div class="campo"><label for="pd-c">Categoria</label><select id="pd-c" name="cat">${CATS.map((c) => `<option ${(p.cat || "Cabelo") == c ? "selected" : ""}>${c}</option>`).join("")}</select></div><div class="campo"><label for="pd-cb">Pre\xE7o no combo (opcional)</label><input id="pd-cb" type="number" name="combo" min="0" step="0.5" value="${+p.combo || ""}" placeholder="Levando junto com o corte"></div></div>${(() => {
+    const e = id ? est(id) : null;
+    return `<fieldset class="campo est-f"><legend>Estoque</legend><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" name="controla" ${e ? "checked" : ""}>Controlar estoque</label><div class="sn-2"><div class="campo"><label for="pd-q">Unidades agora</label><input id="pd-q" type="number" name="qtd" min="0" max="9999" value="${e ? e.qtd : ""}" placeholder="Ex.: 12"></div><div class="campo"><label for="pd-m">Avisar quando restarem</label><input id="pd-m" type="number" name="minimo" min="0" max="999" value="${e ? e.minimo : 2}"></div></div><span class="ajuda">Cada venda desconta sozinha. Quando acaba, o produto sai da vitrine do cliente.</span></fieldset>`;
+  })()}<div class="img-campo" style="margin-bottom:12px"><p class="rotulo" style="margin-top:0">Foto</p><div class="img-prev" id="pd-prev">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto atual">` : "<span>Sem foto</span>"}</div><label class="btn sec peq" for="up-prod">Enviar foto</label><input class="sr" id="up-prod" type="file" accept="image/*"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="ativo" ${p.ativo !== false ? "checked" : ""}>\xC0 venda</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-prod" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
 }
 function ajustesNovos(c) {
   if (!REAL) return "";
@@ -2372,13 +2441,70 @@ function ajustesNovos(c) {
  <div class="sn-2"><div class="campo"><label for="sn-t">Tipo de chave</label><select id="sn-t" name="tipo">${tipos.map(([v, n]) => `<option value="${v}" ${s.tipo == v ? "selected" : ""}>${n}</option>`).join("")}</select></div><div class="campo"><label for="sn-k">Chave Pix</label><input id="sn-k" name="pix" autocomplete="off" spellcheck="false" value="${esc(s.pix || "")}" placeholder="A chave onde voc\xEA recebe"></div></div>
  <div class="sn-2"><div class="campo"><label for="sn-n">Nome de quem recebe</label><input id="sn-n" name="nome" maxlength="25" value="${esc(s.nome || "")}" placeholder="Como est\xE1 no banco"></div><div class="campo"><label for="sn-c">Cidade</label><input id="sn-c" name="cidade" maxlength="15" value="${esc(s.cidade || "")}" placeholder="Barueri"></div></div>
  <p class="dica" style="margin:0 0 10px">O cliente recebe um Pix copia e cola com o valor certo. Quando o dinheiro cair, toque em <b>Sinal recebido</b> no pedido.</p><div class="acoes"><button class="btn peq" type="submit">Salvar</button>${sinalOn() ? `<button class="btn sec peq" type="button" data-a="pix-teste">${I("copy")}Testar meu Pix</button>` : ""}</div></form></section>
- <section class="painel"><h3>Produtos da casa</h3><p class="q">Pomada, \xF3leo, shampoo. O cliente v\xEA na sua p\xE1gina e no QR do balc\xE3o, e pode separar para pegar no hor\xE1rio dele.</p>${(c.produtos || []).map((p) => `<button class="aj-l" data-a="ed-prod" data-v="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${brl(p.price)}${p.ativo === false ? " \xB7 fora de venda" : ""}</small></span>${I("pencil")}</button>`).join("")}<div class="acoes"><button class="btn sec peq" data-a="ed-prod" data-v="">${I("plus")}Adicionar produto</button></div></section>
+ <section class="painel"><h3>Produtos da casa</h3><p class="q">Pomada, \xF3leo, shampoo. O cliente v\xEA na sua p\xE1gina e no QR do balc\xE3o, e pode separar para pegar no hor\xE1rio dele.</p>${(c.produtos || []).map((p) => `<button class="aj-l" data-a="ed-prod" data-v="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${brl(p.price)}${+p.combo > 0 ? " \xB7 combo " + brl(p.combo) : ""}${est(p.id) ? ` \xB7 ${est(p.id).qtd <= 0 ? "esgotado" : est(p.id).qtd + " em estoque"}` : ""}${p.ativo === false ? " \xB7 fora de venda" : ""}</small></span>${I("pencil")}</button>`).join("")}<div class="acoes"><button class="btn sec peq" data-a="ed-prod" data-v="">${I("plus")}Adicionar produto</button></div>${(c.produtos || []).length ? `<form data-f="comissao" class="com-f"><div class="campo" style="margin:14px 0 8px"><label for="pd-com">Comiss\xE3o do barbeiro sobre produtos (%)</label><input id="pd-com" type="number" name="p" min="0" max="50" value="${comissaoProd() || ""}" placeholder="Ex.: 10"><span class="ajuda">Aparece em Resultados, por barbeiro. Deixe vazio para n\xE3o usar.</span></div><button class="btn sec peq" type="submit">Salvar comiss\xE3o</button></form>` : ""}</section>
  <section class="painel"><h3>QR do balc\xE3o</h3><p class="q">Imprima e deixe no balc\xE3o. O cliente aponta a c\xE2mera, avisa que chegou e v\xEA os produtos da casa.</p><div class="qr-bal" data-qr="${esc(url)}" role="img" aria-label="QR Code do balc\xE3o"></div><p class="num" style="font-weight:600;word-break:break-all;margin:10px 0">${esc(url)}</p><div class="acoes"><button class="btn peq" data-a="imprimir-qr">${I("printer")}Imprimir cartaz</button></div></section>`;
 }
 function cartazQR() {
   const c = C(), url = location.origin + "/" + SLUG + "/chegou", cor = c.cor || "#d4ab5f";
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>QR do balc\xE3o \xB7 ${esc(c.name)}</title><style>@page{size:A5;margin:0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b0b0c;color:#f4efe6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.p{width:148mm;height:210mm;padding:14mm 12mm;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6mm}.lg{width:22mm;height:22mm;border-radius:5mm;object-fit:cover}h1{margin:0;font-size:11mm;line-height:1;text-transform:uppercase;letter-spacing:.5px}h1 span{color:${esc(cor)}}h2{margin:0;font-size:7mm;text-transform:uppercase;color:${esc(cor)};letter-spacing:1px}.qr{background:#fff;border-radius:5mm;padding:4mm;width:86mm;height:86mm}.qr svg{width:100%;height:100%;display:block}ul{list-style:none;margin:0;padding:0;font-size:4.6mm;line-height:1.7}.u{font-size:3.6mm;color:#bdb3a0;margin-top:auto}</style><div class="p">${c.logo ? `<img class="lg" src="${esc(c.logo)}" alt="">` : ""}<h1>${esc(c.name)}</h1><h2>Chegou? Aponte a c\xE2mera</h2><div class="qr">${qrSvg(url)}</div><ul><li>Avise o barbeiro que voc\xEA chegou</li><li>Veja os produtos da casa</li><li>Marque o seu pr\xF3ximo corte</li></ul><div class="u">${esc(url.replace(/^https?:\/\//, ""))}</div></div><script>onload=()=>setTimeout(()=>print(),300)<\/script></html>`;
 }
+const CATS = ["Cabelo", "Barba", "Pele", "Acess\xF3rios", "Outros"];
+const est = (id) => (Store.estoque || {})[id];
+const esgotado = (id) => {
+  if (!REAL) return false;
+  if (Store.estoque) {
+    const e = est(id);
+    return !!(e && e.qtd <= 0);
+  }
+  return ((Store.vit || {}).esgotados || []).includes(id);
+};
+const precoCombo = (p) => +p.combo > 0 && +p.combo < +p.price ? +p.combo : +p.price;
+function topsProd() {
+  if (Store.estoque) {
+    const n = {};
+    (Store.vendas || []).filter((v) => v.day > soma(hoje(), -60)).forEach((v) => (v.itens || []).forEach((i) => n[i.id] = (n[i.id] || 0) + (i.q || 1)));
+    return Object.entries(n).filter((x) => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]);
+  }
+  return (Store.vit || {}).top || [];
+}
+const produtosVenda = () => {
+  const t = topsProd();
+  return produtos().filter((p) => !esgotado(p.id)).sort((a, b) => (t.includes(b.id) ? 1 : 0) - (t.includes(a.id) ? 1 : 0));
+};
+const itensLevar = () => produtos().filter((p) => (U.levar || {})[p.id]).map((p) => ({ id: p.id, name: p.name, price: precoCombo(p), q: 1 }));
+function levarJunto() {
+  if (!REAL) return "";
+  const l = produtosVenda().slice(0, 3), t = topsProd(), lv = U.levar || {};
+  if (!l.length) return "";
+  return `<section class="levar" aria-labelledby="lv-t"><h3 id="lv-t">Quer levar junto?</h3><p class="dica" style="margin:0 0 10px">Fica separado para voc\xEA no hor\xE1rio. Paga na barbearia.</p><div class="lv-l">${l.map((p) => {
+    const on = !!lv[p.id], pc = precoCombo(p);
+    return `<button type="button" class="lv-i ${on ? "on" : ""}" data-a="levar" data-v="${esc(p.id)}" aria-pressed="${on}">${p.foto ? `<img src="${esc(p.foto)}" alt="" width="52" height="52">` : `<span class="lv-ic">${I("shopping-bag")}</span>`}<span class="lv-tx"><b>${esc(p.name)}</b><small>${pc < +p.price ? `<s>${brl(p.price)}</s> <em>${brl(pc)} no combo</em>` : brl(p.price)}${t.includes(p.id) ? " \xB7 Mais vendido" : ""}</small></span><span class="lv-ck" aria-hidden="true">${on ? I("check") : I("plus")}</span></button>`;
+  }).join("")}</div></section>`;
+}
+function estoqueBaixo() {
+  if (!REAL || !Store.estoque) return "";
+  const l = (C().produtos || []).filter((p) => {
+    const e = est(p.id);
+    return e && e.qtd <= e.minimo;
+  });
+  if (!l.length) return "";
+  return `<section class="bloco baixa" aria-labelledby="eb-t"><h2 id="eb-t">${I("shopping-bag")}Estoque baixo <small>esgotado sai da vitrine do cliente at\xE9 voc\xEA repor</small></h2><div class="fila">${l.map((p) => {
+    const e = est(p.id);
+    return `<div class="bx-l"><div class="bx-i"><b>${esc(p.name)}</b><small>${e.qtd <= 0 ? "Esgotado" : `Restam ${e.qtd} ${e.qtd == 1 ? "unidade" : "unidades"}`}</small></div><div class="bx-b"><button class="btn sec peq" data-a="repor" data-v="${esc(p.id)}">${I("plus")}Repor</button></div></div>`;
+  }).join("")}</div></section>`;
+}
+function recompraHoje() {
+  if (!REAL) return "";
+  const lb = lembrados(), de = soma(hoje(), -40), ate = soma(hoje(), -27);
+  const l = (Store.vendas || []).filter((v) => v.booking_id && v.day >= de && v.day <= ate && !lb.includes("rc-" + v.id) && (U.pb == "todos" || v.barber_id == U.pb)).map((v) => {
+    const x = todos().find((y) => y.id == v.booking_id);
+    return x && pii(x).phone ? { v, x, p: pii(x) } : null;
+  }).filter(Boolean).filter((o) => !todos().some((y) => pii(y).phone == o.p.phone && ["pendente", "confirmado"].includes(y.st) && y.d >= hoje() && (y.pr || []).length));
+  if (!l.length) return "";
+  const nomes = (v) => (v.itens || []).map((i) => i.name).join(", ");
+  return `<section class="bloco"><h2>Oferecer de novo <small>levaram produto h\xE1 um m\xEAs: deve estar acabando</small></h2><div class="fila">${l.slice(0, 6).map(({ v, p }) => `<div class="cli-l"><div><b>${esc(p.name)}</b><small>${esc(nomes(v))} \xB7 ${esc(dataCurta(v.day))}</small></div><a class="btn peq" href="${wa(p.phone, `Oi, ${p.name.split(" ")[0]}! Faz um m\xEAs que voc\xEA levou ${nomes(v)}. Est\xE1 acabando? Quer que eu separe para o seu pr\xF3ximo corte? Marque aqui: ${location.origin}/${SLUG}`)}" target="_blank" rel="noopener" data-lembra="rc-${esc(v.id)}">${I("message-circle")}Oferecer</a></div>`).join("")}</div></section>`;
+}
+const comissaoProd = () => Math.max(0, Math.min(50, +C().comissaoProd || 0));
 const pendentes = () => todos().filter((x) => x.st == "pendente" && (x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin())).sort((a, b) => a.at - b.at);
 const NAV = [["hoje", "Hoje", "clock"], ["agenda", "Agenda", "calendar-days"], ["clientes", "Clientes", "users"], ["resultados", "Resultados", "chart-column"], ["ajustes", "Ajustes", "settings"]];
 const AJ_CURTO = { "Apar\xEAncia": "Apar\xEAncia", "Clube de assinatura": "Clube", "Dias fechados e folgas": "Folgas", "Lembrete de retorno": "Retorno", "Servi\xE7os e pre\xE7os": "Servi\xE7os", "Barbeiros": "Barbeiros", "Hor\xE1rio da casa": "Hor\xE1rio", "Aparecer para clientes perto": "Mapa", "Avalia\xE7\xF5es dos clientes": "Avalia\xE7\xF5es", "Link para os clientes": "Link", "Sinal no Pix": "Sinal", "Produtos da casa": "Produtos", "QR do balc\xE3o": "QR", "Seu acesso": "Acesso", "Tablet no balc\xE3o": "Balc\xE3o", "Barbearia": "Dados" };
@@ -2434,7 +2560,7 @@ function viewHoje() {
     return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${dur(x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
   };
   const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
-  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}
+  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}${estoqueBaixo()}
  <section class="kpis" aria-label="Resumo do dia"><div class="kpi"><span>Previsto hoje</span><b>${brl(vl)}</b><em class="${d == null ? "" : d >= 0 ? "sobe" : "desce"}">${d == null ? "sem base da semana passada" : `${I(d >= 0 ? "trending-up" : "trending-down")}${d >= 0 ? "+" : ""}${d}% vs. ${semana(k)} passada`}</em></div>
  <div class="kpi"><span>Atendidos</span><b>${feitos} de ${tot}</b><em>${tot - feitos} para atender</em></div>
  <div class="kpi ${ped.length ? "alerta" : ""}"><span>Pedidos para responder</span><b>${ped.length}</b><em>${ped.length ? I("hourglass") + "cliente aguardando" : "tudo respondido"}</em></div>${REAL && produtos().length ? (() => {
@@ -2460,7 +2586,7 @@ function viewHoje() {
  ${(() => {
     const v = clientesDados().filter((c) => c.naHora);
     return v.length ? `<section class="bloco"><h2>Hora de voltar <small>clientes no ritmo de corte deles, sem hor\xE1rio marcado</small></h2><div class="fila">${v.slice(0, 5).map(linhaCli).join("")}</div>${v.length > 5 ? `<a class="link" href="#clientes" data-a="filtro" data-v="volta">Ver os ${v.length}</a>` : ""}</section>` : "";
-  })()}<section class="bloco"><h2>Fila de hoje</h2>${dia.length ? `<div class="fila">${dia.map(linha).join("")}</div>` : `<div class="vazio"><h3>Agenda livre hoje</h3><p>Mande o link para os clientes ou marque algu\xE9m.</p><button class="btn sec" data-a="manual">Novo hor\xE1rio</button></div>`}</section>${checklistLoja()}`);
+  })()}${recompraHoje()}<section class="bloco"><h2>Fila de hoje</h2>${dia.length ? `<div class="fila">${dia.map(linha).join("")}</div>` : `<div class="vazio"><h3>Agenda livre hoje</h3><p>Mande o link para os clientes ou marque algu\xE9m.</p><button class="btn sec" data-a="manual">Novo hor\xE1rio</button></div>`}</section>${checklistLoja()}`);
 }
 function viewAgenda() {
   const k = U.ad, fz = fechado(k), h = horario(k), bs = C().barbers.filter((b) => U.pb == "todos" || b.id == U.pb), px = 1.5;
@@ -2586,7 +2712,7 @@ function viewResultados() {
       pb[n] = (pb[n] || 0) + (+y.total || 0);
     });
     const ord = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
-    return `<div class="graf-grid" style="margin-top:14px"><section class="painel"><h3>Produtos mais vendidos</h3><p class="q">O que mais sai no balc\xE3o?</p>${barras(ord(pn))}</section><section class="painel"><h3>Produtos por barbeiro</h3><p class="q">Quem mais vendeu no per\xEDodo?</p>${barras(ord(pb))}</section></div>`;
+    return `<div class="graf-grid" style="margin-top:14px"><section class="painel"><h3>Produtos mais vendidos</h3><p class="q">O que mais sai no balc\xE3o?</p>${barras(ord(pn))}</section><section class="painel"><h3>Produtos por barbeiro</h3><p class="q">Quem mais vendeu no per\xEDodo?</p>${barras(ord(pb))}${comissaoProd() ? `<p class="dica" style="margin:10px 0 0">Comiss\xE3o de ${comissaoProd()}%: ${ord(pb).map(([n, v2]) => `<b>${esc(n)}</b> ${brl(v2 * comissaoProd() / 100)}`).join(" \xB7 ")}</p>` : ""}</section></div>`;
   })()}`);
 }
 function carregaVitrine() {
@@ -2927,7 +3053,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261204112551";
+const VERSAO = "20261204114501";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3421,7 +3547,7 @@ function vaPara(s) {
   R(true);
   scrollTo(0, 0);
 }
-const reinicia = () => Object.assign(U, { step: 1, svc: null, marcados: null, barber: BARB_LINK && C().barbers.some((b) => b.id == U.barber) ? U.barber : "any", time: null, rapido: null, horaPrimeiro: false, obs: "", enviado: null, erros: {} });
+const reinicia = () => Object.assign(U, { levar: {}, step: 1, svc: null, marcados: null, barber: BARB_LINK && C().barbers.some((b) => b.id == U.barber) ? U.barber : "any", time: null, rapido: null, horaPrimeiro: false, obs: "", enviado: null, erros: {} });
 async function protege(f, msg) {
   try {
     return await f();
@@ -4332,6 +4458,27 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     fecha();
     toast("Produto removido.");
   },
+  levar(v) {
+    const f = $("form[data-f=pedir]");
+    if (f) {
+      U.nome = f.nome.value;
+      if (f.tel.value.trim()) U.tel = telZap(f.tel.value);
+      U.obs = f.obs.value;
+    }
+    U.levar = U.levar || {};
+    U.levar[v] = U.levar[v] ? 0 : 1;
+    R(true);
+  },
+  "vt-cat"(v) {
+    U.vtCat = v;
+    R(true);
+  },
+  repor(v) {
+    const p = (C().produtos || []).find((x) => x.id == v);
+    if (!p) return;
+    const e = est(v);
+    abre(`<h2>Repor ${esc(p.name)}</h2><p class="q">${e ? `Agora: ${Math.max(0, e.qtd)} ${e.qtd == 1 ? "unidade" : "unidades"}.` : ""} Quantas chegaram?</p><form data-f="repor"><input type="hidden" name="id" value="${esc(v)}"><div class="campo"><label for="rp-n">Unidades que chegaram</label><input id="rp-n" type="number" name="n" min="1" max="9999" required></div><div class="fim"><button class="btn" type="submit">${I("check")}Somar ao estoque</button><button class="btn sec" type="button" data-a="fecha">Cancelar</button></div></form>`);
+  },
   vender() {
     U.venda = {};
     U.vendaB = U.pb != "todos" ? U.pb : (ativos()[0] || {}).id || "";
@@ -4340,6 +4487,8 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   "vd-mais"(v) {
     const b = $("#vd-b");
     if (b) U.vendaB = b.value;
+    const e = est(v);
+    if (e && (U.venda[v] || 0) >= e.qtd) return toast(e.qtd <= 0 ? "Esse produto est\xE1 esgotado. Reponha em Ajustes ou no aviso de estoque." : `S\xF3 tem ${e.qtd} em estoque.`);
     U.venda[v] = Math.min(20, (U.venda[v] || 0) + 1);
     dlgVenda();
   },
@@ -4413,12 +4562,36 @@ const FORMS = {
   async prod(f) {
     const n = f.name.value.trim(), pr = +f.price.value;
     if (!n || f.price.value === "" || pr < 0) return toast("Preencha nome e pre\xE7o.");
-    const c = Object.assign({}, C(), { produtos: (C().produtos || []).slice() }), o = { id: f.id.value || "p" + novoId(), name: n.slice(0, 40), price: pr, desc: f.desc.value.trim().slice(0, 60), foto: U.prodFoto || "", ativo: f.ativo.checked }, i = c.produtos.findIndex((x) => x.id == o.id);
+    const cb = +f.combo.value || 0;
+    if (cb && cb >= pr) return toast("O pre\xE7o no combo precisa ser menor que o pre\xE7o normal.");
+    const ctl = f.controla.checked, qt = parseInt(f.qtd.value), mn = Math.max(0, parseInt(f.minimo.value) || 0);
+    if (ctl && !(qt >= 0)) return toast("Quantas unidades voc\xEA tem agora?");
+    const c = Object.assign({}, C(), { produtos: (C().produtos || []).slice() }), o = { id: f.id.value || "p" + novoId(), name: n.slice(0, 40), price: pr, desc: f.desc.value.trim().slice(0, 60), cat: CATS.includes(f.cat.value) ? f.cat.value : "Outros", combo: cb || 0, foto: U.prodFoto || "", ativo: f.ativo.checked }, i = c.produtos.findIndex((x) => x.id == o.id);
     if (i >= 0) c.produtos[i] = o;
     else c.produtos.push(o);
     if (await protege(() => Store.salvaCfg(c)) === false) return;
+    if (ctl) {
+      if (await protege(() => Store.salvaEstoque(o.id, qt, mn)) === false) return;
+    } else if (est(o.id)) {
+      await protege(() => Store.tiraEstoque(o.id));
+    }
     fecha();
     toast("Produto salvo.");
+  },
+  async repor(f) {
+    const n = parseInt(f.n.value);
+    if (!(n > 0)) return toast("Quantas unidades chegaram?");
+    const e = est(f.id.value) || { qtd: 0, minimo: 2 };
+    if (await protege(() => Store.salvaEstoque(f.id.value, Math.max(0, e.qtd) + n, e.minimo)) === false) return;
+    fecha();
+    toast(`Estoque atualizado: ${Math.max(0, e.qtd) + n} unidades.`);
+  },
+  async comissao(f) {
+    const v = Math.max(0, Math.min(50, parseInt(f.p.value) || 0));
+    if (await protege(() => Store.salvaCfg(Object.assign({}, C(), { comissaoProd: v }))) === false) return;
+    U.sujo = false;
+    toast(v ? `Comiss\xE3o de ${v}% sobre produtos.` : "Sem comiss\xE3o sobre produtos.");
+    R(true);
   },
   async chegou(f) {
     const t = telZap(f.tel.value);
