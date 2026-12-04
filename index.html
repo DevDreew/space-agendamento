@@ -759,10 +759,60 @@ input,select,textarea{font-size:16px}
 .bx-i small{color:var(--cinza);font-size:13px}
 .bx-b{display:flex;gap:8px;flex:none}
 @media (max-width:480px){.bx-b{width:100%}.bx-b .btn{flex:1}}
+/* ---------- sinal no Pix, check-in e produtos ---------- */
+.topo-b{display:flex;gap:8px;flex-wrap:wrap}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.selo{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;line-height:1.2;padding:4px 9px;border-radius:999px;border:1px solid var(--linha);color:var(--texto);background:var(--grafite)}
+.selo svg.i{width:13px;height:13px;flex:none}
+.selo.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
+.selo.alerta{border-color:var(--ouro-apagado);color:var(--ouro-claro);background:color-mix(in srgb,var(--ouro) 10%,transparent)}
+.sinal-aviso{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;padding:12px 14px;margin:4px 0 14px;border:1px solid var(--ouro-apagado);border-radius:var(--r);background:color-mix(in srgb,var(--ouro) 8%,transparent)}
+.sinal-aviso[hidden]{display:none}
+.sinal-aviso svg.i{color:var(--ouro);flex:none;margin-top:2px}
+.sinal-card{margin:14px 0;padding:18px;border:1.5px solid var(--ouro);border-radius:var(--r);background:color-mix(in srgb,var(--ouro) 7%,var(--carvao))}
+.sinal-card h3{display:flex;align-items:center;gap:8px;font-size:22px;margin:0 0 8px}
+.sinal-card h3 svg.i{color:var(--ouro)}
+.sinal-card p{font-size:14.5px;line-height:1.5;color:var(--cinza);margin:0 0 12px}
+.sinal-qr,.qr-bal{width:min(230px,70vw);aspect-ratio:1;margin:4px auto 14px;background:#fff;border-radius:14px;padding:8px}
+.sinal-qr svg,.qr-bal svg{display:block;width:100%;height:100%}
+.qr-bal{margin:4px 0 0;width:180px}
+.sinal-ok{display:flex;gap:8px;align-items:flex-start;color:var(--ok);font-weight:600;font-size:14.5px;margin:10px 0}
+.sinal-ok svg.i{flex:none;margin-top:1px}
+.sn-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:480px){.sn-2{grid-template-columns:1fr}}
+.vitrine{margin-top:30px}
+.vt-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vt-c{display:flex;flex-direction:column;gap:4px;padding:10px 10px 12px;border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);min-width:0}
+.vt-c img,.vt-ic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--grafite);margin-bottom:6px;display:grid;place-items:center;color:var(--ouro)}
+.vt-ic svg.i{width:38px;height:38px}
+.vt-c b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.vt-c small{color:var(--cinza);font-size:13px;line-height:1.35}
+.vt-p{font-weight:800;font-size:18px;color:var(--ouro-claro);margin:2px 0 6px}
+.vt-c .btn{margin-top:auto;justify-content:center}
+.vd-l{display:grid;gap:8px}
+.vd-i{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--linha);border-radius:10px}
+.vd-i span{display:grid}.vd-i small{color:var(--cinza)}
+.vd-tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;font-size:18px}
+.vd-tot b{font-size:28px;color:var(--ouro-claro)}
+.aval-google .ag-t{display:flex;align-items:center;gap:8px;font-size:17px!important;font-weight:700;color:var(--branco)!important;margin-bottom:6px!important}
+.aval-google .ag-t svg.i{color:var(--ouro)}
+/* capa da barbearia no celular */
+.capa{position:relative}
+.capa .fachada{margin-bottom:14px}
+.logo-capa{display:none}
+@media(max-width:599px){
+ .marca.tem-capa{padding-top:0}
+ .marca .capa{margin:0 -18px 30px}
+ .marca .capa .fachada{border-radius:0;margin:0;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+ .logo-capa{display:block;position:absolute;left:18px;bottom:-22px;width:76px;height:76px;object-fit:cover;border-radius:22px;border:3px solid var(--preto);background:var(--preto);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+ .marca.tem-capa small:has(.logo) .logo{display:none}
+}
+.cli.compacto .marca .capa{display:none}
+.cli.compacto .marca.tem-capa{padding-top:calc(14px + var(--topo))}
 </style></head>
 <body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>const ICONS={"scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" /> <path d=\"M8.12 8.12 12 12\" /> <path d=\"M20 4 8.12 15.88\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <path d=\"M14.8 14.8 20 20\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />", "calendar-days": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "trending-down": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\" /> <polyline points=\"16 17 22 17 22 11\" />", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.9 4.9 14.2 14.2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "hourglass": "<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /> <path d=\"m9 12 2 2 4-4\" />", "minus": "<path d=\"M5 12h14\" />", "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />"};
+<script>const ICONS={"scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" /> <path d=\"M8.12 8.12 12 12\" /> <path d=\"M20 4 8.12 15.88\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <path d=\"M14.8 14.8 20 20\" />", "qr-code": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "shopping-bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\" /> <path d=\"M3 6h18\" /> <path d=\"M16 10a4 4 0 0 1-8 0\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />", "calendar-days": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "trending-down": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\" /> <polyline points=\"16 17 22 17 22 11\" />", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.9 4.9 14.2 14.2\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "trash-2": "<path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "hourglass": "<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "user-x": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /> <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /> <path d=\"m9 12 2 2 4-4\" />", "minus": "<path d=\"M5 12h14\" />", "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> <polyline points=\"16 17 21 12 16 7\" /> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />"};
 "use strict";
 var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
@@ -879,7 +929,8 @@ let SLUG = (() => {
   const v = PARTES[0] || "";
   return /^[a-z0-9-]{2,40}$/.test(v) && v != "painel" && v != "admin" && v != "index.html" ? v : PAINEL ? "" : "space";
 })();
-const BARB_LINK = PARTES[1] && PARTES[1] != "painel" ? PARTES[1] : "";
+const CHEGOU = PARTES[1] == "chegou";
+const BARB_LINK = PARTES[1] && PARTES[1] != "painel" && !CHEGOU ? PARTES[1] : "";
 const REAL = !!(window.supabase && location.protocol.startsWith("http"));
 const nomeDoSlug = (s) => s.split("-").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const PADRAO = {
@@ -1414,7 +1465,7 @@ const StoreSB = {
   tokens: [],
   podeEscrever: true,
   rowToSlot(r) {
-    return { b: r.barber_id, d: r.day, s: r.start_min, dur: r.dur, svc: r.svc, n: r.svc_name, p: +r.price, pl: r.plan_name || "", st: r.status, at: Date.parse(r.created_at) || 0, ex: !!r.is_example, tk: r.manage_token };
+    return { b: r.barber_id, d: r.day, s: r.start_min, dur: r.dur, svc: r.svc, n: r.svc_name, p: +r.price, pl: r.plan_name || "", st: r.status, at: Date.parse(r.created_at) || 0, ex: !!r.is_example, tk: r.manage_token, sg: +r.sinal || 0, sp: !!r.sinal_pago, ch: r.chegou_em || null, pr: Array.isArray(r.produtos) ? r.produtos : [] };
   },
   chave() {
     return "space-pedidos-" + SLUG;
@@ -1553,8 +1604,29 @@ const StoreSB = {
       R();
     }).catch(() => {
     });
+    if (tks.length) {
+      try {
+        const ex = await this.sb.rpc("meus_extras", { p_tokens: tks.slice(0, 80) });
+        (ex && ex.data || []).forEach((e) => {
+          const it = sl.me.items[e.id];
+          if (it) Object.assign(it, { sg: +e.sinal || 0, sp: !!e.sinal_pago, ch: e.chegou_em || null, pr: Array.isArray(e.produtos) ? e.produtos : [] });
+        });
+      } catch (e) {
+      }
+    }
     this.slots = sl;
     this.cli = cli;
+  },
+  async reservar(tk, itens) {
+    const { data, error } = await this.sb.rpc("reservar_produtos", { p_token: tk, p_itens: itens });
+    if (error) throw this.falha(error);
+    await this.recarregaCliente();
+    return data;
+  },
+  async checkin(o) {
+    const { data, error } = await this.sb.rpc("fazer_checkin", Object.assign({ p_slug: SLUG }, o));
+    if (error) throw this.falha(error);
+    return data || {};
   },
   async pedirCliente(cands, o) {
     for (const b of cands) {
@@ -1675,6 +1747,14 @@ const StoreSB = {
       this.erro = "N\xE3o consegui atualizar a agenda. Verifique a internet.";
       return;
     }
+    this.sb.from("vendas").select("*").eq("shop_id", this.shop.id).gte("day", soma(hoje(), -180)).order("day").limit(3e3).then((r) => {
+      if (r && !r.error) {
+        const n = (r.data || []).length, mudou = !this.vendas || n != this.vendas.length;
+        this.vendas = r.data || [];
+        if (mudou) atualiza();
+      }
+    }).catch(() => {
+    });
     this.erro = "";
     const sl = {}, cli = {};
     (data || []).forEach((r) => {
@@ -1819,6 +1899,19 @@ const StoreSB = {
     const { error } = await q;
     if (error) throw this.falha(error);
     await this.carregaAssinantes();
+    atualiza();
+  },
+  async sinalPago(id) {
+    const { error } = await this.sb.from("bookings").update({ sinal_pago: true }).eq("id", id);
+    if (error) throw this.falha(error);
+    await this.recarregaPainel();
+    atualiza();
+  },
+  async vender(v) {
+    const { error } = await this.sb.from("vendas").insert(Object.assign({ shop_id: this.shop.id }, v));
+    if (error) throw this.falha(error);
+    const r = await this.sb.from("vendas").select("*").eq("shop_id", this.shop.id).gte("day", soma(hoje(), -180)).order("day").limit(3e3);
+    if (r && !r.error) this.vendas = r.data || [];
     atualiza();
   },
   async travar() {
@@ -2005,13 +2098,13 @@ const toast = (m) => {
 function marca() {
   const [a, t] = aberto(), c = C(), partes = c.name.split(" ");
   const ult = partes.pop();
-  return `<aside class="marca">${c.fachada ? `<img class="fachada" src="${esc(c.fachada)}" alt="Fachada da ${esc(c.name)}">` : ""}<small>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="">` : I("scissors")} Barbearia</small><h1>${partes.length ? esc(partes.join(" ")) + " " : ""}<span>${esc(ult)}</span></h1>${REAL && Store.nota && (Store.nota.verificada || Store.nota.total > 0) ? `<div class="marca-nota">${Store.nota.verificada ? seloVerif() : ""}${Store.nota.total > 0 ? `<button class="nota-l" data-a="ver-aval">${notaTxt(Store.nota.media, Store.nota.total)}</button>` : ""}</div>` : ""}
+  return `<aside class="marca${c.fachada ? " tem-capa" : ""}">${c.fachada ? `<div class="capa"><img class="fachada" src="${esc(c.fachada)}" alt="Fachada da ${esc(c.name)}">${c.logo ? `<img class="logo-capa" src="${esc(c.logo)}" alt="">` : ""}</div>` : ""}<small>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="">` : I("scissors")} Barbearia</small><h1>${partes.length ? esc(partes.join(" ")) + " " : ""}<span>${esc(ult)}</span></h1>${REAL && Store.nota && (Store.nota.verificada || Store.nota.total > 0) ? `<div class="marca-nota">${Store.nota.verificada ? seloVerif() : ""}${Store.nota.total > 0 ? `<button class="nota-l" data-a="ver-aval">${notaTxt(Store.nota.media, Store.nota.total)}</button>` : ""}</div>` : ""}
  <div class="info"><div class="aberto ${a ? "sim" : "nao"}">${I("clock")}${esc(t)}</div><div>${I("map-pin")}<span>${esc(c.address).replace(/(\d{5})-(\d{3})/, "$1&#8209;$2")}</span></div></div>
  <div class="esp"></div>${tabs()}</aside>`;
 }
 function tabs() {
   const r = U.rota, p = pendentes().length;
-  return `<nav class="tabbar c" aria-label="Principal"><a href="#agendar" class="${r == "agendar" ? "on" : ""}">${I("scissors")}Agendar</a><a href="#meus" class="${r == "meus" ? "on" : ""}">${I("calendar-days")}Meus hor\xE1rios</a>${Store.admin ? `<a href="#hoje">${I("store")}Barbeiro${p ? `<span class="badge">${p}</span>` : ""}</a>` : ""}</nav>`;
+  return `<nav class="tabbar c" aria-label="Principal">${CHEGOU ? `<a href="#chegou" class="${r == "chegou" ? "on" : ""}">${I("map-pin")}Cheguei</a>` : ""}<a href="#agendar" class="${r == "agendar" ? "on" : ""}">${I("scissors")}Agendar</a><a href="#meus" class="${r == "meus" ? "on" : ""}">${I("calendar-days")}Meus hor\xE1rios</a>${Store.admin ? `<a href="#hoje">${I("store")}Barbeiro${p ? `<span class="badge">${p}</span>` : ""}</a>` : ""}</nav>`;
 }
 function trilho() {
   const s = servico(U.svc), o = [];
@@ -2026,7 +2119,7 @@ function horariosLivres() {
   const v = proximosLivres(3);
   if (!v.length) return "";
   const varios = ativos().length > 1 && !(BARB_LINK && U.barber != "any");
-  return `<section class="hl" aria-labelledby="hl-t"><h2 id="hl-t" class="hl-t">Hor\xE1rios livres</h2><p class="hl-sub">Toque num hor\xE1rio e depois escolha o servi\xE7o.</p><div class="hl-grade">${v.map((x) => `<button class="hl-c" data-a="rapido" data-v="${x.k}|${x.s}|${esc(x.b.id)}" aria-label="${esc(dataCurta(x.k))}, ${hm(x.s)}${varios ? ", com " + esc(x.b.name) : ""}"><small>${esc(dataCurta(x.k))}</small><b class="num">${hm(x.s)}</b>${varios ? `<em>${esc(x.b.name.split(" ")[0])}</em>` : ""}</button>`).join("")}<button class="hl-c hl-todos" data-a="hr-todos"><b>${I("calendar-days")}</b><small>Ver todos os hor\xE1rios</small></button></div></section>`;
+  return `<section class="hl" aria-labelledby="hl-t"><h2 id="hl-t" class="hl-t">Hor\xE1rios livres</h2><p class="hl-sub">Toque num hor\xE1rio e depois escolha o servi\xE7o.</p><div class="hl-grade">${v.map((x) => `<button class="hl-c" data-a="rapido" data-v="${x.k}|${x.s}|${esc(x.b.id)}"><small>${esc(dataCurta(x.k))}</small><b class="num">${hm(x.s)}</b>${varios ? `<em>${esc(x.b.name.split(" ")[0])}</em>` : ""}</button>`).join("")}<button class="hl-c hl-todos" data-a="hr-todos"><b>${I("calendar-days")}</b><small>Ver todos os hor\xE1rios</small></button></div></section>`;
 }
 function passo1() {
   if (!U.marcados) U.marcados = U.svc ? String(U.svc).split("+").filter((i) => servico(i)) : [];
@@ -2036,7 +2129,7 @@ function passo1() {
  <div class="tabela">${C().services.map((s) => {
     const q = mk.filter((x) => x == s.id).length, on = q > 0;
     return `<div class="item multi ${on ? "on" : ""}"><button class="item-b" data-a="svc" data-v="${esc(s.id)}" aria-pressed="${on}"><span class="ln"><span class="ck" aria-hidden="true">${on ? I("check") : ""}</span><span class="nm">${esc(s.name)}</span><span class="dots"></span><span class="pr num">${brl(s.price)}</span></span><small>${esc(s.desc)} \xB7 ${dur(s.dur)}</small></button>${on ? `<div class="item-q"><span>Quantidade <small>(ex.: dois cortes, pai e filho)</small></span>${stepper(q, "svc-menos", "svc-mais", s.id, s.name)}</div>` : ""}</div>`;
-  }).join("")}</div>${clube()}
+  }).join("")}</div>${clube()}${vitrine("agendar")}
  ${mk.length ? `<div class="svc-barra" role="region" aria-label="Servi\xE7os escolhidos"><div><small>${mk.length} servi\xE7o${mk.length > 1 ? "s" : ""} \xB7 ${dur(tot.dur)}</small><b>${esc(nomeQtd(mk))}</b></div><button class="btn" data-a="svc-ok"><span class="num">${brl(tot.price)}</span> \xB7 Continuar ${I("arrow-right")}</button></div>` : ""}`;
 }
 function clube() {
@@ -2074,7 +2167,8 @@ function comanda(o) {
  <div class="c-l"><span>Barbeiro</span><i></i><b>${esc(b)}</b></div>
  <div class="c-l"><span>Dia</span><i></i><b>${esc(dataCurta(o.d))}</b></div>
  <div class="c-l"><span>Hor\xE1rio</span><i></i><b class="num">${hm(o.s)} \xE0s ${hm(o.s + o.dur)}</b></div>
- ${o.pl ? `<div class="c-total"><span>Incluso no ${esc(o.pl)}</span><b class="num">R$ 0</b></div>` : `<div class="c-total"><span>Total, na barbearia</span><b class="num">${brl(o.p)}</b></div>`}
+ ${(o.pr || []).map((i) => `<div class="c-l"><span>${esc(i.q + "\xD7 " + i.name)}</span><i></i><b class="num">${brl(i.price * i.q)}</b></div>`).join("")}${o.sg > 0 ? `<div class="c-l"><span>Sinal no Pix${o.sp ? " (pago)" : ""}</span><i></i><b class="num">\u2212 ${brl(o.sg)}</b></div>` : ""}
+ ${o.pl && !(o.pr || []).length ? `<div class="c-total"><span>Incluso no ${esc(o.pl)}</span><b class="num">R$ 0</b></div>` : `<div class="c-total"><span>${o.sg > 0 ? "Falta pagar na barbearia" : "Total, na barbearia"}</span><b class="num">${brl(Math.max(0, (+o.p || 0) + (o.pr || []).reduce((t, i) => t + i.price * i.q, 0) - (+o.sg || 0)))}</b></div>`}
  ${st ? `<div class="carimbo ${st}">${I(STATUS[st][1])}${STATUS[st][0]}</div>` : ""}</article>`;
 }
 function passo3() {
@@ -2087,6 +2181,10 @@ function passo3() {
  <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(fone(U.tel || Store.conta && Store.conta.phone || ""))}" required>${e.tel ? `<span class="err">${e.tel}</span>` : ""}<span class="ajuda">N\xFAmero com WhatsApp. Se n\xE3o colocar DDD, usamos o 11.</span>${cobre(U.tel, U.svc) ? `<span class="ajuda" style="color:var(--ok)">${I("check")} Este servi\xE7o est\xE1 incluso no seu ${esc(cobre(U.tel, U.svc).name)}.</span>` : ""}</div>
  <div class="campo"><label for="f-obs">Recado para o barbeiro (opcional)</label><textarea id="f-obs" name="obs" maxlength="200">${esc(U.obs)}</textarea></div>
  ${REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush() ? `<label class="ck-aviso"><input type="checkbox" name="avisar" checked><span>Me avise no celular quando o barbeiro confirmar</span></label>` : ""}
+ ${REAL && sinalOn() ? (() => {
+    const v = SN().modo == "todos" ? Math.min(+SN().valor, s.price) : U.sinalTel == telZap(U.tel) ? U.sinalPrev : 0;
+    return `<p class="sinal-aviso" id="sinal-aviso" role="status" ${v > 0 ? "" : "hidden"}>${v > 0 ? txtSinal(v) : ""}</p>`;
+  })() : ""}
  ${Store.podeEscrever ? `<button class="btn larga" type="submit" id="b-pedir">Pedir este hor\xE1rio</button>` : `<p class="dica">Sua conta s\xF3 pode ver esta agenda. Pe\xE7a acesso de participante ao dono da p\xE1gina para marcar.</p>`}
  <p class="dica">Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} recebe na hora no celular dele. O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
 }
@@ -2096,7 +2194,7 @@ function passo4() {
   if (!x) return '<p class="dica">Pedido enviado.</p>';
   const txt = { pendente: `Pronto, voc\xEA n\xE3o precisa enviar nada. ${barbeiro(x.b).name} j\xE1 recebeu seu pedido e vai confirmar. Quando confirmar, aparece aqui como marcado${U.push == "ativo" ? " e voc\xEA recebe um aviso" : ""}, e ele te manda a confirma\xE7\xE3o no WhatsApp.`, confirmado: `Tudo certo. ${barbeiro(x.b).name} confirmou seu hor\xE1rio. At\xE9 l\xE1.`, recusado: `${barbeiro(x.b).name} n\xE3o consegue nesse hor\xE1rio. Escolha outro.`, cancelado: "Este hor\xE1rio foi cancelado." }[x.st] || "";
   return `<h2 class="h-etapa${x.st == "confirmado" ? " h-ok" : ""}">${x.st == "pendente" ? "Pedido enviado" : x.st == "confirmado" ? `${I("circle-check")}Hor\xE1rio marcado` : STATUS[x.st][0]}</h2><p class="sub">${esc(txt)}</p>
- ${comanda({ n: x.n, b: barbeiro(x.b).name, d: x.d, s: x.s, dur: x.dur, p: x.p, pl: x.pl, st: x.st })}
+ ${comanda({ n: x.n, b: barbeiro(x.b).name, d: x.d, s: x.s, dur: x.dur, p: x.p, pl: x.pl, st: x.st, sg: x.sg, sp: x.sp, pr: x.pr })}${blocoSinal(x)}
  ${U.balcao ? `<div class="acoes"><button class="btn larga" data-a="novo">Pr\xF3ximo cliente</button></div><p class="volta-auto">A tela volta para o in\xEDcio sozinha em alguns segundos. Seu nome n\xE3o fica salvo neste aparelho.</p>` : `${U.zapPedido && x.st == "pendente" ? `<a class="btn larga" style="margin:10px 0" href="${esc(U.zapPedido)}" target="_blank" rel="noopener">${I("message-circle")}Enviar no WhatsApp da barbearia</a><p class="dica" style="margin:0 0 10px">Se o WhatsApp n\xE3o abriu sozinho, toque acima e depois em enviar.</p>` : ""}${cartaoConta(x)}${cartaoPush("cliente")}<div class="acoes"><a class="btn" href="#meus">Ver meus hor\xE1rios</a><button class="btn sec" data-a="novo">Marcar outro</button></div>`}`;
 }
 function cartaoConta(x) {
@@ -2118,10 +2216,10 @@ function meus() {
   const fut = (x) => x.d > hoje() || x.d == hoje() && x.s > agoraMin();
   const prox = m.filter((x) => fut(x) && ["pendente", "confirmado"].includes(x.st)).reverse(), resto = m.filter((x) => !prox.includes(x));
   const av = Store.avaliados || {}, podeAval = (x) => REAL && x.tk && (x.st == "concluido" || x.st == "confirmado" && !fut(x) && (x.d < hoje() || x.s + (x.dur || 0) <= agoraMin()));
-  const lin = (x) => `<article class="etiqueta"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><div><h3>${esc(x.n)}</h3><p>com ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</p>${pill(x.st)}${podeAval(x) ? av[x.id] ? `<p class="aval-feita">Sua avalia\xE7\xE3o ${estrelas(av[x.id])}</p>` : `<div class="aval-pede"><span>Como foi o atendimento?</span><div class="aval-st">${[1, 2, 3, 4, 5].map((n) => `<button data-a="aval" data-v="${esc(x.id)}|${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div></div>` : ""}
+  const lin = (x) => `<article class="etiqueta"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><div><h3>${esc(x.n)}</h3><p>com ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</p>${pill(x.st)}${(x.pr || []).length && ["pendente", "confirmado"].includes(x.st) ? `<p class="dica" style="margin:6px 0 0">${I("shopping-bag")} Separado: ${esc(x.pr.map((i) => i.q + "\xD7 " + i.name).join(", "))}</p>` : ""}${fut(x) ? blocoSinal(x) : ""}${podeAval(x) ? av[x.id] ? `<p class="aval-feita">Sua avalia\xE7\xE3o ${estrelas(av[x.id])}</p>` : `<div class="aval-pede"><span>Como foi o atendimento?</span><div class="aval-st">${[1, 2, 3, 4, 5].map((n) => `<button data-a="aval" data-v="${esc(x.id)}|${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div></div>` : ""}
  <div class="acoes">${["pendente", "confirmado"].includes(x.st) && fut(x) ? `<button class="btn sec peq" data-a="cli-cancela" data-v="${esc(x.id)}">Cancelar hor\xE1rio</button>` : ""}${!["pendente", "confirmado"].includes(x.st) || !fut(x) ? `<button class="btn sec peq" data-a="repetir" data-v="${esc(x.svc)}">${I("repeat")}Marcar de novo</button>` : ""}</div></div></article>`;
   return `<main class="fluxo" id="conteudo"><h2 class="h-etapa">Meus hor\xE1rios</h2><p class="sub">Acompanhe a resposta do barbeiro aqui.</p>${blocoConta()}${m.length ? cartaoPush("cliente") : ""}
- ${m.length ? `${prox.length ? `<h3 class="rotulo">Pr\xF3ximos</h3>${prox.map(lin).join("")}` : ""}${resto.length ? `<h3 class="rotulo">Anteriores</h3>${resto.slice(0, 12).map(lin).join("")}` : ""}` : `<div class="vazio"><h3>Nenhum hor\xE1rio ainda</h3><p>Seus pedidos aparecem aqui.</p><a class="btn" href="#agendar">Marcar hor\xE1rio</a></div>`}</main>`;
+ ${m.length ? `${prox.length ? `<h3 class="rotulo">Pr\xF3ximos</h3>${prox.map(lin).join("")}` : ""}${resto.length ? `<h3 class="rotulo">Anteriores</h3>${resto.slice(0, 12).map(lin).join("")}` : ""}` : `<div class="vazio"><h3>Nenhum hor\xE1rio ainda</h3><p>Seus pedidos aparecem aqui.</p><a class="btn" href="#agendar">Marcar hor\xE1rio</a></div>`}${prox.length ? vitrine("meus") : ""}</main>`;
 }
 function dlgAval() {
   const a = U.aval, x = ((Store.slots.me || {}).items || {})[a.id];
@@ -2130,11 +2228,160 @@ function dlgAval() {
   abre(`<h2>Avaliar atendimento</h2><p class="q">${esc(x.n)} com ${esc(barbeiro(x.b).name)} \xB7 ${esc(dataCurta(x.d))}</p><div class="aval-st grande">${[1, 2, 3, 4, 5].map((n) => `<button class="${a.n >= n ? "on" : ""}" data-a="aval-n" data-v="${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div><p class="aval-rot">${rot[a.n] || ""}</p><div class="campo"><label for="av-c">Coment\xE1rio (opcional)</label><textarea id="av-c" maxlength="400" rows="3" placeholder="Conte como foi o corte, o atendimento, o ambiente.">${esc(a.c || "")}</textarea></div><div class="fim"><button class="btn sec" data-a="fecha">Cancelar</button><button class="btn" id="av-btn" data-a="aval-env">Enviar avalia\xE7\xE3o</button></div>`);
 }
 function cliente() {
-  return `<div class="cli${U.rota != "meus" && U.step > 1 ? " compacto" : ""}">${marca()}${U.rota == "meus" ? meus() : agendar()}</div>`;
+  return `<div class="cli${U.rota == "agendar" && U.step > 1 ? " compacto" : ""}">${marca()}${U.rota == "meus" ? meus() : U.rota == "chegou" ? telaChegou() : agendar()}</div>`;
+}
+const pixLimpa = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+const pixCampo = (id, v) => id + String(v.length).padStart(2, "0") + v;
+function pixCRC(s) {
+  let c = 65535;
+  for (let i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) c = c & 32768 ? (c << 1 ^ 4129) & 65535 : c << 1 & 65535;
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixChave(t, k) {
+  k = String(k || "").trim();
+  const d = k.replace(/\D/g, "");
+  if (t == "cpf") return d.length == 11 ? d : "";
+  if (t == "cnpj") return d.length == 14 ? d : "";
+  if (t == "celular") {
+    const n = d.replace(/^55(?=\d{10,11}$)/, "");
+    return n.length >= 10 && n.length <= 11 ? "+55" + n : "";
+  }
+  if (t == "email") return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(k) ? k.toLowerCase() : "";
+  return /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(k) ? k.toLowerCase() : "";
+}
+function pixCopia(sn, valor, txid) {
+  const ch = pixChave(sn.tipo, sn.pix);
+  if (!ch) return "";
+  const ma = pixCampo("00", "br.gov.bcb.pix") + pixCampo("01", ch);
+  const p = pixCampo("00", "01") + pixCampo("26", ma) + pixCampo("52", "0000") + pixCampo("53", "986") + (valor > 0 ? pixCampo("54", Number(valor).toFixed(2)) : "") + pixCampo("58", "BR") + pixCampo("59", pixLimpa(sn.nome || C().name).slice(0, 25) || "BARBEARIA") + pixCampo("60", pixLimpa(sn.cidade || "Sao Paulo").slice(0, 15) || "SAO PAULO") + pixCampo("62", pixCampo("05", String(txid || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")) + "6304";
+  return p + pixCRC(p);
+}
+const SN = () => Object.assign({ ativo: false, modo: "faltosos", faltas: 2, valor: 10, tipo: "celular", pix: "", nome: "", cidade: "" }, C().sinal || {});
+const sinalOn = () => {
+  const s = SN();
+  return !!(s.ativo && +s.valor > 0 && pixChave(s.tipo, s.pix));
+};
+let _qrP = null;
+const carregaQR = () => window.qrcode ? Promise.resolve() : _qrP = _qrP || new Promise((ok, er) => {
+  const s = document.createElement("script");
+  s.src = "/qr.js";
+  s.onload = ok;
+  s.onerror = () => {
+    _qrP = null;
+    er();
+  };
+  document.head.appendChild(s);
+});
+const qrSvg = (t) => {
+  const q = qrcode(0, "M");
+  q.addData(t);
+  q.make();
+  return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: "QR Code" });
+};
+function preencheQR() {
+  const l = [...document.querySelectorAll("[data-qr]")].filter((el) => el.dataset.qrFeito !== el.dataset.qr);
+  if (!l.length) return;
+  carregaQR().then(() => l.forEach((el) => {
+    try {
+      el.innerHTML = qrSvg(el.dataset.qr);
+      el.dataset.qrFeito = el.dataset.qr;
+    } catch (e) {
+    }
+  })).catch(() => {
+  });
+}
+const hmTs = (t) => {
+  const d = new Date(t);
+  return pad(d.getHours()) + ":" + pad(d.getMinutes());
+};
+const txtSinal = (v) => `${I("wallet")}<span>Esta barbearia pede um <b>sinal de ${brl(v)} no Pix</b> para garantir o hor\xE1rio. Ele \xE9 descontado no valor do corte.</span>`;
+async function confereSinal(t) {
+  if (!REAL || !sinalOn()) return;
+  const tel = telZap(t);
+  if (!zapOk(tel) || U.sinalTel == tel) return;
+  U.sinalTel = tel;
+  try {
+    const { data } = await Store.sb.rpc("sinal_para", { p_slug: SLUG, p_phone: tel });
+    U.sinalPrev = +data || 0;
+    const el = $("#sinal-aviso");
+    if (el) {
+      el.hidden = !U.sinalPrev;
+      el.innerHTML = U.sinalPrev ? txtSinal(U.sinalPrev) : "";
+    }
+  } catch (e) {
+  }
+}
+function blocoSinal(x) {
+  if (!REAL || !x || !(x.sg > 0) || !["pendente", "confirmado"].includes(x.st)) return "";
+  const resto = brl(Math.max(0, x.p - x.sg));
+  if (x.sp) return `<p class="sinal-ok">${I("circle-check")}<span>Sinal de ${brl(x.sg)} recebido. No dia, voc\xEA paga ${resto} na barbearia.</span></p>`;
+  const cc = pixCopia(SN(), x.sg, "SINAL" + String(x.id).replace(/-/g, "").slice(0, 12));
+  if (!cc) return "";
+  return `<section class="sinal-card" aria-labelledby="sn-${esc(x.id)}"><h3 id="sn-${esc(x.id)}">${I("wallet")}<span>Pague o sinal de <b class="num">${brl(x.sg)}</b> no Pix</span></h3><p>O hor\xE1rio fica garantido quando a barbearia receber. O valor \xE9 descontado no dia: voc\xEA paga ${resto} na barbearia. Se faltar, o sinal fica com a barbearia.</p><div class="sinal-qr" data-qr="${esc(cc)}" role="img" aria-label="QR Code do Pix de ${brl(x.sg)}"></div><button class="btn larga" data-a="pix-copia" data-v="${esc(cc)}">${I("copy")}Copiar c\xF3digo Pix</button><p class="dica" style="margin:8px 0 0">No app do seu banco, escolha <b>Pix copia e cola</b> e cole o c\xF3digo.</p></section>`;
+}
+const produtos = () => (C().produtos || []).filter((p) => p.ativo !== false);
+const proxMeu = () => todos().filter((x) => x.o == Store.uid && x.tk && ["pendente", "confirmado"].includes(x.st) && (x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin() - 30)).sort((a, b) => (a.d + pad(a.s)).localeCompare(b.d + pad(b.s)))[0];
+function vitrine(onde) {
+  const l = produtos();
+  if (!l.length) return "";
+  const px = REAL ? proxMeu() : null, res = {};
+  (px && px.pr || []).forEach((i) => res[i.id] = i.q);
+  return `<section class="vitrine" aria-labelledby="vt-${onde}"><h2 class="h-etapa" id="vt-${onde}" style="font-size:32px">Produtos da casa</h2><p class="sub">${px ? `Separe para pegar no seu hor\xE1rio de ${esc(dataCurta(px.d))} \xE0s ${hm(px.s)}. Voc\xEA paga na barbearia.` : "Pe\xE7a no balc\xE3o. Voc\xEA paga na barbearia."}</p><div class="vt-grade">${l.map((p) => `<article class="vt-c">${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" width="160" height="160">` : `<span class="vt-ic">${I("shopping-bag")}</span>`}<b>${esc(p.name)}</b>${p.desc ? `<small>${esc(p.desc)}</small>` : ""}<span class="num vt-p">${brl(p.price)}</span>${px ? res[p.id] ? `<button class="btn sec peq" data-a="separar" data-v="${esc(p.id)}|0">${I("check")}Separado \xB7 tirar</button>` : `<button class="btn peq" data-a="separar" data-v="${esc(p.id)}|1">${I("plus")}Separar</button>` : ""}</article>`).join("")}</div></section>`;
+}
+function telaChegou() {
+  const r = U.chk, hj = todos().filter((x) => x.o == Store.uid && x.d == hoje() && ["pendente", "confirmado"].includes(x.st)).sort((a, b) => Math.abs(a.s - agoraMin()) - Math.abs(b.s - agoraMin()))[0];
+  let topo;
+  if (r && r.ok) topo = `<h2 class="h-etapa h-ok">${I("circle-check")}Pronto, ${esc(r.nome)}!</h2><p class="sub">Avisamos o barbeiro que voc\xEA chegou. Seu hor\xE1rio: <b class="num">${hm(r.hora)}</b>, ${esc(r.servico)}. Fique \xE0 vontade.</p>`;
+  else if (hj && !(r && r.ok === false)) topo = `<h2 class="h-etapa">Chegou na ${esc(C().name)}?</h2><p class="sub">Seu hor\xE1rio de hoje: <b class="num">${hm(hj.s)}</b>, ${esc(hj.n)}.</p><button class="btn larga" data-a="chegou" data-v="${esc(hj.tk)}">${I("map-pin")}Avisar que cheguei</button>`;
+  else topo = `<h2 class="h-etapa">Bem-vindo \xE0 ${esc(C().name)}</h2><p class="sub">Tem hor\xE1rio hoje? Coloque seu WhatsApp e avisamos o barbeiro que voc\xEA chegou.</p><form data-f="chegou" novalidate><div class="campo"><label for="ck-t">Seu WhatsApp</label><input id="ck-t" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(U.tel ? fone(U.tel) : "")}" required></div><button class="btn larga" type="submit">${I("map-pin")}Avisar que cheguei</button></form>${r && r.ok === false ? `<p class="aviso" role="status">N\xE3o achamos hor\xE1rio para hoje neste n\xFAmero. Confira o n\xFAmero ou marque agora.</p>` : ""}`;
+  return `<main class="fluxo" id="conteudo">${topo}<div class="acoes" style="margin:14px 0 6px"><a class="btn sec" href="#agendar">${I("calendar-days")}Marcar um hor\xE1rio</a></div>${vitrine("chegou")}</main>`;
+}
+const faltasDe = (tel) => tel ? todos().filter((y) => y.st == "nao-veio" && !y.ex && pii(y).phone == tel).length : 0;
+function selos(x, curto) {
+  const p = pii(x), f = faltasDe(p.phone), o = [];
+  if (x.ch && x.d == hoje() && ["pendente", "confirmado"].includes(x.st)) o.push(`<span class="selo ok">${I("map-pin")}Chegou ${hmTs(x.ch)}</span>`);
+  if (x.sg > 0 && x.st != "cancelado") o.push(x.sp ? `<span class="selo ok">${I("wallet")}Sinal pago ${brl(x.sg)}</span>` : `<span class="selo alerta">${I("hourglass")}Sinal ${brl(x.sg)} aguardando Pix</span>`);
+  if (f > 0 && !curto) o.push(`<span class="selo">${I("triangle-alert")}${f} ${f == 1 ? "falta" : "faltas"}</span>`);
+  if ((x.pr || []).length) o.push(`<span class="selo">${I("shopping-bag")}Separar: ${esc(x.pr.map((i) => i.q + "\xD7 " + i.name).join(", "))}</span>`);
+  return o.length ? `<span class="selos">${o.join("")}</span>` : "";
+}
+const btnSinal = (x) => x.sg > 0 && !x.sp && ["pendente", "confirmado"].includes(x.st) ? `<button class="btn sec peq" data-a="sinal-ok" data-v="${esc(x.id)}">${I("wallet")}Sinal recebido</button>` : "";
+const vendas = () => (Store.vendas || []).filter((v) => U.pb == "todos" || v.barber_id == U.pb);
+const totVendas = (l) => l.reduce((t, v) => t + (+v.total || 0), 0);
+function dlgVenda() {
+  const l = produtos(), q = U.venda || (U.venda = {}), tot = l.reduce((t, p) => t + (q[p.id] || 0) * p.price, 0), bs = ativos();
+  abre(`<h2>Vender produto</h2><p class="q">Some o que o cliente levou. Entra no faturamento de hoje.</p><div class="vd-l">${l.map((p) => `<div class="vd-i"><span><b>${esc(p.name)}</b><small class="num">${brl(p.price)}</small></span>${stepper(q[p.id] || 0, "vd-menos", "vd-mais", p.id, p.name)}</div>`).join("")}</div><div class="campo" style="margin-top:12px"><label for="vd-b">Quem vendeu</label><select id="vd-b">${bs.map((b) => `<option value="${esc(b.id)}" ${U.vendaB == b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></div><div class="vd-tot"><span>Total</span><b class="num">${brl(tot)}</b></div><div class="fim"><button class="btn" data-a="vd-ok" ${tot ? "" : "disabled"}>${I("check")}Registrar venda</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
+}
+function dlgProd(id) {
+  const p = id ? (C().produtos || []).find((x) => x.id == id) : { id: "", name: "", price: "", desc: "", foto: "", ativo: true };
+  if (!p) return;
+  U.prodFoto = p.foto || "";
+  abre(`<h2>${id ? "Editar produto" : "Novo produto"}</h2><form data-f="prod"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="pd-n">Nome</label><input id="pd-n" name="name" value="${esc(p.name)}" placeholder="Pomada modeladora" required></div><div class="campo"><label for="pd-p">Pre\xE7o (R$)</label><input id="pd-p" type="number" name="price" min="0" step="0.5" value="${p.price}" required></div><div class="campo"><label for="pd-d">Descri\xE7\xE3o curta (opcional)</label><input id="pd-d" name="desc" maxlength="60" value="${esc(p.desc || "")}" placeholder="Efeito matte, 120 g"></div><div class="img-campo" style="margin-bottom:12px"><p class="rotulo" style="margin-top:0">Foto</p><div class="img-prev" id="pd-prev">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto atual">` : "<span>Sem foto</span>"}</div><label class="btn sec peq" for="up-prod">Enviar foto</label><input class="sr" id="up-prod" type="file" accept="image/*"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="ativo" ${p.ativo !== false ? "checked" : ""}>\xC0 venda</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-prod" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
+}
+function ajustesNovos(c) {
+  if (!REAL) return "";
+  const s = SN(), url = location.origin + "/" + SLUG + "/chegou";
+  const tipos = [["celular", "Celular"], ["cpf", "CPF"], ["cnpj", "CNPJ"], ["email", "E-mail"], ["aleatoria", "Chave aleat\xF3ria"]];
+  return `<section class="painel"><h3>Sinal no Pix</h3><p class="q">Quem falta muito s\xF3 consegue marcar pagando um sinal, descontado no valor do corte. O dinheiro cai direto na sua chave Pix, sem taxa.</p><form data-f="sinal">
+ <label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="ativo" ${s.ativo ? "checked" : ""}>Cobrar sinal no Pix</label>
+ <fieldset class="campo" style="border:0;padding:0"><legend style="margin-bottom:6px">Quem paga o sinal</legend><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="radio" name="modo" value="faltosos" ${s.modo != "todos" ? "checked" : ""}>S\xF3 quem j\xE1 faltou</label><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="radio" name="modo" value="todos" ${s.modo == "todos" ? "checked" : ""}>Todos os clientes</label></fieldset>
+ <div class="sn-2"><div class="campo"><label for="sn-f">A partir de quantas faltas</label><input id="sn-f" type="number" name="faltas" min="1" max="10" value="${+s.faltas || 2}"></div><div class="campo"><label for="sn-v">Valor do sinal (R$)</label><input id="sn-v" type="number" name="valor" min="1" max="500" step="1" value="${+s.valor || 10}"></div></div>
+ <div class="sn-2"><div class="campo"><label for="sn-t">Tipo de chave</label><select id="sn-t" name="tipo">${tipos.map(([v, n]) => `<option value="${v}" ${s.tipo == v ? "selected" : ""}>${n}</option>`).join("")}</select></div><div class="campo"><label for="sn-k">Chave Pix</label><input id="sn-k" name="pix" autocomplete="off" spellcheck="false" value="${esc(s.pix || "")}" placeholder="A chave onde voc\xEA recebe"></div></div>
+ <div class="sn-2"><div class="campo"><label for="sn-n">Nome de quem recebe</label><input id="sn-n" name="nome" maxlength="25" value="${esc(s.nome || "")}" placeholder="Como est\xE1 no banco"></div><div class="campo"><label for="sn-c">Cidade</label><input id="sn-c" name="cidade" maxlength="15" value="${esc(s.cidade || "")}" placeholder="Barueri"></div></div>
+ <p class="dica" style="margin:0 0 10px">O cliente recebe um Pix copia e cola com o valor certo. Quando o dinheiro cair, toque em <b>Sinal recebido</b> no pedido.</p><div class="acoes"><button class="btn peq" type="submit">Salvar</button>${sinalOn() ? `<button class="btn sec peq" type="button" data-a="pix-teste">${I("copy")}Testar meu Pix</button>` : ""}</div></form></section>
+ <section class="painel"><h3>Produtos da casa</h3><p class="q">Pomada, \xF3leo, shampoo. O cliente v\xEA na sua p\xE1gina e no QR do balc\xE3o, e pode separar para pegar no hor\xE1rio dele.</p>${(c.produtos || []).map((p) => `<button class="aj-l" data-a="ed-prod" data-v="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${brl(p.price)}${p.ativo === false ? " \xB7 fora de venda" : ""}</small></span>${I("pencil")}</button>`).join("")}<div class="acoes"><button class="btn sec peq" data-a="ed-prod" data-v="">${I("plus")}Adicionar produto</button></div></section>
+ <section class="painel"><h3>QR do balc\xE3o</h3><p class="q">Imprima e deixe no balc\xE3o. O cliente aponta a c\xE2mera, avisa que chegou e v\xEA os produtos da casa.</p><div class="qr-bal" data-qr="${esc(url)}" role="img" aria-label="QR Code do balc\xE3o"></div><p class="num" style="font-weight:600;word-break:break-all;margin:10px 0">${esc(url)}</p><div class="acoes"><button class="btn peq" data-a="imprimir-qr">${I("printer")}Imprimir cartaz</button></div></section>`;
+}
+function cartazQR() {
+  const c = C(), url = location.origin + "/" + SLUG + "/chegou", cor = c.cor || "#d4ab5f";
+  return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>QR do balc\xE3o \xB7 ${esc(c.name)}</title><style>@page{size:A5;margin:0}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b0b0c;color:#f4efe6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.p{width:148mm;height:210mm;padding:14mm 12mm;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6mm}.lg{width:22mm;height:22mm;border-radius:5mm;object-fit:cover}h1{margin:0;font-size:11mm;line-height:1;text-transform:uppercase;letter-spacing:.5px}h1 span{color:${esc(cor)}}h2{margin:0;font-size:7mm;text-transform:uppercase;color:${esc(cor)};letter-spacing:1px}.qr{background:#fff;border-radius:5mm;padding:4mm;width:86mm;height:86mm}.qr svg{width:100%;height:100%;display:block}ul{list-style:none;margin:0;padding:0;font-size:4.6mm;line-height:1.7}.u{font-size:3.6mm;color:#bdb3a0;margin-top:auto}</style><div class="p">${c.logo ? `<img class="lg" src="${esc(c.logo)}" alt="">` : ""}<h1>${esc(c.name)}</h1><h2>Chegou? Aponte a c\xE2mera</h2><div class="qr">${qrSvg(url)}</div><ul><li>Avise o barbeiro que voc\xEA chegou</li><li>Veja os produtos da casa</li><li>Marque o seu pr\xF3ximo corte</li></ul><div class="u">${esc(url.replace(/^https?:\/\//, ""))}</div></div><script>onload=()=>setTimeout(()=>print(),300)<\/script></html>`;
 }
 const pendentes = () => todos().filter((x) => x.st == "pendente" && (x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin())).sort((a, b) => a.at - b.at);
 const NAV = [["hoje", "Hoje", "clock"], ["agenda", "Agenda", "calendar-days"], ["clientes", "Clientes", "users"], ["resultados", "Resultados", "chart-column"], ["ajustes", "Ajustes", "settings"]];
-const AJ_CURTO = { "Apar\xEAncia": "Apar\xEAncia", "Clube de assinatura": "Clube", "Dias fechados e folgas": "Folgas", "Lembrete de retorno": "Retorno", "Servi\xE7os e pre\xE7os": "Servi\xE7os", "Barbeiros": "Barbeiros", "Hor\xE1rio da casa": "Hor\xE1rio", "Aparecer para clientes perto": "Mapa", "Avalia\xE7\xF5es dos clientes": "Avalia\xE7\xF5es", "Link para os clientes": "Link", "Seu acesso": "Acesso", "Tablet no balc\xE3o": "Balc\xE3o", "Barbearia": "Dados" };
+const AJ_CURTO = { "Apar\xEAncia": "Apar\xEAncia", "Clube de assinatura": "Clube", "Dias fechados e folgas": "Folgas", "Lembrete de retorno": "Retorno", "Servi\xE7os e pre\xE7os": "Servi\xE7os", "Barbeiros": "Barbeiros", "Hor\xE1rio da casa": "Hor\xE1rio", "Aparecer para clientes perto": "Mapa", "Avalia\xE7\xF5es dos clientes": "Avalia\xE7\xF5es", "Link para os clientes": "Link", "Sinal no Pix": "Sinal", "Produtos da casa": "Produtos", "QR do balc\xE3o": "QR", "Seu acesso": "Acesso", "Tablet no balc\xE3o": "Balc\xE3o", "Barbearia": "Dados" };
 function indiceAj(h) {
   const it = [];
   let n = 0;
@@ -2184,13 +2431,16 @@ function viewHoje() {
   }).join("")}</div></section>` : "";
   const pedido = (x) => {
     const p = pii(x);
-    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${dur(x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes"><button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
+    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${dur(x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
   };
-  const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small></div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
-  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}
+  const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
+  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}
  <section class="kpis" aria-label="Resumo do dia"><div class="kpi"><span>Previsto hoje</span><b>${brl(vl)}</b><em class="${d == null ? "" : d >= 0 ? "sobe" : "desce"}">${d == null ? "sem base da semana passada" : `${I(d >= 0 ? "trending-up" : "trending-down")}${d >= 0 ? "+" : ""}${d}% vs. ${semana(k)} passada`}</em></div>
  <div class="kpi"><span>Atendidos</span><b>${feitos} de ${tot}</b><em>${tot - feitos} para atender</em></div>
- <div class="kpi ${ped.length ? "alerta" : ""}"><span>Pedidos para responder</span><b>${ped.length}</b><em>${ped.length ? I("hourglass") + "cliente aguardando" : "tudo respondido"}</em></div></section>
+ <div class="kpi ${ped.length ? "alerta" : ""}"><span>Pedidos para responder</span><b>${ped.length}</b><em>${ped.length ? I("hourglass") + "cliente aguardando" : "tudo respondido"}</em></div>${REAL && produtos().length ? (() => {
+    const v = vendas().filter((y) => y.day == k);
+    return `<div class="kpi"><span>Produtos hoje</span><b>${brl(totVendas(v))}</b><em>${v.length} ${v.length == 1 ? "venda" : "vendas"}</em></div>`;
+  })() : ""}</section>
  ${(() => {
     const lb = lembrados(), v = dia.filter((x) => x.st == "confirmado" && x.s > n && pii(x).phone);
     return k == hoje() && v.length ? `<section class="bloco"><h2>Lembrar os clientes de hoje <small>um toque abre o WhatsApp com a mensagem pronta</small></h2><div class="fila">${v.map((x) => {
@@ -2319,9 +2569,25 @@ function viewResultados() {
   return shellPro(`<header class="topo-pro"><div><small>S\xF3 atendimentos marcados como atendidos</small><h1>Resultados</h1></div></header>${chipsB()}
  <div class="filtros" role="group" aria-label="Per\xEDodo">${[7, 30, 90].map((v) => `<button class="chip ${p == v ? "on" : ""}" data-a="per" data-v="${v}">${v} dias</button>`).join("")}</div>
  ${cur.length ? `<p class="leitura">${nomeD[dias[iTop]]} \xE9 o dia que mais fatura: <b>${brl(porDia[iTop])}</b> nos \xFAltimos ${p} dias, ${Math.round(porDia[iTop] / fat * 100)}% do total.</p>` : ""}
- <section class="kpis"><div class="kpi"><span>Faturado</span><b>${brl(fat)}</b>${delta(fat, fat0)}</div><div class="kpi"><span>Atendimentos</span><b>${cur.length}</b>${delta(cur.length, old.length)}</div><div class="kpi"><span>Ticket m\xE9dio</span><b>${brl(tk)}</b>${delta(tk, tk0)}</div><div class="kpi"><span>Clube por m\xEAs</span><b>${brl(Object.values(C().assinantes || {}).reduce((t, a) => t + (((C().planos || []).find((p2) => p2.id == a.plano) || {}).price || 0), 0))}</b><em>${Object.keys(C().assinantes || {}).length} assinantes, dinheiro garantido</em></div><div class="kpi"><span>Faltas</span><b>${Math.round(fl)}%</b>${delta(fl, fl0 || 0, true, true)}</div></section>
+ <section class="kpis"><div class="kpi"><span>Faturado</span><b>${brl(fat)}</b>${delta(fat, fat0)}</div><div class="kpi"><span>Atendimentos</span><b>${cur.length}</b>${delta(cur.length, old.length)}</div><div class="kpi"><span>Ticket m\xE9dio</span><b>${brl(tk)}</b>${delta(tk, tk0)}</div><div class="kpi"><span>Clube por m\xEAs</span><b>${brl(Object.values(C().assinantes || {}).reduce((t, a) => t + (((C().planos || []).find((p2) => p2.id == a.plano) || {}).price || 0), 0))}</b><em>${Object.keys(C().assinantes || {}).length} assinantes, dinheiro garantido</em></div><div class="kpi"><span>Faltas</span><b>${Math.round(fl)}%</b>${delta(fl, fl0 || 0, true, true)}</div>${REAL && ((C().produtos || []).length || vendas().length) ? (() => {
+    const v = vendas().filter((y) => y.day >= ini && y.day <= fim), v0 = vendas().filter((y) => y.day >= i0 && y.day <= f0);
+    return `<div class="kpi"><span>Produtos vendidos</span><b>${brl(totVendas(v))}</b>${delta(totVendas(v), totVendas(v0))}</div>`;
+  })() : ""}</section>
  ${cur.length ? `<div class="graf-grid"><section class="painel wide"><h3>Faturamento por dia da semana, em R$</h3><p class="q">Em quais dias vale ter mais barbeiros na casa?</p><div class="colunas">${porDia.map((v, i) => `<div class="c ${i == iTop ? "top" : ""}" tabindex="0" data-tip="${nomeD[dias[i]]}: ${brl(v)}"><span class="v">${Math.round(v).toLocaleString("pt-BR")}</span><div class="b" style="height:${v / mx * 82}%"></div></div>`).join("")}</div><div class="eixo">${dias.map((d) => `<span>${d}</span>`).join("")}</div></section>
- <section class="painel"><h3>Servi\xE7os</h3><p class="q">O que mais traz dinheiro?</p>${barras(grupo((x) => x.n))}</section><section class="painel"><h3>Barbeiros</h3><p class="q">Quem faturou mais no per\xEDodo?</p>${barras(grupo((x) => barbeiro(x.b).name))}</section></div>` : `<div class="vazio"><h3>Sem atendimentos no per\xEDodo</h3><p>Marque atendimentos como atendidos para ver o faturamento.</p></div>`}`);
+ <section class="painel"><h3>Servi\xE7os</h3><p class="q">O que mais traz dinheiro?</p>${barras(grupo((x) => x.n))}</section><section class="painel"><h3>Barbeiros</h3><p class="q">Quem faturou mais no per\xEDodo?</p>${barras(grupo((x) => barbeiro(x.b).name))}</section></div>` : `<div class="vazio"><h3>Sem atendimentos no per\xEDodo</h3><p>Marque atendimentos como atendidos para ver o faturamento.</p></div>`}${(() => {
+    const v = vendas().filter((y) => y.day >= ini && y.day <= fim);
+    if (!v.length) return "";
+    const pn = {}, pb = {};
+    v.forEach((y) => {
+      (y.itens || []).forEach((i) => {
+        pn[i.name] = (pn[i.name] || 0) + i.price * (i.q || 1);
+      });
+      const n = (C().barbers.find((x) => x.id == y.barber_id) || {}).name || "Sem barbeiro";
+      pb[n] = (pb[n] || 0) + (+y.total || 0);
+    });
+    const ord = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+    return `<div class="graf-grid" style="margin-top:14px"><section class="painel"><h3>Produtos mais vendidos</h3><p class="q">O que mais sai no balc\xE3o?</p>${barras(ord(pn))}</section><section class="painel"><h3>Produtos por barbeiro</h3><p class="q">Quem mais vendeu no per\xEDodo?</p>${barras(ord(pb))}</section></div>`;
+  })()}`);
 }
 function carregaVitrine() {
   if (!REAL || Store.adminVendo || Store._vitCarregando) return;
@@ -2365,6 +2631,7 @@ function viewAjustes() {
  <div class="img-campo"><p class="rotulo" style="margin-top:0">Foto da fachada</p><div class="img-prev">${((_d = U.fachPrevia) != null ? _d : c.fachada) ? `<img src="${esc((_e = U.fachPrevia) != null ? _e : c.fachada)}" alt="Fachada atual">` : "<span>Sem foto</span>"}</div><label class="btn sec peq" for="up-fach">Enviar foto</label><input class="sr" id="up-fach" type="file" accept="image/*">${((_f = U.fachPrevia) != null ? _f : c.fachada) ? `<button class="link" data-a="tira" data-v="fachada">Remover</button>` : ""}</div></div>
  <div class="acoes"><button class="btn peq" data-a="salva-aparencia">Salvar apar\xEAncia</button>${U.corPrevia || U.temaPrevia || U.logoPrevia != null || U.fachPrevia != null ? `<button class="btn sec peq" data-a="desfaz-aparencia">Desfazer</button>` : ""}</div></section>
  <section class="painel"><h3>Clube de assinatura</h3><p class="q">O cliente paga por m\xEAs e corta \xE0 vontade. Marque quem assinou na aba Clientes.</p>${(c.planos || []).map((p) => `<button class="aj-l" data-a="ed-plano" data-v="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${brl(p.price)} por m\xEAs \xB7 ${esc(nm(p.svcs))}</small></span>${I("pencil")}</button>`).join("")}<div class="acoes"><button class="btn sec peq" data-a="ed-plano" data-v="">${I("plus")}Criar plano</button></div></section>
+ ${ajustesNovos(c)}
  <section class="painel"><h3>Dias fechados e folgas</h3><p class="q">Feriado, folga ou imprevisto. Quem tinha hor\xE1rio \xE9 avisado no celular e o dia some para os clientes.</p>${(() => {
     const l = (c.fechados || []).filter((f) => f.d >= hoje()).sort((a, b) => a.d.localeCompare(b.d));
     return l.length ? l.map((f) => `<div class="aj-l"><span><b>${esc(dataCurta(f.d))} \xB7 ${f.b == "todos" ? "Barbearia toda" : esc(barbeiro(f.b).name)}</b><small>${esc(f.motivo || "")}</small></span><button class="link" data-a="reabrir" data-v="${esc(f.d + "|" + f.b)}">Reabrir</button></div>`).join("") : '<p class="dica" style="margin:0 0 6px">Nenhum dia fechado pela frente.</p>';
@@ -2390,6 +2657,7 @@ function abre(html, cls = "") {
   d.className = cls;
   d.innerHTML = html;
   if (!d.open) d.showModal();
+  preencheQR();
 }
 const fecha = () => {
   if (dlg().open) dlg().close();
@@ -2404,8 +2672,8 @@ function detalhe(v) {
   if (!x) return;
   const p = pii(x), bl = x.st == "bloqueado", k = esc(x.o + "|" + x.id);
   const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin();
-  abre(`<h2>${esc(nomeCli(x))}</h2>${pill(x.st)}<dl class="dl" style="margin-top:12px">${bl ? "" : `<dt>Servi\xE7o</dt><dd>${esc(x.n)}</dd>`}<dt>Barbeiro</dt><dd>${esc(barbeiro(x.b).name)}</dd><dt>Dia</dt><dd>${esc(dataCurta(x.d))}</dd><dt>Hor\xE1rio</dt><dd class="num">${hm(x.s)} \xE0s ${hm(x.s + x.dur)}</dd>${bl ? "" : `<dt>Valor</dt><dd class="num">${brl(x.p)}</dd>`}${p.phone ? `<dt>WhatsApp</dt><dd class="num"><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${esc(fone(p.phone))}</a></dd>` : ""}${p.note ? `<dt>Recado</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
- <div class="acoes">${x.st == "pendente" ? `<button class="btn peq" data-a="aceitar" data-v="${k}">Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${k}">Recusar</button>` : ""}${x.st == "confirmado" ? `<button class="btn peq" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec peq" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>${fut ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Cancelar</button>` : ""}` : ""}${bl ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}WhatsApp</a>` : ""}</div><div class="fim" style="margin-top:12px"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
+  abre(`<h2>${esc(nomeCli(x))}</h2>${pill(x.st)}${selos(x)}<dl class="dl" style="margin-top:12px">${bl ? "" : `<dt>Servi\xE7o</dt><dd>${esc(x.n)}</dd>`}<dt>Barbeiro</dt><dd>${esc(barbeiro(x.b).name)}</dd><dt>Dia</dt><dd>${esc(dataCurta(x.d))}</dd><dt>Hor\xE1rio</dt><dd class="num">${hm(x.s)} \xE0s ${hm(x.s + x.dur)}</dd>${bl ? "" : `<dt>Valor</dt><dd class="num">${brl(x.p)}</dd>`}${p.phone ? `<dt>WhatsApp</dt><dd class="num"><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${esc(fone(p.phone))}</a></dd>` : ""}${p.note ? `<dt>Recado</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
+ <div class="acoes">${btnSinal(x)}${x.st == "pendente" ? `<button class="btn peq" data-a="aceitar" data-v="${k}">Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${k}">Recusar</button>` : ""}${x.st == "confirmado" ? `<button class="btn peq" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec peq" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>${fut ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Cancelar</button>` : ""}` : ""}${bl ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}WhatsApp</a>` : ""}</div><div class="fim" style="margin-top:12px"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
 }
 function avisar(x, tipo) {
   const p = pii(x);
@@ -2659,7 +2927,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261202161445";
+const VERSAO = "20261204112551";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3107,6 +3375,11 @@ function R(forca) {
   aplicaCor(U.corPrevia || C().cor);
   $("#app").className = U.balcao ? "balcao" : "";
   $("#app").innerHTML = `<div class="pole"></div>${av}${v}`;
+  posRender();
+}
+function posRender() {
+  preencheQR();
+  if (REAL && U.rota == "agendar" && U.step == 3 && U.tel && sinalOn() && SN().modo != "todos") confereSinal(U.tel);
 }
 function atualiza() {
   if (!U.date) {
@@ -3132,7 +3405,7 @@ function rota() {
     } catch (e) {
     }
   }
-  let r = ["agendar", "meus", ...PRO].includes(h) ? h : "agendar";
+  let r = ["agendar", "meus", ...PRO, ...CHEGOU ? ["chegou"] : []].includes(h) ? h : CHEGOU && !h ? "chegou" : "agendar";
   if (REAL && PAINEL && !ADMIN && !PRO.includes(r)) r = "hoje";
   if (h == "balcao") r = "agendar";
   if (PRO.includes(r) && !Store.admin && Store.mode != "carregando") r = "agendar";
@@ -3217,8 +3490,8 @@ const ACOES = {
       Store.nota = r && r.data || Store.nota;
       R();
     });
-    const g = data && data.google;
-    abre(`<h2>Obrigado pela avalia\xE7\xE3o</h2><p class="q">Sua opini\xE3o ajuda ${esc(C().name)} a melhorar o atendimento.</p>${g ? `<div class="aval-google"><p>Se puder, publique sua avalia\xE7\xE3o tamb\xE9m no Google. Leva menos de um minuto e ajuda outros clientes a encontrar a barbearia.</p><a class="btn larga" href="${esc(g)}" target="_blank" rel="noopener" data-a="fecha">Avaliar no Google</a></div>` : ""}<div class="fim"><button class="btn sec" data-a="fecha">${g ? "Agora n\xE3o" : "Fechar"}</button></div>`);
+    const g = a.n >= 4 && data && data.google;
+    abre(`<h2>Obrigado pela avalia\xE7\xE3o</h2><p class="q">${a.n >= 4 ? `Que bom que voc\xEA gostou. Sua opini\xE3o ajuda ${esc(C().name)} a crescer.` : `Sua opini\xE3o chega direto para ${esc(C().name)} melhorar o atendimento.`}</p>${g ? `<div class="aval-google"><p class="ag-t">${I("star")}Ajude ${esc(C().name)} no Google</p><p>Publique a mesma avalia\xE7\xE3o no Google. Leva menos de um minuto e faz a barbearia aparecer para mais gente no Maps.</p><a class="btn larga" href="${esc(g)}" target="_blank" rel="noopener" data-a="fecha">Avaliar no Google</a></div>` : ""}<div class="fim"><button class="btn sec" data-a="fecha">${g ? "Agora n\xE3o" : "Fechar"}</button></div>`);
     R();
   },
   "ver-aval"() {
@@ -4009,6 +4282,103 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   assin(v) {
     dlgAssin(v);
   },
+  async "pix-copia"(v) {
+    try {
+      await navigator.clipboard.writeText(v);
+      toast("C\xF3digo Pix copiado. Cole no app do seu banco.");
+    } catch (e) {
+      abre(`<h2>C\xF3digo Pix</h2><p class="q">Copie o c\xF3digo abaixo e cole no app do banco, em Pix copia e cola.</p><textarea readonly rows="5" style="width:100%">${esc(v)}</textarea><div class="fim"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
+    }
+  },
+  "pix-teste"() {
+    const sn = SN(), cc = pixCopia(sn, 1, "TESTE");
+    abre(`<h2>Teste seu Pix</h2><p class="q">\xC9 assim que o cliente recebe. Pague R$ 1,00 do seu pr\xF3prio banco para conferir se cai na sua conta com o nome certo.</p><div class="sinal-qr" data-qr="${esc(cc)}" role="img" aria-label="QR Code de teste"></div><button class="btn larga" data-a="pix-copia" data-v="${esc(cc)}">${I("copy")}Copiar c\xF3digo</button><div class="fim"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
+  },
+  async "sinal-ok"(v) {
+    if (!await protege(() => Store.sinalPago(v))) return;
+    fecha();
+    toast("Sinal registrado. Ele \xE9 descontado no valor do corte.");
+  },
+  async separar(v) {
+    const [id, on] = v.split("|"), px = proxMeu();
+    if (!px) return toast("Marque um hor\xE1rio para separar produtos.");
+    const l = (px.pr || []).filter((i) => i.id != id).map((i) => ({ id: i.id, q: i.q }));
+    if (on == "1") l.push({ id, q: 1 });
+    try {
+      await Store.reservar(px.tk, l);
+      const p = produtos().find((x) => x.id == id) || {};
+      toast(on == "1" ? `${p.name || "Produto"} separado para ${dataCurta(px.d)} \xE0s ${hm(px.s)}.` : "Produto tirado.");
+      R(true);
+    } catch (e) {
+      toast("N\xE3o consegui separar agora. Tente de novo.");
+    }
+  },
+  async chegou(tk) {
+    try {
+      U.chk = await Store.checkin({ p_token: tk });
+      R(true);
+      scrollTo(0, 0);
+    } catch (e) {
+      toast("N\xE3o consegui avisar agora. Tente de novo.");
+    }
+  },
+  "ed-prod"(v) {
+    if (!v && (C().produtos || []).length >= 24) return toast("D\xE1 para cadastrar at\xE9 24 produtos.");
+    dlgProd(v);
+  },
+  async "rm-prod"(v) {
+    const c = Object.assign({}, C(), { produtos: (C().produtos || []).filter((p) => p.id != v) });
+    await protege(() => Store.salvaCfg(c));
+    fecha();
+    toast("Produto removido.");
+  },
+  vender() {
+    U.venda = {};
+    U.vendaB = U.pb != "todos" ? U.pb : (ativos()[0] || {}).id || "";
+    dlgVenda();
+  },
+  "vd-mais"(v) {
+    const b = $("#vd-b");
+    if (b) U.vendaB = b.value;
+    U.venda[v] = Math.min(20, (U.venda[v] || 0) + 1);
+    dlgVenda();
+  },
+  "vd-menos"(v) {
+    const b = $("#vd-b");
+    if (b) U.vendaB = b.value;
+    U.venda[v] = Math.max(0, (U.venda[v] || 0) - 1);
+    dlgVenda();
+  },
+  async "vd-ok"() {
+    const b = $("#vd-b");
+    const itens = produtos().filter((p) => U.venda[p.id] > 0).map((p) => ({ id: p.id, name: p.name, price: +p.price, q: U.venda[p.id] }));
+    if (!itens.length) return;
+    const total = itens.reduce((t, i) => t + i.price * i.q, 0);
+    if (await protege(() => Store.vender({ barber_id: b ? b.value : null, itens, total, day: hoje() })) === false) return;
+    fecha();
+    toast(`Venda de ${brl(total)} registrada.`);
+  },
+  "imprimir-qr"() {
+    let w = null;
+    try {
+      w = window.open("", "_blank");
+    } catch (e) {
+    }
+    carregaQR().then(() => {
+      const h = cartazQR();
+      if (w) {
+        w.document.open();
+        w.document.write(h);
+        w.document.close();
+      } else {
+        const u = URL.createObjectURL(new Blob([h], { type: "text/html" }));
+        location.href = u;
+      }
+    }).catch(() => {
+      if (w) w.close();
+      toast("N\xE3o consegui gerar o QR agora. Tente de novo.");
+    });
+  },
   async copiar() {
     try {
       await navigator.clipboard.writeText(location.origin + "/" + SLUG);
@@ -4027,6 +4397,50 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   }
 };
 const FORMS = {
+  async sinal(f) {
+    const tipo = f.tipo.value, ch = pixChave(tipo, f.pix.value), valor = Math.round(+f.valor.value || 0), faltas = Math.max(1, Math.min(10, parseInt(f.faltas.value) || 2));
+    if (f.ativo.checked) {
+      if (!(valor >= 1 && valor <= 500)) return toast("O sinal precisa ser entre R$ 1 e R$ 500.");
+      if (!ch) return toast({ cpf: "Confira o CPF: s\xE3o 11 n\xFAmeros.", cnpj: "Confira o CNPJ: s\xE3o 14 n\xFAmeros.", celular: "Confira o celular, com DDD.", email: "Confira o e-mail da chave Pix.", aleatoria: "Cole a chave aleat\xF3ria completa, como aparece no seu banco." }[tipo]);
+      if (f.nome.value.trim().length < 3) return toast("Coloque o nome de quem recebe, como est\xE1 no banco.");
+    }
+    const sn = { ativo: f.ativo.checked, modo: f.modo.value == "todos" ? "todos" : "faltosos", faltas, valor: valor || 10, tipo, pix: f.pix.value.trim(), nome: f.nome.value.trim().slice(0, 25), cidade: f.cidade.value.trim().slice(0, 15) };
+    if (await protege(() => Store.salvaCfg(Object.assign({}, C(), { sinal: sn }))) === false) return;
+    U.sujo = false;
+    toast(sn.ativo ? sn.modo == "todos" ? "Sinal ligado para todos os clientes." : `Sinal ligado para quem tem ${faltas} ${faltas == 1 ? "falta" : "faltas"} ou mais.` : "Sinal desligado.");
+    R(true);
+  },
+  async prod(f) {
+    const n = f.name.value.trim(), pr = +f.price.value;
+    if (!n || f.price.value === "" || pr < 0) return toast("Preencha nome e pre\xE7o.");
+    const c = Object.assign({}, C(), { produtos: (C().produtos || []).slice() }), o = { id: f.id.value || "p" + novoId(), name: n.slice(0, 40), price: pr, desc: f.desc.value.trim().slice(0, 60), foto: U.prodFoto || "", ativo: f.ativo.checked }, i = c.produtos.findIndex((x) => x.id == o.id);
+    if (i >= 0) c.produtos[i] = o;
+    else c.produtos.push(o);
+    if (await protege(() => Store.salvaCfg(c)) === false) return;
+    fecha();
+    toast("Produto salvo.");
+  },
+  async chegou(f) {
+    const t = telZap(f.tel.value);
+    if (!zapOk(t)) return toast("Coloque seu WhatsApp com DDD.");
+    U.tel = t;
+    const b = f.querySelector("button[type=submit]");
+    if (b) {
+      b.disabled = true;
+      b.textContent = "Avisando\u2026";
+    }
+    try {
+      U.chk = await Store.checkin({ p_phone: t });
+      R(true);
+      scrollTo(0, 0);
+    } catch (e) {
+      if (b) {
+        b.disabled = false;
+        b.textContent = "Avisar que cheguei";
+      }
+      toast("N\xE3o consegui avisar agora. Tente de novo.");
+    }
+  },
   async google(f) {
     const g = f.g.value.trim();
     if (g && !/^https:\/\/[^\s]+$/.test(g)) return toast("Cole o link completo, come\xE7ando com https://");
@@ -4623,6 +5037,23 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", async (e) => {
   const t = e.target;
+  if (t.id == "f-tel") {
+    U.tel = telZap(t.value);
+    confereSinal(t.value);
+    return;
+  }
+  if (t.id == "up-prod") {
+    try {
+      const d = await lerImagem(t.files[0], 480, 0.78);
+      if (d.length > 12e4) return toast("Imagem grande demais. Tente outra foto.");
+      U.prodFoto = d;
+      const pv = $("#pd-prev");
+      if (pv) pv.innerHTML = `<img src="${d}" alt="Foto do produto">`;
+    } catch (er) {
+      toast("N\xE3o consegui ler essa imagem. Use JPG ou PNG.");
+    }
+    return;
+  }
   if (t.id != "up-logo" && t.id != "up-fach") return;
   try {
     const d = await lerImagem(t.files[0], t.id == "up-logo" ? 256 : 1100, t.id == "up-logo" ? 0 : 0.72);

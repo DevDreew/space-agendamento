@@ -216,6 +216,10 @@ Deno.serve(async (req) => {
     if (req.headers.get("x-space-secret") !== s.webhook) return new Response("nao autorizado", { status: 401 });
     const body = await req.json();
     if (body.type === "TESTE_ZAP") return Response.json({ ok: true, zap: await zap(body.phone, "✅ *DreewSolution*\n\nWhatsApp automático ligado. A partir de agora os agendamentos chegam sozinhos. 💈") });
+    if (body.type === "CHEGOU") {
+      const r = body.record, shop = await loja(r.shop_id);
+      return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} chegou`, body: `Horário das ${hm(r.start_min)} · ${r.svc_name} com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "chegou-" + r.id }) });
+    }
     const out = body.type === "BAIXA" ? await baixa() : body.type === "LEMBRETES" ? await lembretes() : body.type === "LEMBRETES_HOJE" ? await lembretesHoje() : body.type === "ASSINATURA" ? await assinatura(body) : await mudanca(body.type, body.record, body.old);
     return Response.json({ ok: true, ...out });
   } catch (e) {
