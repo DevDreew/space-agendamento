@@ -264,6 +264,10 @@ body.nav-on{overflow:hidden}
 .anual{font-size:14px;color:var(--branco);margin:0 0 6px;line-height:1.4}
 .anual b{color:var(--ouro-claro)}
 @media (max-width:360px){.planos{grid-template-columns:1fr}}
+.minhas{margin:18px 0 6px}.mb-h{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin:0 0 10px;font-weight:700}
+.mb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--carvao)}
+.mb-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--grafite);color:var(--ouro);font-weight:800}.mb-ic img{width:100%;height:100%;object-fit:cover}
+.mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb-tx small{display:block;color:var(--cinza);font-size:13px}
 </style></head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -283,6 +287,7 @@ body.nav-on{overflow:hidden}
   <p class="eyebrow">Barbearias com agenda online</p>
   <h1>Seu próximo corte <span>a um toque</span></h1>
   <p class="sub">Compare preços, veja quem tem horário hoje e marque sem trocar mensagem.</p>
+  <section class="minhas" id="minhas" hidden aria-labelledby="mb-t"><h2 class="mb-h" id="mb-t">Minhas barbearias</h2><ul class="mb-l" id="mb-l"></ul></section>
   <div class="busca-w">
     <form class="busca" id="fbusca" role="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -586,5 +591,14 @@ function chegou(){NAV.chegou=true;const l=NAV.l;$('#nav-base').hidden=true;$('#n
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){e.preventDefault();e.stopPropagation();navegar(b.dataset.ir)}},true);
 
 carrega();
+</script>
+<script>
+// Cliente com conta: mostra as barbearias dele no topo (a conta vale em todas).
+(async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('dreew-conta')||'null')}catch(e){}if(!c||!c.sessao)return;
+ let l;try{const r=await fetch(SB_URL+'/rest/v1/rpc/cliente_barbearias',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_sessao:c.sessao})});if(!r.ok)throw new Error(await r.text());l=await r.json()}catch(e){if(/sessao_invalida/.test(e.message||''))try{localStorage.removeItem('dreew-conta')}catch(x){}return}
+ if(!l||!l.length)return;const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.',''),hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ document.getElementById('mb-l').innerHTML=l.map(x=>`<li><span class="mb-ic">${x.logo?`<img src="${esc(x.logo)}" alt="" width="40" height="40">`:esc(String(x.name||'?').trim().charAt(0).toUpperCase())}</span><div class="mb-tx"><b>${esc(x.name)}</b><small>${x.prox_dia?`Próximo: ${esc(dt(x.prox_dia))} às ${hm(x.prox_min)}`:(+x.visitas?`${+x.visitas} ${+x.visitas==1?'visita':'visitas'}`:'Ainda sem visitas')}</small></div><a class="btn sec" href="/${esc(x.slug)}">Agendar</a></li>`).join('');
+ document.getElementById('minhas').hidden=false})();
 </script>
 </body></html>

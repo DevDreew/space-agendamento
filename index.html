@@ -833,6 +833,15 @@ input,select,textarea{font-size:16px}
 
 .cli-compras{display:flex;align-items:center;gap:6px;color:var(--ouro,#c9a227);margin-top:2px}.cli-compras svg{width:14px;height:14px;flex:none}
 .adv-l{list-style:none;margin:0;padding:0}.adv-l li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linha,rgba(255,255,255,.08))}.adv-l li:first-child{border-top:0}.adv-l li>div{min-width:0}.adv-l small{display:block;color:var(--cinza);overflow-wrap:anywhere}.adv-v{text-align:right;flex:none}
+
+.minhas{margin:4px 0 18px}.mb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--carvao)}
+.mb-l li.aqui{border-color:var(--ouro-apagado)}
+.mb-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--grafite);color:var(--mb,var(--ouro));font-weight:800;font-size:17px}
+.mb-ic img{width:100%;height:100%;object-fit:cover}
+.mb-t{flex:1;min-width:0}.mb-t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb-t small{display:block;color:var(--cinza);font-size:13px}
+.mb-x{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--cinza);border-radius:10px;cursor:pointer}.mb-x:hover,.mb-x:focus-visible{color:var(--branco,#fff);background:var(--grafite)}.mb-x svg{width:16px;height:16px}
+.mb-add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--ouro-claro);font-weight:700;font-size:14px;text-decoration:none;min-height:40px}.mb-add svg{width:16px;height:16px}
 </style></head>
 <body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1513,10 +1522,35 @@ const StoreSB = {
   },
   guardaConta(c) {
     this.conta = c;
+    this.minhas = null;
     try {
-      c ? localStorage.setItem("space-conta-" + SLUG, JSON.stringify(c)) : localStorage.removeItem("space-conta-" + SLUG);
+      c ? localStorage.setItem("dreew-conta", JSON.stringify(c)) : localStorage.removeItem("dreew-conta");
+      localStorage.removeItem("space-conta-" + SLUG);
     } catch (e) {
     }
+  },
+  async carregaMinhas() {
+    if (!this.conta) return;
+    try {
+      let r = await this.sb.rpc("cliente_barbearias", { p_sessao: this.conta.sessao });
+      if (r.error) return;
+      let l = r.data || [];
+      if (SLUG && !l.some((x) => x.slug == SLUG) && !this["vinc" + SLUG]) {
+        this["vinc" + SLUG] = 1;
+        const v = await this.sb.rpc("cliente_vincular", { p_sessao: this.conta.sessao, p_slug: SLUG, p_origem: "link" });
+        if (!v.error) {
+          r = await this.sb.rpc("cliente_barbearias", { p_sessao: this.conta.sessao });
+          l = r && r.data || l;
+        }
+      }
+      this.minhas = l;
+      R();
+    } catch (e) {
+    }
+  },
+  async removerVinculo(slug) {
+    await this.sb.rpc("cliente_remover_vinculo", { p_sessao: this.conta.sessao, p_slug: slug });
+    await this.carregaMinhas();
   },
   async criarConta(tk, senha) {
     const { data, error } = await this.sb.rpc("cliente_criar_conta", { p_slug: SLUG, p_token: tk, p_senha: senha });
@@ -1591,19 +1625,15 @@ const StoreSB = {
     const de = hoje(), ate = soma(de, 31);
     if (this.conta === void 0) {
       try {
-        this.conta = JSON.parse(localStorage.getItem("space-conta-" + SLUG) || "null");
+        this.conta = JSON.parse(localStorage.getItem("dreew-conta") || localStorage.getItem("space-conta-" + SLUG) || "null");
       } catch (e) {
         this.conta = null;
       }
     }
     const [o, m, cm] = await Promise.all([this.sb.rpc("horarios_ocupados", { p_slug: SLUG, p_de: de, p_ate: ate }), this.tokens.length ? this.sb.rpc("meus_pedidos", { p_tokens: this.tokens.slice(-50) }) : Promise.resolve({ data: [] }), this.conta ? this.sb.rpc("cliente_meus", { p_sessao: this.conta.sessao }) : Promise.resolve({ data: [] })]);
     if (cm && cm.error && /sessao_invalida/.test(cm.error.message || "")) {
-      this.conta = null;
-      try {
-        localStorage.removeItem("space-conta-" + SLUG);
-      } catch (e) {
-      }
-    }
+      this.guardaConta(null);
+    } else if (this.conta && !this.minhas) this.carregaMinhas();
     if (m && !m.error) {
       const vistos = new Set((m.data || []).map((r) => r.id));
       m.data = (m.data || []).concat((cm && cm.data || []).filter((r) => !vistos.has(r.id)));
@@ -2274,16 +2304,25 @@ function passo4() {
 function cartaoConta(x) {
   if (!REAL || U.balcao || Store.conta || !x || !x.tk) return "";
   if (U.contaFeita) return "";
-  return `<section class="conta-card"><h3>Salvar seus hor\xE1rios na ${esc(C().name)}?</h3><p>Crie uma senha e veja seus hor\xE1rios em qualquer celular. Seu nome e WhatsApp j\xE1 est\xE3o aqui.</p><form data-f="criaconta" class="conta-form" autocomplete="on"><input type="hidden" name="tk" value="${esc(x.tk)}"><input type="tel" name="username" autocomplete="username" value="${esc(fone((pii(x) || {}).phone || ""))}" readonly aria-label="WhatsApp" class="conta-tel"><div class="campo" style="margin:0"><label for="cc-s">Crie uma senha (m\xEDnimo 4 d\xEDgitos ou letras)</label><input id="cc-s" name="senha" type="password" autocomplete="new-password" minlength="4" required></div><button class="btn" type="submit">${I("check")}Criar minha conta</button></form></section>`;
+  return `<section class="conta-card"><h3>Salvar seus hor\xE1rios na ${esc(C().name)}?</h3><p>Crie uma senha e veja seus hor\xE1rios em qualquer celular. A mesma conta vale em todas as barbearias do DreewSolution.</p><form data-f="criaconta" class="conta-form" autocomplete="on"><input type="hidden" name="tk" value="${esc(x.tk)}"><input type="tel" name="username" autocomplete="username" value="${esc(fone((pii(x) || {}).phone || ""))}" readonly aria-label="WhatsApp" class="conta-tel"><div class="campo" style="margin:0"><label for="cc-s">Crie uma senha (m\xEDnimo 4 d\xEDgitos ou letras)</label><input id="cc-s" name="senha" type="password" autocomplete="new-password" minlength="4" required></div><button class="btn" type="submit">${I("check")}Criar minha conta</button></form></section>`;
 }
 function blocoConta() {
   if (!REAL) return "";
   const c = Store.conta;
   if (c) return `<div class="conta-ok"><span>${I("check")}Conta de <b>${esc(c.nome)}</b> \xB7 ${esc(fone(c.phone))}</span><button class="link" data-a="sair-conta">Sair</button></div>`;
-  return U.verEntrar ? `<section class="conta-card"><h3>Entrar na sua conta</h3><form data-f="entraconta" class="conta-form" autocomplete="on"><div class="campo" style="margin:0"><label for="ec-t">WhatsApp</label><input id="ec-t" name="username" type="tel" inputmode="tel" autocomplete="username" placeholder="(11) 91234-5678" required></div><div class="campo" style="margin:0"><label for="ec-s">Senha</label><input id="ec-s" name="senha" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar</button></form><p class="dica" style="margin:10px 0 0">Esqueceu a senha? Fale com a barbearia pelo WhatsApp.</p></section>` : `<p class="dica" style="margin:0 0 14px">J\xE1 tem conta nesta barbearia? <button class="link" data-a="ver-entrar">Entrar</button></p>`;
+  return U.verEntrar ? `<section class="conta-card"><h3>Entrar na sua conta</h3><form data-f="entraconta" class="conta-form" autocomplete="on"><div class="campo" style="margin:0"><label for="ec-t">WhatsApp</label><input id="ec-t" name="username" type="tel" inputmode="tel" autocomplete="username" placeholder="(11) 91234-5678" required></div><div class="campo" style="margin:0"><label for="ec-s">Senha</label><input id="ec-s" name="senha" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar</button></form><p class="dica" style="margin:10px 0 0">Use o WhatsApp e a senha que voc\xEA criou em qualquer barbearia do app. Esqueceu a senha? Fale com a barbearia pelo WhatsApp.</p></section>` : `<p class="dica" style="margin:0 0 14px">J\xE1 tem conta no DreewSolution? <button class="link" data-a="ver-entrar">Entrar</button></p>`;
 }
 function agendar() {
   return `<main class="fluxo" id="conteudo">${U.step > 1 && U.step < 4 ? `<button class="voltar" data-a="ir" data-v="${U.step - 1}">${I("chevron-left")}Voltar</button>` : ""}${[0, passo1, passo2, passo3, passo4][U.step]()}</main>`;
+}
+function minhasBarbearias() {
+  const c = Store.conta, l = Store.minhas;
+  if (!REAL || !c || !l || !l.length) return "";
+  const prox = (x) => x.prox_dia ? `Pr\xF3ximo: ${esc(dataCurta(x.prox_dia))} \xE0s ${hm(x.prox_min)}` : +x.visitas ? `${+x.visitas} ${+x.visitas == 1 ? "visita" : "visitas"}` : "Ainda sem visitas";
+  return `<section class="minhas"><h3 class="rotulo">Minhas barbearias</h3><ul class="mb-l">${l.map((x) => {
+    const aqui = x.slug == SLUG, ini = String(x.name || "?").trim().charAt(0).toUpperCase();
+    return `<li class="${aqui ? "aqui" : ""}"><span class="mb-ic"${x.cor ? ` style="--mb:${esc(x.cor)}"` : ""}>${x.logo ? `<img src="${esc(x.logo)}" alt="" width="40" height="40">` : esc(ini)}</span><div class="mb-t"><b>${esc(x.name)}</b><small>${aqui ? "Voc\xEA est\xE1 aqui \xB7 " : ""}${prox(x)}</small></div>${aqui ? "" : `<a class="btn sec peq" href="/${esc(x.slug)}#meus">Abrir</a><button class="mb-x" data-a="mb-rm" data-v="${esc(x.slug)}" aria-label="Remover ${esc(x.name)} da sua lista">${I("x")}</button>`}</li>`;
+  }).join("")}</ul><a class="mb-add" href="/buscar">${I("plus")}Encontrar outra barbearia</a></section>`;
 }
 function meus() {
   const m = todos().filter((x) => x.o == Store.uid).sort((a, b) => (b.d + pad(b.s)).localeCompare(a.d + pad(a.s)));
@@ -2292,8 +2331,11 @@ function meus() {
   const av = Store.avaliados || {}, podeAval = (x) => REAL && x.tk && (x.st == "concluido" || x.st == "confirmado" && !fut(x) && (x.d < hoje() || x.s + (x.dur || 0) <= agoraMin()));
   const lin = (x) => `<article class="etiqueta"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><div><h3>${esc(x.n)}</h3><p>com ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</p>${pill(x.st)}${(x.pr || []).length && ["pendente", "confirmado"].includes(x.st) ? `<p class="dica" style="margin:6px 0 0">${I("shopping-bag")} Separado: ${esc(x.pr.map((i) => i.q + "\xD7 " + i.name).join(", "))}</p>` : ""}${fut(x) ? blocoSinal(x) : ""}${podeAval(x) ? av[x.id] ? `<p class="aval-feita">Sua avalia\xE7\xE3o ${estrelas(av[x.id])}</p>` : `<div class="aval-pede"><span>Como foi o atendimento?</span><div class="aval-st">${[1, 2, 3, 4, 5].map((n) => `<button data-a="aval" data-v="${esc(x.id)}|${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div></div>` : ""}
  <div class="acoes">${["pendente", "confirmado"].includes(x.st) && fut(x) ? `<button class="btn sec peq" data-a="cli-cancela" data-v="${esc(x.id)}">Cancelar hor\xE1rio</button>` : ""}${!["pendente", "confirmado"].includes(x.st) || !fut(x) ? `<button class="btn sec peq" data-a="repetir" data-v="${esc(x.svc)}">${I("repeat")}Marcar de novo</button>` : ""}</div></div></article>`;
-  return `<main class="fluxo" id="conteudo"><h2 class="h-etapa">Meus hor\xE1rios</h2><p class="sub">Acompanhe a resposta do barbeiro aqui.</p>${blocoConta()}${m.length ? cartaoPush("cliente") : ""}
- ${m.length ? `${prox.length ? `<h3 class="rotulo">Pr\xF3ximos</h3>${prox.map(lin).join("")}` : ""}${resto.length ? `<h3 class="rotulo">Anteriores</h3>${resto.slice(0, 12).map(lin).join("")}` : ""}` : `<div class="vazio"><h3>Nenhum hor\xE1rio ainda</h3><p>Seus pedidos aparecem aqui.</p><a class="btn" href="#agendar">Marcar hor\xE1rio</a></div>`}${prox.length ? vitrine("meus") : ""}</main>`;
+  return `<main class="fluxo" id="conteudo"><h2 class="h-etapa">Meus hor\xE1rios</h2><p class="sub">Acompanhe a resposta do barbeiro aqui.</p>${blocoConta()}${minhasBarbearias()}${m.length ? cartaoPush("cliente") : ""}
+ ${m.length ? (() => {
+    const canc = resto.filter((x) => ["cancelado", "recusado", "nao-veio"].includes(x.st)), feitos = resto.filter((x) => !canc.includes(x));
+    return `${prox.length ? `<h3 class="rotulo">Pr\xF3ximos</h3>${prox.map(lin).join("")}` : ""}${feitos.length ? `<h3 class="rotulo">Conclu\xEDdos</h3>${feitos.slice(0, 12).map(lin).join("")}` : ""}${canc.length ? `<h3 class="rotulo">Cancelados e faltas</h3>${canc.slice(0, 8).map(lin).join("")}` : ""}`;
+  })() : `<div class="vazio"><h3>Nenhum hor\xE1rio ainda</h3><p>Seus pedidos aparecem aqui.</p><a class="btn" href="#agendar">Marcar hor\xE1rio</a></div>`}${prox.length ? vitrine("meus") : ""}</main>`;
 }
 function dlgAval() {
   const a = U.aval, x = ((Store.slots.me || {}).items || {})[a.id];
@@ -3096,7 +3138,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261205105448";
+const VERSAO = "20261205112249";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4251,6 +4293,17 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     U.pb = v;
     R(true);
   },
+  "mb-rm"(v) {
+    const x = (Store.minhas || []).find((y) => y.slug == v);
+    if (!x) return;
+    abre(`<h2>Tirar da sua lista?</h2><p class="q">${esc(x.name)} sai de Minhas barbearias. Seus hor\xE1rios nela continuam valendo. Ela volta para a lista se voc\xEA marcar l\xE1 de novo.</p><div class="fim"><button class="btn" data-a="mb-rm-ok" data-v="${esc(v)}">Tirar da lista</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`);
+  },
+  async "mb-rm-ok"(v) {
+    fecha();
+    await protege(() => Store.removerVinculo(v));
+    R(true);
+    toast("Barbearia tirada da sua lista.");
+  },
   "ver-entrar"() {
     U.verEntrar = true;
     R(true);
@@ -4731,7 +4784,13 @@ const FORMS = {
       toast("Conta criada. Seus hor\xE1rios ficam salvos.");
     } catch (e) {
       b.disabled = false;
-      toast(/conta_existe/.test(e.message || "") ? "Voc\xEA j\xE1 tem conta aqui. Entre em Meus hor\xE1rios." : "N\xE3o consegui criar a conta agora. Tente de novo.");
+      if (/conta_existe/.test(e.message || "")) {
+        U.verEntrar = true;
+        location.hash = "meus";
+        R(true);
+        return toast("Esse WhatsApp j\xE1 tem conta no DreewSolution. Entre com a sua senha.");
+      }
+      toast("N\xE3o consegui criar a conta agora. Tente de novo.");
     }
   },
   async entraconta(f) {
@@ -4747,7 +4806,7 @@ const FORMS = {
     } catch (e) {
       b.disabled = false;
       const m = e.message || "";
-      toast(/senha_errada/.test(m) ? "Senha errada. Confira e tente de novo." : /conta_nao_encontrada/.test(m) ? "N\xE3o achei conta com esse WhatsApp aqui. Marque um hor\xE1rio e crie sua conta." : /muitas_tentativas/.test(m) ? "Muitas tentativas. Espere 15 minutos." : "N\xE3o consegui entrar agora. Tente de novo.");
+      toast(/senha_errada/.test(m) ? "Senha errada. Confira e tente de novo." : /conta_nao_encontrada/.test(m) ? "N\xE3o achei conta com esse WhatsApp. Marque um hor\xE1rio e crie sua conta." : /muitas_tentativas/.test(m) ? "Muitas tentativas. Espere 15 minutos." : "N\xE3o consegui entrar agora. Tente de novo.");
     }
   },
   async assinar(f) {
