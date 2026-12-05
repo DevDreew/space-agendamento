@@ -1,0 +1,60 @@
+# DreewSolution — instruções para o Claude (Cursor, VS Code ou Claude Code)
+
+Responda sempre em português do Brasil, de forma simples e direta. O Drew prefere ver as coisas (prints, vídeos, imagens).
+
+## Regras do DreewSolution (valem antes de tudo)
+
+**O projeto**
+- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
+- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
+- Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
+
+**Dados e acesso**
+- Nunca alterar os dados da barbearia Space nem bancos ativos sem o Drew pedir com essas palavras.
+- Nunca apagar dados existentes.
+- Só endrewfaisca0@gmail.com é dono e admin da plataforma.
+- Cada barbearia só enxerga os próprios dados. O cliente tem uma conta única (WhatsApp e senha) ligada às barbearias dele.
+- Nunca publicar segredos (por exemplo a robo_chave).
+
+**Marca e telas**
+- Cores: preto e dourado, com a coruja amarela (Dree). Sem azul.
+- Textos do app profissionais e sem emoji. Mensagens de WhatsApp podem ter emoji.
+- Nada de dado inventado como se fosse real e nada de botão sem função.
+
+**Regras de produto**
+- O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
+- O cliente nunca envia WhatsApp. Quem envia é o número próprio do app ou o barbeiro, com um toque.
+- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
+- Nada de Meta e nada de n8n, a não ser que o Drew peça.
+- Ao responder, dar links completos e clicáveis.
+
+
+## Como o projeto está organizado
+
+- `dev/src/app.js` e `dev/src/app.css`: o app inteiro (cliente, painel do barbeiro e painel do dono). Edite aqui.
+- `dev/build.py`: junta tudo e gera o `index.html` da raiz. **Nunca edite o `index.html` da raiz à mão.**
+- `buscar.html`: página inicial com o mapa (editar direto).
+- `supabase/functions/notificar/index.ts`: notificações e WhatsApp automático (edge function).
+- `sw.js`: a cada publicação, aumentar o número em `CACHE` (ex.: `space-v22` para `space-v23`).
+- `.claude/skills/`: skills do projeto, cada uma com uma função (veja a tabela abaixo).
+
+## Fluxo de trabalho
+
+1. Ler o código e, se precisar, o banco (Supabase, projeto `yxfhlmgxgyystthnfhfd`) antes de mudar.
+2. Editar `dev/src/` e rodar `python3 dev/build.py --real` (gera `index.html` e `versao.txt` na raiz).
+3. Testar: `python3 dev/tools/test.py` e os roteiros em `dev/tools/real/` (rodar `python3 serve.py` dentro de `dev/tools/real` antes). Os testes usam banco falso (`mock.js`) e não tocam em dados reais.
+4. Mudança no banco: migração pelo Supabase, sempre com aprovação do Drew.
+5. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.vercel.app.
+
+## Skills e funções (cada uma só faz a sua parte)
+
+| Função | Skill |
+| --- | --- |
+| Pensar junto antes de construir | senior-brainstorm |
+| Revisão geral, edge functions e integrações | full-stack-dev-pro |
+| Banco, segurança e isolamento entre barbearias | saas-multi-tenant |
+| Testar no navegador | agent-browser |
+| Desenhar telas no Penpot | penpot-uiux-design |
+| Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
+| Estrutura do futuro app de loja (React Native) | react-native-architecture |
+| Desempenho do app React Native | vercel-react-native-skills |

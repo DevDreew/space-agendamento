@@ -1,0 +1,22 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.1.0",
+    "@fontsource/figtree": "^5.1.0",
+    "@supabase/supabase-js": "^2.45.4",
+    "lucide-static": "^0.468.0",
+    "playwright": "^1.49.1",
+    "qrcode-generator": "^1.4.4",
+    "terser": "^5.36.0",
+    "web-push": "^3.6.7"
+  }
+}

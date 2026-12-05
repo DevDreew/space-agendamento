@@ -1,0 +1,30 @@
+# WhatsApp automático ligado: o cliente toca em Pedir e não abre WhatsApp nenhum; o barbeiro aceita sem abrir WhatsApp.
+from playwright.sync_api import sync_playwright
+MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
+SPY="window._abriu=0;window.open=function(){window._abriu++;return {close(){},location:{},document:{write(){}}}};0"
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    for ua in [None,'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36']:
+        c=b.new_context(viewport={'width':390,'height':844},**({'user_agent':ua,'is_mobile':True} if ua else {}));c.add_init_script('window._pediuAviso=1;localStorage.setItem("mock-zap","1")')
+        c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='/*cdn*/',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
+        c.add_init_script(MOCK);errs=[]
+        p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+'/space/painel');p.wait_for_timeout(500);p.click('[data-a=acesso][data-v=cadastro]');p.fill('#l-e','v@b.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(500);p.fill('#c-n','Space');p.fill('#c-s','space');p.fill('#c-w','11978996199');p.click('button[type=submit]');p.wait_for_timeout(900)
+        k=c.new_page();k.on('pageerror',lambda e:errs.append(str(e)));k.goto(U+'/space');k.wait_for_timeout(700);k.evaluate(SPY)
+        assert k.evaluate('Store.zapAuto')==True
+        k.click('.item >> nth=0');k.click('[data-a=svc-ok]');k.locator('.dia:not([disabled])').nth(1).click();k.locator('.hora:not([disabled])').first.click()
+        k.fill('#f-nome','Ana Souza');k.fill('#f-tel','11940039508')
+        if k.locator('input[name=avisar]').count():k.uncheck('input[name=avisar]')
+        url0=k.url;k.click('#b-pedir');k.wait_for_timeout(1000)
+        t=k.inner_text('main');assert 'não precisa enviar nada' in t and k.evaluate('_abriu')==0 and k.url==url0 and 'Enviar no WhatsApp' not in t, (t[:300],k.evaluate('_abriu'),k.url)
+        p.reload();p.wait_for_timeout(1200);p.evaluate(SPY);u1=p.url
+        ped=p.inner_text('.pedido >> nth=0');assert '(11) 94003-9508' in ped, ped
+        assert p.locator('.pedido >> nth=0').locator('a.tel-zap').count()==1
+        p.evaluate("window.open=function(u){window._url=u;window._abriu++;return {close(){}}};0")
+        p.locator('[data-a=aceitar]').first.click();p.wait_for_timeout(900)
+        u=p.evaluate('window._url') or '';tt=p.inner_text('#toast') if p.locator('#toast').count() else ''
+        # com WhatsApp automático, aceitar NÃO abre o WhatsApp: a confirmação sai sozinha para o cliente
+        assert p.evaluate('_abriu')==0 and 'recebe a confirmação no WhatsApp dele' in tt, (u,tt)
+        print('aceitar com zap automático ->', tt[:90])
+        assert not errs, errs
+        c.close()
+    print('ZAPAUTO OK');b.close()
