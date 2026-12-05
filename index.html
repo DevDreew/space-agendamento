@@ -3195,7 +3195,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261205114857";
+const VERSAO = "20261205120219";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3599,9 +3599,17 @@ function telaAcesso() {
  ${cad ? '<p class="dica legal">Ao criar a conta voc\xEA concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Pol\xEDtica de privacidade</a>.</p>' : ""}<div class="acoes" style="justify-content:space-between">${cad || esq ? `<button class="link" data-a="acesso" data-v="login">J\xE1 tenho conta</button>${esq && U.suporte ? `<a class="btn sec" style="width:100%;margin-top:10px" href="https://wa.me/55${U.suporte.replace(/\D/g, "").replace(/^55/, "")}?text=${encodeURIComponent("Oi! Esqueci a senha do app DreewSolution. Meu email: " + (U.lEmail || ""))}" target="_blank" rel="noopener">Pedir senha nova no WhatsApp</a>` : ""}` : `${ADMIN ? "" : '<button class="link" data-a="acesso" data-v="cadastro">Criar conta de barbearia</button>'}<button class="link" data-a="acesso" data-v="esqueci">Esqueci a senha</button>`}</div></main>`;
 }
 let adiado = false;
+const APP_INST = (() => {
+  try {
+    return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  } catch (e) {
+    return false;
+  }
+})(), T0 = Date.now();
 function tiraSplash() {
   const s = document.getElementById("splash");
   if (!s || s.dataset.fora) return;
+  if (APP_INST && Date.now() - T0 < 1400) return setTimeout(tiraSplash, 1400 - (Date.now() - T0));
   s.dataset.fora = 1;
   s.classList.add("fora");
   setTimeout(() => s.remove(), 450);
@@ -4379,16 +4387,6 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     b.setAttribute("aria-label", v ? "Esconder senha" : "Mostrar senha");
     b.innerHTML = I(v ? "eye-off" : "eye");
     i.focus();
-  },
-  "rs-svc"(v) {
-    U.step = 1;
-    U.marcados = [v];
-    if (location.hash != "#agendar") location.hash = "agendar";
-    R(true);
-    setTimeout(() => {
-      const e = $(".fluxo");
-      e && e.scrollIntoView({ block: "start" });
-    }, 30);
   },
   "ver-entrar"() {
     U.verEntrar = true;
