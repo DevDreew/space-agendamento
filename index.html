@@ -2785,7 +2785,7 @@ function painelAval() {
   if (Store.adminVendo) return "";
   const c = C(), l = Store.minhasAval || [], m = l.length ? Math.round(l.reduce((a, x) => a + x.nota, 0) / l.length * 10) / 10 : 0;
   return `<section class="painel"><h3>Avalia\xE7\xF5es dos clientes</h3><p class="q">Depois do atendimento, o cliente avalia de 1 a 5 estrelas em Meus hor\xE1rios. A nota aparece na sua p\xE1gina e no mapa.</p>${l.length ? `<div class="aval-resumo peq"><b>${String(m).replace(".", ",")}</b>${estrelas(m)}<span>${l.length} ${l.length == 1 ? "avalia\xE7\xE3o" : "avalia\xE7\xF5es"}</span></div>${l.filter((x) => x.comentario).slice(0, 5).map((a) => `<div class="aval-item"><div>${estrelas(a.nota)}<small>${esc(a.nome || "Cliente")} \xB7 ${esc(new Date(a.criado).toLocaleDateString("pt-BR"))}${a.barber_id ? " \xB7 " + esc(barbeiro(a.barber_id).name) : ""}</small></div><p>${esc(a.comentario)}</p></div>`).join("")}` : '<p class="dica" style="margin:0 0 12px">Nenhuma avalia\xE7\xE3o ainda.</p>'}
- <form data-f="google" style="margin-top:12px"><div class="campo"><label for="a-gg">Link de avalia\xE7\xE3o do Google</label><input id="a-gg" name="g" inputmode="url" placeholder="https://g.page/r/..." value="${esc(c.google_review || "")}"></div><p class="dica" style="margin:-4px 0 10px">No Google, abra o perfil da barbearia, toque em <b>Pedir avalia\xE7\xF5es</b> e copie o link. Depois de avaliar no app, todo cliente recebe o convite para avaliar tamb\xE9m no Google.</p><button class="btn peq" type="submit">Salvar link</button></form></section>`;
+ <form data-f="google" style="margin-top:12px"><div class="campo"><label for="a-gg">Link de avalia\xE7\xE3o do Google</label><input id="a-gg" name="g" inputmode="url" placeholder="https://g.page/r/..." value="${esc(c.google_review || "")}"></div><p class="dica" style="margin:-4px 0 10px">No Google, abra o perfil da barbearia, toque em <b>Pedir avalia\xE7\xF5es</b> e copie o link. Quando voc\xEA marca Atendido, o cliente recebe a mensagem pedindo a avalia\xE7\xE3o com este link.</p><button class="btn peq" type="submit">Salvar link</button></form></section>`;
 }
 function viewAjustes() {
   var _a, _b, _c, _d, _e, _f;
@@ -3096,7 +3096,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261204134923";
+const VERSAO = "20261205105448";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3618,6 +3618,11 @@ async function protege(f, msg) {
     return false;
   }
 }
+const msgAval = (nome, c) => `\u2B50 *${c.name}*
+
+Oi, ${String(nome || "").split(" ")[0]}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.
+
+${c.google_review ? `Avalie no Google: ${c.google_review}` : `Avalie aqui: ${location.origin}/${SLUG}#meus`}`;
 async function mudaStatus(o, id, st) {
   return protege(() => Store.mudar(o, id, { st }));
 }
@@ -4411,8 +4416,9 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
         }
       }
     }
-    await mudaStatus(o, id, st);
+    if (await mudaStatus(o, id, st) === false) return;
     fecha();
+    if (REAL && st == "concluido" && x && !x.ex && p.phone && !Store.zapAuto) return abre(`<h2>Atendimento registrado</h2><p class="q">Pe\xE7a para ${esc(String(p.name || "o cliente").split(" ")[0])} avaliar o atendimento${C().google_review ? " no Google" : ""}. A mensagem j\xE1 vai pronta com o link.</p><a class="btn larga" href="${wa(p.phone, msgAval(p.name, C()))}" target="_blank" rel="noopener" data-a="fecha">${I("star")}Pedir avalia\xE7\xE3o no WhatsApp</a><button class="btn sec larga" style="margin-top:8px" data-a="fecha">Agora n\xE3o</button>${C().google_review ? "" : '<p class="dica" style="margin:12px 0 0">Cadastre o link do Google em Ajustes para o cliente avaliar direto l\xE1.</p>'}`);
     toast({ concluido: "Atendimento registrado.", "nao-veio": "Falta registrada.", cancelado: "Hor\xE1rio liberado." }[st]);
   },
   "ed-svc"(v) {

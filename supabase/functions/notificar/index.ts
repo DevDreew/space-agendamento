@@ -120,6 +120,12 @@ async function mudanca(tipo: string, r: any, old: any) {
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `Confirmado na ${shop.name}`, body: `${r.svc_name} ${q} com ${quem}. Te esperamos!`, url: linkCli, tag: "pedido-" + r.id });
     res.zap = await zapCliente(r.client_phone, confirmacao(r, shop, quem));
   }
+  if (r.status === "concluido" && old.status !== "concluido" && !r.is_example) {
+    const g = String(shop.config?.google_review || "");
+    const primeiro = String(r.client_name || "").split(" ")[0];
+    res.aval = await enviar(await subsCliente(r.manage_token), { title: `Como foi seu ${String(r.svc_name || "atendimento").toLowerCase()}?`, body: `Avalie ${shop.name} em menos de 1 minuto.`, url: `/${shop.slug}#meus`, tag: "aval-" + r.id });
+    res.zapAval = await zapCliente(r.client_phone, `⭐ *${shop.name}*\n\nOi, ${primeiro}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.\n\n${g ? `Avalie no Google: ${g}` : `Avalie aqui: ${SITE}/${shop.slug}#meus`}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+  }
   if (r.status === "recusado" && old.status !== "recusado")
     res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}/${shop.slug}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "recusado")
