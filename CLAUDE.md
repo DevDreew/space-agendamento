@@ -36,6 +36,8 @@ Responda sempre em português do Brasil, de forma simples e direta. O Drew prefe
 - `buscar.html`: página inicial com o mapa (editar direto).
 - `supabase/functions/notificar/index.ts`: notificações e WhatsApp automático (edge function).
 - `sw.js`: a cada publicação, aumentar o número em `CACHE` (ex.: `space-v22` para `space-v23`).
+- `android/`: o app da Play Store (Trusted Web Activity que abre o site em tela cheia). Gerado pelo GitHub Actions (`.github/workflows/android.yml`); passo a passo em `android/LEIA-ME.md`. A chave de assinatura nunca entra no repositório.
+- `.well-known/assetlinks.json`: liga o app Android ao site (precisa da impressão digital SHA-256 da Play Store).
 - `.claude/skills/`: skills do projeto, cada uma com uma função (veja a tabela abaixo).
 
 ## Fluxo de trabalho

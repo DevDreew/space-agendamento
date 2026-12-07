@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dreewsolution.app",
+      "sha256_cert_fingerprints": [
+        "1D:6C:05:8E:E1:8B:32:CF:1B:05:0C:A2:11:13:03:44:92:52:A6:D0:E7:FC:92:0C:D6:6B:5A:29:A3:44:62:98"
+      ]
+    }
+  }
+]
