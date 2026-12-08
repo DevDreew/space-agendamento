@@ -828,17 +828,7 @@ input,select,textarea{font-size:16px}
 .mb-x{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--cinza);border-radius:10px;cursor:pointer}.mb-x:hover,.mb-x:focus-visible{color:var(--branco,#fff);background:var(--grafite)}.mb-x svg{width:16px;height:16px}
 .mb-add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--ouro-claro);font-weight:700;font-size:14px;text-decoration:none;min-height:40px}.mb-add svg{width:16px;height:16px}
 
-/* abertura */
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(60% 45% at 50% 42%,#2a2010 0%,#0b0b0c 70%);pointer-events:none;transition:opacity .4s ease}
-#splash.fora{opacity:0}
-.sp-in{display:grid;justify-items:center;gap:14px}
-.sp-in img{border-radius:18px;box-shadow:0 10px 40px #d4ab5f33;animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
-.sp-in b{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;letter-spacing:.04em;text-transform:uppercase;color:#f7f5f0;animation:spTx .6s .15s ease both}
-.sp-in i{display:block;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#d4ab5f,transparent);background-size:200% 100%;animation:spBar 1.2s linear infinite}
-@keyframes spIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-@keyframes spTx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes spBar{from{background-position:100% 0}to{background-position:-100% 0}}
-@media (prefers-reduced-motion:reduce){.sp-in img,.sp-in b,.sp-in i{animation:none}}
+/* abertura: src/splash.css */
 /* entrada */
 .acesso{position:relative;isolation:isolate}
 .acesso::before{content:"";position:absolute;inset:-40px -20px auto;height:320px;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,#d4ab5f1f,transparent 70%);pointer-events:none}

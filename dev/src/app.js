@@ -816,9 +816,11 @@ function telaAcesso(){if(Store.mode=='sem-admin')return`<main class="acesso"><p 
  ${cad?'<p class="dica legal">Ao criar a conta você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</p>':''}<div class="acoes" style="justify-content:space-between">${cad||esq?`<button class="link" data-a="acesso" data-v="login">Já tenho conta</button>${esq&&U.suporte?`<a class="btn sec" style="width:100%;margin-top:10px" href="https://wa.me/55${U.suporte.replace(/\D/g,'').replace(/^55/,'')}?text=${encodeURIComponent('Oi! Esqueci a senha do app DreewSolution. Meu email: '+(U.lEmail||''))}" target="_blank" rel="noopener">Pedir senha nova no WhatsApp</a>`:''}`:`${ADMIN?'':'<button class="link" data-a="acesso" data-v="cadastro">Criar conta de barbearia</button>'}<button class="link" data-a="acesso" data-v="esqueci">Esqueci a senha</button>`}</div></main>`}
 /* ---------- render ---------- */
 let adiado=false;
-const APP_INST=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}})(),T0=Date.now();
-function tiraSplash(){const s=document.getElementById('splash');if(!s||s.dataset.fora)return;if(APP_INST&&Date.now()-T0<1400)return setTimeout(tiraSplash,1400-(Date.now()-T0));s.dataset.fora=1;s.classList.add('fora');setTimeout(()=>s.remove(),450)}
-setTimeout(tiraSplash,2500);
+const APP_INST=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')==0}catch(e){return false}})(),T0=Date.now();
+// Abertura: completa no app instalado (2 s), uma vez por sessão no navegador (1,1 s), depois some na hora.
+const SPL_MIN=(()=>{let v=false;try{v=sessionStorage.getItem('dreew-abertura')=='1';sessionStorage.setItem('dreew-abertura','1')}catch(e){}return APP_INST?2000:(v?0:1100)})();
+function tiraSplash(){const s=document.getElementById('splash');if(!s||s.dataset.fora)return;const f=SPL_MIN-(Date.now()-T0);if(f>0)return setTimeout(tiraSplash,f);s.dataset.fora=1;s.classList.add('fora');setTimeout(()=>s.remove(),480)}
+setTimeout(tiraSplash,4000);
 function editando(){const a=document.activeElement;return a&&$('#app').contains(a)&&a.matches('input,textarea,select')}
 function ajustaTitulos(){document.querySelectorAll('.marca h1').forEach(h=>{h.style.fontSize='';h.style.overflowWrap='normal';let f=parseFloat(getComputedStyle(h).fontSize)||40;while(h.scrollWidth>h.clientWidth+1&&f>22){f-=2;h.style.fontSize=f+'px'}if(h.scrollWidth>h.clientWidth+1)h.style.overflowWrap='anywhere'})}
 addEventListener('resize',()=>{clearTimeout(window._tAj);window._tAj=setTimeout(ajustaTitulos,120)});

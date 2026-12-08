@@ -1,0 +1,4 @@
+(function(){var s=document.getElementById('splash');if(!s)return;var inst=false;try{inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')==0}catch(e){}
+var visto=false;try{visto=sessionStorage.getItem('dreew-abertura')=='1';sessionStorage.setItem('dreew-abertura','1')}catch(e){}
+var min=inst?2000:(visto?0:1100),t0=performance.now();function tira(){var f=min-(performance.now()-t0);if(f>0)return setTimeout(tira,f);if(s.dataset.fora)return;s.dataset.fora=1;s.classList.add('fora');setTimeout(function(){s.remove()},480)}
+if(document.readyState=='complete')tira();else addEventListener('load',tira);setTimeout(function(){min=0;tira()},4000)})();

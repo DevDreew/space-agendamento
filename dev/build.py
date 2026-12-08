@@ -32,10 +32,21 @@ html=f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{(b/'src/app.css').read_text()}</style></head>
-<body><div id="splash" aria-hidden="true"><div class="sp-in"><img src="/logo.svg" width="72" height="72" alt=""><b>DreewSolution</b><i></i></div></div><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
+<body>@@SPLASH@@<div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 ''' + ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n' if SUPA else '') + f'''<script>const ICONS={json.dumps(ic,ensure_ascii=False)};
 {js}</script></body></html>
 '''
+import re as _re
+SPL=(b/'src/splash.html').read_text();SPC=(b/'src/splash.css').read_text()
+html=html.replace('@@SPLASH@@',SPL).replace('</style></head>',SPC+'</style></head>',1)
+# a mesma abertura na página inicial (buscar.html), entre os marcadores
+_bp=SAIDA/'buscar.html'
+if _bp.exists():
+    _t=_bp.read_text()
+    _bloco='<!--abertura-->'+SPL+'<style>'+SPC+'</style><script>'+(b/'src/splash.js').read_text()+'</script><!--/abertura-->'
+    if '<!--abertura-->' in _t:_t=_re.sub(r'<!--abertura-->.*?<!--/abertura-->',lambda m:_bloco,_t,flags=_re.S)
+    else:_t=_t.replace('<body>','<body>'+_bloco,1) if '<body>' in _t else _re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+_bloco,_t,count=1)
+    _bp.write_text(_t)
 (b/('index-real.html' if SUPA else 'index.html')).write_text(html)
 if SUPA:
     (SAIDA/'versao.txt').write_text(VER);(SAIDA/'index.html').write_text(html)
