@@ -44,3 +44,9 @@ Como ligar numa VPS (Hostinger KVM 1, Ubuntu 24.04)
 5. Respostas do barbeiro: ele responde "SIM CÓDIGO" ou "NAO CÓDIGO" na mensagem do pedido.
    O robô só aceita do WhatsApp cadastrado daquele barbeiro; outras mensagens são ignoradas.
 Para ver o robô funcionando: journalctl -u dreew-robo -f
+
+Google Cloud (máquina grátis e2-micro)
+--------------------------------------
+Crie a VM em us-east1, us-central1 ou us-west1, tipo e2-micro, Ubuntu 24.04, disco "Persistent disk padrão" de até 30 GB.
+Abra pelo botão SSH do console e rode o mesmo comando, com sudo:
+   curl -fsSL https://raw.githubusercontent.com/DevDreew/space-agendamento/main/robo-whatsapp/instalar-vps.sh -o instalar.sh && sudo bash instalar.sh

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Instala (ou atualiza) o robô de WhatsApp do DreewSolution numa VPS Ubuntu (Hostinger KVM 1 ou parecida).
+# Instala (ou atualiza) o robô de WhatsApp do DreewSolution numa VPS Ubuntu
+# (Google Cloud e2-micro grátis, Hostinger KVM 1 ou parecida).
 # Uso, logado como root na VPS:
-#   curl -fsSL https://raw.githubusercontent.com/DevDreew/space-agendamento/main/robo-whatsapp/instalar-vps.sh -o instalar.sh && bash instalar.sh
+#   curl -fsSL https://raw.githubusercontent.com/DevDreew/space-agendamento/main/robo-whatsapp/instalar-vps.sh -o instalar.sh && sudo bash instalar.sh
 # Rodar de novo atualiza o robô e mantém a chave e o login do WhatsApp.
 set -euo pipefail
 
@@ -12,6 +13,13 @@ ZIP=https://dreewsolution.vercel.app/robo-whatsapp.zip
 
 [ "$(id -u)" = 0 ] || { echo "Rode como root (sudo bash instalar.sh)."; exit 1; }
 echo "== Robô de WhatsApp · DreewSolution =="
+
+# Máquina pequena (1 GB de memória, como a e2-micro grátis do Google): cria 1 GB de memória extra em disco.
+if [ "$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)" -lt 1800 ] && ! swapon --show | grep -q .; then
+  echo "-> Memória pequena: criando 1 GB de swap..."
+  fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
 
 echo "-> Atualizando o sistema e instalando o básico..."
 export DEBIAN_FRONTEND=noninteractive
@@ -83,4 +91,4 @@ echo "toque em Conectar, digite o número do chip do app e use o código que apa
 echo
 echo "Ver o que o robô está fazendo:  journalctl -u $SERVICO -f"
 echo "Reiniciar:                      systemctl restart $SERVICO"
-echo "Trocar a chave:                 rm $ENV && bash instalar.sh"
+echo "Trocar a chave:                 sudo rm $ENV && sudo bash instalar.sh"
