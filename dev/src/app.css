@@ -875,3 +875,4 @@ input,select,textarea{font-size:16px}
 .dt-canc{margin-top:6px}.pedido .dt-prim{margin-top:12px}
 .rm-dias{flex-wrap:wrap}.rm-outro{margin-top:10px}.rm-res{display:flex;flex-direction:column;gap:2px;margin:12px 0 6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ouro) 10%,transparent);border:1px solid color-mix(in srgb,var(--ouro) 40%,transparent)}.rm-res b{font-size:18px}.rm-res span{font-size:14px;opacity:.85}
 .x-solto{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--linha);background:var(--carvao);color:inherit;cursor:pointer}.x-solto+h2{padding-right:52px}
+.aj-grupo{grid-column:1/-1;margin:18px 0 -4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);font-weight:700}.aj-grupo:first-child{margin-top:0}
