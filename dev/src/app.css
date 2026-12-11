@@ -862,3 +862,9 @@ input,select,textarea{font-size:16px}
   .rs-h{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rs-h li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;color:var(--cinza)}.rs-h li b{font-weight:600;color:var(--branco,#f7f5f0)}.rs-h li.hj span,.rs-h li.hj b{color:var(--ouro-claro)}
   .rs-mais{display:inline-block;margin-top:8px;color:var(--ouro-claro);font-size:14px;font-weight:700;text-decoration:none}
 }
+
+/* horário de início livre (qualquer minuto) */
+.h-livre .hl-linha{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.h-livre input[type=time]{flex:1 1 140px;min-height:52px;font:800 24px var(--titulo);font-variant-numeric:tabular-nums;color-scheme:dark;padding:0 14px;border:1px solid var(--linha);border-radius:10px;background:var(--carvao);color:inherit}
+.h-livre input[type=time]:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.h-livre .btn{flex:0 0 auto}

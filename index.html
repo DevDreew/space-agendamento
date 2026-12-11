@@ -877,6 +877,12 @@ input,select,textarea{font-size:16px}
   .rs-h{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rs-h li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;color:var(--cinza)}.rs-h li b{font-weight:600;color:var(--branco,#f7f5f0)}.rs-h li.hj span,.rs-h li.hj b{color:var(--ouro-claro)}
   .rs-mais{display:inline-block;margin-top:8px;color:var(--ouro-claro);font-size:14px;font-weight:700;text-decoration:none}
 }
+
+/* horário de início livre (qualquer minuto) */
+.h-livre .hl-linha{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.h-livre input[type=time]{flex:1 1 140px;min-height:52px;font:800 24px var(--titulo);font-variant-numeric:tabular-nums;color-scheme:dark;padding:0 14px;border:1px solid var(--linha);border-radius:10px;background:var(--carvao);color:inherit}
+.h-livre input[type=time]:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.h-livre .btn{flex:0 0 auto}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -2195,12 +2201,47 @@ const grade = (k) => {
   for (let s = h[0]; s < h[1]; s += C().step) r.push(s);
   return r;
 };
+const candidatos = (k, escolha) => {
+  const h = horario(k);
+  if (!h) return [];
+  const bs = escolha == "any" || !escolha ? ativos() : ativos().filter((b) => b.id == escolha), c = new Set(grade(k));
+  bs.forEach((b) => ocupado(b.id, k).forEach((i) => {
+    if (i[1] >= h[0] && i[1] < h[1]) c.add(i[1]);
+  }));
+  return [...c].sort((a, b) => a - b);
+};
+const janelas = (k, m, escolha) => {
+  const h = horario(k);
+  if (!h) return [];
+  const bs = escolha == "any" || !escolha ? ativos() : ativos().filter((b) => b.id == escolha), o = [];
+  const ini0 = k == hoje() ? Math.max(h[0], agoraMin() + 10) : h[0];
+  bs.forEach((b) => {
+    if (!atende(b.id, k)) return;
+    const oc = ocupado(b.id, k).slice().sort((x, y) => x[0] - y[0]);
+    let c = ini0;
+    for (const i of oc.concat([[h[1], h[1]]])) {
+      const a = Math.max(c, ini0), f = Math.min(i[0], h[1]);
+      if (f - a >= m) o.push({ b: b.id, ini: a, ult: f - m, fim: f });
+      c = Math.max(c, i[1]);
+    }
+  });
+  o.sort((x, y) => x.ini - y.ini);
+  const u = [];
+  for (const j of o) {
+    const l = u[u.length - 1];
+    if (l && j.ini <= l.ult + 1) {
+      l.ult = Math.max(l.ult, j.ult);
+      l.fim = Math.max(l.fim, j.fim);
+    } else u.push({ ini: j.ini, ult: j.ult, fim: j.fim });
+  }
+  return u;
+};
 const livresEm = (k, s, m, escolha) => (escolha == "any" ? ativos() : ativos().filter((b) => b.id == escolha)).filter((b) => cabe(b.id, k, s, m));
 function proximosLivres(q = 3) {
   const m = C().step, quem = BARB_LINK && U.barber && U.barber != "any" ? U.barber : "any", o = [];
   for (let i = 0; i < 21 && o.length < q; i++) {
     const k = soma(hoje(), i);
-    for (const t of grade(k)) {
+    for (const t of candidatos(k, quem)) {
       if (k == hoje() && t < agoraMin() + 10) continue;
       const l = livresEm(k, t, m, quem);
       if (l.length) {
@@ -2215,7 +2256,7 @@ function proximoLivre() {
   const m = C().step;
   for (let i = 0; i < 21; i++) {
     const k = soma(hoje(), i);
-    for (const s of grade(k)) {
+    for (const s of candidatos(k, "any")) {
       const l = livresEm(k, s, m, "any");
       if (l.length) return { k, s, b: l[0] };
     }
@@ -2317,7 +2358,7 @@ function passo2() {
   const k = U.date;
   const dias = [...Array(14)].map((_, i) => soma(hoje(), i));
   const bar = [{ id: "any", name: "Qualquer um" }, ...ativos()].map((b) => `<button class="bb ${U.barber == b.id ? "on" : ""}" data-a="barber" data-v="${esc(b.id)}" aria-pressed="${U.barber == b.id}"><span class="av">${b.id == "any" ? I("users") : esc(b.name[0])}</span>${esc(b.name)}</button>`).join("");
-  const lista = grade(k).filter((t) => !(k == hoje() && t < agoraMin() + 10));
+  const lista = candidatos(k, U.barber).filter((t) => !(k == hoje() && t < agoraMin() + 10)), jan = hp ? [] : janelas(k, s.dur, U.barber);
   const blocos = [["Manh\xE3", (t) => t < 720], ["Tarde", (t) => t >= 720 && t < 1080], ["Noite", (t) => t >= 1080]];
   const htm = blocos.map(([n, f]) => {
     const v = lista.filter(f);
@@ -2326,11 +2367,13 @@ function passo2() {
       return `<button class="hora ${U.time == t ? "on" : ""}" ${ok ? "" : 'disabled aria-label="' + hm(t) + ', ocupado"'} data-a="hora" data-v="${t}">${hm(t)}</button>`;
     }).join("")}</div>` : "";
   }).join("");
-  const algum = lista.some((t) => livresEm(k, t, s.dur, U.barber).length);
+  const algum = hp ? lista.some((t) => livresEm(k, t, s.dur, U.barber).length) : jan.length > 0;
+  const tl = U.horaLivre != null ? U.horaLivre : "", okL = tl !== "" && livresEm(k, toMin(tl), s.dur, U.barber).length > 0;
+  const outro = hp || !jan.length ? "" : `<div class="h-livre"><p class="rotulo" style="margin-top:20px">Outro hor\xE1rio</p><p class="dica" style="margin:0 0 10px">Pode ser qualquer minuto dentro de uma faixa livre: ${jan.map((j) => j.ult > j.ini ? `das ${hm(j.ini)} \xE0s ${hm(j.ult)}` : `\xE0s ${hm(j.ini)}`).join(", ")}.</p><div class="hl-linha"><label class="sr" for="h-livre">Hor\xE1rio de in\xEDcio</label><input id="h-livre" type="time" step="60" value="${esc(tl)}" min="${hm(jan[0].ini)}" max="${hm(jan[jan.length - 1].ult)}" inputmode="numeric"><button class="btn" data-a="hora-livre" ${okL ? "" : "disabled"}>Usar este hor\xE1rio</button></div><p class="dica" id="h-livre-msg" aria-live="polite">${tl === "" ? `${esc(s.name)} leva ${dur(s.dur)}.` : okL ? `Fica reservado das ${tl} \xE0s ${hm(toMin(tl) + s.dur)}.` : "Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres."}</p></div>`;
   return `${trilho()}<h2 class="h-etapa">Quando?</h2><p class="sub">${hp ? "Escolha o dia e o hor\xE1rio. Depois voc\xEA escolhe o servi\xE7o." : `${esc(s.name)} leva ${dur(s.dur)}.`}</p>
  <p class="rotulo">Com quem</p><div class="barbeiros">${bar}</div>
  <p class="rotulo">Dia</p><div class="dias">${dias.map((d) => `<button class="dia ${d == k ? "on" : ""}" ${horario(d) ? "" : 'disabled title="Fechado"'} data-a="dia" data-v="${d}"><small>${d == hoje() ? "hoje" : semana(d)}</small><b class="num">${D(d).getDate()}</b></button>`).join("")}</div>
- ${!Store.ready ? '<p class="dica">Carregando a agenda\u2026</p>' : algum ? htm + '<p class="dica">Riscado est\xE1 ocupado.</p>' : `<div class="vazio" style="margin-top:16px"><h3>Sem vaga neste dia</h3><p>${hp ? "Todos os hor\xE1rios deste dia j\xE1 foram pedidos." : `Todos os hor\xE1rios para ${esc(s.name.toLowerCase())} j\xE1 foram pedidos.`}</p><button class="btn" data-a="proxdia">Ver pr\xF3ximo dia com vaga</button></div>`}`;
+ ${!Store.ready ? '<p class="dica">Carregando a agenda\u2026</p>' : algum ? htm + '<p class="dica">Riscado est\xE1 ocupado.</p>' + outro : `<div class="vazio" style="margin-top:16px"><h3>Sem vaga neste dia</h3><p>${hp ? "Todos os hor\xE1rios deste dia j\xE1 foram pedidos." : `Todos os hor\xE1rios para ${esc(s.name.toLowerCase())} j\xE1 foram pedidos.`}</p><button class="btn" data-a="proxdia">Ver pr\xF3ximo dia com vaga</button></div>`}`;
 }
 function comanda(o) {
   const b = o.b;
@@ -3087,7 +3130,7 @@ function mnTot() {
 }
 function dlgManualR() {
   const c = C(), m = U.mn, T = mnTot(), durT = m.livre && m.durM ? m.durM : T.dur, hj = hoje(), am = soma(hj, 1);
-  const grade1 = m.svcs.length && !m.livre ? grade(m.d).map((t) => ({ t, ok: cabe(m.b, m.d, t, durT) })) : [];
+  const grade1 = m.svcs.length && !m.livre ? candidatos(m.d, m.b).map((t) => ({ t, ok: cabe(m.b, m.d, t, durT) })) : [];
   const algum = grade1.some((x) => x.ok);
   let enc = "";
   if (m.livre && m.svcs.length && m.hora) {
@@ -3208,7 +3251,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261208164825";
+const VERSAO = "20261211111630";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4311,12 +4354,26 @@ const ACOES = {
   barber(v) {
     U.barber = v;
     U.time = null;
+    U.horaLivre = null;
     R(true);
   },
   dia(v) {
     U.date = v;
     U.time = null;
+    U.horaLivre = null;
     R(true);
+  },
+  "hora-livre"() {
+    const i = $("#h-livre");
+    if (!i || !i.value) return;
+    const s = servico(U.svc) || { dur: C().step }, t = toMin(i.value);
+    U.horaLivre = i.value;
+    if (!livresEm(U.date, t, s.dur, U.barber).length) {
+      toast("Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres.");
+      return R(true);
+    }
+    U.horaLivre = null;
+    ACOES.hora(t);
   },
   hora(v) {
     U.time = +v;
@@ -4333,7 +4390,7 @@ const ACOES = {
     const s = servico(U.svc) || { dur: C().step };
     for (let i = 1; i < 21; i++) {
       const k = soma(U.date, i);
-      if (grade(k).some((t) => livresEm(k, t, s.dur, U.barber).length)) {
+      if (janelas(k, s.dur, U.barber).length) {
         U.date = k;
         U.time = null;
         return R(true);
@@ -5445,6 +5502,13 @@ document.addEventListener("submit", (e) => {
 });
 document.addEventListener("input", (e) => {
   const t = e.target;
+  if (t.id == "h-livre") {
+    U.horaLivre = t.value;
+    const sv = servico(U.svc) || { dur: C().step }, ok = !!t.value && livresEm(U.date, toMin(t.value), sv.dur, U.barber).length > 0, bt = $("[data-a=hora-livre]"), mg = $("#h-livre-msg");
+    if (bt) bt.disabled = !ok;
+    if (mg) mg.textContent = !t.value ? "" : ok ? `Fica reservado das ${t.value} \xE0s ${hm(toMin(t.value) + sv.dur)}.` : "Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres.";
+    return;
+  }
   if (t.id == "c-n") {
     const sl = $("#c-s");
     if (sl && !sl.dataset.mexido) sl.value = slugify(t.value);
