@@ -56,7 +56,11 @@ function telZap(t: string) {
 async function zapCliente(tel: string, texto: string) { return (await numeroApp()) ? zap(tel, texto) : 0; }
 const linkZap = (tel: string) => { const d = String(tel || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return d.length >= 10 ? `https://wa.me/55${d}` : ""; };
 
-const ROBO_SO_PARA = "11940039508"; // WhatsApp pessoal do dono: o robô nele só manda para ele mesmo
+// Enquanto o app não tem número próprio, o robô só manda para o contato do dono (platform_config.contato_suporte).
+async function numeroDono() {
+  const { data } = await sb.from("platform_config").select("valor").eq("chave", "contato_suporte").maybeSingle();
+  return telZap(String(data?.valor || ""));
+}
 // Número próprio do app (platform_config.zap_numero_app). Vazio = o robô ainda está no WhatsApp pessoal do dono.
 async function numeroApp() {
   const { data: s } = await sb.rpc("segredos_notificacao");
@@ -73,7 +77,7 @@ async function zap(tel: string, texto: string) {
     // Sem Z-API: o robô envia pela fila. Enquanto ele estiver no WhatsApp pessoal do dono
     // (zap_numero_app vazio), só manda para o próprio dono. Com o chip do app, manda para todos.
     if (!s.robo_chave) return 0;
-    if (n !== ROBO_SO_PARA && !(await numeroApp())) return 0;
+    if (!(await numeroApp()) && n !== (await numeroDono())) return 0;
     const { error } = await sb.from("zap_fila").insert({ phone: "55" + n, texto });
     if (error) { console.error("fila", error); return 0; }
     return 1;
@@ -99,7 +103,7 @@ const SITE = "https://dreewsolution.vercel.app";
 const falar = (shop: any, barbeiro: string) => { const l = linkZap(zapDoBarbeiro(shop, barbeiro)); return l ? `\nFalar com a barbearia: ${l}` : ""; };
 function confirmacao(r: any, shop: any, quem: string) {
   const end = shop.config?.address ? `\n📍 Endereço: ${shop.config.address}` : "";
-  return `✅ *Horário confirmado · ${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! Te espero:\n\n${linhas(r, shop, quem)}${end}\n\nNão pode vir? Cancele aqui: ${SITE}/${shop.slug}#meus${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`;
+  return `💈 *AGENDAMENTO CONFIRMADO!*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! Seu horário na ${shop.name} foi confirmado.\n\nBarbeiro: ${quem}\nServiço: ${r.svc_name}\nData: ${dataBR(r.day)}\nHorário: ${hm(r.start_min)}${end}\n\nEsperamos você! 💈\n\nNão pode vir? Cancele aqui: ${SITE}/${shop.slug}#meus${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`;
 }
 async function mudanca(tipo: string, r: any, old: any) {
   const shop = await loja(r.shop_id);
@@ -108,7 +112,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   const quem = nomeBarbeiro(shop, r.barber_id);
   if (tipo === "INSERT" && r.status === "pendente") {
     const tel = String(r.client_phone || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-    const zapB = await zap(zapDoBarbeiro(shop, r.barber_id), `📌 *Novo agendamento · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}${r.note ? `\n📝 Recado: ${r.note}` : ""}\n\n✅ Aceite ou recuse aqui: ${SITE}/${shop.slug}/painel`);
+    const zapB = await zap(zapDoBarbeiro(shop, r.barber_id), `💈 *NOVO PEDIDO DE AGENDAMENTO*\n${shop.name}\n\nCliente: ${r.client_name}\nWhatsApp: ${fone(r.client_phone)}\nServiço: ${r.svc_name}\nData: ${dataBR(r.day)}\nHorário: ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}\nBarbeiro: ${quem}${r.note ? `\nRecado: ${r.note}` : ""}\nStatus: Aguardando sua aprovação.\n\n${r.codigo ? `Para confirmar, responda: *SIM ${r.codigo}*\nPara recusar, responda: *NAO ${r.codigo}*\n\nOu pelo app: ${SITE}/${shop.slug}/painel` : `Confirme ou recuse pelo app: ${SITE}/${shop.slug}/painel`}`);
     return { zap: zapB, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id }) };
   }
   if (tipo === "INSERT" && r.status === "confirmado" && r.client_phone) {

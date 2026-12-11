@@ -866,3 +866,4 @@ input,select,textarea{font-size:16px}
 /* horários do cliente: início e fim */
 .hora small{display:block;font:600 11px/1.1 var(--corpo,system-ui);color:var(--cinza);letter-spacing:0;margin-top:2px}
 .hora.on small{color:inherit;opacity:.8}
+.ped-cod{margin:4px 0 0;font-size:13px;color:var(--cinza)}.ped-cod b{color:var(--ouro-claro);font-variant-numeric:tabular-nums;letter-spacing:.04em}

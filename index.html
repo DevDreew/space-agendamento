@@ -881,6 +881,7 @@ input,select,textarea{font-size:16px}
 /* horários do cliente: início e fim */
 .hora small{display:block;font:600 11px/1.1 var(--corpo,system-ui);color:var(--cinza);letter-spacing:0;margin-top:2px}
 .hora.on small{color:inherit;opacity:.8}
+.ped-cod{margin:4px 0 0;font-size:13px;color:var(--cinza)}.ped-cod b{color:var(--ouro-claro);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -1560,7 +1561,7 @@ const StoreSB = {
   tokens: [],
   podeEscrever: true,
   rowToSlot(r) {
-    return { b: r.barber_id, d: r.day, s: r.start_min, dur: r.dur, svc: r.svc, n: r.svc_name, p: +r.price, pl: r.plan_name || "", st: r.status, at: Date.parse(r.created_at) || 0, ex: !!r.is_example, tk: r.manage_token, sg: +r.sinal || 0, sp: !!r.sinal_pago, ch: r.chegou_em || null, pr: Array.isArray(r.produtos) ? r.produtos : [] };
+    return { b: r.barber_id, d: r.day, s: r.start_min, dur: r.dur, svc: r.svc, n: r.svc_name, p: +r.price, pl: r.plan_name || "", st: r.status, at: Date.parse(r.created_at) || 0, ex: !!r.is_example, tk: r.manage_token, sg: +r.sinal || 0, sp: !!r.sinal_pago, ch: r.chegou_em || null, pr: Array.isArray(r.produtos) ? r.produtos : [], cod: r.codigo || "", cpor: r.confirmado_por || "" };
   },
   chave() {
     return "space-pedidos-" + SLUG;
@@ -2739,7 +2740,7 @@ function viewHoje() {
   }).join("")}</div></section>` : "";
   const pedido = (x) => {
     const p = pii(x);
-    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${dur(x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
+    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${hm(x.s)} \xE0s ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">SIM ${esc(x.cod)}</b> ou <b translate="no">NAO ${esc(x.cod)}</b></p>` : ""}${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
   };
   const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
   return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}${estoqueBaixo()}
@@ -3254,7 +3255,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261211113529";
+const VERSAO = "20261211115207";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {

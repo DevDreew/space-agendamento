@@ -1,6 +1,7 @@
 // Robô de WhatsApp do DreewSolution.
-// Fica ligado no seu computador, conectado a um WhatsApp por QR code, e envia sozinho as mensagens
+// Fica ligado (no computador ou num servidor), conectado ao WhatsApp do app, e envia sozinho as mensagens
 // que o app coloca na fila: pedido novo para o barbeiro, confirmação, recusa e lembrete para o cliente.
+// Também lê a resposta do barbeiro "SIM <código>" / "NAO <código>" e confirma ou recusa o pedido no app.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,7 +75,7 @@ let estado = "iniciando";
 let codigoAtual = null;
 async function informar() {
   try {
-    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 2 } });
+    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 3 } });
     if (r?.parear && !conectado && r.parear !== numeroPareamento) {
       numeroPareamento = r.parear; codigoPedido = false;
       log("Painel pediu para conectar o número " + numeroPareamento + ". Gerando código...");
@@ -104,6 +105,26 @@ async function conectar() {
   const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
   sock = makeWASocket({ auth: state, version, logger: pino({ level: "silent" }), browser: Browsers.windows("Chrome"), markOnlineOnConnect: false, syncFullHistory: false });
   sock.ev.on("creds.update", saveCreds);
+  // Resposta do barbeiro: só "SIM <código>" ou "NAO <código>" (o resto é ignorado). Quem decide é o app.
+  sock.ev.on("messages.upsert", async ({ messages, type }) => {
+    if (type !== "notify" || TESTE) return;
+    for (const m of messages || []) {
+      try {
+        if (!m?.message || m.key?.fromMe) continue;
+        const jids = [m.key?.remoteJidAlt, m.key?.senderPn, m.key?.remoteJid].filter(Boolean);
+        if (jids.some((j) => j.endsWith("@g.us") || j.endsWith("@broadcast"))) continue;
+        const pn = jids.find((j) => j.endsWith("@s.whatsapp.net"));
+        if (!pn) continue;
+        const texto = (m.message.conversation || m.message.extendedTextMessage?.text || "").trim();
+        if (!/^(sim|ok|confirmar|confirmo|n[aã]o|recusar|recuso)[\s:#-]+[a-z0-9]{4}$/i.test(texto)) continue;
+        const r = await rpc("robo_resposta", { p_chave: config.chave, p_numero: pn.split("@")[0], p_texto: texto });
+        if (r?.resposta) {
+          await sock.sendMessage(m.key.remoteJid, { text: r.resposta }, { quoted: m });
+          log(`📥 Resposta do barbeiro (${texto}): ${r.acao || "aviso"}`);
+        }
+      } catch (e) { log("Não consegui ler uma resposta:", e.message); }
+    }
+  });
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     if (qr) {
       if (numeroPareamento && !state.creds.registered) {

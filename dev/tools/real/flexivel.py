@@ -51,4 +51,11 @@ with sync_playwright() as pw:
     # 4) o servidor recusa sobreposição mesmo se a tela for burlada
     r=k3.evaluate(f"Store.sb.rpc('pedir_horario',{{p_slug:'space',p_barber:'{B}',p_day:'{DIA}',p_start:{10*60+20},p_svc:'barba',p_name:'Teste Burla',p_phone:'11977776666',p_note:''}}).then(x=>x.error&&x.error.message)")
     assert r=='horario_ocupado',r
+    # 5) o painel mostra o código para o barbeiro responder pelo WhatsApp
+    p=pg('/space/painel')
+    if p.locator('#l-e').count():p.fill('#l-e','s@b.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(1300)
+    p.evaluate("location.hash='hoje'");p.wait_for_timeout(500)
+    cod=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'][-1]['codigo']
+    assert p.locator('.pedido:has-text("Ana Souza")').count()==1,p.inner_text('main')[:400]
+    p.locator('.pedido:has-text("Ana Souza")').screenshot(path='../s/pedido-codigo.png');assert ('SIM '+cod) in p.inner_text('.pedido:has-text("Ana Souza")'),p.inner_text('main')[:400]
     print('erros',errs);assert not errs;print('FLEXIVEL OK');b.close()
