@@ -2,7 +2,7 @@ import re,json,pathlib,sys,subprocess
 SUPA='--real' in sys.argv
 b=pathlib.Path(__file__).resolve().parent
 SAIDA=b/'deploy' if (b/'deploy').is_dir() else b.parent
-names="mail eye-off scissors qr-code printer shopping-bag circle-check calendar-days clock users check x message-circle chevron-left chevron-right plus trending-up trending-down settings chart-column ban map-pin search trash-2 pencil lock hourglass user-x arrow-right repeat store bell wallet triangle-alert lightbulb activity crown user-check eye star badge-check minus circle house log-out external-link copy".split()
+names="mail eye-off scissors qr-code printer shopping-bag circle-check calendar-days clock users check x message-circle chevron-left chevron-right plus trending-up trending-down settings chart-column ban map-pin search trash-2 pencil lock hourglass user-x arrow-right repeat store bell wallet triangle-alert lightbulb activity crown user-check eye star badge-check minus circle house log-out external-link copy calendar-clock".split()
 ic={}
 for n in names:
     s=(b/f'tools/node_modules/lucide-static/icons/{n}.svg').read_text()

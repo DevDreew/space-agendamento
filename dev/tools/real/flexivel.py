@@ -77,4 +77,21 @@ with sync_playwright() as pw:
     p.click('form[data-f=editar] button[type=submit]');p.wait_for_timeout(700)
     bb=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]
     assert bb['dur']==100 and 'Sobrancelha' in bb['svc_name'] and bb['status']=='confirmado',bb
+    # 7) remarcar: Bruno (10:40-12:20) vai para a 1ª opção livre; horário ocupado não aparece; 14:17 (encaixe) não aparece
+    p.evaluate(f"detalhe(todos().find(i=>i.id=='{bid}').o+'|{bid}')");p.wait_for_timeout(300)
+    p.screenshot(path='../s/detalhe-novo.png')
+    p.click('#dlg [data-a=remarcar]');p.wait_for_timeout(300)
+    hs=[int(x) for x in p.locator('#dlg [data-a=rm-t]').evaluate_all("l=>l.map(e=>e.dataset.v)")]
+    assert 600 not in hs and 14*60+17 not in hs and hs,hs
+    assert p.locator('#dlg [data-a=rm-ok]').is_disabled()
+    alvo=[h for h in hs if h>=15*60][0];p.click(f'#dlg [data-a=rm-t][data-v="{alvo}"]');p.wait_for_timeout(200)
+    p.screenshot(path='../s/remarcar.png')
+    p.click('#dlg [data-a=rm-ok]');p.wait_for_timeout(700)
+    bb=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]
+    assert bb['start_min']==alvo and bb['status']=='confirmado',bb
+    # qualquer minuto digitado pelo barbeiro
+    p.evaluate(f"detalhe(todos().find(i=>i.id=='{bid}').o+'|{bid}')");p.wait_for_timeout(200);p.click('#dlg [data-a=remarcar]');p.wait_for_timeout(200)
+    p.fill('#rm-hora','18:07');p.dispatch_event('#rm-hora','change');p.wait_for_timeout(200)
+    assert '18:07' in p.inner_text('.rm-res');p.click('#dlg [data-a=rm-ok]');p.wait_for_timeout(600)
+    assert [x for x in p.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]['start_min']==18*60+7
     print('erros',errs);assert not errs;print('FLEXIVEL OK');b.close()
