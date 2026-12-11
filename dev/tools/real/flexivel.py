@@ -58,4 +58,23 @@ with sync_playwright() as pw:
     cod=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'][-1]['codigo']
     assert p.locator('.pedido:has-text("Ana Souza")').count()==1,p.inner_text('main')[:400]
     p.locator('.pedido:has-text("Ana Souza")').screenshot(path='../s/pedido-codigo.png');assert ('SIM '+cod) in p.inner_text('.pedido:has-text("Ana Souza")'),p.inner_text('main')[:400]
+    # 6) barbeiro edita o atendimento: adicionar serviço que não cabe é barrado; que cabe, salva
+    p.locator('.pedido:has-text("Ana Souza") [data-a=editar]').click();p.wait_for_timeout(300)
+    assert p.locator('form[data-f=editar] input[value=corte]').is_checked()
+    p.check('form[data-f=editar] input[value=barba]');p.wait_for_timeout(150)
+    assert 'Não cabe' in p.inner_text('#ed-err'),p.inner_text('#dlg')
+    p.click('form[data-f=editar] button[type=submit]');p.wait_for_timeout(400)
+    assert [x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'][-1]['dur']==40,'salvou sem caber'
+    p.click('#dlg [data-a=fecha]');p.wait_for_timeout(200)
+    p.locator('.pedido:has-text("Bruno Lima") [data-a=aceitar]').click();p.wait_for_timeout(600);p.keyboard.press('Escape');p.wait_for_timeout(200)
+    bid=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]['id']
+    p.evaluate(f"detalhe(todos().find(i=>i.id=='{bid}').o+'|{bid}')");p.wait_for_timeout(300)
+    assert p.locator('#dlg [data-a=editar]').count()==1 and 'Cancelar atendimento' in p.inner_text('#dlg'),p.inner_text('#dlg')
+    p.click('#dlg [data-a=editar]');p.wait_for_timeout(300)
+    p.check('form[data-f=editar] input[value=corte]');p.check('form[data-f=editar] input[value=sobrancelha]');p.wait_for_timeout(150)
+    assert 'Fica' in p.inner_text('#ed-res') and not p.inner_text('#ed-err').strip(),p.inner_text('#dlg')
+    p.locator('#dlg').screenshot(path='../s/editar-atendimento.png')
+    p.click('form[data-f=editar] button[type=submit]');p.wait_for_timeout(700)
+    bb=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]
+    assert bb['dur']==100 and 'Sobrancelha' in bb['svc_name'] and bb['status']=='confirmado',bb
     print('erros',errs);assert not errs;print('FLEXIVEL OK');b.close()

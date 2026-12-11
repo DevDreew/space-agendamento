@@ -882,6 +882,8 @@ input,select,textarea{font-size:16px}
 .hora small{display:block;font:600 11px/1.1 var(--corpo,system-ui);color:var(--cinza);letter-spacing:0;margin-top:2px}
 .hora.on small{color:inherit;opacity:.8}
 .ped-cod{margin:4px 0 0;font-size:13px;color:var(--cinza)}.ped-cod b{color:var(--ouro-claro);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+.ed-lista{display:grid;gap:6px;margin:4px 0 10px}.ed-svc{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--linha);border-radius:12px;cursor:pointer}.ed-svc span{flex:1;min-width:0}.ed-svc small{color:var(--texto-2,inherit);opacity:.75;font-size:13px}.ed-svc input{accent-color:var(--ouro);width:18px;height:18px}.ed-svc:has(input:checked){border-color:var(--ouro)}.ed-res{margin:0 0 4px;font-size:15px}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -1472,6 +1474,9 @@ const StoreDemo = {
     if (pC) await this._merge("clientes", owner, pC, !!this.cli[owner]);
     await this._merge("slots", owner, pS, !!this.slots[owner]);
   },
+  async editar(owner, id, f) {
+    return this.mudar(owner, id, f);
+  },
   async mudar(owner, id, patch) {
     const p = { items: { [id]: patch } };
     if (this.mode == "local") {
@@ -1538,7 +1543,7 @@ const StoreDemo = {
     for (const k of Object.keys(this.cli)) if (k.startsWith("ex-")) await this.db.doc("clientes/" + k).delete();
   }
 };
-const ERROS = { chave_zap_invalida: "Confira os c\xF3digos da Z-API: s\xF3 letras e n\xFAmeros, sem espa\xE7os.", telefone_invalido: "Coloque seu WhatsApp com DDD, por exemplo (11) 91234-5678.", horario_ocupado: "Esse hor\xE1rio acabou de ser pedido. Escolha outro.", fora_do_horario: "Esse hor\xE1rio passa do fechamento. Escolha outro.", almoco: "Esse hor\xE1rio cai no almo\xE7o. Escolha outro.", fechado: "A barbearia n\xE3o abre nesse dia.", horario_passou: "Esse hor\xE1rio j\xE1 passou. Escolha outro.", dia_invalido: "Escolha um dia dentro dos pr\xF3ximos 30.", chave_invalida: "Essa chave n\xE3o parece do Mercado Pago. Ela come\xE7a com APP_USR-.", email_sem_conta: "Esse email ainda n\xE3o tem conta.", dono_unico: "S\xF3 o dono do app tem acesso a esta \xE1rea.", sem_pedido_do_dono: "S\xF3 d\xE1 para excluir uma barbearia que pediu a exclus\xE3o.", assinatura_ativa: "Cancele o d\xE9bito autom\xE1tico dessa barbearia antes de excluir.", sem_chave: "A cobran\xE7a autom\xE1tica ainda n\xE3o foi configurada.", conta_suspensa: "Esta barbearia n\xE3o est\xE1 recebendo agendamentos agora. Fale com ela no WhatsApp.", sem_permissao: "S\xF3 o dono do app pode fazer isso.", link_invalido: "O link precisa come\xE7ar com https://", muitos_pedidos: "Voc\xEA j\xE1 tem 3 pedidos aguardando resposta. Espere o barbeiro responder.", telefone_invalido: "Confira o WhatsApp com DDD.", nome_invalido: "Confira seu nome.", servico_invalido: "Esse servi\xE7o mudou. Atualize a p\xE1gina.", barbeiro_invalido: "Esse barbeiro n\xE3o est\xE1 atendendo agora.", nao_pode_cancelar: "Esse hor\xE1rio n\xE3o pode mais ser cancelado.", endereco_em_uso: "Esse endere\xE7o j\xE1 \xE9 de outra barbearia. Escolha outro.", conflito: "Esse hor\xE1rio j\xE1 est\xE1 ocupado." };
+const ERROS = { chave_zap_invalida: "Confira os c\xF3digos da Z-API: s\xF3 letras e n\xFAmeros, sem espa\xE7os.", telefone_invalido: "Coloque seu WhatsApp com DDD, por exemplo (11) 91234-5678.", horario_ocupado: "Esse hor\xE1rio acabou de ser pedido. Escolha outro.", fora_do_horario: "Esse hor\xE1rio passa do fechamento. Escolha outro.", almoco: "Esse hor\xE1rio cai no almo\xE7o. Escolha outro.", fechado: "A barbearia n\xE3o abre nesse dia.", horario_passou: "Esse hor\xE1rio j\xE1 passou. Escolha outro.", dia_invalido: "Escolha um dia dentro dos pr\xF3ximos 30.", chave_invalida: "Essa chave n\xE3o parece do Mercado Pago. Ela come\xE7a com APP_USR-.", email_sem_conta: "Esse email ainda n\xE3o tem conta.", dono_unico: "S\xF3 o dono do app tem acesso a esta \xE1rea.", sem_pedido_do_dono: "S\xF3 d\xE1 para excluir uma barbearia que pediu a exclus\xE3o.", assinatura_ativa: "Cancele o d\xE9bito autom\xE1tico dessa barbearia antes de excluir.", sem_chave: "A cobran\xE7a autom\xE1tica ainda n\xE3o foi configurada.", conta_suspensa: "Esta barbearia n\xE3o est\xE1 recebendo agendamentos agora. Fale com ela no WhatsApp.", sem_permissao: "S\xF3 o dono do app pode fazer isso.", link_invalido: "O link precisa come\xE7ar com https://", muitos_pedidos: "Voc\xEA j\xE1 tem 3 pedidos aguardando resposta. Espere o barbeiro responder.", telefone_invalido: "Confira o WhatsApp com DDD.", nome_invalido: "Confira seu nome.", servico_invalido: "Esse servi\xE7o mudou. Atualize a p\xE1gina.", barbeiro_invalido: "Esse barbeiro n\xE3o est\xE1 atendendo agora.", nao_pode_cancelar: "Esse hor\xE1rio n\xE3o pode mais ser cancelado.", endereco_em_uso: "Esse endere\xE7o j\xE1 \xE9 de outra barbearia. Escolha outro.", conflito: "Esse hor\xE1rio j\xE1 est\xE1 ocupado.", nao_editavel: "Esse atendimento n\xE3o pode mais ser editado.", pedido_nao_encontrado: "Esse atendimento n\xE3o existe mais. Atualize a p\xE1gina." };
 const erroAmigo = (e) => {
   const m = String(e && e.message || e || "");
   for (const k in ERROS) if (m.includes(k)) return ERROS[k];
@@ -2001,6 +2006,13 @@ const StoreSB = {
     if (error) throw this.falha(error);
     await this.recarregaPainel();
     atualiza();
+  },
+  async editar(owner, id, f) {
+    const { data, error } = await this.sb.rpc("editar_atendimento", { p_id: id, p_svc: f.svc });
+    if (error) throw this.falha(error);
+    await this.recarregaPainel();
+    atualiza();
+    return data || {};
   },
   async mudar(owner, id, patch) {
     if (this.mode == "cliente") {
@@ -2740,7 +2752,7 @@ function viewHoje() {
   }).join("")}</div></section>` : "";
   const pedido = (x) => {
     const p = pii(x);
-    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${hm(x.s)} \xE0s ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">SIM ${esc(x.cod)}</b> ou <b translate="no">NAO ${esc(x.cod)}</b></p>` : ""}${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
+    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${hm(x.s)} \xE0s ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">SIM ${esc(x.cod)}</b> ou <b translate="no">NAO ${esc(x.cod)}</b></p>` : ""}${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}<div class="acoes">${btnSinal(x)}<button class="btn peq" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button><button class="btn sec peq" data-a="editar" data-v="${esc(x.o + "|" + x.id)}">${I("pencil")}Editar</button>${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}Chamar</a>` : ""}</div></article>`;
   };
   const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
   return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${baixa}${estoqueBaixo()}
@@ -2995,13 +3007,33 @@ const achar = (v) => {
   const x = todos().find((i) => i.id == id && i.o == o);
   return x;
 };
+const somaSvc = (ids) => {
+  const L = ids.map((i) => (C().services || []).find((s) => s.id == i)).filter(Boolean);
+  return { svc: L.map((s) => s.id).join("+"), n: L.map((s) => s.name).join(" + "), dur: L.reduce((t, s) => t + (+s.dur || 0), 0), p: L.reduce((t, s) => t + (+s.price || 0), 0) };
+};
+const edEscolha = (f) => somaSvc([...f.querySelectorAll("input[name=svc]:checked")].map((i) => i.value));
+function edRes() {
+  const f = $('form[data-f="editar"]');
+  if (!f) return;
+  const x = achar(f.v.value);
+  if (!x) return;
+  const e = edEscolha(f), r = $("#ed-res"), er = $("#ed-err");
+  er.textContent = "";
+  if (!e.dur) {
+    r.textContent = "Marque pelo menos um servi\xE7o.";
+    return;
+  }
+  const bate = ocupB(x.b, x.d, x.id).find((i) => x.s < i[1] && x.s + e.dur > i[0]);
+  r.innerHTML = `Fica <b>${hm(x.s)} \xE0s ${hm(x.s + e.dur)}</b> \xB7 ${e.dur} min \xB7 <b>${brl(e.p)}</b>`;
+  if (bate) er.textContent = `N\xE3o cabe: ${barbeiro(x.b).name} tem outro hor\xE1rio \xE0s ${hm(bate[0])}. Tire um servi\xE7o ou remarque o cliente.`;
+}
 function detalhe(v) {
   const x = achar(v);
   if (!x) return;
   const p = pii(x), bl = x.st == "bloqueado", k = esc(x.o + "|" + x.id);
   const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin();
   abre(`<h2>${esc(nomeCli(x))}</h2>${pill(x.st)}${selos(x)}<dl class="dl" style="margin-top:12px">${bl ? "" : `<dt>Servi\xE7o</dt><dd>${esc(x.n)}</dd>`}<dt>Barbeiro</dt><dd>${esc(barbeiro(x.b).name)}</dd><dt>Dia</dt><dd>${esc(dataCurta(x.d))}</dd><dt>Hor\xE1rio</dt><dd class="num">${hm(x.s)} \xE0s ${hm(x.s + x.dur)}</dd>${bl ? "" : `<dt>Valor</dt><dd class="num">${brl(x.p)}</dd>`}${p.phone ? `<dt>WhatsApp</dt><dd class="num"><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${esc(fone(p.phone))}</a></dd>` : ""}${p.note ? `<dt>Recado</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
- <div class="acoes">${btnSinal(x)}${x.st == "pendente" ? `<button class="btn peq" data-a="aceitar" data-v="${k}">Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${k}">Recusar</button>` : ""}${x.st == "confirmado" ? `<button class="btn peq" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec peq" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>${fut ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Cancelar</button>` : ""}` : ""}${bl ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}WhatsApp</a>` : ""}</div><div class="fim" style="margin-top:12px"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
+ <div class="acoes">${btnSinal(x)}${x.st == "pendente" ? `<button class="btn peq" data-a="aceitar" data-v="${k}">Aceitar</button><button class="btn sec peq" data-a="recusar" data-v="${k}">Recusar</button>` : ""}${x.st == "confirmado" ? `<button class="btn peq" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec peq" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>${fut ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Cancelar atendimento</button>` : ""}` : ""}${!bl && fut && ["pendente", "confirmado"].includes(x.st) ? `<button class="btn sec peq" data-a="editar" data-v="${k}">${I("pencil")}Editar servi\xE7os</button>` : ""}${bl ? `<button class="btn perigo peq" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}${p.phone ? `<a class="btn sec peq" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}WhatsApp</a>` : ""}</div><div class="fim" style="margin-top:12px"><button class="btn sec" data-a="fecha">Fechar</button></div>`);
 }
 function avisar(x, tipo) {
   const p = pii(x);
@@ -3255,7 +3287,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261211115207";
+const VERSAO = "20261211153730";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4602,6 +4634,14 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
       avisar(x, "ok");
     }
   },
+  editar(v) {
+    const x = achar(v);
+    if (!x) return;
+    if (!["pendente", "confirmado"].includes(x.st)) return toast("Esse atendimento n\xE3o pode mais ser editado.");
+    const sel = String(x.svc || "").split("+");
+    abre(`<h2>Editar atendimento</h2><p class="q">${esc(nomeCli(x))} \xB7 ${esc(dataCurta(x.d))} \xE0s ${hm(x.s)} com ${esc(barbeiro(x.b).name)}. Marque tudo o que o cliente vai fazer.</p><form data-f="editar"><input type="hidden" name="v" value="${esc(v)}"><div class="ed-lista">${(C().services || []).map((s) => `<label class="ed-svc"><input type="checkbox" name="svc" value="${esc(s.id)}" ${sel.includes(s.id) ? "checked" : ""}><span>${esc(s.name)}</span><small class="num">${+s.dur || 0} min \xB7 ${brl(+s.price || 0)}</small></label>`).join("")}</div><p class="ed-res" id="ed-res" aria-live="polite"></p><p class="err" id="ed-err" role="alert" style="color:var(--ruim);font-size:14px"></p><div class="fim"><button class="btn" type="submit">${x.st == "confirmado" ? "Salvar e avisar" : "Salvar"}</button><button class="btn sec" type="button" data-a="fecha">Voltar</button></div></form>`);
+    edRes();
+  },
   async recusar(v) {
     const [o, id] = v.split("|"), x = achar(v);
     if (!x) return;
@@ -4838,6 +4878,68 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   }
 };
 const FORMS = {
+  async editar(f) {
+    const v = f.v.value, x = achar(v);
+    if (!x) return fecha();
+    const e = edEscolha(f);
+    if (!e.dur) {
+      $("#ed-err").textContent = "Marque pelo menos um servi\xE7o.";
+      return;
+    }
+    if (e.svc == x.svc) {
+      fecha();
+      return toast("Nada mudou.");
+    }
+    if (e.dur > 600) {
+      $("#ed-err").textContent = "Passa de 10 horas. Tire algum servi\xE7o.";
+      return;
+    }
+    if (ocupB(x.b, x.d, x.id).some((i) => x.s < i[1] && x.s + e.dur > i[0])) {
+      edRes();
+      return;
+    }
+    const p = pii(x), manual = REAL && x.st == "confirmado" && p.phone && !Store.zapAuto;
+    let jan = null;
+    if (manual && !CEL) {
+      try {
+        jan = window.open("", "_blank");
+      } catch (err) {
+      }
+    }
+    const [o, id] = v.split("|");
+    try {
+      await Store.editar(o, id, { svc: e.svc, n: e.n, dur: e.dur, p: e.p });
+    } catch (err) {
+      if (jan) jan.close();
+      $("#ed-err").textContent = err.amigo || err.message || "N\xE3o consegui salvar.";
+      if (String(err.message).includes("horario_ocupado")) $("#ed-err").textContent = `N\xE3o cabe: ${barbeiro(x.b).name} j\xE1 tem outro cliente logo depois. Tire um servi\xE7o ou remarque.`;
+      return;
+    }
+    fecha();
+    const y = achar(v) || Object.assign({}, x, e);
+    if (manual) {
+      const lk = wa(p.phone, `Oi, ${String(p.name || "").split(" ")[0]}! Atualizei seu atendimento na ${C().name || "barbearia"}:
+
+Servi\xE7o: ${y.n}
+Dia: ${dataCurta(y.d)}
+Hor\xE1rio: ${hm(y.s)} \xE0s ${hm(y.s + y.dur)}
+Valor: ${brl(y.p)}
+
+Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
+      if (CEL) setTimeout(() => {
+        location.href = lk;
+      }, 50);
+      else if (jan) jan.location = lk;
+      else {
+        try {
+          window.open(lk, "_blank");
+        } catch (err) {
+        }
+      }
+      return toast("Salvo. No WhatsApp que abriu, toque em enviar para o cliente receber.");
+    }
+    toast(x.st == "pendente" ? "Salvo. Quando voc\xEA aceitar, o cliente recebe com os servi\xE7os novos." : Store.zapAuto && p.phone ? "Salvo. O cliente recebe a atualiza\xE7\xE3o no WhatsApp." : "Atendimento atualizado.");
+  },
   async admcobrar(f) {
     const l = Store.lojas.find((x) => x.id == f.id.value);
     if (!l) return;
@@ -5482,6 +5584,9 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     ACOES[a](t.dataset.v);
   }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.closest && e.target.closest('form[data-f="editar"]')) edRes();
 });
 document.addEventListener("submit", (e) => {
   const f = e.target.dataset.f;

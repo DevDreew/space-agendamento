@@ -116,7 +116,7 @@ async function conectar() {
         const pn = jids.find((j) => j.endsWith("@s.whatsapp.net"));
         if (!pn) continue;
         const texto = (m.message.conversation || m.message.extendedTextMessage?.text || "").trim();
-        if (!/^(sim|ok|confirmar|confirmo|n[aã]o|recusar|recuso)[\s:#-]+[a-z0-9]{4}$/i.test(texto)) continue;
+        if (!/^(sim|ok|confirmar|confirmo|n[aã]o|recusar|recuso|cancelar|cancela|cancelo)[\s:#-]+[a-z0-9]{4}$/i.test(texto)) continue;
         const r = await rpc("robo_resposta", { p_chave: config.chave, p_numero: pn.split("@")[0], p_texto: texto });
         if (r?.resposta) {
           await sock.sendMessage(m.key.remoteJid, { text: r.resposta }, { quoted: m });

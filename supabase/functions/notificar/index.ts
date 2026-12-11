@@ -259,6 +259,14 @@ Deno.serve(async (req) => {
       const quando = r.day === hojeBR() ? `para ${hm(r.start_min)}` : `para ${dataBR(r.day)} às ${hm(r.start_min)}`;
       return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} separou ${itens}`, body: `Deixe separado ${quando}, com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "separou-" + r.id }) });
     }
+    if (body.type === "EDITADO") {
+      const r = body.record, old = body.old || {}, shop = await loja(r.shop_id);
+      if (r.status !== "confirmado") return Response.json({ ok: true });
+      const quem = nomeBarbeiro(shop, r.barber_id), q = `${quando(r.day)} às ${hm(r.start_min)}`;
+      const cliente = await enviar(await subsCliente(r.manage_token), { title: `Atendimento atualizado na ${shop.name}`, body: `${r.svc_name} ${q} com ${quem}.`, url: `/${shop.slug}#meus`, tag: "pedido-" + r.id });
+      const texto = `✏️ *AGENDAMENTO ATUALIZADO*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} atualizou seu atendimento na ${shop.name}.\n\nBarbeiro: ${quem}\nServiço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\nData: ${dataBR(r.day)}\nHorário: ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}${old.svc_name ? `\n\nAntes era: ${old.svc_name}` : ""}\n\nEsperamos você! 💈\n\nNão pode vir? Cancele aqui: ${SITE}/${shop.slug}#meus${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`;
+      return Response.json({ ok: true, cliente, zap: r.client_phone ? await zapCliente(r.client_phone, texto) : 0 });
+    }
     if (body.type === "CHEGOU") {
       const r = body.record, shop = await loja(r.shop_id);
       return Response.json({ ok: true, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `${String(r.client_name || "Cliente").split(" ")[0]} chegou`, body: `Horário das ${hm(r.start_min)} · ${r.svc_name} com ${nomeBarbeiro(shop, r.barber_id)}.`, url: `/${shop.slug}/painel#hoje`, tag: "chegou-" + r.id }) });
