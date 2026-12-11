@@ -75,7 +75,7 @@ let estado = "iniciando";
 let codigoAtual = null;
 async function informar() {
   try {
-    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 3 } });
+    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 4 } });
     if (r?.parear && !conectado && r.parear !== numeroPareamento) {
       numeroPareamento = r.parear; codigoPedido = false;
       log("Painel pediu para conectar o número " + numeroPareamento + ". Gerando código...");
@@ -115,8 +115,16 @@ async function conectar() {
         if (jids.some((j) => j.endsWith("@g.us") || j.endsWith("@broadcast"))) continue;
         const pn = jids.find((j) => j.endsWith("@s.whatsapp.net"));
         if (!pn) continue;
-        const texto = (m.message.conversation || m.message.extendedTextMessage?.text || "").trim();
-        if (!/^(sim|ok|confirmar|confirmo|n[aã]o|recusar|recuso|cancelar|cancela|cancelo)[\s:#-]+[a-z0-9]{4}$/i.test(texto)) continue;
+        let texto = (m.message.conversation || m.message.extendedTextMessage?.text || "").trim();
+        // "SIM" ou "NÃO" (com ou sem o código). Respondendo em cima da mensagem do pedido, o código sai dela.
+        const mm = texto.match(/^(sim|s|ok|aceito|aceitar|confirmar|confirmo|n[aã]o|n|recusar|recuso|cancelar|cancela|cancelo)(?:[\s:#-]+([a-z0-9]{4}))?[\s.!]*$/i);
+        if (!mm) continue;
+        if (!mm[2]) {
+          const q = m.message.extendedTextMessage?.contextInfo?.quotedMessage;
+          const qt = q?.conversation || q?.extendedTextMessage?.text || "";
+          const c = qt.match(/C[óo]digo do pedido:\s*\*?([A-Z0-9]{4})/i) || qt.match(/\b(?:SIM|N[AÃ]O)\s+\*?([A-Z0-9]{4})\b/);
+          if (c) texto = mm[1] + " " + c[1];
+        }
         const r = await rpc("robo_resposta", { p_chave: config.chave, p_numero: pn.split("@")[0], p_texto: texto });
         if (r?.resposta) {
           await sock.sendMessage(m.key.remoteJid, { text: r.resposta }, { quoted: m });
