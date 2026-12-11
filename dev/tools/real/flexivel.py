@@ -22,29 +22,33 @@ with sync_playwright() as pw:
         k.fill('#f-nome',nome);k.fill('#f-tel',tel)
         if k.locator('input[name=avisar]').count():k.uncheck('input[name=avisar]')
         k.click('#b-pedir');k.wait_for_timeout(1000)
-    # 1) barba de 40 min às 14:17
-    k=pg('/space');ate_horas(k)
-    assert k.is_visible('#h-livre'),k.inner_text('main')[:500]
-    k.locator('.h-livre').screenshot(path='../s/flex-campo.png')
-    k.fill('#h-livre','14:17');k.wait_for_timeout(150)
-    assert 'das 14:17 às 14:57' in k.inner_text('#h-livre-msg'),k.inner_text('#h-livre-msg')
-    k.click('[data-a=hora-livre]');k.wait_for_timeout(300);pede(k,'Ana Souza','11944443333')
+    # o barbeiro controla os minutos: intervalo de 20 min e barba de 20 min
+    k=pg('/space')
+    k.evaluate("""(()=>{const s=JSON.parse(localStorage.getItem('__mockdb'));const sh=s.shops[0];sh.config.step=20;sh.config.services.find(x=>x.id=='barba').dur=20;localStorage.setItem('__mockdb',JSON.stringify(s))})()""")
+    k.reload();k.wait_for_timeout(1300);k.evaluate("window.open=()=>({close(){},location:{},document:{write(){}}})")
+    # 1) cliente A: corte (40 min) às 10:00
+    k.click('[data-a=svc][data-v=corte]');k.click('[data-a=svc-ok]');k.wait_for_timeout(200);k.click(f'[data-a=barber][data-v="{B}"]');k.click(f'[data-a=dia][data-v="{DIA}"]');k.wait_for_timeout(250)
+    assert k.locator('#h-livre').count()==0,'cliente não digita horário'
+    h=k.locator('.hora[data-v="600"]');assert h.count()==1 and 'até 10:40' in h.inner_text(),'sem 10:00'
+    h.click();k.wait_for_timeout(300);pede(k,'Ana Souza','11944443333')
     bk=[x for x in k.evaluate("__st().bookings") if x['client_name']=='Ana Souza'][-1]
-    assert bk['start_min']==14*60+17 and bk['dur']==40 and bk['barber_id']==B and bk['day']==DIA,bk
-    # 2) outro cliente: 14:57 aparece livre (logo depois), 14:20 e 14:30 não cabem
+    assert bk['start_min']==600 and bk['dur']==40,bk
+    # 2) cliente B: barba (20 min): 9:40 cabe antes, 10:00 e 10:20 não, 10:40 logo depois
     k2=pg('/space');ate_horas(k2)
-    h=k2.locator('.hora:has-text("14:57")');assert h.count()==1 and h.is_enabled(),'14:57 não apareceu'
-    t=k2.locator('.hora:has-text("14:20")')
-    assert t.count()==0 or not t.is_enabled(),'14:20 deveria estar ocupado'
-    k2.fill('#h-livre','14:30');k2.wait_for_timeout(150)
-    assert k2.is_disabled('[data-a=hora-livre]') and 'não cabe' in k2.inner_text('#h-livre-msg')
-    k2.fill('#h-livre','13:37');k2.wait_for_timeout(150)
-    assert k2.is_enabled('[data-a=hora-livre]'),'13:37 (13:37-14:17) deveria caber'
+    tx=[t.split('\n')[0] for t in k2.locator('.hora:not([disabled])').all_inner_texts()]
+    assert '09:40' in tx and '10:40' in tx and '10:00' not in tx and '10:20' not in tx,tx
+    assert 'até 11:00' in k2.locator('.hora[data-v="640"]').inner_text()
     k2.screenshot(path='../s/flex-horas.png',full_page=True)
-    h.click();k2.wait_for_timeout(300);pede(k2,'Bruno Lima','11955554444')
+    k2.locator('.hora[data-v="640"]').click();k2.wait_for_timeout(300);pede(k2,'Bruno Lima','11955554444')
     bk2=[x for x in k2.evaluate("__st().bookings") if x['client_name']=='Bruno Lima'][-1]
-    assert bk2['start_min']==14*60+57,bk2
-    # 3) o servidor recusa sobreposição mesmo se a tela for burlada
-    r=k2.evaluate(f"Store.sb.rpc('pedir_horario',{{p_slug:'space',p_barber:'{B}',p_day:'{DIA}',p_start:{14*60+40},p_svc:'barba',p_name:'Teste Burla',p_phone:'11966665555',p_note:''}}).then(x=>x.error&&x.error.message)")
+    assert bk2['start_min']==640 and bk2['dur']==20,bk2
+    # 3) barbeiro encaixa às 14:17 (minuto livre só para ele); o cliente vê 14:37 logo depois
+    r=k2.evaluate(f"Store.sb.rpc('pedir_horario',{{p_slug:'space',p_barber:'{B}',p_day:'{DIA}',p_start:{14*60+17},p_svc:'barba',p_name:'Encaixe Balcao',p_phone:'11966665555',p_note:''}}).then(x=>x.error&&x.error.message)")
+    assert not r,r
+    k3=pg('/space');ate_horas(k3)
+    tx=[t.split('\n')[0] for t in k3.locator('.hora:not([disabled])').all_inner_texts()]
+    assert '14:37' in tx and '14:20' not in tx,tx
+    # 4) o servidor recusa sobreposição mesmo se a tela for burlada
+    r=k3.evaluate(f"Store.sb.rpc('pedir_horario',{{p_slug:'space',p_barber:'{B}',p_day:'{DIA}',p_start:{10*60+20},p_svc:'barba',p_name:'Teste Burla',p_phone:'11977776666',p_note:''}}).then(x=>x.error&&x.error.message)")
     assert r=='horario_ocupado',r
     print('erros',errs);assert not errs;print('FLEXIVEL OK');b.close()

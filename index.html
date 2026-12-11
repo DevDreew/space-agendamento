@@ -878,11 +878,9 @@ input,select,textarea{font-size:16px}
   .rs-mais{display:inline-block;margin-top:8px;color:var(--ouro-claro);font-size:14px;font-weight:700;text-decoration:none}
 }
 
-/* horário de início livre (qualquer minuto) */
-.h-livre .hl-linha{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-.h-livre input[type=time]{flex:1 1 140px;min-height:52px;font:800 24px var(--titulo);font-variant-numeric:tabular-nums;color-scheme:dark;padding:0 14px;border:1px solid var(--linha);border-radius:10px;background:var(--carvao);color:inherit}
-.h-livre input[type=time]:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.h-livre .btn{flex:0 0 auto}
+/* horários do cliente: início e fim */
+.hora small{display:block;font:600 11px/1.1 var(--corpo,system-ui);color:var(--cinza);letter-spacing:0;margin-top:2px}
+.hora.on small{color:inherit;opacity:.8}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -2236,6 +2234,13 @@ const janelas = (k, m, escolha) => {
   }
   return u;
 };
+const horariosServico = (k, m, escolha) => {
+  const c = new Set(candidatos(k, escolha));
+  janelas(k, m, escolha).forEach((j) => {
+    for (let t = j.ini; t <= j.ult; t += m) c.add(t);
+  });
+  return [...c].filter((t) => !(k == hoje() && t < agoraMin() + 10) && livresEm(k, t, m, escolha).length).sort((a, b) => a - b);
+};
 const livresEm = (k, s, m, escolha) => (escolha == "any" ? ativos() : ativos().filter((b) => b.id == escolha)).filter((b) => cabe(b.id, k, s, m));
 function proximosLivres(q = 3) {
   const m = C().step, quem = BARB_LINK && U.barber && U.barber != "any" ? U.barber : "any", o = [];
@@ -2358,22 +2363,20 @@ function passo2() {
   const k = U.date;
   const dias = [...Array(14)].map((_, i) => soma(hoje(), i));
   const bar = [{ id: "any", name: "Qualquer um" }, ...ativos()].map((b) => `<button class="bb ${U.barber == b.id ? "on" : ""}" data-a="barber" data-v="${esc(b.id)}" aria-pressed="${U.barber == b.id}"><span class="av">${b.id == "any" ? I("users") : esc(b.name[0])}</span>${esc(b.name)}</button>`).join("");
-  const lista = candidatos(k, U.barber).filter((t) => !(k == hoje() && t < agoraMin() + 10)), jan = hp ? [] : janelas(k, s.dur, U.barber);
+  const lista = hp ? candidatos(k, U.barber).filter((t) => !(k == hoje() && t < agoraMin() + 10)) : horariosServico(k, s.dur, U.barber);
   const blocos = [["Manh\xE3", (t) => t < 720], ["Tarde", (t) => t >= 720 && t < 1080], ["Noite", (t) => t >= 1080]];
   const htm = blocos.map(([n, f]) => {
     const v = lista.filter(f);
     return v.length ? `<h3 class="periodo">${n}</h3><div class="horas">${v.map((t) => {
       const ok = livresEm(k, t, s.dur, U.barber).length > 0;
-      return `<button class="hora ${U.time == t ? "on" : ""}" ${ok ? "" : 'disabled aria-label="' + hm(t) + ', ocupado"'} data-a="hora" data-v="${t}">${hm(t)}</button>`;
+      return `<button class="hora ${U.time == t ? "on" : ""}" ${ok ? "" : 'disabled aria-label="' + hm(t) + ', ocupado"'} data-a="hora" data-v="${t}">${hm(t)}${hp ? "" : `<small>at\xE9 ${hm(t + s.dur)}</small>`}</button>`;
     }).join("")}</div>` : "";
   }).join("");
-  const algum = hp ? lista.some((t) => livresEm(k, t, s.dur, U.barber).length) : jan.length > 0;
-  const tl = U.horaLivre != null ? U.horaLivre : "", okL = tl !== "" && livresEm(k, toMin(tl), s.dur, U.barber).length > 0;
-  const outro = hp || !jan.length ? "" : `<div class="h-livre"><p class="rotulo" style="margin-top:20px">Outro hor\xE1rio</p><p class="dica" style="margin:0 0 10px">Pode ser qualquer minuto dentro de uma faixa livre: ${jan.map((j) => j.ult > j.ini ? `das ${hm(j.ini)} \xE0s ${hm(j.ult)}` : `\xE0s ${hm(j.ini)}`).join(", ")}.</p><div class="hl-linha"><label class="sr" for="h-livre">Hor\xE1rio de in\xEDcio</label><input id="h-livre" type="time" step="60" value="${esc(tl)}" min="${hm(jan[0].ini)}" max="${hm(jan[jan.length - 1].ult)}" inputmode="numeric"><button class="btn" data-a="hora-livre" ${okL ? "" : "disabled"}>Usar este hor\xE1rio</button></div><p class="dica" id="h-livre-msg" aria-live="polite">${tl === "" ? `${esc(s.name)} leva ${dur(s.dur)}.` : okL ? `Fica reservado das ${tl} \xE0s ${hm(toMin(tl) + s.dur)}.` : "Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres."}</p></div>`;
+  const algum = lista.some((t) => livresEm(k, t, s.dur, U.barber).length);
   return `${trilho()}<h2 class="h-etapa">Quando?</h2><p class="sub">${hp ? "Escolha o dia e o hor\xE1rio. Depois voc\xEA escolhe o servi\xE7o." : `${esc(s.name)} leva ${dur(s.dur)}.`}</p>
  <p class="rotulo">Com quem</p><div class="barbeiros">${bar}</div>
  <p class="rotulo">Dia</p><div class="dias">${dias.map((d) => `<button class="dia ${d == k ? "on" : ""}" ${horario(d) ? "" : 'disabled title="Fechado"'} data-a="dia" data-v="${d}"><small>${d == hoje() ? "hoje" : semana(d)}</small><b class="num">${D(d).getDate()}</b></button>`).join("")}</div>
- ${!Store.ready ? '<p class="dica">Carregando a agenda\u2026</p>' : algum ? htm + '<p class="dica">Riscado est\xE1 ocupado.</p>' + outro : `<div class="vazio" style="margin-top:16px"><h3>Sem vaga neste dia</h3><p>${hp ? "Todos os hor\xE1rios deste dia j\xE1 foram pedidos." : `Todos os hor\xE1rios para ${esc(s.name.toLowerCase())} j\xE1 foram pedidos.`}</p><button class="btn" data-a="proxdia">Ver pr\xF3ximo dia com vaga</button></div>`}`;
+ ${!Store.ready ? '<p class="dica">Carregando a agenda\u2026</p>' : algum ? htm + (hp ? '<p class="dica">Riscado est\xE1 ocupado.</p>' : `<p class="dica">${esc(s.name)} leva ${dur(s.dur)}. Cada hor\xE1rio j\xE1 mostra quando termina.</p>`) : `<div class="vazio" style="margin-top:16px"><h3>Sem vaga neste dia</h3><p>${hp ? "Todos os hor\xE1rios deste dia j\xE1 foram pedidos." : `Todos os hor\xE1rios para ${esc(s.name.toLowerCase())} j\xE1 foram pedidos.`}</p><button class="btn" data-a="proxdia">Ver pr\xF3ximo dia com vaga</button></div>`}`;
 }
 function comanda(o) {
   const b = o.b;
@@ -2968,7 +2971,7 @@ function viewAjustes() {
     return `<div class="hr-l"><label class="ck"><input type="checkbox" name="on${d}" ${h ? "checked" : ""}>${ds[d].slice(0, 3)}</label><input type="time" name="o${d}" aria-label="Abre ${ds[d]}" value="${h ? hm(h[0]) : "09:00"}"><input type="time" name="c${d}" aria-label="Fecha ${ds[d]}" value="${h ? hm(h[1]) : "20:00"}"></div>`;
   }).join("")}
  <div class="hr-l"><label class="ck"><input type="checkbox" name="alm" ${c.lunch ? "checked" : ""}>Almo\xE7o</label><input type="time" name="alo" aria-label="In\xEDcio do almo\xE7o" value="${c.lunch ? hm(c.lunch[0]) : "12:20"}"><input type="time" name="alc" aria-label="Fim do almo\xE7o" value="${c.lunch ? hm(c.lunch[1]) : "13:20"}"></div>
- <div class="campo" style="margin-top:10px"><label for="a-step">Intervalo entre hor\xE1rios (min)</label><input id="a-step" type="number" name="step" min="10" max="120" step="5" value="${c.step}"></div><button class="btn peq" type="submit">Salvar hor\xE1rios</button></form></section>
+ <div class="campo" style="margin-top:10px"><label for="a-step">Intervalo entre hor\xE1rios (min)</label><input id="a-step" type="number" name="step" min="5" max="120" step="5" value="${c.step}"></div><button class="btn peq" type="submit">Salvar hor\xE1rios</button></form></section>
  ${REAL ? (() => {
     const g = c.geo, on = c.busca !== false;
     return `<section class="painel"><h3>Aparecer para clientes perto</h3><p class="q">Quem procura barbearia na p\xE1gina inicial do app encontra a sua no mapa, com a dist\xE2ncia e o pr\xF3ximo hor\xE1rio livre. O seu link continua mostrando s\xF3 a sua barbearia.</p><label class="ck" style="margin:4px 0 12px"><input type="checkbox" data-a="busca-on" ${on ? "checked" : ""}>Mostrar minha barbearia na busca</label><p class="dica" style="margin:0 0 10px">${I("map-pin")}${g && g.lat ? g.fonte == "gps" ? "No mapa pela localiza\xE7\xE3o marcada na barbearia. \xC9 o ponto mais preciso." : g.fonte == "endereco" ? 'No mapa pelo endere\xE7o cadastrado. Se o pino estiver longe da porta, toque em "Estou na barbearia".' : g.fonte == "rua" ? 'No mapa pela rua do endere\xE7o (o n\xFAmero exato n\xE3o aparece no mapa). Para o cliente chegar na porta, toque em "Estou na barbearia" quando estiver l\xE1.' : '<b>Ponto aproximado:</b> o mapa n\xE3o achou a sua rua e marcou o bairro ou o centro da cidade. Na barbearia, toque em "Estou na barbearia" para acertar.' : "Ainda n\xE3o est\xE1 no mapa. Confira o endere\xE7o acima ou use a localiza\xE7\xE3o."}</p><div class="acoes"><button class="btn sec peq" data-a="geo-end">Achar pelo endere\xE7o</button><button class="btn sec peq" data-a="geo-gps">Estou na barbearia: usar minha localiza\xE7\xE3o</button>${g && g.lat ? `<a class="btn sec peq" href="https://www.openstreetmap.org/?mlat=${g.lat}&mlon=${g.lng}#map=18/${g.lat}/${g.lng}" target="_blank" rel="noopener">${I("eye")}Ver no mapa</a>` : ""}</div><p class="dica" style="margin:10px 0 0">Busca dos clientes: <a href="/buscar" target="_blank" rel="noopener">${esc(location.host)}/buscar</a></p>${painelVitrine()}</section>${painelAval()}`;
@@ -3251,7 +3254,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261211111630";
+const VERSAO = "20261211113529";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4354,26 +4357,12 @@ const ACOES = {
   barber(v) {
     U.barber = v;
     U.time = null;
-    U.horaLivre = null;
     R(true);
   },
   dia(v) {
     U.date = v;
     U.time = null;
-    U.horaLivre = null;
     R(true);
-  },
-  "hora-livre"() {
-    const i = $("#h-livre");
-    if (!i || !i.value) return;
-    const s = servico(U.svc) || { dur: C().step }, t = toMin(i.value);
-    U.horaLivre = i.value;
-    if (!livresEm(U.date, t, s.dur, U.barber).length) {
-      toast("Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres.");
-      return R(true);
-    }
-    U.horaLivre = null;
-    ACOES.hora(t);
   },
   hora(v) {
     U.time = +v;
@@ -5211,7 +5200,7 @@ const FORMS = {
       lunch = [toMin(f.alo.value), toMin(f.alc.value)];
       if (!(lunch[0] < lunch[1])) return toast("Confira o hor\xE1rio de almo\xE7o.");
     }
-    const step = Math.max(10, +f.step.value || 40);
+    const step = Math.max(5, +f.step.value || 40);
     const c = Object.assign({}, C(), { hours, lunch, step });
     U.sujo = false;
     await protege(() => Store.salvaCfg(c));
@@ -5502,13 +5491,6 @@ document.addEventListener("submit", (e) => {
 });
 document.addEventListener("input", (e) => {
   const t = e.target;
-  if (t.id == "h-livre") {
-    U.horaLivre = t.value;
-    const sv = servico(U.svc) || { dur: C().step }, ok = !!t.value && livresEm(U.date, toMin(t.value), sv.dur, U.barber).length > 0, bt = $("[data-a=hora-livre]"), mg = $("#h-livre-msg");
-    if (bt) bt.disabled = !ok;
-    if (mg) mg.textContent = !t.value ? "" : ok ? `Fica reservado das ${t.value} \xE0s ${hm(toMin(t.value) + sv.dur)}.` : "Esse hor\xE1rio n\xE3o cabe. Escolha um dentro das faixas livres.";
-    return;
-  }
   if (t.id == "c-n") {
     const sl = $("#c-s");
     if (sl && !sl.dataset.mexido) sl.value = slugify(t.value);
