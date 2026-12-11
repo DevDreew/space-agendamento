@@ -31,3 +31,16 @@ Dicas
 - Para testar sem enviar nada: abra um terminal na pasta e rode "npm run teste".
 - Se trocar a chave no painel, troque também no config.json.
 - Não compartilhe a pasta sessao-whatsapp: ela é o login do WhatsApp.
+
+Como ligar numa VPS (Hostinger KVM 1, Ubuntu 24.04)
+---------------------------------------------------
+1. No painel do dono, em "WhatsApp automático", toque em "Ligar robô" e copie a chave nova
+   (a chave antiga deixa de valer e o robô antigo desliga sozinho).
+2. Entre na VPS como root (Terminal do navegador na Hostinger, ou ssh root@IP) e rode:
+   curl -fsSL https://raw.githubusercontent.com/DevDreew/space-agendamento/main/robo-whatsapp/instalar-vps.sh -o instalar.sh && bash instalar.sh
+3. Cole a chave quando pedir. O robô fica ligado sozinho, mesmo se a VPS reiniciar.
+4. No painel do dono, toque em "Conectar", digite o número do chip do app e digite no celular
+   o código que aparecer (WhatsApp > Aparelhos conectados > Conectar com número de telefone).
+5. Respostas do barbeiro: ele responde "SIM CÓDIGO" ou "NAO CÓDIGO" na mensagem do pedido.
+   O robô só aceita do WhatsApp cadastrado daquele barbeiro; outras mensagens são ignoradas.
+Para ver o robô funcionando: journalctl -u dreew-robo -f
