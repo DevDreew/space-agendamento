@@ -32,10 +32,16 @@ const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- barbearia pelo endereço ---------- */
 const SB_URL='https://yxfhlmgxgyystthnfhfd.supabase.co',SB_KEY='sb_publishable_BrrNsjOH5oRuGHHVCEG1mA_aJeX5mbL';
-const PARTES=location.pathname.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x).toLowerCase()}catch(e){return''}});
+// Endereço digitado de qualquer jeito (maiúscula, acento, espaço) vira o slug certo: "/Barbearia Bryan" -> "barbearia-bryan".
+const limpaSlug=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s_.+]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
+const PARTES=location.pathname.split('/').filter(Boolean).map(x=>{let v;try{v=decodeURIComponent(x)}catch(e){v=x}return v.toLowerCase()=='index.html'?'index.html':limpaSlug(v)}).filter(Boolean);
 const ADMIN=PARTES[0]=='admin';
 const PAINEL=PARTES.includes('painel')||ADMIN;
-let SLUG=(()=>{const v=PARTES[0]||'';return/^[a-z0-9-]{2,40}$/.test(v)&&v!='painel'&&v!='admin'&&v!='index.html'?v:(PAINEL?'':'space')})();
+let SLUG=(()=>{const v=PARTES[0]||'';return/^[a-z0-9-]{2,40}$/.test(v)&&v!='painel'&&v!='admin'&&v!='index.html'?v:''})();
+// Sem barbearia no endereço: vai para a página inicial com o mapa. Nunca abre uma barbearia por padrão.
+if(!SLUG&&!PAINEL&&location.protocol.startsWith('http')&&!/[?&]local=/.test(location.search))location.replace('/buscar');
+// Endereço que precisou ser corrigido: mostra o certo na barra.
+try{const cru=location.pathname.split('/').filter(Boolean);if(SLUG&&cru[0]&&cru[0]!==SLUG&&!PAINEL)history.replaceState(null,'','/'+[SLUG,...PARTES.slice(1)].join('/')+location.search+location.hash)}catch(e){}
 const CHEGOU=PARTES[1]=='chegou';
 const BARB_LINK=(PARTES[1]&&PARTES[1]!='painel'&&!CHEGOU)?PARTES[1]:'';
 const REAL=!!(window.supabase&&location.protocol.startsWith('http'));
@@ -179,7 +185,7 @@ const StoreSB={mode:'carregando',sb:null,admin:false,ready:false,erro:'',cfg:PAD
  async iniciaCliente(){
   const{data,error}=await this.sb.from('shops').select('id,slug,name,config,status').eq('slug',SLUG).maybeSingle();
   if(error){this.erro='Não consegui abrir a agenda. Verifique a internet e recarregue.';this.ready=true;return R(true)}
-  if(!data){this.mode='sem-loja';this.ready=true;return R(true)}
+  if(!data){try{const r=await this.sb.from('shops').select('slug').limit(500);const alvo=SLUG.replace(/-/g,''),m=(r.data||[]).find(x=>x.slug.replace(/-/g,'')==alvo);if(m){location.replace('/'+m.slug+location.hash);return}}catch(e){}this.mode='sem-loja';this.ready=true;return R(true)}
   if(data&&data.status=='suspenso'){this.aplicaLoja(data);this.mode='suspensa';this.ready=true;return R(true)}
   this.aplicaLoja(data);this.mode='cliente';this.sb.rpc('nota_loja',{p_slug:SLUG}).then(r=>{this.nota=(r&&r.data)||null;R()}).catch(()=>{});if(BARB_LINK){const bb=this.cfg.barbers.find(b=>b.active&&(b.id==BARB_LINK||slugify(b.name)==BARB_LINK));if(bb){U.barber=bb.id;U.date=null}}
   try{this.tokens=JSON.parse(localStorage.getItem(this.chave())||'[]')}catch(e){this.tokens=[]}
