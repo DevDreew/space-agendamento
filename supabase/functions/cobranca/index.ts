@@ -313,6 +313,7 @@ Deno.serve(async (req) => {
     return json({ erro: "acao_invalida" }, 400);
   } catch (e) {
     console.error(e);
-    return json({ erro: String((e as Error).message || e) }, 500);
+    const m = String((e as Error).message || e);
+    return json({ erro: m.startsWith("mercado_pago_") ? m.split(":")[0] : "falha_interna" }, 500);
   }
 });

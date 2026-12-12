@@ -250,7 +250,7 @@ async function recompra() {
 Deno.serve(async (req) => {
   try {
     const s = await segredos();
-    if (req.headers.get("x-space-secret") !== s.webhook) return new Response("nao autorizado", { status: 401 });
+    if (!s.webhook || req.headers.get("x-space-secret") !== s.webhook) return new Response("nao autorizado", { status: 401 });
     const body = await req.json();
     if (body.type === "TESTE_ZAP") return Response.json({ ok: true, zap: await zap(body.phone, "✅ *DreewSolution*\n\nWhatsApp automático ligado. A partir de agora os agendamentos chegam sozinhos. 💈") });
     if (body.type === "ESTOQUE") {
@@ -281,6 +281,6 @@ Deno.serve(async (req) => {
     return Response.json({ ok: true, ...out });
   } catch (e) {
     console.error(e);
-    return Response.json({ ok: false, erro: String(e) }, { status: 500 });
+    return Response.json({ ok: false, erro: "falha_interna" }, { status: 500 });
   }
 });

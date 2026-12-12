@@ -63,11 +63,14 @@ async function localiza(endereco: string) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  // Só roda com o segredo do webhook (o mapa já é preenchido pelo banco; esta função ficou de reserva).
+  const { data: sg } = await sb.rpc("segredos_notificacao");
+  if (!sg?.webhook || req.headers.get("x-space-secret") !== sg.webhook) return new Response(JSON.stringify({ erro: "sem_permissao" }), { status: 403, headers: { ...cors, "Content-Type": "application/json" } });
   let corpo: any = {}; try { corpo = await req.json(); } catch (_) { /* vazio */ }
   let q = sb.from("shops").select("id,slug,config").neq("status", "suspenso");
   if (corpo.slug) q = q.eq("slug", String(corpo.slug).toLowerCase());
   const { data, error } = await q;
-  if (error) return new Response(JSON.stringify({ erro: error.message }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
+  if (error) return new Response(JSON.stringify({ erro: "falha_interna" }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
   const feitos: any[] = []; const agora = Date.now();
   for (const s of data || []) {
     const c = s.config || {}; const end = limpa(c.address);
