@@ -2834,7 +2834,7 @@ function viewHoje() {
   }).join("")}</div></section>` : "";
   const pedido = (x) => {
     const p = pii(x);
-    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 at\xE9 ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}<div class="dt-prim"><button class="btn" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button></div><details class="ped-mais"><summary>${I("chevron-right")}Mais op\xE7\xF5es</summary>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">SIM ${esc(x.cod)}</b> ou <b translate="no">NAO ${esc(x.cod)}</b></p>` : ""}<div class="dt-alt"><button class="dt-b" data-a="remarcar" data-v="${esc(x.o + "|" + x.id)}">${I("calendar-clock")}<span>Remarcar</span></button><button class="dt-b" data-a="editar" data-v="${esc(x.o + "|" + x.id)}">${I("pencil")}<span>Servi\xE7os</span></button>${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}<span>Chamar</span></a>` : ""}</div></details></article>`;
+    return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 at\xE9 ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}<div class="dt-prim"><button class="btn" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button></div><details class="ped-mais"><summary>${I("chevron-right")}Mais op\xE7\xF5es</summary>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">CONFIRMAR ${esc(x.cod)}</b> ou <b translate="no">CANCELAR ${esc(x.cod)}</b></p>` : ""}<div class="dt-alt"><button class="dt-b" data-a="remarcar" data-v="${esc(x.o + "|" + x.id)}">${I("calendar-clock")}<span>Remarcar</span></button><button class="dt-b" data-a="editar" data-v="${esc(x.o + "|" + x.id)}">${I("pencil")}<span>Servi\xE7os</span></button>${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}<span>Chamar</span></a>` : ""}</div></details></article>`;
   };
   const agora = (() => {
     if (k != hoje()) return "";
@@ -3442,7 +3442,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212173008";
+const VERSAO = "20261212183019";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
