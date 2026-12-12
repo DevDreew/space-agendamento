@@ -3076,13 +3076,13 @@ function detalhe(v) {
   const x = achar(v);
   if (!x) return;
   const p = pii(x), bl = x.st == "bloqueado", k = esc(x.o + "|" + x.id);
-  const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin(), mexe = !bl && fut && ["pendente", "confirmado"].includes(x.st);
+  const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin(), ativo = ["pendente", "confirmado"].includes(x.st), mexe = !bl && ativo, denovo = !bl && !ativo;
   const prim = x.st == "pendente" ? `<button class="btn" data-a="aceitar" data-v="${k}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${k}">Recusar</button>` : x.st == "confirmado" ? `<button class="btn" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>` : "";
   abre(`<div class="mn-cab"><h2>${esc(nomeCli(x))}</h2><button class="x" type="button" data-a="fecha" aria-label="Fechar">${I("x")}</button></div>${pill(x.st)}${selos(x)}
  <div class="dt-quando"><b class="num">${hm(x.s)} <small>\xE0s ${hm(x.s + x.dur)}</small></b><span>${esc(dataCurta(x.d))} \xB7 ${esc(barbeiro(x.b).name)}</span></div>
  <dl class="dl">${bl ? "" : `<dt>Servi\xE7o</dt><dd>${esc(x.n)}</dd><dt>Valor</dt><dd class="num">${brl(x.p)}</dd>`}${p.phone ? `<dt>WhatsApp</dt><dd class="num">${esc(fone(p.phone))}</dd>` : ""}${p.note ? `<dt>Recado</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
  ${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}${prim ? `<div class="dt-prim">${prim}</div>` : ""}
- ${mexe || p.phone ? `<p class="mn-rot">Alterar</p><div class="dt-alt">${mexe ? `<button class="dt-b" data-a="remarcar" data-v="${k}">${I("calendar-clock")}<span>Remarcar</span></button><button class="dt-b" data-a="editar" data-v="${k}">${I("pencil")}<span>Servi\xE7os</span></button>` : ""}${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}<span>WhatsApp</span></a>` : ""}</div>` : ""}
+ ${mexe || denovo || p.phone ? `<p class="mn-rot">Alterar</p><div class="dt-alt">${mexe ? `<button class="dt-b" data-a="remarcar" data-v="${k}">${I("calendar-clock")}<span>Remarcar</span></button>${fut ? `<button class="dt-b" data-a="editar" data-v="${k}">${I("pencil")}<span>Servi\xE7os</span></button>` : ""}` : ""}${denovo ? `<button class="dt-b" data-a="denovo" data-v="${k}">${I("repeat")}<span>Marcar de novo</span></button>` : ""}${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}<span>WhatsApp</span></a>` : ""}</div>` : ""}
  ${x.st == "confirmado" && fut ? `<button class="btn perigo larga dt-canc" data-a="st" data-v="${k}|cancelado">Cancelar atendimento</button>` : ""}${bl ? `<button class="btn perigo larga dt-canc" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}`);
 }
 const livresRm = (x, b, k) => {
@@ -3387,7 +3387,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261211211852";
+const VERSAO = "20261212080255";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4765,6 +4765,19 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
       toast(Store.zapAuto && p.phone ? "Aceito. O cliente recebe a confirma\xE7\xE3o no WhatsApp dele." : "Aceito. O cliente v\xEA na hora.");
       avisar(x, "ok");
     }
+  },
+  denovo(v) {
+    const x = achar(v);
+    if (!x) return;
+    const p = pii(x), ids = new Set((C().services || []).map((s) => s.id));
+    const b = barbeiro(x.b) && barbeiro(x.b).active !== false ? x.b : void 0;
+    dlgManual(b, hoje());
+    const m = U.mn;
+    m.nome = p.name || x.n || "";
+    m.tel = p.phone || "";
+    m.svcs = String(x.svc || "").split("+").filter((i) => ids.has(i));
+    dlgManualR();
+    toast("Escolha o dia e o hor\xE1rio novo.");
   },
   remarcar(v) {
     const x = achar(v);
