@@ -897,6 +897,7 @@ input,select,textarea{font-size:16px}
 .mn-h.passou{border-style:dashed;border-color:color-mix(in srgb,var(--ouro) 55%,transparent);color:var(--ouro-claro);opacity:1}.mn-pas-leg{display:flex;align-items:center;gap:8px}.mn-pas-pt{flex:none;width:14px;height:14px;border:1.5px dashed var(--ouro);border-radius:4px}
 .mn-h.noturno{border-color:color-mix(in srgb,var(--ouro) 45%,var(--linha))}.not-f{margin-top:14px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px}.not-f legend{padding:0 6px;font-weight:700}
 .mn-modo3{grid-template-columns:1fr 1fr 1fr}.mn-modo3 button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.mn-modo3 .i{width:16px;height:16px}
+.dt-desfaz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--linha);border-radius:12px;font-size:14px}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -3076,12 +3077,12 @@ function detalhe(v) {
   const x = achar(v);
   if (!x) return;
   const p = pii(x), bl = x.st == "bloqueado", k = esc(x.o + "|" + x.id);
-  const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin(), ativo = ["pendente", "confirmado"].includes(x.st), mexe = !bl && ativo, denovo = !bl && !ativo;
-  const prim = x.st == "pendente" ? `<button class="btn" data-a="aceitar" data-v="${k}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${k}">Recusar</button>` : x.st == "confirmado" ? `<button class="btn" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>` : "";
+  const fut = x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin(), ativo = ["pendente", "confirmado"].includes(x.st), mexe = !bl && ativo, denovo = !bl && !ativo, comecou = x.d < hoje() || x.d == hoje() && x.s <= agoraMin(), desfaz = !bl && ["nao-veio", "concluido"].includes(x.st);
+  const prim = x.st == "pendente" ? `<button class="btn" data-a="aceitar" data-v="${k}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${k}">Recusar</button>` : x.st == "confirmado" && comecou ? `<button class="btn" data-a="st" data-v="${k}|concluido">${I("check")}Atendido</button><button class="btn sec" data-a="st" data-v="${k}|nao-veio">N\xE3o veio</button>` : "";
   abre(`<div class="mn-cab"><h2>${esc(nomeCli(x))}</h2><button class="x" type="button" data-a="fecha" aria-label="Fechar">${I("x")}</button></div>${pill(x.st)}${selos(x)}
  <div class="dt-quando"><b class="num">${hm(x.s)} <small>\xE0s ${hm(x.s + x.dur)}</small></b><span>${esc(dataCurta(x.d))} \xB7 ${esc(barbeiro(x.b).name)}</span></div>
  <dl class="dl">${bl ? "" : `<dt>Servi\xE7o</dt><dd>${esc(x.n)}</dd><dt>Valor</dt><dd class="num">${brl(x.p)}</dd>`}${p.phone ? `<dt>WhatsApp</dt><dd class="num">${esc(fone(p.phone))}</dd>` : ""}${p.note ? `<dt>Recado</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
- ${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}${prim ? `<div class="dt-prim">${prim}</div>` : ""}
+ ${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}${prim ? `<div class="dt-prim">${prim}</div>` : ""}${x.st == "confirmado" && !comecou ? `<p class="dica">Atendido e N\xE3o veio aparecem quando chegar o hor\xE1rio.</p>` : ""}${desfaz ? `<div class="dt-desfaz"><span>Marcou ${x.st == "nao-veio" ? "N\xE3o veio" : "Atendido"} por engano?</span><button class="btn sec peq" data-a="desfaz" data-v="${k}">${I("repeat")}Voltar para confirmado</button></div>` : ""}
  ${mexe || denovo || p.phone ? `<p class="mn-rot">Alterar</p><div class="dt-alt">${mexe ? `<button class="dt-b" data-a="remarcar" data-v="${k}">${I("calendar-clock")}<span>Remarcar</span></button>${fut ? `<button class="dt-b" data-a="editar" data-v="${k}">${I("pencil")}<span>Servi\xE7os</span></button>` : ""}` : ""}${denovo ? `<button class="dt-b" data-a="denovo" data-v="${k}">${I("repeat")}<span>Marcar de novo</span></button>` : ""}${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}<span>WhatsApp</span></a>` : ""}</div>` : ""}
  ${x.st == "confirmado" && fut ? `<button class="btn perigo larga dt-canc" data-a="st" data-v="${k}|cancelado">Cancelar atendimento</button>` : ""}${bl ? `<button class="btn perigo larga dt-canc" data-a="st" data-v="${k}|cancelado">Liberar hor\xE1rio</button>` : ""}`);
 }
@@ -3387,7 +3388,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212080255";
+const VERSAO = "20261212082617";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4765,6 +4766,21 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
       toast(Store.zapAuto && p.phone ? "Aceito. O cliente recebe a confirma\xE7\xE3o no WhatsApp dele." : "Aceito. O cliente v\xEA na hora.");
       avisar(x, "ok");
     }
+  },
+  async desfaz(v) {
+    const x = achar(v);
+    if (!x) return;
+    const [o, id] = v.split("|");
+    const oc0 = ocupB(x.b, x.d, x.id).find((i) => x.s < i[1] && x.s + x.dur > i[0]);
+    if (oc0) return toast(`N\xE3o d\xE1 para voltar: esse hor\xE1rio j\xE1 \xE9 de ${nomeCli(oc0[2])} (${hm(oc0[0])}). Use Marcar de novo em outro hor\xE1rio.`);
+    try {
+      await Store.mudar(o, id, { st: "confirmado" });
+    } catch (e) {
+      const oc = ocupB(x.b, x.d, x.id).find((i) => x.s < i[1] && x.s + x.dur > i[0]);
+      return toast(oc ? `N\xE3o d\xE1 para voltar: esse hor\xE1rio j\xE1 \xE9 de ${nomeCli(oc[2])} (${hm(oc[0])}). Use Marcar de novo em outro hor\xE1rio.` : e.amigo || "N\xE3o consegui desfazer.");
+    }
+    fecha();
+    toast("Voltou para confirmado.");
   },
   denovo(v) {
     const x = achar(v);
