@@ -3444,7 +3444,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212200107";
+const VERSAO = "20261212200818";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3723,7 +3723,7 @@ function telaAdmin() {
  <section class="painel" style="margin-bottom:18px"><h3>WhatsApp autom\xE1tico</h3><p class="q">O n\xFAmero do app conversa s\xF3 com os barbeiros: o pedido chega no WhatsApp do barbeiro na hora em que o cliente toca em Pedir, e ele responde CONFIRMAR ou CANCELAR. O n\xFAmero do app nunca escreve para clientes: a resposta chega ao cliente pela notifica\xE7\xE3o do app e pelo WhatsApp do pr\xF3prio barbeiro, com um toque.</p>
  ${(Store.zap || {}).conectado ? `<p class="push-ok">${I("check")}Ligado (inst\xE2ncia terminando em ${esc(Store.zap.final)}).</p>` : `<p class="dica" style="margin:0 0 12px">Desligado. Hoje o cliente abre o WhatsApp e toca em enviar.</p>`}
  <form data-f="admzap" autocomplete="off"><div class="grade2"><div class="campo"><label for="zp-i">ID da inst\xE2ncia (Z-API)</label><input id="zp-i" name="i" autocomplete="off" placeholder="3E..."></div><div class="campo"><label for="zp-t">Token da inst\xE2ncia</label><input id="zp-t" name="t" type="password" autocomplete="off"></div></div><div class="campo"><label for="zp-c">Token de seguran\xE7a da conta (Client-Token)</label><input id="zp-c" name="c" type="password" autocomplete="off"><span class="ajuda">Na Z-API: crie a inst\xE2ncia, leia o QR code com o WhatsApp do app, copie o ID e o Token da inst\xE2ncia. O Client-Token fica em Seguran\xE7a. As chaves ficam s\xF3 no servidor.</span></div><div class="acoes"><button class="btn peq" type="submit">Salvar e ligar</button>${(Store.zap || {}).conectado || (Store.robo || {}).online ? `<button class="btn sec peq" type="button" data-a="adm-zap-teste">Mandar teste</button><button class="btn perigo peq" type="button" data-a="adm-zap-off">Desligar</button>` : ""}</div></form></section>
- <section class="painel" style="margin-bottom:18px"><h3>Rob\xF4 de WhatsApp no seu computador</h3><p class="q">Gr\xE1tis: um programa no seu computador, conectado ao WhatsApp do app por QR code, envia as mensagens sozinho. Funciona enquanto o computador estiver ligado com o rob\xF4 aberto. Se ele desligar, em at\xE9 15 minutos o app volta a pedir para o cliente enviar pelo WhatsApp dele.${(Store.zap || {}).conectado ? " Com a Z-API ligada, ela tem prioridade." : ""}</p>
+ <section class="painel" style="margin-bottom:18px"><h3>Rob\xF4 de WhatsApp no seu computador</h3><p class="q">Gr\xE1tis: um programa no seu computador, conectado ao WhatsApp do app por QR code, envia as mensagens sozinho. Funciona enquanto o computador estiver ligado com o rob\xF4 aberto. Se ele desligar, em at\xE9 15 minutos o barbeiro passa a receber os pedidos s\xF3 pela notifica\xE7\xE3o do app e avisa o cliente pelo WhatsApp dele, com um toque.${(Store.zap || {}).conectado ? " Com a Z-API ligada, ela tem prioridade." : ""}</p>
  ${(() => {
     const r = Store.robo || {};
     if (!r.ligado) return `<div class="acoes"><button class="btn peq" data-a="adm-robo-ligar">${I("play")}Ligar rob\xF4 no computador</button><a class="btn sec peq" href="/robo-whatsapp.zip" download>Baixar o rob\xF4</a></div>`;
@@ -4328,7 +4328,7 @@ const ACOES = {
     }
   },
   async "adm-robo-off"() {
-    if (!confirm("Desligar o rob\xF4? A chave deixa de valer e o cliente volta a enviar pelo WhatsApp dele.")) return;
+    if (!confirm("Desligar o rob\xF4? A chave deixa de valer e o n\xFAmero do app para de enviar. O barbeiro recebe os pedidos pela notifica\xE7\xE3o do app e avisa o cliente pelo WhatsApp dele, com um toque.")) return;
     const { error } = await Store.sb.rpc("admin_robo_desligar");
     if (error) return toast(erroAmigo(error) || "N\xE3o consegui.");
     await Store.carregaAdmin();
@@ -4345,7 +4345,7 @@ const ACOES = {
     toast("Teste enviado para " + fone(t) + ". Confira o WhatsApp em alguns segundos.");
   },
   async "adm-zap-off"() {
-    if (!confirm("Desligar o WhatsApp autom\xE1tico? O cliente volta a abrir o WhatsApp para enviar.")) return;
+    if (!confirm("Desligar o WhatsApp autom\xE1tico? O barbeiro recebe os pedidos pela notifica\xE7\xE3o do app e avisa o cliente pelo WhatsApp dele, com um toque.")) return;
     const { error } = await Store.sb.rpc("admin_salvar_zap", { p_instancia: "", p_token: "", p_client: "" });
     if (error) return toast(erroAmigo(error) || "N\xE3o consegui.");
     await Store.carregaAdmin();
