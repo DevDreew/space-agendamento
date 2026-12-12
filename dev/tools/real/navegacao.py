@@ -5,7 +5,7 @@
 import datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
-MEDE='''(raiz)=>{const R=raiz?document.querySelector(raiz):document;const vis=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!='hidden'&&s.display!='none'&&!e.closest('#splash')&&s.opacity!='0'&&!e.classList.contains('sr')};
+MEDE='''(raiz)=>{const R=raiz?document.querySelector(raiz):document;const vis=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!='hidden'&&s.display!='none'&&!e.closest('#splash')&&s.opacity!='0'&&!e.classList.contains('sr')&&(e.tagName=='SUMMARY'||!e.closest('details:not([open])'))};
 const o={peq:[],semNome:[]};
 for(const e of [...R.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,summary,label.btn')].filter(vis).filter(e=>raiz||!e.closest('#dlg'))){
  let nome=(e.getAttribute('aria-label')||e.getAttribute('title')||e.innerText||e.value||e.placeholder||'').trim();

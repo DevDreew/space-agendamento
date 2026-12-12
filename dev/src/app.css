@@ -891,3 +891,26 @@ label.ck{display:flex;align-items:center;gap:8px;min-height:44px}
 .ac-volta{margin-top:18px;align-self:flex-start;color:var(--cinza)}
 .ac-volta:hover{color:var(--ouro-claro)}
 .ac-volta .i{width:16px;height:16px}
+
+/* Fase 3: cartão Agora no topo de Hoje (o cliente da vez com baixa em 1 toque) */
+.ag-card{border:1px solid var(--ouro-apagado);border-radius:var(--r);padding:14px 16px;background:var(--carvao);margin:0 0 18px}
+.ag-card h2{margin-bottom:4px}
+.ag-i{display:grid;gap:10px;padding:12px 0;border-top:1px solid var(--linha)}
+.ag-i:first-of-type{border-top:0;padding-top:6px}
+.ag-c{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.ag-c .t{font:800 30px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.ag-n{display:grid;gap:2px;min-width:0}.ag-n b{font-size:16px;overflow-wrap:anywhere}.ag-n small{color:var(--cinza);font-size:13px}
+.ag-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ag-b .btn{width:100%;min-height:52px;justify-content:center}
+.ag-x{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.ag-x .i{width:16px;height:16px}
+.ag-dep{margin:0;font-size:13.5px;color:var(--cinza)}.ag-dep b{color:var(--branco);font-weight:600}
+/* pedido para responder compacto: o resto fica em Mais opções */
+.pedido .dt-prim{margin:2px 0 0}
+.ped-mais summary{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--ouro-claro);font-size:14px;cursor:pointer;list-style:none}
+.ped-mais summary::-webkit-details-marker{display:none}
+.ped-mais summary .i{width:16px;height:16px;transform:rotate(90deg);transition:transform .15s}
+.ped-mais[open] summary .i{transform:rotate(-90deg)}
+.ped-mais .dt-alt{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.ped-mais summary .i{transition:none}}
+/* lembretes: botão discreto; o dourado fica para Aceitar e Atendido */
+a.btn.feito{opacity:.7}
+@media (min-width:900px){.ag-b{max-width:520px}}
