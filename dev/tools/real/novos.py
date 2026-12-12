@@ -80,7 +80,7 @@ with sync_playwright() as pw:
     assert [x for x in q.evaluate("__st().bookings") if x['client_name']=='Pedro Lima'][0]['chegou_em']
     q.screenshot(path='../s/n-chegou.png',full_page=True)
     q2=pg('/modelo/chegou');q2.fill('#ck-t','11900000000');q2.click('form[data-f=chegou] button[type=submit]');q2.wait_for_timeout(600);assert 'não achamos' in q2.inner_text('main').lower()
-    p.evaluate("location.hash='hoje'");p.reload();p.wait_for_timeout(900);assert 'chegou' in p.locator('.pedido:has-text("Pedro Lima")').inner_text().lower()
+    p.evaluate("location.hash='hoje'");p.reload();p.wait_for_timeout(900);assert 'chegou' in p.locator(':is(.pedido,.fila>*):has-text("Pedro Lima")').first.inner_text().lower()  # pedido vencido fica só na fila
     # link de barbeiro continua funcionando
     lb=pg('/modelo/'+bar);assert lb.evaluate("U.barber")==bar
     # 9 capa com logo no celular
