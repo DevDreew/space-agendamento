@@ -2505,7 +2505,7 @@ function passo3() {
  ${Store.podeEscrever ? `<button class="btn larga" type="submit" id="b-pedir">Pedir este hor\xE1rio</button>` : `<p class="dica">Sua conta s\xF3 pode ver esta agenda. Pe\xE7a acesso de participante ao dono da p\xE1gina para marcar.</p>`}
  <p class="dica">Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} recebe na hora no celular dele. O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
 }
-const CLIENTE_ENVIA_ZAP = false;
+const CLIENTE_ENVIA_ZAP = false, APP_ZAP_CLIENTE = false, ZAP_CLI = () => APP_ZAP_CLIENTE && !!Store.zapAuto;
 function passo4() {
   const x = todos().find((i) => i.id == U.enviado);
   if (!x) return '<p class="dica">Pedido enviado.</p>';
@@ -3444,7 +3444,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212185924";
+const VERSAO = "20261212200107";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3720,7 +3720,7 @@ function telaAdmin() {
  <main class="admin"><header class="adm-topo"><div><small>${esc((/* @__PURE__ */ new Date()).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }))}</small><h1>${tit}</h1></div></header>
  ${aba == "inicio" ? telaAdmInicio(L) : ""}${aba == "analise" ? telaAnalise() : ""}${aba == "contas" ? telaContas() : ""}${aba == "financeiro" ? visaoGeral() : ""}${aba == "ajustes" ? `
  <section class="painel" style="margin-bottom:18px"><h3>Cobran\xE7a</h3><p class="q">Valem para todas as barbearias que n\xE3o tiverem um link pr\xF3prio.</p><form data-f="admconf"><div class="campo"><label for="ac-l">Seu link de pagamento (cr\xE9dito, d\xE9bito, Pix)</label><input id="ac-l" name="link" type="url" placeholder="https://link.mercadopago.com.br/..." value="${esc(c.link_pagamento || "")}"><span class="ajuda">Crie no Mercado Pago, InfinitePay, PagSeguro ou Stripe e cole aqui.</span></div><input type="hidden" name="mens" value="${esc(c.mensalidade || "80")}"><div class="campo"><span class="lbl">Planos das barbearias novas</span><p class="ajuda" style="margin:4px 0 0">Solo, 1 barbeiro: R$&nbsp;69,90 \xB7 Barbearia, at\xE9 4: R$&nbsp;89,90 \xB7 R$&nbsp;15 por barbeiro a mais \xB7 plano anual: 10 mensalidades por 12 meses. O valor muda sozinho com o n\xFAmero de barbeiros. Barbearias que j\xE1 existiam, como a Space, mant\xEAm o valor que pagam. Para dar um pre\xE7o especial a uma barbearia, edite a mensalidade dela: esse valor fica fixo.</p></div><div class="campo"><label for="ac-w">Seu WhatsApp de suporte</label><input id="ac-w" name="wa" inputmode="tel" value="${esc(fone(c.contato_suporte || ""))}"><span class="ajuda">O barbeiro toca em "J\xE1 paguei" e fala com voc\xEA.</span></div><div class="campo"><label for="ac-s">Pausar a agenda depois de quantos dias de atraso</label><input id="ac-s" name="susp" type="number" min="0" max="60" value="${esc((_a = c.dias_suspensao) != null ? _a : "5")}"><span class="ajuda">Todo dia ao meio-dia o app avisa quem vence em 3 dias e quem atrasou, e pausa a agenda depois desse prazo. Coloque 0 para nunca pausar sozinho.</span></div><button class="btn peq" type="submit">Salvar</button></form></section>
- <section class="painel" style="margin-bottom:18px"><h3>WhatsApp autom\xE1tico</h3><p class="q">Um n\xFAmero de WhatsApp do app manda as mensagens sozinho: o pedido chega no WhatsApp do barbeiro na hora em que o cliente toca em Pedir, e a confirma\xE7\xE3o, a recusa e o lembrete do dia chegam no WhatsApp do cliente. Ningu\xE9m precisa abrir o WhatsApp para enviar.</p>
+ <section class="painel" style="margin-bottom:18px"><h3>WhatsApp autom\xE1tico</h3><p class="q">O n\xFAmero do app conversa s\xF3 com os barbeiros: o pedido chega no WhatsApp do barbeiro na hora em que o cliente toca em Pedir, e ele responde CONFIRMAR ou CANCELAR. O n\xFAmero do app nunca escreve para clientes: a resposta chega ao cliente pela notifica\xE7\xE3o do app e pelo WhatsApp do pr\xF3prio barbeiro, com um toque.</p>
  ${(Store.zap || {}).conectado ? `<p class="push-ok">${I("check")}Ligado (inst\xE2ncia terminando em ${esc(Store.zap.final)}).</p>` : `<p class="dica" style="margin:0 0 12px">Desligado. Hoje o cliente abre o WhatsApp e toca em enviar.</p>`}
  <form data-f="admzap" autocomplete="off"><div class="grade2"><div class="campo"><label for="zp-i">ID da inst\xE2ncia (Z-API)</label><input id="zp-i" name="i" autocomplete="off" placeholder="3E..."></div><div class="campo"><label for="zp-t">Token da inst\xE2ncia</label><input id="zp-t" name="t" type="password" autocomplete="off"></div></div><div class="campo"><label for="zp-c">Token de seguran\xE7a da conta (Client-Token)</label><input id="zp-c" name="c" type="password" autocomplete="off"><span class="ajuda">Na Z-API: crie a inst\xE2ncia, leia o QR code com o WhatsApp do app, copie o ID e o Token da inst\xE2ncia. O Client-Token fica em Seguran\xE7a. As chaves ficam s\xF3 no servidor.</span></div><div class="acoes"><button class="btn peq" type="submit">Salvar e ligar</button>${(Store.zap || {}).conectado || (Store.robo || {}).online ? `<button class="btn sec peq" type="button" data-a="adm-zap-teste">Mandar teste</button><button class="btn perigo peq" type="button" data-a="adm-zap-off">Desligar</button>` : ""}</div></form></section>
  <section class="painel" style="margin-bottom:18px"><h3>Rob\xF4 de WhatsApp no seu computador</h3><p class="q">Gr\xE1tis: um programa no seu computador, conectado ao WhatsApp do app por QR code, envia as mensagens sozinho. Funciona enquanto o computador estiver ligado com o rob\xF4 aberto. Se ele desligar, em at\xE9 15 minutos o app volta a pedir para o cliente enviar pelo WhatsApp dele.${(Store.zap || {}).conectado ? " Com a Z-API ligada, ela tem prioridade." : ""}</p>
@@ -4803,7 +4803,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     }
     const p = pii(x);
     let jan = null;
-    if (REAL && p.phone && !Store.zapAuto) {
+    if (REAL && p.phone && !ZAP_CLI()) {
       const lk = wa(p.phone, msgConfirma(x, p));
       if (CEL) {
         jan = 1;
@@ -4821,7 +4821,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     if (jan) {
       toast("Aceito. No WhatsApp que abriu, toque em enviar para o cliente receber.");
     } else {
-      toast(Store.zapAuto && p.phone ? "Aceito. O cliente recebe a confirma\xE7\xE3o no WhatsApp dele." : "Aceito. O cliente v\xEA na hora.");
+      toast(ZAP_CLI() && p.phone ? "Aceito. O cliente recebe a confirma\xE7\xE3o no WhatsApp dele." : "Aceito. O cliente v\xEA na hora.");
       avisar(x, "ok");
     }
   },
@@ -4884,7 +4884,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   async "rm-ok"() {
     const r = U.rm, x = achar(r.v);
     if (!x || r.t == null) return;
-    const futN = r.d > hoje() || r.d == hoje() && r.t > agoraMin(), p = pii(x), manual = REAL && futN && ["confirmado", "nao-veio", "cancelado", "recusado"].includes(x.st) && p.phone && !Store.zapAuto;
+    const futN = r.d > hoje() || r.d == hoje() && r.t > agoraMin(), p = pii(x), manual = REAL && futN && ["confirmado", "nao-veio", "cancelado", "recusado"].includes(x.st) && p.phone && !ZAP_CLI();
     let jan = null;
     if (manual && !CEL) {
       try {
@@ -4921,7 +4921,7 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
       }
       return toast("Remarcado. No WhatsApp que abriu, toque em enviar para o cliente saber.");
     }
-    toast(x.st == "pendente" ? `Remarcado para ${q}. Quando voc\xEA aceitar, o cliente recebe o hor\xE1rio novo.` : Store.zapAuto && p.phone ? `Remarcado para ${q}. O cliente recebe o aviso no WhatsApp.` : `Remarcado para ${q}.`);
+    toast(x.st == "pendente" ? `Remarcado para ${q}. Quando voc\xEA aceitar, o cliente recebe o hor\xE1rio novo.` : ZAP_CLI() && p.phone ? `Remarcado para ${q}. O cliente recebe o aviso no WhatsApp.` : `Remarcado para ${q}.`);
   },
   editar(v) {
     const x = achar(v);
@@ -4954,7 +4954,7 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
     }
     if (await mudaStatus(o, id, st) === false) return;
     fecha();
-    if (REAL && st == "concluido" && x && !x.ex && p.phone && !Store.zapAuto) return abre(`<h2>Atendimento registrado</h2><p class="q">Pe\xE7a para ${esc(String(p.name || "o cliente").split(" ")[0])} avaliar o atendimento${C().google_review ? " no Google" : ""}. A mensagem j\xE1 vai pronta com o link.</p><a class="btn larga" href="${wa(p.phone, msgAval(p.name, C()))}" target="_blank" rel="noopener" data-a="fecha">${I("star")}Pedir avalia\xE7\xE3o no WhatsApp</a><button class="btn sec larga" style="margin-top:8px" data-a="fecha">Agora n\xE3o</button>${C().google_review ? "" : '<p class="dica" style="margin:12px 0 0">Cadastre o link do Google em Ajustes para o cliente avaliar direto l\xE1.</p>'}`);
+    if (REAL && st == "concluido" && x && !x.ex && p.phone && !ZAP_CLI()) return abre(`<h2>Atendimento registrado</h2><p class="q">Pe\xE7a para ${esc(String(p.name || "o cliente").split(" ")[0])} avaliar o atendimento${C().google_review ? " no Google" : ""}. A mensagem j\xE1 vai pronta com o link.</p><a class="btn larga" href="${wa(p.phone, msgAval(p.name, C()))}" target="_blank" rel="noopener" data-a="fecha">${I("star")}Pedir avalia\xE7\xE3o no WhatsApp</a><button class="btn sec larga" style="margin-top:8px" data-a="fecha">Agora n\xE3o</button>${C().google_review ? "" : '<p class="dica" style="margin:12px 0 0">Cadastre o link do Google em Ajustes para o cliente avaliar direto l\xE1.</p>'}`);
     toast({ concluido: "Atendimento registrado.", "nao-veio": "Falta registrada.", cancelado: "Hor\xE1rio liberado." }[st]);
   },
   "ed-svc"(v) {
@@ -5187,7 +5187,7 @@ const FORMS = {
       edRes();
       return;
     }
-    const p = pii(x), manual = REAL && x.st == "confirmado" && p.phone && !Store.zapAuto;
+    const p = pii(x), manual = REAL && x.st == "confirmado" && p.phone && !ZAP_CLI();
     let jan = null;
     if (manual && !CEL) {
       try {
@@ -5227,7 +5227,7 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
       }
       return toast("Salvo. No WhatsApp que abriu, toque em enviar para o cliente receber.");
     }
-    toast(x.st == "pendente" ? "Salvo. Quando voc\xEA aceitar, o cliente recebe com os servi\xE7os novos." : Store.zapAuto && p.phone ? "Salvo. O cliente recebe a atualiza\xE7\xE3o no WhatsApp." : "Atendimento atualizado.");
+    toast(x.st == "pendente" ? "Salvo. Quando voc\xEA aceitar, o cliente recebe com os servi\xE7os novos." : ZAP_CLI() && p.phone ? "Salvo. O cliente recebe a atualiza\xE7\xE3o no WhatsApp." : "Atendimento atualizado.");
   },
   async admcobrar(f) {
     const l = Store.lojas.find((x) => x.id == f.id.value);
