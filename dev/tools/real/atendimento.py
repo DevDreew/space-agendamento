@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     if mais.count():
         mais.click();p.wait_for_timeout(200)
         ok(ped.locator('[data-a=remarcar]').is_visible() and ped.locator('[data-a=editar]').is_visible(),'Pedido: Mais opções deveria mostrar Remarcar e Serviços')
-        ok('CONFIRMAR ' in ped.inner_text(),'Pedido: Mais opções deveria mostrar o código CONFIRMAR/CANCELAR')
+        ok('CONFIRMAR ' not in ped.inner_text() and 'Pelo WhatsApp' not in ped.inner_text(),'Pedido: o número do app não responde, então não pode pedir para responder CONFIRMAR no WhatsApp')
     p.screenshot(path='/tmp/atendimento-hoje.png')
     # 1b) Atendido no cartão Agora dá baixa no cliente da vez e o cartão passa para o próximo
     if ag.count():

@@ -53,8 +53,7 @@ function telZap(t: string) {
 }
 // Sem número próprio do app, quem fala com o cliente é o barbeiro, pelo WhatsApp dele (o painel abre a mensagem pronta).
 // Com número próprio do app (chip só do app ou Z-API), o cliente recebe a confirmação no WhatsApp dele automaticamente.
-// Anti-spam: o número do app só fala com barbeiros. Nada sai dele para clientes;
-// o cliente recebe pela notificação do app e pelo WhatsApp do próprio barbeiro (um toque no painel).
+// Nada sai do número do app para clientes (veja ENVIA_ZAP em zap()).
 async function zapCliente(_tel: string, _texto: string) { return 0; }
 const linkZap = (tel: string) => { const d = String(tel || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return d.length >= 10 ? `https://wa.me/55${d}` : ""; };
 
@@ -70,7 +69,11 @@ async function numeroApp() {
   const { data } = await sb.from("platform_config").select("valor").eq("chave", "zap_numero_app").maybeSingle();
   return String(data?.valor || "").replace(/\D/g, "").length >= 10;
 }
+// Anti-spam: nenhum número do app/dono envia WhatsApp (nem robô, nem Z-API). Fica conectado, mas calado.
+// Quem conversa é só cliente e barbeiro: o barbeiro recebe pela notificação do app e responde do WhatsApp dele.
+const ENVIA_ZAP = false;
 async function zap(tel: string, texto: string) {
+  if (!ENVIA_ZAP) return 0;
   await segredos();
   const { data: s } = await sb.rpc("segredos_notificacao"); // sempre a chave mais nova
   const n = telZap(tel);

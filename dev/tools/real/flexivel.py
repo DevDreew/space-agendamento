@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     cod=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'][-1]['codigo']
     assert p.locator('.pedido:has-text("Ana Souza")').count()==1,p.inner_text('main')[:400]
     p.locator('.pedido:has-text("Ana Souza") summary').click();p.wait_for_timeout(200)  # código e Serviços ficam em "Mais opções"
-    p.locator('.pedido:has-text("Ana Souza")').screenshot(path='../s/pedido-codigo.png');assert ('CONFIRMAR '+cod) in p.inner_text('.pedido:has-text("Ana Souza")'),p.inner_text('main')[:400]
+    p.locator('.pedido:has-text("Ana Souza")').screenshot(path='../s/pedido-codigo.png');assert 'CONFIRMAR' not in p.inner_text('.pedido:has-text("Ana Souza")'),p.inner_text('main')[:400]
     # 6) barbeiro edita o atendimento: adicionar serviço que não cabe é barrado; que cabe, salva
     p.locator('.pedido:has-text("Ana Souza") [data-a=editar]').click();p.wait_for_timeout(300)
     assert p.locator('form[data-f=editar] input[value=corte]').is_checked()
