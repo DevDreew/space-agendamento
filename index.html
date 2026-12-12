@@ -891,6 +891,9 @@ input,select,textarea{font-size:16px}
 .rm-dias{flex-wrap:wrap}.rm-outro{margin-top:10px}.rm-res{display:flex;flex-direction:column;gap:2px;margin:12px 0 6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ouro) 10%,transparent);border:1px solid color-mix(in srgb,var(--ouro) 40%,transparent)}.rm-res b{font-size:18px}.rm-res span{font-size:14px;opacity:.85}
 .x-solto{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--linha);background:var(--carvao);color:inherit;cursor:pointer}.x-solto+h2{padding-right:52px}
 .aj-grupo{grid-column:1/-1;margin:18px 0 -4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);font-weight:700}.aj-grupo:first-child{margin-top:0}
+.mn-fora{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.mn-feito{margin-top:10px;align-items:flex-start}.mn-feito span{display:flex;flex-direction:column;gap:2px}.mn-feito small{opacity:.75;font-size:13px}
+.mn-svc.on{flex-wrap:wrap;padding-bottom:6px}.mn-svc.on .mn-svc-b{flex:1 1 100%}.mn-svc.on .n{overflow-wrap:normal}.mn-svc.on .qtd-st{margin-left:42px}
+.mn-svc .n{overflow-wrap:normal;word-break:normal}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -2771,7 +2774,7 @@ function viewHoje() {
     return `<article class="pedido"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><p><b>${esc(p.name || "Cliente")}</b> <span>\xB7 ${esc(x.n)} \xB7 ${hm(x.s)} \xE0s ${hm(x.s + x.dur)} \xB7 ${brl(x.p)} \xB7 ${esc(barbeiro(x.b).name)}</span></p>${x.cod ? `<p class="ped-cod">Pelo WhatsApp: responda <b translate="no">SIM ${esc(x.cod)}</b> ou <b translate="no">NAO ${esc(x.cod)}</b></p>` : ""}${selos(x)}${p.phone ? `<p><a class="tel-zap" href="${wa(p.phone, `Oi, ${p.name}!`)}" target="_blank" rel="noopener">${I("message-circle")}${esc(fone(p.phone))}</a></p>` : ""}${p.note ? `<p><span>Recado: ${esc(p.note)}</span></p>` : ""}${btnSinal(x) ? `<div class="acoes">${btnSinal(x)}</div>` : ""}<div class="dt-prim"><button class="btn" data-a="aceitar" data-v="${esc(x.o + "|" + x.id)}">${I("check")}Aceitar</button><button class="btn sec" data-a="recusar" data-v="${esc(x.o + "|" + x.id)}">Recusar</button></div><div class="dt-alt"><button class="dt-b" data-a="remarcar" data-v="${esc(x.o + "|" + x.id)}">${I("calendar-clock")}<span>Remarcar</span></button><button class="dt-b" data-a="editar" data-v="${esc(x.o + "|" + x.id)}">${I("pencil")}<span>Servi\xE7os</span></button>${p.phone ? `<a class="dt-b" href="${wa(p.phone, `Oi, ${p.name}! Sobre seu pedido de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}:`)}" target="_blank" rel="noopener">${I("message-circle")}<span>Chamar</span></a>` : ""}</div></article>`;
   };
   const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? '<span class="pill confirmado">Pr\xF3ximo</span>' : pill(x.st)}</button>`;
-  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${ped.length ? `<section class="bloco"><h2>Responder agora <small>o hor\xE1rio fica reservado at\xE9 voc\xEA responder</small></h2><div class="pedidos">${ped.map(pedido).join("")}</div></section>` : ""}${baixa}${estoqueBaixo()}
+  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn sec" data-a="feito">${I("check")}Atendi sem hor\xE1rio</button><button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${cartaoPush("barbeiro")}${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${ped.length ? `<section class="bloco"><h2>Responder agora <small>o hor\xE1rio fica reservado at\xE9 voc\xEA responder</small></h2><div class="pedidos">${ped.map(pedido).join("")}</div></section>` : ""}${baixa}${estoqueBaixo()}
  <section class="kpis" aria-label="Resumo do dia"><div class="kpi"><span>Previsto hoje</span><b>${brl(vl)}</b><em class="${d == null ? "" : d >= 0 ? "sobe" : "desce"}">${d == null ? "sem base da semana passada" : `${I(d >= 0 ? "trending-up" : "trending-down")}${d >= 0 ? "+" : ""}${d}% vs. ${semana(k)} passada`}</em></div>
  <div class="kpi"><span>Atendidos</span><b>${feitos} de ${tot}</b><em>${tot - feitos} para atender</em></div>
  <div class="kpi ${ped.length ? "alerta" : ""}"><span>Pedidos para responder</span><b>${ped.length}</b><em>${ped.length ? I("hourglass") + "cliente aguardando" : "tudo respondido"}</em></div>${REAL && produtos().length ? (() => {
@@ -3202,7 +3205,7 @@ const proxVago = (b, k, t, m) => {
 const agoraArred = () => Math.ceil(agoraMin() / 5) * 5;
 function dlgManual(b, k, s) {
   const c = C();
-  U.mn = { svcs: [], b: b || (U.pb && U.pb != "todos" ? U.pb : (ativos()[0] || {}).id), d: k || U.ad || hoje(), t: s != null ? +s : null, livre: false, hora: "", durM: null, valor: null, nome: "", tel: "" };
+  U.mn = { svcs: [], b: b || (U.pb && U.pb != "todos" ? U.pb : (ativos()[0] || {}).id), d: k || U.ad || hoje(), t: s != null ? +s : null, livre: false, hora: "", durM: null, valor: null, nome: "", tel: "", feito: null };
   dlgManualR();
 }
 function mnLe() {
@@ -3213,11 +3216,19 @@ function mnLe() {
   if (f.hora) m.hora = f.hora.value;
   if (f.durm) m.durM = f.durm.value ? +f.durm.value : null;
   if (f.valor) m.valor = f.valor.value !== "" ? +f.valor.value : null;
+  if (f.feito) m.feito = f.feito.checked;
 }
 function mnTot() {
   const m = U.mn, sv = m.svcs.map(servico).filter(Boolean);
   return { sv, dur: sv.reduce((a, x) => a + x.dur, 0), price: sv.reduce((a, x) => a + x.price, 0), nome: sv.map((x) => x.name).join(" + ") };
 }
+const mnFeito = (m) => {
+  if (!m.livre) return false;
+  if (m.feito != null) return m.feito;
+  if (m.d < hoje()) return true;
+  return m.d == hoje() && !!m.hora && toMin(m.hora) <= agoraMin();
+};
+const btnFeito = (m) => `<div class="mn-fora"><button type="button" class="btn sec" data-a="mn-modo" data-v="livre">${I("clock")}Encaixar em outro hor\xE1rio</button>${m.d <= hoje() ? `<button type="button" class="btn" data-a="mn-feito">${I("check")}J\xE1 atendi este cliente</button>` : ""}</div>`;
 function dlgManualR() {
   const c = C(), m = U.mn, T = mnTot(), durT = m.livre && m.durM ? m.durM : T.dur, hj = hoje(), am = soma(hj, 1);
   const grade1 = m.svcs.length && !m.livre ? candidatos(m.d, m.b).map((t) => ({ t, ok: cabe(m.b, m.d, t, durT) })) : [];
@@ -3245,9 +3256,9 @@ function dlgManualR() {
  <p class="mn-rot">Barbeiro</p><div class="mn-chips">${c.barbers.filter((x) => x.active).map((x) => `<button type="button" class="mn-chip${x.id == m.b ? " on" : ""}" data-a="mn-bar" data-v="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div>
  <p class="mn-rot">Dia</p><div class="mn-chips"><button type="button" class="mn-chip${m.d == hj ? " on" : ""}" data-a="mn-dia" data-v="${hj}">Hoje</button><button type="button" class="mn-chip${m.d == am ? " on" : ""}" data-a="mn-dia" data-v="${am}">Amanh\xE3</button><input class="mn-data" type="date" id="m-d2" value="${m.d}" aria-label="Escolher outro dia"></div>
  <div class="mn-modo"><button type="button" class="${m.livre ? "" : "on"}" data-a="mn-modo" data-v="grade">Hor\xE1rios livres</button><button type="button" class="${m.livre ? "on" : ""}" data-a="mn-modo" data-v="livre">Encaixe</button></div>
- ${!m.svcs.length ? '<p class="dica">Escolha o servi\xE7o para ver os hor\xE1rios.</p>' : !m.livre ? grade1.length ? `<div class="mn-horas" tabindex="0" role="group" aria-label="Hor\xE1rios">${grade1.map((x) => `<button type="button" class="mn-h${x.t === m.t ? " on" : ""}" data-a="mn-t" data-v="${x.t}" ${x.ok ? "" : "disabled"}>${hm(x.t)}</button>`).join("")}</div>${algum ? "" : `<p class="dica">Sem hor\xE1rio livre nesse dia para ${esc(barbeiro(m.b).name)}. Use <b>Encaixe</b> para marcar em outro hor\xE1rio.</p>`}` : `<p class="dica">A barbearia n\xE3o abre nesse dia. Use <b>Encaixe</b> para marcar mesmo assim.</p>` : `<div class="mn-dupla"><div class="campo"><label for="m-hora">Hor\xE1rio</label><div class="mn-hora"><input id="m-hora" type="time" name="hora" step="300" value="${esc(m.hora)}"><button type="button" class="btn sec peq" data-a="mn-agora">Agora</button></div></div><div class="campo"><label for="m-durm">Dura\xE7\xE3o (min)</label><input id="m-durm" type="number" name="durm" min="5" max="600" step="5" value="${m.durM || T.dur}"></div></div>${enc}`}
- <div class="mn-dupla"><div class="campo"><label for="m-valor">Valor cobrado</label><input id="m-valor" type="number" name="valor" min="0" step="1" inputmode="decimal" value="${m.svcs.length ? vSel : ""}" placeholder="R$"></div>${REAL ? `<label class="ck-aviso" style="align-self:end"><input type="checkbox" name="zap" ${m.zap === false ? "" : "checked"}><span>Mandar confirma\xE7\xE3o no WhatsApp do cliente</span></label>` : "<div></div>"}</div>
- <p class="err" id="m-err" style="color:var(--ruim);font-size:14px"></p><div class="fim"><button class="btn" type="submit">${m.livre ? "Encaixar cliente" : "Marcar hor\xE1rio"}</button><button class="btn sec" type="button" data-a="fecha">Cancelar</button></div></form>`, "mn");
+ ${!m.svcs.length ? '<p class="dica">Escolha o servi\xE7o para ver os hor\xE1rios.</p>' : !m.livre ? grade1.length ? `<div class="mn-horas" tabindex="0" role="group" aria-label="Hor\xE1rios">${grade1.map((x) => `<button type="button" class="mn-h${x.t === m.t ? " on" : ""}" data-a="mn-t" data-v="${x.t}" ${x.ok ? "" : "disabled"}>${hm(x.t)}</button>`).join("")}</div>${algum ? "" : `<p class="dica">Sem hor\xE1rio livre nesse dia para ${esc(barbeiro(m.b).name)}.</p>${btnFeito(m)}`}` : `<p class="dica">A barbearia n\xE3o abre nesse dia.</p>${btnFeito(m)}` : `<div class="mn-dupla"><div class="campo"><label for="m-hora">Hor\xE1rio</label><div class="mn-hora"><input id="m-hora" type="time" name="hora" step="300" value="${esc(m.hora)}"><button type="button" class="btn sec peq" data-a="mn-agora">Agora</button></div></div><div class="campo"><label for="m-durm">Dura\xE7\xE3o (min)</label><input id="m-durm" type="number" name="durm" min="5" max="600" step="5" value="${m.durM || T.dur}"></div></div>${enc}<label class="ck-aviso mn-feito"><input type="checkbox" name="feito" ${mnFeito(m) ? "checked" : ""}><span><b>J\xE1 atendi este cliente</b><small>Entra direto como Atendido e conta no faturamento. O cliente n\xE3o recebe mensagem.</small></span></label>`}
+ <div class="mn-dupla"><div class="campo"><label for="m-valor">Valor cobrado</label><input id="m-valor" type="number" name="valor" min="0" step="1" inputmode="decimal" value="${m.svcs.length ? vSel : ""}" placeholder="R$"></div>${REAL && !mnFeito(m) ? `<label class="ck-aviso" style="align-self:end"><input type="checkbox" name="zap" ${m.zap === false ? "" : "checked"}><span>Mandar confirma\xE7\xE3o no WhatsApp do cliente</span></label>` : "<div></div>"}</div>
+ <p class="err" id="m-err" style="color:var(--ruim);font-size:14px"></p><div class="fim"><button class="btn" type="submit">${mnFeito(m) ? "Lan\xE7ar atendimento" : m.livre ? "Encaixar cliente" : "Marcar hor\xE1rio"}</button><button class="btn sec" type="button" data-a="fecha">Cancelar</button></div></form>`, "mn");
 }
 function dlgLivre(v) {
   const [b, k, s] = v.split("|");
@@ -3341,7 +3352,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261211173229";
+const VERSAO = "20261211210338";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4638,6 +4649,26 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
     if (U.mn.livre && !U.mn.hora) U.mn.hora = U.mn.t != null ? hm(U.mn.t) : U.mn.d == hoje() ? hm(Math.min(agoraArred(), 1435)) : "";
     dlgManualR();
   },
+  "mn-feito"() {
+    mnLe();
+    const m = U.mn, T = mnTot();
+    m.livre = true;
+    m.feito = true;
+    if (!m.hora) {
+      const a = m.d == hoje() ? agoraArred() : 1200;
+      m.hora = hm(Math.max(0, a - (T.dur || 40)));
+    }
+    dlgManualR();
+  },
+  feito() {
+    dlgManual();
+    const m = U.mn;
+    m.d = hoje();
+    m.livre = true;
+    m.feito = true;
+    m.hora = hm(Math.max(0, agoraArred() - 40));
+    dlgManualR();
+  },
   "mn-agora"() {
     mnLe();
     const m = U.mn;
@@ -5354,7 +5385,12 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
       }
     }
     const preco = m.valor != null && m.valor >= 0 ? m.valor : T.price, svcId = m.svcs.join("+"), svcNome = T.nome;
-    const avisar2 = REAL && m.zap && zapOk(tel);
+    const feito = mnFeito(m);
+    if (!feito && (m.d < hoje() || m.d == hoje() && t + dd <= agoraMin())) {
+      err.textContent = 'Esse hor\xE1rio j\xE1 passou. Marque "J\xE1 atendi este cliente" para lan\xE7ar o atendimento.';
+      return;
+    }
+    const avisar2 = !feito && REAL && m.zap && zapOk(tel);
     let jan = null;
     if (avisar2 && !CEL) {
       try {
@@ -5364,13 +5400,14 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
     }
     const key = "m-" + (tel || novoId());
     try {
-      await protege(() => Store.guardar(key, novoId(), { b: m.b, d: m.d, s: t, dur: dd, svc: svcId, n: svcNome, p: preco, st: "confirmado", at: Date.now() }, { name: nome, phone: tel }, { name: nome, phone: tel }));
+      await protege(() => Store.guardar(key, novoId(), { b: m.b, d: m.d, s: t, dur: dd, svc: svcId, n: svcNome, p: preco, st: feito ? "concluido" : "confirmado", at: Date.now() }, { name: nome, phone: tel }, { name: nome, phone: tel }));
     } catch (e) {
       if (jan) jan.close();
       throw e;
     }
     fecha();
     U.ad = m.d;
+    if (feito) return toast(`Atendimento de ${nome.split(" ")[0]} lan\xE7ado: ${brl(preco)} no faturamento.`);
     if (avisar2) {
       const link = wa(tel, msgConfirma({ n: svcNome, d: m.d, s: t, b: m.b }, { name: nome }));
       abreZap(link, jan);
@@ -5798,6 +5835,10 @@ document.addEventListener("change", (e) => {
       mnLe();
       dlgManualR();
     }
+  }
+  if (t.name == "feito" && U.mn && t.closest("#mn-form")) {
+    mnLe();
+    dlgManualR();
   }
 });
 document.addEventListener("input", (e) => {
