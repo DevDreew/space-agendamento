@@ -879,3 +879,6 @@ input,select,textarea{font-size:16px}
 .mn-fora{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.mn-feito{margin-top:10px;align-items:flex-start}.mn-feito span{display:flex;flex-direction:column;gap:2px}.mn-feito small{opacity:.75;font-size:13px}
 .mn-svc.on{flex-wrap:wrap;padding-bottom:6px}.mn-svc.on .mn-svc-b{flex:1 1 100%}.mn-svc.on .n{overflow-wrap:normal}.mn-svc.on .qtd-st{margin-left:42px}
 .mn-svc .n{overflow-wrap:normal;word-break:normal}
+.mn-h.passou{border-style:dashed;border-color:color-mix(in srgb,var(--ouro) 55%,transparent);color:var(--ouro-claro);opacity:1}.mn-pas-leg{display:flex;align-items:center;gap:8px}.mn-pas-pt{flex:none;width:14px;height:14px;border:1.5px dashed var(--ouro);border-radius:4px}
+.mn-h.noturno{border-color:color-mix(in srgb,var(--ouro) 45%,var(--linha))}.not-f{margin-top:14px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px}.not-f legend{padding:0 6px;font-weight:700}
+.mn-modo3{grid-template-columns:1fr 1fr 1fr}.mn-modo3 button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.mn-modo3 .i{width:16px;height:16px}
