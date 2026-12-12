@@ -898,6 +898,7 @@ input,select,textarea{font-size:16px}
 .mn-h.noturno{border-color:color-mix(in srgb,var(--ouro) 45%,var(--linha))}.not-f{margin-top:14px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px}.not-f legend{padding:0 6px;font-weight:700}
 .mn-modo3{grid-template-columns:1fr 1fr 1fr}.mn-modo3 button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.mn-modo3 .i{width:16px;height:16px}
 .dt-desfaz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--linha);border-radius:12px;font-size:14px}
+.dt-prim .btn:only-child{grid-column:1/-1}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -3406,7 +3407,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212091201";
+const VERSAO = "20261212092017";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
