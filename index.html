@@ -50,7 +50,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .btn.peq{min-height:44px;padding:0 14px;font-size:14px}
 .btn.larga{width:100%}
 .btn.perigo{background:none;border:1px solid #7a4039;color:var(--ruim)}.btn.perigo:hover{border-color:var(--ruim);background:none}
-.link{color:var(--ouro-claro);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.link{color:var(--ouro-claro);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
 /* app do cliente */
 .cli{min-height:100vh;display:grid;grid-template-columns:1fr;padding-bottom:calc(76px + var(--base))}
@@ -276,7 +276,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .cor i{width:30px;height:30px;border-radius:50%;display:block}
 .cor.on{border-color:var(--branco);color:var(--branco)}
 .cor-livre{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;margin-bottom:12px}
-.cor-livre input{width:52px;height:40px;border:1px solid var(--linha);border-radius:8px;background:none;padding:2px}
+.cor-livre input{width:52px;height:44px;border:1px solid var(--linha);border-radius:8px;background:none;padding:2px}
 .amostra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;border:1px dashed var(--linha);border-radius:8px;margin-bottom:12px}
 
 .fachada{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-bottom:14px;display:block}
@@ -346,7 +346,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .banner-pag .bp-auto{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--ok)}.banner-pag .bp-auto.pend{color:var(--espera)}
 .banner-pag .bp-auto svg{width:16px;height:16px}.banner-pag .acoes .btn{flex:1 1 220px}
 .banner-pag .acoes.peq .btn{min-height:40px;padding:8px 14px;font-size:14px}
-.ck-aviso{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:15px;cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}
+.ck-aviso{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:11px;margin:0 0 4px;font-size:15px;cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}
 #sem-rede{position:fixed;left:0;right:0;top:0;z-index:99;background:#7a2e2e;color:#fff;font:600 14px/1.35 var(--corpo,system-ui);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center}
 
 .conta-card{background:var(--carvao,#1c1a17);border:1px solid var(--ouro);border-radius:16px;padding:18px;margin:14px 0}
@@ -356,7 +356,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .conta-ok span{display:flex;align-items:center;gap:6px}.conta-ok svg{width:16px;height:16px;color:var(--ok)}
 .cli-l .tel-cli{display:block;color:var(--cinza);font-size:13px;margin-top:2px}
 .grade2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.tel-zap{display:inline-flex;align-items:center;gap:6px;color:#25D366;font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+.tel-zap{display:inline-flex;align-items:center;min-height:44px;gap:6px;color:#25D366;font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
 .tel-zap:hover{text-decoration:underline}
 .tel-zap svg{width:16px;height:16px}
 .cli-l .tel-cli.tel-zap{display:inline-flex;color:#25D366}
@@ -705,7 +705,7 @@ input,select,textarea{font-size:16px}
 /* índice de Ajustes */
 .aj-ind{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:0 0 6px;background:linear-gradient(var(--preto) 75%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}
 .aj-ind::-webkit-scrollbar{display:none}
-.aj-ind a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:var(--carvao);color:var(--cinza);font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.aj-ind a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:var(--carvao);color:var(--cinza);font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .aj-ind a:hover{color:var(--branco);border-color:var(--ouro)}
 .aj .painel{scroll-margin-top:64px}
 
@@ -899,6 +899,13 @@ input,select,textarea{font-size:16px}
 .mn-modo3{grid-template-columns:1fr 1fr 1fr}.mn-modo3 button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.mn-modo3 .i{width:16px;height:16px}
 .dt-desfaz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--linha);border-radius:12px;font-size:14px}
 .dt-prim .btn:only-child{grid-column:1/-1}
+
+/* Fase 2: toda caixa de marcar e todo link solto com pelo menos 44 px para o dedo */
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px}
+.vg-tab td>a:not(.tel-zap){display:inline-flex;align-items:center;min-height:44px}
+.ac-volta{margin-top:18px;align-self:flex-start;color:var(--cinza)}
+.ac-volta:hover{color:var(--ouro-claro)}
+.ac-volta .i{width:16px;height:16px}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:44%;translate:-50% -50%;background:radial-gradient(closest-side,#d4ab5f2e,#d4ab5f0d 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite alternate}
 #splash.fora{opacity:0;filter:blur(6px)}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -2485,7 +2492,7 @@ function passo4() {
 function cartaoConta(x) {
   if (!REAL || U.balcao || Store.conta || !x || !x.tk) return "";
   if (U.contaFeita) return "";
-  return `<section class="conta-card"><h3>Salvar seus hor\xE1rios na ${esc(C().name)}?</h3><p>Crie uma senha e veja seus hor\xE1rios em qualquer celular. A mesma conta vale em todas as barbearias do DreewSolution.</p><form data-f="criaconta" class="conta-form" autocomplete="on"><input type="hidden" name="tk" value="${esc(x.tk)}"><input type="tel" name="username" autocomplete="username" value="${esc(fone((pii(x) || {}).phone || ""))}" readonly aria-label="WhatsApp" class="conta-tel"><div class="campo" style="margin:0"><label for="cc-s">Crie uma senha (m\xEDnimo 4 d\xEDgitos ou letras)</label><input id="cc-s" name="senha" type="password" autocomplete="new-password" minlength="4" required></div><button class="btn" type="submit">${I("check")}Criar minha conta</button></form></section>`;
+  return `<section class="conta-card"><h3>Salvar seus hor\xE1rios na ${esc(C().name)}?</h3><p>Crie uma senha e veja seus hor\xE1rios em qualquer celular. A mesma conta vale em todas as barbearias do DreewSolution.</p><form data-f="criaconta" class="conta-form" autocomplete="on"><input type="hidden" name="tk" value="${esc(x.tk)}"><input type="tel" name="username" autocomplete="username" value="${esc(fone((pii(x) || {}).phone || ""))}" readonly aria-label="WhatsApp" class="conta-tel" tabindex="-1"><div class="campo" style="margin:0"><label for="cc-s">Crie uma senha (m\xEDnimo 4 d\xEDgitos ou letras)</label><input id="cc-s" name="senha" type="password" autocomplete="new-password" minlength="4" required></div><button class="btn" type="submit">${I("check")}Criar minha conta</button></form></section>`;
 }
 function blocoConta() {
   if (!REAL) return "";
@@ -2674,7 +2681,7 @@ function dlgProd(id) {
   U.prodFoto = p.foto || "";
   abre(`<h2>${id ? "Editar produto" : "Novo produto"}</h2><form data-f="prod"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="pd-n">Nome</label><input id="pd-n" name="name" value="${esc(p.name)}" placeholder="Pomada modeladora" required></div><div class="campo"><label for="pd-p">Pre\xE7o (R$)</label><input id="pd-p" type="number" name="price" min="0" step="0.5" value="${p.price}" required></div><div class="campo"><label for="pd-d">Descri\xE7\xE3o curta (opcional)</label><input id="pd-d" name="desc" maxlength="60" value="${esc(p.desc || "")}" placeholder="Efeito matte, 120 g"></div><div class="sn-2"><div class="campo"><label for="pd-c">Categoria</label><select id="pd-c" name="cat">${CATS.map((c) => `<option ${(p.cat || "Cabelo") == c ? "selected" : ""}>${c}</option>`).join("")}</select></div><div class="campo"><label for="pd-cb">Pre\xE7o no combo (opcional)</label><input id="pd-cb" type="number" name="combo" min="0" step="0.5" value="${+p.combo || ""}" placeholder="Levando junto com o corte"></div></div>${(() => {
     const e = id ? est(id) : null;
-    return `<fieldset class="campo est-f"><legend>Estoque</legend><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" name="controla" ${e ? "checked" : ""}>Controlar estoque</label><div class="sn-2"><div class="campo"><label for="pd-q">Unidades agora</label><input id="pd-q" type="number" name="qtd" min="0" max="9999" value="${e ? e.qtd : ""}" placeholder="Ex.: 12"></div><div class="campo"><label for="pd-m">Avisar quando restarem</label><input id="pd-m" type="number" name="minimo" min="0" max="999" value="${e ? e.minimo : 2}"></div></div><span class="ajuda">Cada venda desconta sozinha. Quando acaba, o produto sai da vitrine do cliente.</span></fieldset>`;
+    return `<fieldset class="campo est-f"><legend>Estoque</legend><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="controla" ${e ? "checked" : ""}>Controlar estoque</label><div class="sn-2"><div class="campo"><label for="pd-q">Unidades agora</label><input id="pd-q" type="number" name="qtd" min="0" max="9999" value="${e ? e.qtd : ""}" placeholder="Ex.: 12"></div><div class="campo"><label for="pd-m">Avisar quando restarem</label><input id="pd-m" type="number" name="minimo" min="0" max="999" value="${e ? e.minimo : 2}"></div></div><span class="ajuda">Cada venda desconta sozinha. Quando acaba, o produto sai da vitrine do cliente.</span></fieldset>`;
   })()}<div class="img-campo" style="margin-bottom:12px"><p class="rotulo" style="margin-top:0">Foto</p><div class="img-prev" id="pd-prev">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto atual">` : "<span>Sem foto</span>"}</div><label class="btn sec peq" for="up-prod">Enviar foto</label><input class="sr" id="up-prod" type="file" accept="image/*"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="ativo" ${p.ativo !== false ? "checked" : ""}>\xC0 venda</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-prod" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
 }
 function ajustesNovos(c) {
@@ -3328,7 +3335,7 @@ function dlgBar(id) {
 }
 function dlgPlano(id) {
   const p = id ? (C().planos || []).find((x) => x.id == id) : { id: "", name: "", price: "", svcs: [], desc: "" };
-  abre(`<h2>${id ? "Editar plano" : "Novo plano"}</h2><form data-f="plano"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="p-n">Nome</label><input id="p-n" name="name" value="${esc(p.name)}" placeholder="Clube Corte" required></div><div class="campo"><label for="p-p">Pre\xE7o por m\xEAs (R$)</label><input id="p-p" type="number" name="price" min="1" value="${p.price}" required></div><div class="campo"><label for="p-d">Descri\xE7\xE3o curta</label><input id="p-d" name="desc" value="${esc(p.desc || "")}" placeholder="Corte \xE0 vontade no m\xEAs"></div><fieldset class="campo" style="border:0;padding:0"><legend style="margin-bottom:6px">Servi\xE7os inclusos</legend>${C().services.map((s) => `<label class="ck" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" name="svc" value="${esc(s.id)}" ${p.svcs.includes(s.id) ? "checked" : ""}>${esc(s.name)}</label>`).join("")}</fieldset><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-plano" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
+  abre(`<h2>${id ? "Editar plano" : "Novo plano"}</h2><form data-f="plano"><input type="hidden" name="id" value="${esc(p.id)}"><div class="campo"><label for="p-n">Nome</label><input id="p-n" name="name" value="${esc(p.name)}" placeholder="Clube Corte" required></div><div class="campo"><label for="p-p">Pre\xE7o por m\xEAs (R$)</label><input id="p-p" type="number" name="price" min="1" value="${p.price}" required></div><div class="campo"><label for="p-d">Descri\xE7\xE3o curta</label><input id="p-d" name="desc" value="${esc(p.desc || "")}" placeholder="Corte \xE0 vontade no m\xEAs"></div><fieldset class="campo" style="border:0;padding:0"><legend style="margin-bottom:6px">Servi\xE7os inclusos</legend>${C().services.map((s) => `<label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="svc" value="${esc(s.id)}" ${p.svcs.includes(s.id) ? "checked" : ""}>${esc(s.name)}</label>`).join("")}</fieldset><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-plano" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
 }
 function dlgAssin(v) {
   const [tel, nome] = v.split("|"), a = (C().assinantes || {})[tel], pl = C().planos || [];
@@ -3403,7 +3410,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212151016";
+const VERSAO = "20261212162431";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3804,24 +3811,26 @@ function telaAcesso() {
   const cad = U.modoAcesso == "cadastro", esq = U.modoAcesso == "esqueci";
   return `<main class="acesso">${topo}<h1>${esq ? "Recuperar senha" : cad ? "Criar conta" : "Bem-vindo de volta"}</h1><p class="sub">${esq ? "Mandamos um link para voc\xEA criar uma senha nova." : cad ? ADMIN ? "Crie sua conta. Depois um dono do app libera o acesso." : "Crie o acesso do dono da barbearia. S\xF3 voc\xEA entra no painel." : "Acesso exclusivo do barbeiro."}</p>
  <form data-f="${esq ? "esqueci" : cad ? "cadastro" : "login"}" novalidate><div class="campo"><label for="l-e">E-mail</label><div class="ac-in">${I("mail")}<input id="l-e" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="voce@email.com" required value="${esc(U.lEmail || "")}"></div></div>${esq ? "" : `<div class="campo"><label for="l-s">Senha</label><div class="ac-in">${I("lock")}<input id="l-s" name="senha" type="password" autocomplete="${cad ? "new-password" : "current-password"}" required minlength="${cad ? 6 : 1}"><button type="button" class="ac-olho" data-a="ver-senha" aria-label="Mostrar senha" aria-pressed="false">${I("eye")}</button></div>${cad ? '<span class="ajuda">Pelo menos 6 caracteres.</span>' : ""}</div>`}${e}${ok}<button class="btn larga ac-ok" type="submit"><span>${esq ? "Enviar link" : cad ? "Criar conta" : "Entrar"}</span>${I("arrow-right")}</button></form>
- ${cad ? '<p class="dica legal">Ao criar a conta voc\xEA concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Pol\xEDtica de privacidade</a>.</p>' : ""}<div class="acoes" style="justify-content:space-between">${cad || esq ? `<button class="link" data-a="acesso" data-v="login">J\xE1 tenho conta</button>${esq && U.suporte ? `<a class="btn sec" style="width:100%;margin-top:10px" href="https://wa.me/55${U.suporte.replace(/\D/g, "").replace(/^55/, "")}?text=${encodeURIComponent("Oi! Esqueci a senha do app DreewSolution. Meu email: " + (U.lEmail || ""))}" target="_blank" rel="noopener">Pedir senha nova no WhatsApp</a>` : ""}` : `${ADMIN ? "" : '<button class="link" data-a="acesso" data-v="cadastro">Criar conta de barbearia</button>'}<button class="link" data-a="acesso" data-v="esqueci">Esqueci a senha</button>`}</div></main>`;
+ ${cad ? '<p class="dica legal">Ao criar a conta voc\xEA concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Pol\xEDtica de privacidade</a>.</p>' : ""}<div class="acoes" style="justify-content:space-between">${cad || esq ? `<button class="link" data-a="acesso" data-v="login">J\xE1 tenho conta</button>${esq && U.suporte ? `<a class="btn sec" style="width:100%;margin-top:10px" href="https://wa.me/55${U.suporte.replace(/\D/g, "").replace(/^55/, "")}?text=${encodeURIComponent("Oi! Esqueci a senha do app DreewSolution. Meu email: " + (U.lEmail || ""))}" target="_blank" rel="noopener">Pedir senha nova no WhatsApp</a>` : ""}` : `${ADMIN ? "" : '<button class="link" data-a="acesso" data-v="cadastro">Criar conta de barbearia</button>'}<button class="link" data-a="acesso" data-v="esqueci">Esqueci a senha</button>`}</div><a class="link ac-volta" href="${!ADMIN && SLUG ? "/" + esc(SLUG) : "/buscar"}">${I("chevron-left")}${!ADMIN && SLUG ? "Voltar para a p\xE1gina da barbearia" : "Voltar para a p\xE1gina inicial"}</a></main>`;
 }
 let adiado = false;
-const APP_INST = (() => {
-  try {
-    return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || document.referrer.indexOf("android-app://") == 0;
-  } catch (e) {
-    return false;
-  }
-})(), T0 = Date.now();
+const T0 = Date.now();
 const SPL_MIN = (() => {
-  let v = false;
+  let v = false, d = false;
+  const dia = (/* @__PURE__ */ new Date()).toDateString();
   try {
     v = sessionStorage.getItem("dreew-abertura") == "1";
     sessionStorage.setItem("dreew-abertura", "1");
   } catch (e) {
   }
-  return APP_INST ? 2e3 : v ? 0 : 1100;
+  try {
+    if (PAINEL) {
+      d = localStorage.getItem("dreew-abertura-dia") == dia;
+      localStorage.setItem("dreew-abertura-dia", dia);
+    }
+  } catch (e) {
+  }
+  return v || d ? 0 : 1600;
 })();
 function tiraSplash() {
   const s = document.getElementById("splash");
