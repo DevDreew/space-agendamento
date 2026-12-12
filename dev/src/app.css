@@ -281,7 +281,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 @media(max-width:520px){.cli-l{grid-template-columns:1fr}.cli-l .acoes{justify-content:flex-start!important}}
 
 .acesso{max-width:440px;margin:0 auto;padding:48px 20px 40px;min-height:80vh}
-.acesso h1{font-size:56px;text-transform:uppercase;margin:6px 0 6px}
+.acesso h1{font-size:clamp(44px,14vw,56px);text-transform:uppercase;margin:6px 0 6px;overflow-wrap:break-word}
 .acesso .eyebrow{display:flex;gap:8px;align-items:center;color:var(--ouro-claro);font-weight:600;font-size:14px}
 .acesso .err,.acesso .okmsg{font-size:14px;margin:0 0 12px}.acesso .err{color:var(--ruim)}.acesso .okmsg{color:var(--ok)}
 .acesso .acoes{margin-top:14px}
@@ -831,7 +831,7 @@ input,select,textarea{font-size:16px}
 /* abertura: src/splash.css */
 /* entrada */
 .acesso{position:relative;isolation:isolate}
-.acesso::before{content:"";position:absolute;inset:-40px -20px auto;height:320px;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,#d4ab5f1f,transparent 70%);pointer-events:none}
+.acesso::before{content:"";position:absolute;inset:-40px 0 auto;height:320px;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,#d4ab5f1f,transparent 70%);pointer-events:none}
 .ac-marca{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:10px}
 .ac-marca img{border-radius:16px;box-shadow:0 8px 30px #d4ab5f2b}
 .ac-marca .eyebrow{margin:0}

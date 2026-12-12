@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="DreewSolution">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{color-scheme:dark;--preto:#0b0b0c;--carvao:#141415;--carvao-2:#1a1a1b;--grafite:#232325;--linha:#2e2b25;--linha-2:#3d382e;--branco:#f7f5f0;--cinza:#a8a499;--cinza-2:#8f8a80;--ouro:#d4ab5f;--ouro-claro:#efd59f;--ouro-esc:#8a6a2e;--sobre-ouro:#14110a;--ok:#7ed7a4;--ruim:#f39488;
 --titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--texto:"Figtree","Segoe UI",system-ui,sans-serif;--r:14px}
@@ -72,6 +72,8 @@ h1 span{color:var(--ouro)}
 .chip:last-child{margin-right:12px}
 @media (min-width:960px){.filtros-w{margin:14px 0}.filtros{padding:0;-webkit-mask-image:none;mask-image:none;flex-wrap:wrap}}
 .res{display:flex;flex-direction:column;gap:14px}
+.sem-mapa .mapa-w,.sem-mapa #nav-mapa{display:none}
+.aviso-mapa{margin:0;padding:14px 16px;border:1px solid var(--linha);border-radius:var(--r);color:var(--cinza,#aca89e);font-size:14px;line-height:1.45}
 .mapa-w{position:relative;height:clamp(340px,52vh,440px);border-radius:var(--r);border:1px solid var(--linha);overflow:hidden;background:#161616}
 #mapa{position:absolute;inset:0}
 .qtd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--cinza);min-height:20px}
@@ -375,6 +377,16 @@ if(document.readyState=='complete')tira();else addEventListener('load',tira);set
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
+<script>
+/* Sem a biblioteca do mapa (internet fraca ou site fora do ar): a página continua funcionando, só sem o mapa. */
+if(!window.L){
+  const nada=new Proxy(function(){},{get:(a,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:nada,apply:()=>nada,construct:()=>nada});
+  window.L=nada;window.SEM_MAPA=true;document.documentElement.classList.add('sem-mapa');
+  const w=document.querySelector('.mapa-w');
+  if(w)w.insertAdjacentHTML('afterend','<p class="aviso-mapa" role="status">O mapa não carregou agora. A lista de barbearias abaixo funciona normalmente.</p>');
+}
+</script>
 <script>
 const SB_URL='https://yxfhlmgxgyystthnfhfd.supabase.co',SB_KEY='sb_publishable_BrrNsjOH5oRuGHHVCEG1mA_aJeX5mbL';
 const $=s=>document.querySelector(s);

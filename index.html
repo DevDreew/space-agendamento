@@ -296,7 +296,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 @media(max-width:520px){.cli-l{grid-template-columns:1fr}.cli-l .acoes{justify-content:flex-start!important}}
 
 .acesso{max-width:440px;margin:0 auto;padding:48px 20px 40px;min-height:80vh}
-.acesso h1{font-size:56px;text-transform:uppercase;margin:6px 0 6px}
+.acesso h1{font-size:clamp(44px,14vw,56px);text-transform:uppercase;margin:6px 0 6px;overflow-wrap:break-word}
 .acesso .eyebrow{display:flex;gap:8px;align-items:center;color:var(--ouro-claro);font-weight:600;font-size:14px}
 .acesso .err,.acesso .okmsg{font-size:14px;margin:0 0 12px}.acesso .err{color:var(--ruim)}.acesso .okmsg{color:var(--ok)}
 .acesso .acoes{margin-top:14px}
@@ -846,7 +846,7 @@ input,select,textarea{font-size:16px}
 /* abertura: src/splash.css */
 /* entrada */
 .acesso{position:relative;isolation:isolate}
-.acesso::before{content:"";position:absolute;inset:-40px -20px auto;height:320px;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,#d4ab5f1f,transparent 70%);pointer-events:none}
+.acesso::before{content:"";position:absolute;inset:-40px 0 auto;height:320px;z-index:-1;background:radial-gradient(55% 60% at 50% 0%,#d4ab5f1f,transparent 70%);pointer-events:none}
 .ac-marca{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:10px}
 .ac-marca img{border-radius:16px;box-shadow:0 8px 30px #d4ab5f2b}
 .ac-marca .eyebrow{margin:0}
@@ -2304,24 +2304,23 @@ const janelas = (k, m, escolha) => {
   return u;
 };
 const horariosServico = (k, m, escolha) => {
-  const c = new Set(candidatos(k, escolha));
+  const ok = (t) => !(k == hoje() && t < agoraMin() + 10) && livresEm(k, t, m, escolha).length;
+  const L = [...new Set(candidatos(k, escolha))].filter(ok);
   janelas(k, m, escolha).forEach((j) => {
-    for (let t = j.ini; t <= j.ult; t += m) c.add(t);
+    let t = Math.ceil(j.ini / 5) * 5;
+    if (t > j.ult) t = j.ini;
+    if (!L.includes(t) && ok(t) && !L.some((x) => Math.abs(x - t) < 10)) L.push(t);
   });
-  return [...c].filter((t) => !(k == hoje() && t < agoraMin() + 10) && livresEm(k, t, m, escolha).length).sort((a, b) => a - b);
+  return L.sort((a, b) => a - b);
 };
 const livresEm = (k, s, m, escolha) => (escolha == "any" ? ativos() : ativos().filter((b) => b.id == escolha)).filter((b) => cabe(b.id, k, s, m));
 function proximosLivres(q = 3) {
   const m = C().step, quem = BARB_LINK && U.barber && U.barber != "any" ? U.barber : "any", o = [];
   for (let i = 0; i < 21 && o.length < q; i++) {
     const k = soma(hoje(), i);
-    for (const t of candidatos(k, quem)) {
-      if (k == hoje() && t < agoraMin() + 10) continue;
-      const l = livresEm(k, t, m, quem);
-      if (l.length) {
-        o.push({ k, s: t, b: l[0] });
-        if (o.length >= q) break;
-      }
+    for (const t of horariosServico(k, m, quem)) {
+      o.push({ k, s: t, b: livresEm(k, t, m, quem)[0] });
+      if (o.length >= q) break;
     }
   }
   return o;
@@ -2329,11 +2328,8 @@ function proximosLivres(q = 3) {
 function proximoLivre() {
   const m = C().step;
   for (let i = 0; i < 21; i++) {
-    const k = soma(hoje(), i);
-    for (const s of candidatos(k, "any")) {
-      const l = livresEm(k, s, m, "any");
-      if (l.length) return { k, s, b: l[0] };
-    }
+    const k = soma(hoje(), i), t = horariosServico(k, m, "any")[0];
+    if (t != null) return { k, s: t, b: livresEm(k, t, m, "any")[0] };
   }
   return null;
 }
@@ -3407,7 +3403,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212092017";
+const VERSAO = "20261212151016";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3891,7 +3887,7 @@ function R(forca) {
   }
   if (REAL && Store.mode == "sem-loja") {
     document.title = "Barbearia n\xE3o encontrada";
-    $("#app").innerHTML = `<div class="pole"></div><main class="acesso"><h1>Barbearia n\xE3o encontrada</h1><p class="sub">Confira o link que a barbearia te mandou.</p></main>`;
+    $("#app").innerHTML = `<div class="pole"></div><main class="acesso" id="conteudo"><h1>Barbearia n\xE3o encontrada</h1><p class="sub">Confira o link que a barbearia te mandou ou procure a barbearia pelo nome ou pelo bairro.</p><a class="btn larga" href="/buscar" style="margin-top:22px">${I("search")}Procurar barbearias</a></main>`;
     return;
   }
   const av = Store.mode == "local" ? '<p class="aviso">Modo demonstra\xE7\xE3o: os dados ficam s\xF3 neste navegador.</p>' : Store.erro ? `<p class="aviso erro">${esc(Store.erro)}</p>` : "";
