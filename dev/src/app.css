@@ -914,3 +914,13 @@ label.ck{display:flex;align-items:center;gap:8px;min-height:44px}
 /* lembretes: botão discreto; o dourado fica para Aceitar e Atendido */
 a.btn.feito{opacity:.7}
 @media (min-width:900px){.ag-b{max-width:520px}}
+/* Plano do app: limite do Solo em Ajustes e escolha no cadastro */
+.plano-limite{margin-top:12px;padding:14px;border:1px solid var(--ouro-apagado);border-radius:12px;background:rgba(var(--ouro-rgb),.06)}
+.plano-limite p{margin:0 0 10px;line-height:1.45}
+.plano-esc{border:0;padding:0;margin:0 0 16px}
+.planos-esc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.planos-esc .pe{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--linha,#333);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.planos-esc .pe:has(input:checked){border-color:var(--ouro);background:rgba(var(--ouro-rgb),.08)}
+.planos-esc .pe input{flex:none;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border:0;background:none;box-shadow:none;accent-color:var(--ouro)}
+.planos-esc .pe b{display:block}
+.planos-esc .pe small{display:block;opacity:.8;margin-top:2px}
