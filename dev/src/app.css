@@ -124,10 +124,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap}
 .pill svg{width:15px;height:15px}
 .pill.pendente{color:var(--espera)}.pill.confirmado,.pill.concluido{color:var(--ok)}.pill.recusado,.pill.cancelado,.pill.nao-veio{color:var(--ruim)}.pill.bloqueado{color:var(--neutro)}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--barra);border-top:1px solid var(--linha);padding-bottom:var(--base);z-index:5}
-.tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:var(--cinza);font-size:12px;font-weight:600;text-decoration:none;position:relative;min-height:60px}
-.tabbar .on{color:var(--ouro-claro)}
-.badge{position:absolute;top:6px;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:var(--ouro);color:var(--sobre-ouro);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--preto);border-top:2px solid var(--ouro);padding-bottom:var(--base);z-index:5}
+.tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:#d9d5cb;font-size:12px;font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tabbar .on{color:var(--ouro);font-weight:800}
+.tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.2}
+.tabbar a:active>svg,.tabbar button:active>svg{transform:scale(.92)}
+.tabbar>a>svg,.tabbar>button>svg{transition:transform .15s ease-out}
+.badge{position:absolute;top:4px;left:calc(50% + 12px);box-shadow:0 0 0 2px var(--preto);min-width:18px;height:18px;border-radius:9px;background:var(--ouro);color:var(--sobre-ouro);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .titulo-sec{font-size:32px;text-transform:uppercase;margin:6px 0 2px}
 
 /* painel do barbeiro */
@@ -230,12 +233,13 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
   .tabbar.c{position:static;grid-column:1;background:none;border:0;flex-direction:column;gap:2px;padding:0}
   .tabbar.c a,.tabbar.c button{display:flex;gap:10px;font-size:15px;justify-items:start;padding:8px 0;min-height:44px;align-items:center;flex:none}
   .tabbar.c .badge{position:static}
+  .tabbar.c .on>svg{padding:0;margin:0;background:none;color:var(--ouro)}
   #toast{bottom:28px}
   .pro{display:grid;grid-template-columns:232px 1fr;padding-bottom:0}
   .lado{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--linha)}
   .lado h1{font-size:34px;text-transform:uppercase;margin-bottom:18px;padding:0 10px}
   .lado a{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 10px;border-radius:8px;color:var(--cinza);text-decoration:none;font-weight:600;position:relative}
-  .lado a:hover{color:var(--branco)}.lado a.on{background:var(--grafite);color:var(--ouro-claro)}
+  .lado a:hover{color:var(--branco)}.lado a.on{background:var(--ouro);color:var(--sobre-ouro);font-weight:700}
   .lado .badge{position:static;margin-left:auto}
   .lado .esp{flex:1}
   .pro .tabbar{display:none}
