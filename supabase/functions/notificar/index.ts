@@ -104,6 +104,8 @@ const subsBarbeiro = async (shopId: string) => (await sb.from("push_subs").selec
 const subsCliente = async (token: string) => (await sb.from("push_subs").select("id,endpoint,p256dh,auth").eq("papel", "cliente").contains("tokens", [token])).data || [];
 
 const SITE = "https://dreewsolution.vercel.app";
+// Link para marcar de novo já com o mesmo barbeiro (vale para toda barbearia do app).
+const agendar = (shop: any, barbeiro: string) => `/${shop.slug}${barbeiro ? "?b=" + encodeURIComponent(barbeiro) : ""}`;
 // O número do app só envia: para falar com alguém, o cliente vai direto no WhatsApp da barbearia.
 const falar = (shop: any, barbeiro: string) => { const l = linkZap(zapDoBarbeiro(shop, barbeiro)); return l ? `\nFalar com a barbearia: ${l}` : ""; };
 function confirmacao(r: any, shop: any, quem: string) {
@@ -136,20 +138,20 @@ async function mudanca(tipo: string, r: any, old: any) {
     res.zapAval = await zapCliente(r.client_phone, `⭐ *${shop.name}*\n\nOi, ${primeiro}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.\n\n${g ? `Avalie no Google: ${g}` : `Avalie aqui: ${SITE}/${shop.slug}#meus`}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   }
   if (r.status === "recusado" && old.status !== "recusado")
-    res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}/${shop.slug}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+    res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "recusado")
-    res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: `/${shop.slug}`, tag: "pedido-" + r.id });
+    res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
     res.zap = await zap(zapDoBarbeiro(shop, r.barber_id), `❌ *Horário cancelado · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}\n\nO horário já está livre na agenda.`);
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
-    res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}/${shop.slug}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+    res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "cancelado" && r.cancelado_por === "cliente")
     res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: "Cliente cancelou", body: `${r.client_name} cancelou ${r.svc_name} ${q}. O horário ficou livre.`, url: linkPro });
   if (r.status === "cancelado" && r.cancelado_por !== "cliente")
     res.cliente = await enviar(await subsCliente(r.manage_token), {
       title: r.motivo ? `${shop.name} não vai abrir ${quando(r.day)}` : `${shop.name} cancelou seu horário`,
       body: r.motivo ? `${r.motivo}. Seu horário das ${hm(r.start_min)} foi cancelado. Toque para marcar outro dia.` : `${r.svc_name} ${q} foi cancelado. Toque para marcar outro.`,
-      url: `/${shop.slug}`,
+      url: agendar(shop, r.barber_id),
     });
   return res;
 }

@@ -2382,7 +2382,13 @@ const U = { modoAcesso: location.hash == "#cadastro" ? "cadastro" : void 0, balc
   } catch (e) {
     return false;
   }
-})(), rota: "agendar", step: 1, svc: null, barber: "any", date: null, time: null, rapido: null, nome: "", tel: "", obs: "", enviado: null, erros: {}, pb: "todos", ad: hoje(), q: "", filtro: "todos", per: 30, sujo: false };
+})(), rota: "agendar", step: 1, svc: null, barber: (() => {
+  try {
+    return new URLSearchParams(location.search).get("b") || "any";
+  } catch (e) {
+    return "any";
+  }
+})(), date: null, time: null, rapido: null, nome: "", tel: "", obs: "", enviado: null, erros: {}, pb: "todos", ad: hoje(), q: "", filtro: "todos", per: 30, sujo: false };
 const servico = (id) => {
   if (!id) return;
   const L = C().services;
@@ -2459,6 +2465,7 @@ function passo2() {
   const s = servico(U.svc) || { name: "", dur: C().step };
   const k = U.date;
   const dias = [...Array(14)].map((_, i) => soma(hoje(), i));
+  if (U.barber != "any" && !ativos().some((b) => b.id == U.barber)) U.barber = "any";
   const bar = [{ id: "any", name: "Qualquer um" }, ...ativos()].map((b) => `<button class="bb ${U.barber == b.id ? "on" : ""}" data-a="barber" data-v="${esc(b.id)}" aria-pressed="${U.barber == b.id}"><span class="av">${b.id == "any" ? I("users") : esc(b.name[0])}</span>${esc(b.name)}</button>`).join("");
   const lista = hp ? candidatos(k, U.barber).filter((t) => !(k == hoje() && t < agoraMin() + 10)) : horariosServico(k, s.dur, U.barber);
   const blocos = [["Manh\xE3", (t) => t < 720], ["Tarde", (t) => t >= 720 && t < 1080], ["Noite", (t) => t >= 1080]];
@@ -3175,9 +3182,16 @@ function avisar(x, tipo) {
     fecha();
     return;
   }
-  const msg = tipo == "ok" ? msgConfirma(x, p) : `Oi, ${p.name}! Infelizmente n\xE3o consigo te atender ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Pode escolher outro hor\xE1rio?`;
+  const msg = tipo == "ok" ? msgConfirma(x, p) : `Oi, ${String(p.name || "").split(" ")[0]}! Infelizmente n\xE3o consigo te atender ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Escolha outro hor\xE1rio com ${barbeiro(x.b).name} aqui: ${linkAgendar(x.b)}`;
   abre(`<h2>${tipo == "ok" ? "Aceito" : "Recusado"}</h2><p class="dica" style="margin:0 0 14px">Avise ${esc(p.name)} no WhatsApp: ${esc(fone(p.phone))}.</p><div class="campo"><span>Mensagem pronta</span><textarea readonly aria-label="Mensagem pronta">${esc(msg)}</textarea></div><div class="fim"><a class="btn" href="${wa(p.phone, msg)}" target="_blank" rel="noopener" data-a="fecha">${I("message-circle")}Abrir WhatsApp</a><button class="btn sec" data-a="fecha">Depois</button></div>`);
 }
+function mostraBarbeiro() {
+  const on = document.querySelector(".barbeiros .bb.on:not([data-v=any])");
+  if (!on) return;
+  const l = on.parentElement;
+  if (on.offsetLeft + on.offsetWidth > l.scrollLeft + l.clientWidth || on.offsetLeft < l.scrollLeft) l.scrollLeft = on.offsetLeft - 16;
+}
+const linkAgendar = (b) => `${location.origin}/${SLUG}${b && b != "any" ? "?b=" + encodeURIComponent(b) : ""}`;
 const zapDoPedido = (b) => {
   const z = (barbeiro(b) || {}).whatsapp || C().whatsapp || "";
   return zapOk(z) ? telZap(z) : "";
@@ -3444,7 +3458,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261212203137";
+const VERSAO = "20261213211909";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3898,6 +3912,7 @@ addEventListener("resize", () => {
 });
 function R(forca) {
   setTimeout(ajustaTitulos, 0);
+  setTimeout(mostraBarbeiro, 0);
   setTimeout(tiraSplash, REAL && !Store.ready && PAINEL ? 900 : 250);
   if (document.fonts && !window._fAj) {
     window._fAj = 1;
@@ -4941,7 +4956,7 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
   async st(v) {
     const [o, id, st] = v.split("|"), x = achar(o + "|" + id), p = x ? pii(x) : {};
     if (REAL && st == "cancelado" && x && x.st == "confirmado" && p.phone) {
-      const lk = wa(p.phone, `Oi, ${p.name}! Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Pode escolher outro aqui: ${location.origin}/${SLUG}`);
+      const lk = wa(p.phone, `Oi, ${p.name}! Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Escolha outro hor\xE1rio com ${barbeiro(x.b).name} aqui: ${linkAgendar(x.b)}`);
       if (CEL) setTimeout(() => {
         location.href = lk;
       }, 50);
