@@ -125,7 +125,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .pill svg{width:15px;height:15px}
 .pill.pendente{color:var(--espera)}.pill.confirmado,.pill.concluido{color:var(--ok)}.pill.recusado,.pill.cancelado,.pill.nao-veio{color:var(--ruim)}.pill.bloqueado{color:var(--neutro)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--preto);border-top:2px solid var(--ouro);padding-bottom:var(--base);z-index:5}
-.tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:#d9d5cb;font-size:12px;font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:var(--branco);font-size:12px;font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tabbar .on{color:var(--ouro);font-weight:800}
 .tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.2}
 .tabbar a:active>svg,.tabbar button:active>svg{transform:scale(.92)}
