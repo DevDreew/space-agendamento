@@ -61,3 +61,4 @@ Responda sempre em português do Brasil, de forma simples e direta. O Drew prefe
 | Estrutura do futuro app de loja (React Native) | react-native-architecture |
 | Desempenho do app React Native | vercel-react-native-skills |
 | Procurar e instalar skills novas (skills.sh) | find-skills |
+| Planejar conteúdo e marketing (temas, calendário, o que postar) | content-strategy |
