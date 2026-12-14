@@ -1,7 +1,9 @@
 // Robô de WhatsApp do DreewSolution.
 // Fica ligado (no computador ou num servidor), conectado ao WhatsApp do app, e envia sozinho as mensagens
 // que o app coloca na fila: pedido novo para o barbeiro, confirmação, recusa e lembrete para o cliente.
-// Também lê a resposta do barbeiro "SIM <código>" / "NAO <código>" e confirma ou recusa o pedido no app.
+// Versão 5 · MODO ÂNCORA (padrão): o número do app fica conectado, mas não envia, não responde e não lê nada.
+// Proteção parecida com a da Meta: recusa ligações, bloqueia sozinho quem manda golpe ou spam e,
+// se um dia o envio for religado (ROBO_ENVIA=1), envia devagar, com limite por hora e por dia.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +19,11 @@ const SUPABASE = "https://yxfhlmgxgyystthnfhfd.supabase.co";
 const CHAVE_PUBLICA = "sb_publishable_BrrNsjOH5oRuGHHVCEG1mA_aJeX5mbL"; // chave pública do app (a mesma do site)
 const INTERVALO = 4000;      // olha a fila a cada 4 segundos
 const PAUSA_ENVIO = 1500;    // espera entre uma mensagem e outra, para o WhatsApp não estranhar
+// Modo âncora: só com ROBO_ENVIA=1 o robô volta a enviar (e mesmo assim com os limites abaixo).
+const ENVIA = process.env.ROBO_ENVIA === "1";
+const LIMITE = { porHora: 20, porDia: 100, pausaMin: 8000, pausaMax: 20000, falhasSeguidas: 3, bloqueiosPorDia: 30 };
+// Sinais de golpe ou spam numa mensagem recebida.
+const GOLPE = /(https?:\/\/|www\.|bit\.ly|wa\.me|\.com\b|\.net\b|\bpix\b|c[óo]digo|verifica[çc][ãa]o|senha|transfer[êe]ncia|pr[êe]mio|ganhou|sorteio|empr[ée]stimo|investimento|lucro|clique|boleto|cart[ãa]o|cpf|urgente|bloquead|suspens)/i;
 const TESTE = process.argv.includes("--teste");
 const SERVIDOR = process.argv.includes("--servidor") || !process.stdin.isTTY;
 
@@ -75,7 +82,7 @@ let estado = "iniciando";
 let codigoAtual = null;
 async function informar() {
   try {
-    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 4 } });
+    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 5 } });
     if (r?.parear && !conectado && r.parear !== numeroPareamento) {
       numeroPareamento = r.parear; codigoPedido = false;
       log("Painel pediu para conectar o número " + numeroPareamento + ". Gerando código...");
@@ -105,32 +112,30 @@ async function conectar() {
   const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
   sock = makeWASocket({ auth: state, version, logger: pino({ level: "silent" }), browser: Browsers.windows("Chrome"), markOnlineOnConnect: false, syncFullHistory: false });
   sock.ev.on("creds.update", saveCreds);
-  // Resposta do barbeiro: só "SIM <código>" ou "NAO <código>" (o resto é ignorado). Quem decide é o app.
+  // Modo âncora: ninguém conversa com este número. Não responde, não marca como lida e bloqueia golpe e spam.
   sock.ev.on("messages.upsert", async ({ messages, type }) => {
     if (type !== "notify" || TESTE) return;
     for (const m of messages || []) {
       try {
         if (!m?.message || m.key?.fromMe) continue;
-        const jids = [m.key?.remoteJidAlt, m.key?.senderPn, m.key?.remoteJid].filter(Boolean);
-        if (jids.some((j) => j.endsWith("@g.us") || j.endsWith("@broadcast"))) continue;
-        const pn = jids.find((j) => j.endsWith("@s.whatsapp.net"));
-        if (!pn) continue;
-        let texto = (m.message.conversation || m.message.extendedTextMessage?.text || "").trim();
-        // "SIM" ou "NÃO" (com ou sem o código). Respondendo em cima da mensagem do pedido, o código sai dela.
-        const mm = texto.match(/^(sim|s|ok|aceito|aceitar|confirmar|confirmo|n[aã]o|n|recusar|recuso|cancelar|cancela|cancelo)(?:[\s:#-]+([a-z0-9]{4}))?[\s.!]*$/i);
-        if (!mm) continue;
-        if (!mm[2]) {
-          const q = m.message.extendedTextMessage?.contextInfo?.quotedMessage;
-          const qt = q?.conversation || q?.extendedTextMessage?.text || "";
-          const c = qt.match(/C[óo]digo do pedido:\s*\*?([A-Z0-9]{4})/i) || qt.match(/\b(?:SIM|N[AÃ]O)\s+\*?([A-Z0-9]{4})\b/);
-          if (c) texto = mm[1] + " " + c[1];
-        }
-        const r = await rpc("robo_resposta", { p_chave: config.chave, p_numero: pn.split("@")[0], p_texto: texto });
-        if (r?.resposta) {
-          await sock.sendMessage(m.key.remoteJid, { text: r.resposta }, { quoted: m });
-          log(`📥 Resposta do barbeiro (${texto}): ${r.acao || "aviso"}`);
-        }
-      } catch (e) { log("Não consegui ler uma resposta:", e.message); }
+        const jid = m.key?.remoteJid || "";
+        if (jid.endsWith("@g.us") || jid.endsWith("@broadcast") || jid.endsWith("@newsletter")) continue;
+        const msg = m.message;
+        const texto = (msg.conversation || msg.extendedTextMessage?.text || msg.imageMessage?.caption || msg.videoMessage?.caption || msg.documentMessage?.caption || "").trim();
+        const anexo = !!(msg.documentMessage || msg.documentWithCaptionMessage || msg.contactMessage || msg.contactsArrayMessage);
+        const agora = Date.now(), h = (rajada.get(jid) || []).filter((t) => agora - t < 10 * 60e3);
+        h.push(agora); rajada.set(jid, h);
+        const motivo = GOLPE.test(texto) ? "texto suspeito" : anexo ? "arquivo ou contato" : h.length >= 5 ? "muitas mensagens seguidas" : "";
+        if (motivo) await bloquear(jid, motivo);
+        else log(`📩 Mensagem recebida e ignorada (${jid.split("@")[0].slice(-4)}). O número do app não responde.`);
+      } catch (e) { log("Não consegui analisar uma mensagem:", e.message); }
+    }
+  });
+  // Golpe por ligação: recusa toda ligação recebida.
+  sock.ev.on("call", async (calls) => {
+    for (const c of calls || []) {
+      if (c.status !== "offer") continue;
+      try { await sock.rejectCall(c.id, c.from); log(`📵 Ligação recusada (${String(c.from).split("@")[0].slice(-4)}).`); } catch (e) { log("Não consegui recusar a ligação:", e.message); }
     }
   });
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
@@ -159,7 +164,7 @@ async function conectar() {
     if (connection === "open") {
       conectado = true; estado = "conectado"; codigoAtual = null; informar();
       try { fs.unlinkSync(PAGINA_QR); } catch {}
-      log("✅ WhatsApp conectado (" + (sock.user?.id || "").split(":")[0] + "). O robô está enviando as mensagens.");
+      log("✅ WhatsApp conectado (" + (sock.user?.id || "").split(":")[0] + "). " + (ENVIA ? "Envio ligado, com limites." : "Modo âncora: não envia nem responde; bloqueia golpe e recusa ligações."));
     }
     if (connection === "close") {
       conectado = false; if (estado === "conectado") estado = "desconectado";
@@ -179,6 +184,33 @@ async function conectar() {
   });
 }
 
+// Bloqueio automático, com limite por dia para nunca virar uma enxurrada de bloqueios.
+const rajada = new Map();
+let bloqueios = { dia: "", n: 0 };
+async function bloquear(jid, motivo) {
+  const dia = new Date().toISOString().slice(0, 10);
+  if (bloqueios.dia !== dia) bloqueios = { dia, n: 0 };
+  if (bloqueios.n >= LIMITE.bloqueiosPorDia) return log(`⚠️  Limite de bloqueios do dia atingido. Mensagem de ${jid.split("@")[0].slice(-4)} ignorada.`);
+  await sock.updateBlockStatus(jid, "block");
+  bloqueios.n++;
+  log(`🛡️  Bloqueado ${jid.split("@")[0].slice(-4)} (${motivo}).`);
+}
+
+// Controle de envio parecido com o da Meta (só vale com ROBO_ENVIA=1).
+const enviados = [];
+let falhas = 0, pausadoAte = 0;
+const recentes = new Map();
+function podeEnviar(phone, texto) {
+  const agora = Date.now();
+  while (enviados.length && agora - enviados[0] > 864e5) enviados.shift();
+  if (agora < pausadoAte) return "pausado depois de falhas seguidas";
+  if (enviados.filter((t) => agora - t < 36e5).length >= LIMITE.porHora) return "limite por hora";
+  if (enviados.length >= LIMITE.porDia) return "limite por dia";
+  const k = phone + "|" + texto;
+  if (recentes.has(k) && agora - recentes.get(k) < 864e5) return "mensagem repetida";
+  return "";
+}
+
 async function jidDe(phone) {
   // O WhatsApp de alguns números antigos do Brasil não usa o 9; perguntamos ao WhatsApp qual é o certo.
   const num = String(phone).replace(/\D/g, "");
@@ -196,6 +228,13 @@ async function jidDe(phone) {
 async function ciclo() {
   if (!TESTE && !conectado) return;
   let lista = [];
+  if (!ENVIA) {
+    // Modo âncora: só avisa o app que está ligado. Nada sai deste número.
+    try { await rpc("robo_pegar", { p_chave: config.chave }); } catch (e) {
+      if (String(e.message).includes("chave_robo_invalida")) { log("A chave do robô não vale mais. Copie a chave nova do painel do dono."); process.exit(1); }
+    }
+    return;
+  }
   try {
     lista = (await rpc("robo_pegar", { p_chave: config.chave })) || [];
   } catch (e) {
@@ -216,11 +255,17 @@ async function ciclo() {
         log(`⚠️  ${m.phone} não tem WhatsApp. Mensagem ${m.id} não enviada.`);
         continue;
       }
+      const nao = podeEnviar(m.phone, m.texto);
+      if (nao) { log(`⏸️  Mensagem ${m.id} segurada (${nao}).`); if (nao === "mensagem repetida") await rpc("robo_marcar", { p_chave: config.chave, p_id: m.id, p_ok: false, p_erro: "repetida" }); break; }
+      // Como uma pessoa: "digitando..." por alguns segundos antes de enviar.
+      await sock.sendPresenceUpdate("composing", jid); await dorme(1500 + Math.random() * 2500); await sock.sendPresenceUpdate("paused", jid);
       await sock.sendMessage(jid, { text: m.texto });
+      enviados.push(Date.now()); recentes.set(m.phone + "|" + m.texto, Date.now()); falhas = 0;
       await rpc("robo_marcar", { p_chave: config.chave, p_id: m.id, p_ok: true });
       log(`📤 Enviada para ${m.phone}: ${m.texto.split("\n")[0]}`);
-      await dorme(PAUSA_ENVIO);
+      await dorme(Math.max(PAUSA_ENVIO, LIMITE.pausaMin + Math.random() * (LIMITE.pausaMax - LIMITE.pausaMin)));
     } catch (e) {
+      if (++falhas >= LIMITE.falhasSeguidas) { pausadoAte = Date.now() + 36e5; log("⛔ Falhas seguidas: envio pausado por 1 hora, para proteger o número."); }
       log(`Falhou a mensagem ${m.id}:`, e.message);
       try { await rpc("robo_marcar", { p_chave: config.chave, p_id: m.id, p_ok: false, p_erro: String(e.message).slice(0, 250) }); } catch {}
     }
