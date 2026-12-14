@@ -1,58 +1,20 @@
 ---
 name: senior-brainstorm
-description: "Só para o app DreewSolution: pensar junto antes de construir. Compara opções, prós e contras, riscos e custo, e registra a decisão de arquitetura de uma funcionalidade nova. Use apenas quando o Drew pedir um brainstorm, /senior-brainstorm, ou perguntar qual o melhor jeito de fazer algo no DreewSolution."
+description: "Pensar junto antes de construir, em qualquer área: levantar opções, comparar prós e contras, riscos e custo, e registrar a decisão. Use para brainstorm, '/senior-brainstorm' ou quando perguntarem qual o melhor jeito de fazer algo."
 ---
 
 # Senior Brainstorm v6
 
-## Regras do DreewSolution (valem antes de tudo neste arquivo)
+## Antes de usar
 
-Esta skill trabalha só no app DreewSolution. Em qualquer outro projeto, ela não é usada.
+Esta skill serve para qualquer projeto e qualquer área.
 
-**O projeto**
-- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
-- Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
-
-**Dados e acesso**
-- Nunca alterar os dados da barbearia Space nem bancos ativos sem o Drew pedir com essas palavras.
-- Nunca apagar dados existentes.
-- Só endrewfaisca0@gmail.com é dono e admin da plataforma.
-- Cada barbearia só enxerga os próprios dados. O cliente tem uma conta única (WhatsApp e senha) ligada às barbearias dele.
-- Nunca publicar segredos (por exemplo a robo_chave).
-
-**Marca e telas**
-- Cores: preto e dourado, com a coruja amarela (Dree). Sem azul.
-- Textos do app profissionais e sem emoji. Mensagens de WhatsApp podem ter emoji.
-- Nada de dado inventado como se fosse real e nada de botão sem função.
-
-**Regras de produto**
-- O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
-- O cliente nunca envia WhatsApp. Quem envia é o número próprio do app ou o barbeiro, com um toque.
-- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
-- Nada de Meta e nada de n8n, a não ser que o Drew peça.
-- Ao responder, dar links completos e clicáveis.
-
-## Esta skill na equipe do DreewSolution
-
-**Função desta skill:** pensar junto com o Drew antes de construir: levantar opções, comparar prós e contras, riscos e custo, e registrar a decisão de arquitetura de uma funcionalidade nova do DreewSolution.
-
-**Limites:** Só pensa e decide, não escreve o código nem mexe no banco: quem constrói são as outras skills. O texto original fala de plataformas de cursos online; aqui o ramo é barbearia (agendamento, barbeiros, clientes, produtos da casa, mensalidade do app). Não sugere trocar a tecnologia atual (PWA em JavaScript puro + Supabase + Vercel) sem o Drew pedir, e sempre termina com a pergunta de qual opção ele escolhe.
-
-**Não entra sozinha.** Só é usada quando o pedido é sobre o DreewSolution e cabe na função acima. Se o pedido for de outra função, deixar para a skill certa:
-
-| Função | Skill |
-| --- | --- |
-| Banco, segurança, isolamento entre barbearias | saas-multi-tenant |
-| Testar no navegador | agent-browser |
-| Desenhar telas no Penpot | penpot-uiux-design |
-| Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
-| Estrutura do futuro app de loja (React Native) | react-native-architecture |
-| Desempenho e detalhes do app React Native | vercel-react-native-skills |
-| Revisão geral do código, edge functions e integrações | full-stack-dev-pro |
-| Pensar junto antes de construir: opções, prós e contras, decisão de arquitetura | senior-brainstorm |
-
-Se o que esta skill recomenda bater de frente com as regras acima, valem as regras do DreewSolution.
+- **Regras do projeto primeiro:** se existir `CLAUDE.md` na pasta, leia e siga. Ele vale mais que esta skill.
+- **Memória:** se existir `.claude/memoria/`, use a skill `memoria-do-projeto`: leia o estado atual antes de começar e anote o que aprendeu ao terminar.
+- **Função desta skill:** pensar junto antes de construir: levantar opções, comparar prós e contras, riscos e custo, e registrar a decisão (de arquitetura, de produto ou de negócio).
+- **Limites:** Só pensa e decide, não escreve código nem mexe no banco: quem constrói são as outras skills. O texto original fala de plataformas de cursos online; adapte ao ramo do projeto. Não sugere trocar a tecnologia atual sem o dono pedir e sempre termina perguntando qual opção ele escolhe. Registre a decisão em `.claude/memoria/decisoes.md` quando existir.
+- **No DreewSolution:** o ramo é barbearia (agendamento, barbeiros, clientes, produtos da casa, mensalidade do app) e a pilha é PWA em JavaScript puro, Supabase e Vercel.
+- **Cada skill faz a sua parte:** se o pedido for de outra função, use a skill certa (no DreewSolution, a tabela fica no `CLAUDE.md`).
 
 ## Scope
 

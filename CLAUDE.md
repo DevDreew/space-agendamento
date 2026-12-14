@@ -1,6 +1,14 @@
 # DreewSolution — instruções para o Claude (Cursor, VS Code ou Claude Code)
 
-Responda sempre em português do Brasil, de forma simples e direta. O Drew prefere ver as coisas (prints, vídeos, imagens).
+Responda sempre em português do Brasil, de forma simples e direta: resposta primeiro, depois o motivo e o próximo passo, sem enrolação. O Drew prefere ver as coisas (prints, vídeos, imagens).
+
+## Memória do projeto (leia antes de tudo)
+
+Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `memoria-do-projeto`):
+
+- **No começo de toda tarefa:** leia `.claude/memoria/estado-atual.md` e procure o assunto em `decisoes.md`, `pedidos.md` e `aprendizados.md`.
+- **No fim de toda tarefa, antes do commit:** atualize o que mudou (como funciona hoje, decisão nova, pedido feito, erro aprendido).
+- Sem segredos e sem dados pessoais de clientes: o repositório é público.
 
 ## Regras do DreewSolution (valem antes de tudo)
 
@@ -44,14 +52,19 @@ Responda sempre em português do Brasil, de forma simples e direta. O Drew prefe
 
 1. Ler o código e, se precisar, o banco (Supabase, projeto `yxfhlmgxgyystthnfhfd`) antes de mudar.
 2. Editar `dev/src/` e rodar `python3 dev/build.py --real` (gera `index.html` e `versao.txt` na raiz).
-3. Testar: `python3 dev/tools/test.py` e os roteiros em `dev/tools/real/` (rodar `python3 serve.py` dentro de `dev/tools/real` antes). Os testes usam banco falso (`mock.js`) e não tocam em dados reais.
+3. Testar (skill `engenharia`, modo Verificar): `python3 dev/tools/test.py` e os roteiros em `dev/tools/real/` (rodar `python3 serve.py` dentro de `dev/tools/real` antes). Os testes usam banco falso (`mock.js`) e não tocam em dados reais.
 4. Mudança no banco: migração pelo Supabase, sempre com aprovação do Drew.
-5. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.vercel.app.
+5. Atualizar a memória do projeto (`.claude/memoria/`).
+6. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.vercel.app.
 
 ## Skills e funções (cada uma só faz a sua parte)
 
+As skills são genéricas (servem para qualquer projeto e área) e, aqui, seguem este arquivo e a memória do projeto.
+
 | Função | Skill |
 | --- | --- |
+| Memória do projeto: ler antes, anotar depois (toda tarefa) | memoria-do-projeto |
+| Investigar, corrigir, reorganizar, migrar, construir e verificar código | engenharia |
 | Pensar junto antes de construir | senior-brainstorm |
 | Revisão geral, edge functions e integrações | full-stack-dev-pro |
 | Banco, segurança e isolamento entre barbearias | saas-multi-tenant |

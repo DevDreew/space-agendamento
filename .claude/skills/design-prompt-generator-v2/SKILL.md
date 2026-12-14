@@ -1,56 +1,20 @@
 ---
 name: design-prompt-generator-v2
-description: "Só para o app DreewSolution: escrever prompts de design em 7 etapas, em português, para Lovable, Cursor ou Bolt. Use apenas quando o Drew pedir um prompt de design para uma tela do DreewSolution."
+description: "Escrever prompts de design em 7 etapas, em português, para Lovable, Cursor, Bolt ou v0, para qualquer tipo de produto, tela ou ramo. Use quando pedirem um prompt de design, de landing page ou de tela de app."
 ---
 
 # Design Prompt Generator v2
 
-## Regras do DreewSolution (valem antes de tudo neste arquivo)
+## Antes de usar
 
-Esta skill trabalha só no app DreewSolution. Em qualquer outro projeto, ela não é usada.
+Esta skill serve para qualquer projeto e qualquer área.
 
-**O projeto**
-- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
-- Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
-
-**Dados e acesso**
-- Nunca alterar os dados da barbearia Space nem bancos ativos sem o Drew pedir com essas palavras.
-- Nunca apagar dados existentes.
-- Só endrewfaisca0@gmail.com é dono e admin da plataforma.
-- Cada barbearia só enxerga os próprios dados. O cliente tem uma conta única (WhatsApp e senha) ligada às barbearias dele.
-- Nunca publicar segredos (por exemplo a robo_chave).
-
-**Marca e telas**
-- Cores: preto e dourado, com a coruja amarela (Dree). Sem azul.
-- Textos do app profissionais e sem emoji. Mensagens de WhatsApp podem ter emoji.
-- Nada de dado inventado como se fosse real e nada de botão sem função.
-
-**Regras de produto**
-- O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
-- O cliente nunca envia WhatsApp. Quem envia é o número próprio do app ou o barbeiro, com um toque.
-- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
-- Nada de Meta e nada de n8n, a não ser que o Drew peça.
-- Ao responder, dar links completos e clicáveis.
-
-## Esta skill na equipe do DreewSolution
-
-**Função desta skill:** escrever prompts de design (texto pronto para copiar) para Lovable, Cursor ou Bolt sobre telas do DreewSolution, quando o Drew pedir um prompt.
-
-**Limites:** Só entrega texto; não muda código, banco nem desenhos. Responder sempre em português do Brasil, mesmo com as instruções abaixo em coreano. O ramo é barbearia (agendamento, barbeiros, produtos da casa) e as cores são preto e dourado.
-
-**Não entra sozinha.** Só é usada quando o pedido é sobre o DreewSolution e cabe na função acima. Se o pedido for de outra função, deixar para a skill certa:
-
-| Função | Skill |
-| --- | --- |
-| Banco, segurança, isolamento entre barbearias | saas-multi-tenant |
-| Testar no navegador | agent-browser |
-| Desenhar telas no Penpot | penpot-uiux-design |
-| Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
-| Estrutura do futuro app de loja (React Native) | react-native-architecture |
-| Desempenho e detalhes do app React Native | vercel-react-native-skills |
-
-Se o que esta skill recomenda bater de frente com as regras acima, valem as regras do DreewSolution.
+- **Regras do projeto primeiro:** se existir `CLAUDE.md` na pasta, leia e siga. Ele vale mais que esta skill.
+- **Memória:** se existir `.claude/memoria/`, use a skill `memoria-do-projeto`: leia o estado atual antes de começar e anote o que aprendeu ao terminar.
+- **Função desta skill:** escrever prompts de design (texto pronto para copiar) para ferramentas como Lovable, Cursor, Bolt e v0, de qualquer produto e ramo.
+- **Limites:** Só entrega texto; não muda código, banco nem desenhos. Responder sempre no idioma de quem pediu, mesmo com as instruções abaixo em outra língua. Ramo, público e cores vêm do projeto ou do pedido.
+- **No DreewSolution:** o ramo é barbearia (agendamento, barbeiros, produtos da casa) e as cores são preto e dourado, sem azul.
+- **Cada skill faz a sua parte:** se o pedido for de outra função, use a skill certa (no DreewSolution, a tabela fica no `CLAUDE.md`).
 
 AI 웹 개발 도구(Lovable, Cursor, Bolt)를 위한 7단계 계층적 디자인 프롬프트 생성기입니다.
 

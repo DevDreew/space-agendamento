@@ -1,0 +1,15 @@
+# Pedidos de barbeiros, clientes e do Drew
+
+Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
+
+- 14/12/2026 · Drew · Empresa de agentes de IA (CEO, engenharia, marketing, financeiro, vendas e outros) que aprende o projeto com o tempo · em andamento (memória e skills feitas; rotinas ainda não)
+- 14/12/2026 · Drew · Proteger o número da empresa contra spam e golpe, sem receber nada das barbearias · feito (robô v5)
+- 14/12/2026 · Drew · Mensagens ao cliente em português correto, com maiúsculas e minúsculas certas · feito
+- 14/12/2026 · Bryan · Mensagem de confirmação com o link para o cliente cancelar ou marcar o próximo corte · feito
+- 14/12/2026 · Drew · Mensagem de barbeiro que cancelou: "Gostaria de remarcar outro horário?" com link; que confirmou: "Caso não consiga vir, cancele pelo link, por gentileza" · feito
+- 12/12/2026 · Bryan · Remarcar cliente que não veio ontem para hoje, sem limite · feito
+- 12/12/2026 · Bryan · Clientes caindo na página da Space · feito (Space inativa e correção de links)
+- 11/12/2026 · Bryan · Adicional noturno (R$ 10 ou R$ 15) para atender fora do horário, só o barbeiro marca · feito
+- 11/12/2026 · Drew · Manual do barbeiro com imagens · feito
+- 11/12/2026 · Drew · Login do barbeiro no formato `nome@barbearia` · aguardando o Drew
+- 11/12/2026 · Drew · Redesenho visual do painel · aguardando o Drew (deixar por último)

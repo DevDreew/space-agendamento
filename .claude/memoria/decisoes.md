@@ -1,0 +1,21 @@
+# Decisões do DreewSolution
+
+Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por quê`. Decisão que muda outra: escreva a nova e diga qual substitui.
+
+- 14/12/2026 · Agentes de IA da empresa vão rodar no Claude (rotinas agendadas), não dentro do site · mais seguro, sem chave de API no site, sem custo extra e com ferramentas reais (banco, testes, código)
+- 14/12/2026 · Skills do projeto passam a ser genéricas e leem `CLAUDE.md` e `.claude/memoria/` · servem para qualquer área e aprendem o projeto com o tempo
+- 14/12/2026 · Pacote caveman removido; as 6 skills de engenharia viraram a skill única `engenharia` · o resto dependia de serviço de terceiros (Caveman Cloud) ou conflitava com o português e as skills do projeto
+- 14/12/2026 · Robô versão 5 em modo âncora (não envia, não responde, recusa ligações, bloqueia golpe) · o Drew não quer o número da empresa recebendo nada das barbearias e quer proteção contra spam e golpe
+- 14/12/2026 · Nome da barbearia do Bryan corrigido para "Barbearia Bryan" (a pedido do Drew) · aparecia "barbearia bryan" nas mensagens
+- 14/12/2026 · 6 mensagens velhas de sábado na fila foram marcadas como canceladas (não apagadas) · sairiam com 2 dias de atraso se o robô voltasse a enviar
+- 14/12/2026 · Todas as mensagens ao cliente em português revisado e com link de cancelar ou remarcar · pedido do Bryan: o cliente volta na conversa e usa o link
+- 13/12/2026 · Plano do app Solo ou Barbearia (migração 014)
+- 13/12/2026 · Site sem degradê, sem vidro e sem azul; barra do painel preta com dourado
+- 12/12/2026 · Número do app conectado, mas calado (migrações 011 e 012) · substitui o modelo em que o robô mandava pedidos ao barbeiro e confirmações ao cliente
+- 12/12/2026 · Segurança: cabeçalhos do site, funções com segredo, limite por barbearia (migração 013)
+- 12/12/2026 · Barbeiro com liberdade total para remarcar, editar e dar baixa em qualquer dia · ele precisava corrigir marcações erradas e remarcar quem não veio
+- 12/12/2026 · Space Barberia inativa e fora do mapa (pedido do Drew) · clientes da Bryan caíam na Space porque as duas têm o mesmo endereço
+- 12/12/2026 · Link de barbearia nunca cai em outra barbearia; sem barbearia vai para o mapa
+- 11/12/2026 · Horário noturno com adicional, marcado só pelo barbeiro · pedido do Bryan
+- 11/12/2026 · Toda janela do painel tem botão de fechar
+- 11/12/2026 · Robô do WhatsApp no Google Cloud com serviço que reinicia sozinho

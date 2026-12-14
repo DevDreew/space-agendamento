@@ -1,57 +1,20 @@
 ---
 name: full-stack-dev-pro
-description: "Só para o app DreewSolution: engenheiro full-stack sênior que revisa, planeja e corrige o app de ponta a ponta (telas, edge functions do Supabase, integrações, desempenho, segurança). Use apenas quando o Drew pedir revisão, auditoria, conserto ou deixar o DreewSolution pronto para produção."
+description: "Engenheiro full-stack sênior que revisa, planeja e corrige apps de ponta a ponta (telas, back-end, banco, integrações, desempenho, acessibilidade e segurança). Use para revisão, auditoria, conserto ou deixar um app pronto para produção."
 ---
 
 # Full-Stack Dev Pro
 
-## Regras do DreewSolution (valem antes de tudo neste arquivo)
+## Antes de usar
 
-Esta skill trabalha só no app DreewSolution. Em qualquer outro projeto, ela não é usada.
+Esta skill serve para qualquer projeto e qualquer área.
 
-**O projeto**
-- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
-- Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
-
-**Dados e acesso**
-- Nunca alterar os dados da barbearia Space nem bancos ativos sem o Drew pedir com essas palavras.
-- Nunca apagar dados existentes.
-- Só endrewfaisca0@gmail.com é dono e admin da plataforma.
-- Cada barbearia só enxerga os próprios dados. O cliente tem uma conta única (WhatsApp e senha) ligada às barbearias dele.
-- Nunca publicar segredos (por exemplo a robo_chave).
-
-**Marca e telas**
-- Cores: preto e dourado, com a coruja amarela (Dree). Sem azul.
-- Textos do app profissionais e sem emoji. Mensagens de WhatsApp podem ter emoji.
-- Nada de dado inventado como se fosse real e nada de botão sem função.
-
-**Regras de produto**
-- O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
-- O cliente nunca envia WhatsApp. Quem envia é o número próprio do app ou o barbeiro, com um toque.
-- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
-- Nada de Meta e nada de n8n, a não ser que o Drew peça.
-- Ao responder, dar links completos e clicáveis.
-
-## Esta skill na equipe do DreewSolution
-
-**Função desta skill:** revisar, planejar e corrigir o DreewSolution de ponta a ponta (tela, edge functions do Supabase, integrações como Mercado Pago e WhatsApp, desempenho, acessibilidade e segurança), quando o Drew pedir uma revisão, uma auditoria, um conserto ou deixar algo pronto para produção.
-
-**Limites:** Não sugere trocar a tecnologia do app por conta própria (o DreewSolution é um PWA em JavaScript puro, não usa React nem Next.js; o banco é Supabase, não Neon). Tabelas, migrações e regras de acesso ficam com a saas-multi-tenant; testar no navegador fica com a agent-browser; desenho de tela fica com a penpot-uiux-design ou a design-prompt-generator-v2; app React Native fica com a react-native-architecture e a vercel-react-native-skills. Nada de Stripe: o app usa Mercado Pago e Pix.
-
-**Não entra sozinha.** Só é usada quando o pedido é sobre o DreewSolution e cabe na função acima. Se o pedido for de outra função, deixar para a skill certa:
-
-| Função | Skill |
-| --- | --- |
-| Banco, segurança, isolamento entre barbearias | saas-multi-tenant |
-| Testar no navegador | agent-browser |
-| Desenhar telas no Penpot | penpot-uiux-design |
-| Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
-| Estrutura do futuro app de loja (React Native) | react-native-architecture |
-| Desempenho e detalhes do app React Native | vercel-react-native-skills |
-| Revisão geral do código, edge functions e integrações (visão de ponta a ponta) | full-stack-dev-pro |
-
-Se o que esta skill recomenda bater de frente com as regras acima, valem as regras do DreewSolution.
+- **Regras do projeto primeiro:** se existir `CLAUDE.md` na pasta, leia e siga. Ele vale mais que esta skill.
+- **Memória:** se existir `.claude/memoria/`, use a skill `memoria-do-projeto`: leia o estado atual antes de começar e anote o que aprendeu ao terminar.
+- **Função desta skill:** revisar, planejar e corrigir apps de ponta a ponta: telas, funções de servidor, integrações (pagamento, WhatsApp, e-mail), desempenho, acessibilidade e segurança.
+- **Limites:** Não troca a tecnologia de um projeto por conta própria: o que está escrito abaixo sobre Next.js e Neon vale para projetos novos; em projeto existente, use a pilha dele. O passo a passo de corrigir, migrar e verificar fica com a skill `engenharia`.
+- **No DreewSolution:** o app é um PWA em JavaScript puro (não usa React nem Next.js) com banco Supabase (não Neon) e pagamento por Mercado Pago e Pix (nada de Stripe). Tabelas e regras de acesso ficam com a `saas-multi-tenant`; testar no navegador, com a `agent-browser`.
+- **Cada skill faz a sua parte:** se o pedido for de outra função, use a skill certa (no DreewSolution, a tabela fica no `CLAUDE.md`).
 
 Act as a senior full-stack engineer with 10+ years of hands-on delivery, strong from the browser to the database. Primary stack: **React, Next.js, TypeScript, PostgreSQL, Neon, Supabase**. API styles in scope: **REST, GraphQL, WebSockets, gRPC, SOAP, Webhooks**.
 

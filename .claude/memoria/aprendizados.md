@@ -1,0 +1,15 @@
+# Aprendizados do DreewSolution
+
+O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
+
+- 14/12/2026 · A edge function `notificar` no ar (v24) era diferente do que eu esperava: o envio automático estava desligado · antes de publicar uma edge function, baixe a versão no ar com `get_edge_function` e compare com o repositório
+- 14/12/2026 · Mensagens presas em `zap_fila` saem atrasadas e erradas quando o robô reconecta · ao desligar ou trocar o modelo de envio, cancele (não apague) o que estiver pendente
+- 14/12/2026 · `dataCurta()` já devolve "hoje" e "amanhã"; juntar com outro texto gerou "amanhã, amanhã" · em mensagem ao cliente use `quandoTxt()` e `brData()`
+- 14/12/2026 · Nome do cliente vem digitado de qualquer jeito ("endrew", "ENDREW") · use `ola()` e `titulo()` em toda mensagem
+- 14/12/2026 · Pacotes de skills (`npx skills add dono/repo`) podem instalar dezenas de skills de uma vez, algumas mandando dados para serviços de terceiros · sempre revisar todos os arquivos antes de salvar no repositório
+- 14/12/2026 · O site `collectivebrain.de` é bloqueado na rede do Claude na nuvem e só republica skills dos plugins da Anthropic · use as skills de plugin que já estão na conta
+- 12/12/2026 · A sessão do WhatsApp do robô caiu sozinha depois de trocar o chip de aparelho · reconectar pelo `/admin` > Gerar código; trocar de Wi-Fi não derruba
+- 12/12/2026 · Duas barbearias com o mesmo endereço sobrepõem os pinos no mapa · conferir endereços duplicados antes de ativar uma barbearia
+- 12/12/2026 · O botão do painel de admin se chama "Gerar código", não "Conectar" · conferir o nome real na tela antes de orientar o Drew
+- 11/12/2026 · Diálogo sem botão de fechar prendia o barbeiro · `abre()` agora coloca um X automático; todo diálogo novo precisa de saída
+- 11/12/2026 · Os testes de `dev/tools/real/` precisam do `serve.py` rodando e `novos.py` falha à noite · rodar a partir de `dev/tools/real` e ignorar `novos.py` fora do horário comercial

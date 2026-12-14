@@ -1,6 +1,6 @@
 ---
 name: vercel-react-native-skills
-description: "Só para o app DreewSolution: boas práticas de desempenho do futuro app React Native (listas, animações, imagens, área segura). Use apenas quando já existir código React Native do DreewSolution."
+description: "Boas práticas de desempenho para apps React Native: listas, animações, imagens, área segura e componentes. Use quando já existir código React Native para revisar ou melhorar."
 license: MIT
 metadata:
   author: vercel
@@ -9,52 +9,16 @@ metadata:
 
 # React Native Skills
 
-## Regras do DreewSolution (valem antes de tudo neste arquivo)
+## Antes de usar
 
-Esta skill trabalha só no app DreewSolution. Em qualquer outro projeto, ela não é usada.
+Esta skill serve para qualquer projeto e qualquer área.
 
-**O projeto**
-- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
-- Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
-
-**Dados e acesso**
-- Nunca alterar os dados da barbearia Space nem bancos ativos sem o Drew pedir com essas palavras.
-- Nunca apagar dados existentes.
-- Só endrewfaisca0@gmail.com é dono e admin da plataforma.
-- Cada barbearia só enxerga os próprios dados. O cliente tem uma conta única (WhatsApp e senha) ligada às barbearias dele.
-- Nunca publicar segredos (por exemplo a robo_chave).
-
-**Marca e telas**
-- Cores: preto e dourado, com a coruja amarela (Dree). Sem azul.
-- Textos do app profissionais e sem emoji. Mensagens de WhatsApp podem ter emoji.
-- Nada de dado inventado como se fosse real e nada de botão sem função.
-
-**Regras de produto**
-- O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
-- O cliente nunca envia WhatsApp. Quem envia é o número próprio do app ou o barbeiro, com um toque.
-- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
-- Nada de Meta e nada de n8n, a não ser que o Drew peça.
-- Ao responder, dar links completos e clicáveis.
-
-## Esta skill na equipe do DreewSolution
-
-**Função desta skill:** desempenho e detalhes de tela do futuro app React Native do DreewSolution: listas, animações, imagens, área segura e componentes.
-
-**Limites:** Só entra quando já existir código React Native do DreewSolution. Não decide a estrutura do app (isso é da react-native-architecture) nem mexe no PWA atual.
-
-**Não entra sozinha.** Só é usada quando o pedido é sobre o DreewSolution e cabe na função acima. Se o pedido for de outra função, deixar para a skill certa:
-
-| Função | Skill |
-| --- | --- |
-| Banco, segurança, isolamento entre barbearias | saas-multi-tenant |
-| Testar no navegador | agent-browser |
-| Desenhar telas no Penpot | penpot-uiux-design |
-| Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
-| Estrutura do futuro app de loja (React Native) | react-native-architecture |
-| Desempenho e detalhes do app React Native | vercel-react-native-skills |
-
-Se o que esta skill recomenda bater de frente com as regras acima, valem as regras do DreewSolution.
+- **Regras do projeto primeiro:** se existir `CLAUDE.md` na pasta, leia e siga. Ele vale mais que esta skill.
+- **Memória:** se existir `.claude/memoria/`, use a skill `memoria-do-projeto`: leia o estado atual antes de começar e anote o que aprendeu ao terminar.
+- **Função desta skill:** desempenho e detalhes de tela de apps React Native: listas, animações, imagens, área segura e componentes.
+- **Limites:** Só entra quando já existir código React Native. Não decide a estrutura do app (isso é da `react-native-architecture`).
+- **No DreewSolution:** ainda não existe código React Native; o app atual é PWA e esta skill não mexe nele.
+- **Cada skill faz a sua parte:** se o pedido for de outra função, use a skill certa (no DreewSolution, a tabela fica no `CLAUDE.md`).
 
 Comprehensive best practices for React Native and Expo applications. Contains
 rules across multiple categories covering performance, animations, UI patterns,
