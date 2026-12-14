@@ -2,6 +2,8 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 14/12/2026 · Desligar o WhatsApp automático (12/12) deixou o barbeiro sem aviso de pedido novo por 2 dias, e a função `zap_auto_ativo` continuava dizendo "ligado" porque o robô estava online · ao mudar quem envia mensagens, conferir o caminho inteiro: quem avisa o barbeiro de um pedido novo e quem avisa o cliente
+- 14/12/2026 · `test.py` passou com um erro de sintaxe no `conectar()` (faltava `;`); só o `zap.py` pegou · depois de editar `app.js`, rodar `node --check dev/src/app.js` e os roteiros de `dev/tools/real`
 - 14/12/2026 · A edge function `notificar` no ar (v24) era diferente do que eu esperava: o envio automático estava desligado · antes de publicar uma edge function, baixe a versão no ar com `get_edge_function` e compare com o repositório
 - 14/12/2026 · Mensagens presas em `zap_fila` saem atrasadas e erradas quando o robô reconecta · ao desligar ou trocar o modelo de envio, cancele (não apague) o que estiver pendente
 - 14/12/2026 · `dataCurta()` já devolve "hoje" e "amanhã"; juntar com outro texto gerou "amanhã, amanhã" · em mensagem ao cliente use `quandoTxt()` e `brData()`

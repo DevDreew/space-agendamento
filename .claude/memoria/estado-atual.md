@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 14/12/2026
+Última revisão: 14/12/2026 (noite)
 
 ## Produto
 
@@ -20,7 +20,10 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 ## WhatsApp (modelo atual)
 
-- **Quem conversa é só cliente e barbeiro.** O barbeiro manda as mensagens ao cliente do WhatsApp dele, com um toque no painel (texto pronto, com link).
+- **Quem conversa é só cliente e barbeiro.**
+  - Cliente marca: o WhatsApp **do cliente** abre com o pedido pronto para o barbeiro, com o link do painel (`CLIENTE_ENVIA_ZAP=true`, `msgPedido`). A tela final diz "Falta só um passo" com o botão Enviar no WhatsApp.
+  - Cliente cancela em Meus horários: o WhatsApp dele abre com o aviso para o barbeiro.
+  - Barbeiro aceita, recusa, cancela ou remarca no painel: o WhatsApp **dele** abre com a mensagem pronta para o cliente (com link).
 - Toda mensagem ao cliente leva o link:
   - confirmou, lembrete, remarcou, editou: "Caso não consiga vir, cancele pelo link, por gentileza:" + `/<slug>#meus`
   - cancelou ou recusou: "Gostaria de remarcar outro horário? Escolha aqui:" + link de agendar com o mesmo barbeiro
@@ -28,6 +31,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - **Número do app (chip da empresa) é só âncora:** conectado, mas não envia nem responde nada.
   - Banco: trigger `zap_fila_bloqueia_ancora` bloqueia tudo que entra em `zap_fila`; `robo_resposta` ignora tudo.
   - Edge function `notificar` (v24): `ENVIA_ZAP = false`, `zapCliente` não envia.
+  - No app, `Store.zapAuto` é sempre `false`: o app não depende do robô (antes, o robô online fazia o app pular o envio pelo cliente).
 - O WhatsApp pessoal do Drew nunca envia nem recebe mensagens de barbearias.
 
 ## Robô do WhatsApp
@@ -55,7 +59,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v41` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v42` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

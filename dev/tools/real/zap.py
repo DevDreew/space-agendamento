@@ -1,5 +1,6 @@
-# Regra atual: o cliente nunca manda WhatsApp. O pedido cai no painel do barbeiro do link (ou da barbearia);
-# quem avisa é o app (notificação e, com o chip do app, o WhatsApp automático pelo servidor).
+# Regra atual (14/12/2026): o número do app nunca envia. Quem conversa é cliente e barbeiro:
+# ao marcar, o WhatsApp do cliente abre com o pedido pronto para o barbeiro (com o link do painel);
+# o barbeiro aceita ou recusa no painel e manda a confirmação ao cliente com um toque.
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
 SPY="""window._zap=[];window.open=function(){const j={closed:false,close(){this.closed=true;_zap.push('FECHOU')},document:{write(){}},location:{}};Object.defineProperty(j.location,'href',{set(v){_zap.push(v)}});return j}"""
@@ -24,19 +25,23 @@ with sync_playwright() as pw:
     import urllib.parse as up
     slug=p.evaluate("slugify(C().barbers[0].name)") if False else None
     z,t=pede('/space/'+p.evaluate(f"(function(n){{return n.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}})({nome!r})"))
-    # regra: o cliente nunca manda WhatsApp; o pedido cai no painel do barbeiro do link
-    assert not [x for x in z if 'wa.me' in x or 'whatsapp' in x],z
+    # regra: o WhatsApp do cliente abre com o pedido para o barbeiro do link, com o link do painel
+    w=[up.unquote(x) for x in z if 'wa.me' in x or 'whatsapp' in x];assert w,z
+    assert '5521988887777' in w[0],w[0]
+    assert 'Novo agendamento' in w[0] and 'Ana Souza' in w[0] and '/space/painel' in w[0] and 'aceitar ou recusar' in w[0],w[0]
+    assert 'Falta só um passo' in t and 'Enviar no WhatsApp' in t,t[:500]
+    print('MENSAGEM AO BARBEIRO:\n'+w[0].split('text=')[-1])
     bk=[x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'];assert bk and bk[-1]['barber_id']==bid and bk[-1]['status']=='pendente',bk[-1:]
     assert p.evaluate("C().barbers.find(b=>b.id=="+repr(bid)+").whatsapp").replace(' ','').replace('-','').endswith('988887777')
-    print('pedido pelo link do barbeiro: sem WhatsApp do cliente, caiu para',nome)
+    print('pedido pelo link do barbeiro: WhatsApp aberto para',nome)
     z,t=pede('/space')
-    assert not [x for x in z if 'wa.me' in x or 'whatsapp' in x],z
+    assert [x for x in z if 'wa.me' in x or 'whatsapp' in x],z
     assert len([x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza'])==2
     p.reload();p.wait_for_timeout(900);p.evaluate("location.hash='hoje'");p.wait_for_timeout(400)
     assert p.locator('.pedido:has-text("Ana Souza")').count()>=1,p.inner_text('main')[:400]
-    # cliente cancela pelo Meus horários: nada de WhatsApp saindo do celular do cliente
+    # cliente cancela pelo Meus horários: o WhatsApp dele abre com o aviso para o barbeiro
     k=c.new_page();k.goto(U+'/space#meus');k.wait_for_timeout(800);k.evaluate(SPY)
     k.locator('[data-a=cli-cancela]').first.click();k.wait_for_timeout(300);k.click('[data-a=cli-cancela2]');k.wait_for_timeout(900)
-    z=k.evaluate('_zap');assert not [x for x in z if 'wa.me' in x or 'whatsapp' in x],z
+    z=k.evaluate('_zap');w=[up.unquote(x) for x in z if 'wa.me' in x or 'whatsapp' in x];assert w,z;print('CANCELAMENTO AO BARBEIRO:\n'+w[0].split('text=')[-1])
     assert [x for x in p.evaluate("__st().bookings") if x['client_name']=='Ana Souza' and x['status']=='cancelado'],'cancelamento não registrou'
     print('ZAP OK');b.close()

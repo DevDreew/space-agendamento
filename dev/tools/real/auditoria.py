@@ -121,6 +121,8 @@ with sync_playwright() as pw:
             k.screenshot(path=f'/tmp/aud/cliente-{nome}-dados.png')
             k.fill('#f-nome','Cliente Auditoria')
             k.fill('#f-tel','11977771234');k.locator('#f-tel').evaluate('e=>e.form.requestSubmit()');k.wait_for_timeout(1200)
+            # o WhatsApp do cliente abre com o pedido para o barbeiro; no teste o navegador sai do app, então volta
+            if not k.url.startswith(U):cont['whatsapp']=cont.get('whatsapp',0)+1;k.goto(U+'/barbearia-bryan#meus');k.wait_for_timeout(1500)
             k.screenshot(path=f'/tmp/aud/cliente-{nome}-fim.png')
             ok=any(x['client_name']=='Cliente Auditoria' for x in k.evaluate('__st().bookings'))
             if not ok:achado(f'cliente-{nome}','agendar','pedido do cliente não foi salvo')
