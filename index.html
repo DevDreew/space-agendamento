@@ -2796,7 +2796,8 @@ function recompraHoje() {
   }).filter(Boolean).filter((o) => !todos().some((y) => pii(y).phone == o.p.phone && ["pendente", "confirmado"].includes(y.st) && y.d >= hoje() && (y.pr || []).length));
   if (!l.length) return "";
   const nomes = (v) => (v.itens || []).map((i) => i.name).join(", ");
-  return `<section class="bloco"><h2>Oferecer de novo <small>levaram produto h\xE1 um m\xEAs: deve estar acabando</small></h2><div class="fila">${l.slice(0, 6).map(({ v, p }) => `<div class="cli-l"><div><b>${esc(p.name)}</b><small>${esc(nomes(v))} \xB7 ${esc(dataCurta(v.day))}</small></div><a class="btn peq" href="${wa(p.phone, `Oi, ${p.name.split(" ")[0]}! Faz um m\xEAs que voc\xEA levou ${nomes(v)}. Est\xE1 acabando? Quer que eu separe para o seu pr\xF3ximo corte? Marque aqui: ${location.origin}/${SLUG}`)}" target="_blank" rel="noopener" data-lembra="rc-${esc(v.id)}">${I("message-circle")}Oferecer</a></div>`).join("")}</div></section>`;
+  return `<section class="bloco"><h2>Oferecer de novo <small>levaram produto h\xE1 um m\xEAs: deve estar acabando</small></h2><div class="fila">${l.slice(0, 6).map(({ v, p }) => `<div class="cli-l"><div><b>${esc(p.name)}</b><small>${esc(nomes(v))} \xB7 ${esc(dataCurta(v.day))}</small></div><a class="btn peq" href="${wa(p.phone, `${ola(p.name)} Faz um m\xEAs que voc\xEA levou ${nomes(v)}. Est\xE1 acabando? Quer que eu separe para o seu pr\xF3ximo corte? Marque seu hor\xE1rio aqui:
+${location.origin}/${SLUG}`)}" target="_blank" rel="noopener" data-lembra="rc-${esc(v.id)}">${I("message-circle")}Oferecer</a></div>`).join("")}</div></section>`;
 }
 const comissaoProd = () => Math.max(0, Math.min(50, +C().comissaoProd || 0));
 const pendentes = () => todos().filter((x) => x.st == "pendente" && (x.d > hoje() || x.d == hoje() && x.s + x.dur > agoraMin())).sort((a, b) => a.at - b.at);
@@ -2965,7 +2966,8 @@ function clientesDados() {
     return Object.assign(c, { compras: CP[c.tel] || null, ritmo, volta, dias, proprio: gaps.length > 0, sumido: dias != null && dias >= Math.max(30, ritmo * 2) && !c.fut, naHora: !!volta && !c.fut && volta <= soma(hoje(), 2) && dias < Math.max(30, ritmo * 2), plano: planoDe(c.tel) });
   }).sort((a, b) => (b.ult || "").localeCompare(a.ult || ""));
 }
-const msgRetorno = (c) => `Fala, ${c.nome.replace(" (exemplo)", "")}! J\xE1 faz ${c.dias} dias do seu \xFAltimo ${(c.ultSvc || "corte").toLowerCase()}. Bora deixar na r\xE9gua? Marca aqui em 1 minuto: ${location.origin}/${SLUG}`;
+const msgRetorno = (c) => `${ola(c.nome)} J\xE1 faz ${c.dias} dias do seu \xFAltimo ${(c.ultSvc || "corte").toLowerCase()}. Vamos deixar o visual em dia? Marque seu hor\xE1rio aqui em 1 minuto:
+${location.origin}/${SLUG}`;
 const linhaCli = (c) => `<div class="cli-l"><div><b>${esc(c.nome)}</b>${c.plano ? `<span class="tag ok">${esc(c.plano.name)}</span>` : ""}${(Store.contas || /* @__PURE__ */ new Set()).has(telZap(c.tel || "")) ? `<span class="tag ok">tem conta</span>` : ""}${c.tel ? `<a class="tel-cli tel-zap" href="${wa(c.tel, `Oi, ${String(c.nome || "").split(" ")[0]}!`)}" target="_blank" rel="noopener">${esc(fone(c.tel))}</a>` : ""}${c.naHora ? `<span class="tag">hora de voltar</span>` : c.sumido ? `<span class="tag">sumido h\xE1 ${c.dias} dias</span>` : ""}<small>${c.vis} ${c.vis == 1 ? "visita" : "visitas"} \xB7 ${brl(c.gasto)}${c.ult ? " \xB7 \xFAltima em " + esc(D(c.ult).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })) : ""}${c.ult ? ` \xB7 volta a cada ${c.ritmo} dias${c.proprio ? "" : " (padr\xE3o)"}` : ""}</small>${c.compras ? `<small class="cli-compras">${I("shopping-bag")}Comprou ${esc(Object.entries(c.compras.itens).sort((a, b) => b[1] - a[1]).map(([n, q]) => q + "\xD7 " + n).join(", "))} \xB7 ${brl(c.compras.total)} \xB7 \xFAltima em ${esc(D(c.compras.ult).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }))}</small>` : ""}</div><div class="acoes" style="margin:0;justify-content:flex-end">${c.naHora || c.sumido ? `<a class="btn peq" href="${wa(c.tel, msgRetorno(c))}" target="_blank" rel="noopener" aria-label="Lembrar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Lembrar</a>` : `<a class="btn sec peq" href="${wa(c.tel, `Oi, ${c.nome.replace(" (exemplo)", "")}!`)}" target="_blank" rel="noopener" aria-label="Chamar ${esc(c.nome)} no WhatsApp">${I("message-circle")}Chamar</a>`}<button class="btn sec peq" data-a="assin" data-v="${esc(c.tel + "|" + c.nome)}">${c.plano ? "Plano" : "Clube"}</button></div></div>`;
 function listaClientes() {
   let l = clientesDados();
@@ -3190,7 +3192,7 @@ function avisar(x, tipo) {
     fecha();
     return;
   }
-  const msg = tipo == "ok" ? msgConfirma(x, p) : `Oi, ${String(p.name || "").split(" ")[0]}! Infelizmente n\xE3o consigo te atender ${dataCurta(x.d)} \xE0s ${hm(x.s)}.
+  const msg = tipo == "ok" ? msgConfirma(x, p) : `${ola(p.name)} Infelizmente n\xE3o consigo atender voc\xEA ${quandoTxt(x.d)} \xE0s ${hm(x.s)}.
 
 Gostaria de remarcar outro hor\xE1rio? Escolha aqui:
 ${linkAgendar(x.b)}`;
@@ -3253,17 +3255,23 @@ ${location.origin}/${l.slug}/painel
 
 Qualquer d\xFAvida, \xE9 s\xF3 responder aqui.`;
 }
+const titulo = (t) => String(t || "").trim().toLowerCase().split(/\s+/).filter(Boolean).map((w, i) => i && /^(de|da|do|das|dos|e)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const ola = (n) => {
+  const f = titulo(String(n || "").replace(" (exemplo)", "").trim().split(/\s+/)[0]);
+  return f ? `Ol\xE1, ${f}!` : "Ol\xE1!";
+};
+const quandoTxt = (d) => d == hoje() ? "hoje" : d == soma(hoje(), 1) ? "amanh\xE3" : "no dia " + brData(d);
 const linkMeus = () => location.origin + "/" + SLUG + "#meus";
 function msgConfirma(x, p) {
   const c = C();
   return `\u2705 *Hor\xE1rio confirmado \xB7 ${c.name}*
 
-Ol\xE1, ${(p.name || "").split(" ")[0]}! Te espero:
+${ola(p.name)} Seu hor\xE1rio est\xE1 confirmado:
 
 \u{1F488} Servi\xE7o: ${x.n}
 \u{1F4C5} Data: ${brData(x.d)}
 \u23F0 Hor\xE1rio: ${hm(x.s)}
-\u{1F9D4} Barbeiro: ${barbeiro(x.b).name}${c.address ? `
+\u{1F9D4} Barbeiro: ${titulo(barbeiro(x.b).name)}${c.address ? `
 \u{1F4CD} Endere\xE7o: ${c.address}` : ""}
 
 Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
@@ -3273,11 +3281,12 @@ function msgLembrete(x, p) {
   const c = C(), am = x.d != hoje();
   return `\u23F0 *Lembrete \xB7 ${c.name}*
 
-${am ? "Oi" : "Bom dia"}, ${(p.name || "").split(" ")[0]}! Seu hor\xE1rio \xE9 *${am ? dataCurta(x.d) == "amanh\xE3" ? "amanh\xE3" : dataCurta(x.d) : "hoje"}*:
+${ola(p.name)} Passando para lembrar do seu hor\xE1rio *${quandoTxt(x.d)}*:
 
 \u{1F488} Servi\xE7o: ${x.n}
+\u{1F4C5} Data: ${brData(x.d)}
 \u23F0 Hor\xE1rio: ${hm(x.s)}
-\u{1F9D4} Barbeiro: ${barbeiro(x.b).name}${c.address ? `
+\u{1F9D4} Barbeiro: ${titulo(barbeiro(x.b).name)}${c.address ? `
 \u{1F4CD} Endere\xE7o: ${c.address}` : ""}
 
 Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
@@ -3493,7 +3502,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261214091328";
+const VERSAO = "20261214092402";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4051,7 +4060,7 @@ async function protege(f, msg) {
 }
 const msgAval = (nome, c) => `\u2B50 *${c.name}*
 
-Oi, ${String(nome || "").split(" ")[0]}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.
+${ola(nome)} Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.
 
 ${c.google_review ? `Avalie no Google: ${c.google_review}` : `Avalie aqui: ${location.origin}/${SLUG}#meus`}`;
 async function mudaStatus(o, id, st) {
@@ -4954,15 +4963,16 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
       return toast(String(e.message).includes("horario_ocupado") ? "Esse hor\xE1rio acabou de ser ocupado. Escolha outro." : e.amigo || "N\xE3o consegui remarcar.");
     }
     fecha();
-    const q = `${dataCurta(r.d)} \xE0s ${hm(r.t)}`;
+    const q = `${brData(r.d)} \xE0s ${hm(r.t)}`;
     if (manual) {
-      const lk = wa(p.phone, `Oi, ${String(p.name || "").split(" ")[0]}! Seu hor\xE1rio na ${C().name || "barbearia"} mudou:
+      const lk = wa(p.phone, `${ola(p.name)} Seu hor\xE1rio na ${C().name || "barbearia"} foi remarcado:
 
 Novo hor\xE1rio: ${q} (at\xE9 ${hm(r.t + x.dur)})
-Barbeiro: ${barbeiro(r.b).name}
+Barbeiro: ${titulo(barbeiro(r.b).name)}
 Servi\xE7o: ${x.n}
 
-Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
+Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
+${linkMeus()}`);
       if (CEL) setTimeout(() => {
         location.href = lk;
       }, 50);
@@ -5004,7 +5014,7 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
   async st(v) {
     const [o, id, st] = v.split("|"), x = achar(o + "|" + id), p = x ? pii(x) : {};
     if (REAL && st == "cancelado" && x && x.st == "confirmado" && p.phone) {
-      const lk = wa(p.phone, `Oi, ${p.name}! Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}.
+      const lk = wa(p.phone, `${ola(p.name)} Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${quandoTxt(x.d)} \xE0s ${hm(x.s)}.
 
 Gostaria de remarcar outro hor\xE1rio? Escolha aqui:
 ${linkAgendar(x.b)}`);
@@ -5273,14 +5283,15 @@ const FORMS = {
     fecha();
     const y = achar(v) || Object.assign({}, x, e);
     if (manual) {
-      const lk = wa(p.phone, `Oi, ${String(p.name || "").split(" ")[0]}! Atualizei seu atendimento na ${C().name || "barbearia"}:
+      const lk = wa(p.phone, `${ola(p.name)} Seu atendimento na ${C().name || "barbearia"} foi atualizado:
 
 Servi\xE7o: ${y.n}
-Dia: ${dataCurta(y.d)}
+Data: ${brData(y.d)}
 Hor\xE1rio: ${hm(y.s)} \xE0s ${hm(y.s + y.dur)}
 Valor: ${brl(y.p)}
 
-Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
+Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
+${linkMeus()}`);
       if (CEL) setTimeout(() => {
         location.href = lk;
       }, 50);
