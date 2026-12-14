@@ -3190,7 +3190,10 @@ function avisar(x, tipo) {
     fecha();
     return;
   }
-  const msg = tipo == "ok" ? msgConfirma(x, p) : `Oi, ${String(p.name || "").split(" ")[0]}! Infelizmente n\xE3o consigo te atender ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Escolha outro hor\xE1rio com ${barbeiro(x.b).name} aqui: ${linkAgendar(x.b)}`;
+  const msg = tipo == "ok" ? msgConfirma(x, p) : `Oi, ${String(p.name || "").split(" ")[0]}! Infelizmente n\xE3o consigo te atender ${dataCurta(x.d)} \xE0s ${hm(x.s)}.
+
+Gostaria de remarcar outro hor\xE1rio? Escolha aqui:
+${linkAgendar(x.b)}`;
   abre(`<h2>${tipo == "ok" ? "Aceito" : "Recusado"}</h2><p class="dica" style="margin:0 0 14px">Avise ${esc(p.name)} no WhatsApp: ${esc(fone(p.phone))}.</p><div class="campo"><span>Mensagem pronta</span><textarea readonly aria-label="Mensagem pronta">${esc(msg)}</textarea></div><div class="fim"><a class="btn" href="${wa(p.phone, msg)}" target="_blank" rel="noopener" data-a="fecha">${I("message-circle")}Abrir WhatsApp</a><button class="btn sec" data-a="fecha">Depois</button></div>`);
 }
 function mostraBarbeiro() {
@@ -3250,6 +3253,7 @@ ${location.origin}/${l.slug}/painel
 
 Qualquer d\xFAvida, \xE9 s\xF3 responder aqui.`;
 }
+const linkMeus = () => location.origin + "/" + SLUG + "#meus";
 function msgConfirma(x, p) {
   const c = C();
   return `\u2705 *Hor\xE1rio confirmado \xB7 ${c.name}*
@@ -3262,20 +3266,22 @@ Ol\xE1, ${(p.name || "").split(" ")[0]}! Te espero:
 \u{1F9D4} Barbeiro: ${barbeiro(x.b).name}${c.address ? `
 \u{1F4CD} Endere\xE7o: ${c.address}` : ""}
 
-Se n\xE3o puder vir, \xE9 s\xF3 avisar por aqui.`;
+Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
+${linkMeus()}`;
 }
 function msgLembrete(x, p) {
   const c = C(), am = x.d != hoje();
   return `\u23F0 *Lembrete \xB7 ${c.name}*
 
-${am ? "Oi" : "Bom dia"}, ${(p.name || "").split(" ")[0]}! Seu hor\xE1rio \xE9 *${am ? "amanh\xE3, " + dataCurta(x.d) : "hoje"}*:
+${am ? "Oi" : "Bom dia"}, ${(p.name || "").split(" ")[0]}! Seu hor\xE1rio \xE9 *${am ? dataCurta(x.d) == "amanh\xE3" ? "amanh\xE3" : dataCurta(x.d) : "hoje"}*:
 
 \u{1F488} Servi\xE7o: ${x.n}
 \u23F0 Hor\xE1rio: ${hm(x.s)}
 \u{1F9D4} Barbeiro: ${barbeiro(x.b).name}${c.address ? `
 \u{1F4CD} Endere\xE7o: ${c.address}` : ""}
 
-Confirma que vem? Se n\xE3o puder, me avise para eu liberar o hor\xE1rio.`;
+Caso n\xE3o consiga vir, cancele pelo link, por gentileza:
+${linkMeus()}`;
 }
 const lembrados = () => {
   try {
@@ -3487,7 +3493,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261213221656";
+const VERSAO = "20261214091328";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4998,7 +5004,10 @@ Qualquer d\xFAvida, \xE9 s\xF3 chamar.`);
   async st(v) {
     const [o, id, st] = v.split("|"), x = achar(o + "|" + id), p = x ? pii(x) : {};
     if (REAL && st == "cancelado" && x && x.st == "confirmado" && p.phone) {
-      const lk = wa(p.phone, `Oi, ${p.name}! Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}. Escolha outro hor\xE1rio com ${barbeiro(x.b).name} aqui: ${linkAgendar(x.b)}`);
+      const lk = wa(p.phone, `Oi, ${p.name}! Infelizmente precisei cancelar seu hor\xE1rio de ${x.n} ${dataCurta(x.d)} \xE0s ${hm(x.s)}.
+
+Gostaria de remarcar outro hor\xE1rio? Escolha aqui:
+${linkAgendar(x.b)}`);
       if (CEL) setTimeout(() => {
         location.href = lk;
       }, 50);
