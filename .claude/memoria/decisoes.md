@@ -2,6 +2,8 @@
 
 Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por quê`. Decisão que muda outra: escreva a nova e diga qual substitui.
 
+- 15/12/2026 · Robô (chip do app) volta a enviar, mas só avisos para barbeiros cadastrados; cliente não recebe nada do robô · substitui "chip conectado mas calado" (012). Pedido do Drew: o barbeiro recebe tudo no WhatsApp, confirma pelo painel e manda a confirmação ao cliente com 1 toque. Envio só para barbeiros é o uso de menor risco de bloqueio
+- 15/12/2026 · API oficial do WhatsApp (Meta) em estudo pelo Drew para o futuro (utilidade ≈ R$ 0,035 por mensagem no Brasil)
 - 14/12/2026 (noite) · O cliente volta a não abrir WhatsApp ao marcar · substitui a decisão da tarde: o Drew quer tudo automático, sem o cliente fazer nada. Próximo passo em estudo: envio automático pelo WhatsApp do próprio barbeiro
 - 14/12/2026 · O cliente passa a enviar o pedido e o cancelamento ao barbeiro pelo WhatsApp dele (mensagem pronta com link do painel) · substitui "o cliente nunca envia WhatsApp": com o número do app calado, o barbeiro não ficava sabendo dos pedidos. Pedido do Drew: só cliente e barbeiro conversam
 - 14/12/2026 · Agentes de IA da empresa vão rodar no Claude (rotinas agendadas), não dentro do site · mais seguro, sem chave de API no site, sem custo extra e com ferramentas reais (banco, testes, código)

@@ -32,7 +32,7 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 **Regras de produto**
 - O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
 - O cliente nunca abre nem envia WhatsApp: o pedido chega sozinho no painel e na notificação do barbeiro. O barbeiro aceita ou recusa no painel e manda a confirmação ao cliente com um toque.
-- O número do app (chip da empresa) é só âncora: conectado, mas nunca envia nem responde.
+- O robô (chip do app) só manda os avisos de agendamento novo e de cancelamento para o WhatsApp dos barbeiros cadastrados. Nunca manda para cliente, nunca responde ninguém (trava no banco, migração 015). O barbeiro confirma pelo link do painel.
 - O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
 - Nada de Meta e nada de n8n, a não ser que o Drew peça.
 - Ao responder, dar links completos e clicáveis.

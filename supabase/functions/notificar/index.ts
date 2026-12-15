@@ -97,6 +97,14 @@ async function zap(tel: string, texto: string) {
     return 1;
   } catch (e) { console.error("zap erro", e); return 0; }
 }
+// Robô manda SÓ para o barbeiro (migração 015): a trava no banco bloqueia qualquer número que não seja de barbeiro cadastrado.
+async function zapBarbeiro(shop: any, barberId: string, texto: string) {
+  const n = telZap(zapDoBarbeiro(shop, barberId));
+  if (!n) return 0;
+  const { data, error } = await sb.from("zap_fila").insert({ phone: "55" + n, texto }).select("status").single();
+  if (error) { console.error("fila barbeiro", error); return 0; }
+  return data?.status === "pendente" ? 1 : 0;
+}
 const zapDoBarbeiro = (shop: any, id: string) => ((shop.config?.barbers || []).find((b: any) => b.id === id) || {}).whatsapp || shop.config?.whatsapp || "";
 const linhas = (r: any, shop: any, quem: string) => `💈 Serviço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 Data: ${dataBR(r.day)}\n⏰ Horário: ${hm(r.start_min)}\n🧔 Barbeiro: ${quem}`;
 const nomeBarbeiro = (shop: any, id: string) => ((shop.config?.barbers || []).find((b: any) => b.id === id) || {}).name || "o barbeiro";
@@ -119,7 +127,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   const quem = nomeBarbeiro(shop, r.barber_id);
   if (tipo === "INSERT" && r.status === "pendente") {
     const tel = String(r.client_phone || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-    const zapB = await zap(zapDoBarbeiro(shop, r.barber_id), `💈 *NOVO AGENDAMENTO · ${shop.name}*\n\nAceita este horário?\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n💈 Serviço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 Data: ${dataBR(r.day)}\n⏰ Horário: ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}\n🧔 Barbeiro: ${quem}${r.note ? `\n📝 Recado: ${r.note}` : ""}\n\nResponda *CONFIRMAR* para aceitar ou *CANCELAR* para recusar.\nOu toque aqui: ${SITE}/${shop.slug}/painel${r.codigo ? `\n\nCódigo do pedido: *${r.codigo}*\n_Tem mais de um pedido? Responda em cima desta mensagem._` : ""}`);
+    const zapB = await zapBarbeiro(shop, r.barber_id, `💈 *NOVO AGENDAMENTO · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n💈 Serviço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 Data: ${dataBR(r.day)}\n⏰ Horário: ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}\n🧔 Barbeiro: ${quem}${r.note ? `\n📝 Recado: ${r.note}` : ""}\n\n👉 Para *confirmar* ou *recusar*, toque no seu painel:\n${SITE}/${shop.slug}/painel\n\nAo confirmar, o seu WhatsApp abre com a confirmação pronta para o cliente.\n\n_Aviso automático do DreewSolution. Não responda esta mensagem._`);
     return { zap: zapB, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id }) };
   }
   if (tipo === "INSERT" && r.status === "confirmado" && r.client_phone) {
@@ -142,7 +150,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   if (r.status === "recusado")
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
-    res.zap = await zap(zapDoBarbeiro(shop, r.barber_id), `❌ *Horário cancelado · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}\n\nO horário já está livre na agenda.`);
+    res.zap = await zapBarbeiro(shop, r.barber_id, `❌ *Horário cancelado · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}\n\nO horário já está livre na agenda.\n\n_Aviso automático do DreewSolution. Não responda esta mensagem._`);
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
     res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "cancelado" && r.cancelado_por === "cliente")

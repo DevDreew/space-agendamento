@@ -1,9 +1,10 @@
 // Robô de WhatsApp do DreewSolution.
 // Fica ligado (no computador ou num servidor), conectado ao WhatsApp do app, e envia sozinho as mensagens
 // que o app coloca na fila: pedido novo para o barbeiro, confirmação, recusa e lembrete para o cliente.
-// Versão 5 · MODO ÂNCORA (padrão): o número do app fica conectado, mas não envia, não responde e não lê nada.
-// Proteção parecida com a da Meta: recusa ligações, bloqueia sozinho quem manda golpe ou spam e,
-// se um dia o envio for religado (ROBO_ENVIA=1), envia devagar, com limite por hora e por dia.
+// Versão 6 · SÓ BARBEIROS: envia apenas os avisos de agendamento para o WhatsApp dos barbeiros cadastrados
+// (a trava no banco, migração 015, deixa entrar na fila só número de barbeiro). Nunca manda para cliente.
+// Não responde ninguém, não marca como lida, recusa ligações e bloqueia golpe e spam (menos barbeiros).
+// Envia devagar, com limite por hora e por dia. Para desligar o envio: ROBO_ENVIA=0.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,7 +21,11 @@ const CHAVE_PUBLICA = "sb_publishable_BrrNsjOH5oRuGHHVCEG1mA_aJeX5mbL"; // chave
 const INTERVALO = 4000;      // olha a fila a cada 4 segundos
 const PAUSA_ENVIO = 1500;    // espera entre uma mensagem e outra, para o WhatsApp não estranhar
 // Modo âncora: só com ROBO_ENVIA=1 o robô volta a enviar (e mesmo assim com os limites abaixo).
-const ENVIA = process.env.ROBO_ENVIA === "1";
+const ENVIA = process.env.ROBO_ENVIA !== "0";
+// Números que já receberam aviso (barbeiros): nunca são bloqueados, mesmo se mandarem link.
+const ARQ_BARBEIROS = path.join(PASTA, "barbeiros-avisados.json");
+const barbeiros = new Set((() => { try { return JSON.parse(fs.readFileSync(ARQ_BARBEIROS, "utf8")); } catch { return []; } })());
+const guardaBarbeiro = (jid) => { if (barbeiros.has(jid)) return; barbeiros.add(jid); try { fs.writeFileSync(ARQ_BARBEIROS, JSON.stringify([...barbeiros])); } catch {} };
 const LIMITE = { porHora: 20, porDia: 100, pausaMin: 8000, pausaMax: 20000, falhasSeguidas: 3, bloqueiosPorDia: 30 };
 // Sinais de golpe ou spam numa mensagem recebida.
 const GOLPE = /(https?:\/\/|www\.|bit\.ly|wa\.me|\.com\b|\.net\b|\bpix\b|c[óo]digo|verifica[çc][ãa]o|senha|transfer[êe]ncia|pr[êe]mio|ganhou|sorteio|empr[ée]stimo|investimento|lucro|clique|boleto|cart[ãa]o|cpf|urgente|bloquead|suspens)/i;
@@ -82,7 +87,7 @@ let estado = "iniciando";
 let codigoAtual = null;
 async function informar() {
   try {
-    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 5 } });
+    const r = await rpc("robo_info", { p_chave: config.chave, p_info: { estado, codigo: codigoAtual, numero: (sock?.user?.id || "").split(":")[0] || null, onde: SERVIDOR ? "servidor" : "computador", versao: 6 } });
     if (r?.parear && !conectado && r.parear !== numeroPareamento) {
       numeroPareamento = r.parear; codigoPedido = false;
       log("Painel pediu para conectar o número " + numeroPareamento + ". Gerando código...");
@@ -120,6 +125,7 @@ async function conectar() {
         if (!m?.message || m.key?.fromMe) continue;
         const jid = m.key?.remoteJid || "";
         if (jid.endsWith("@g.us") || jid.endsWith("@broadcast") || jid.endsWith("@newsletter")) continue;
+        if (barbeiros.has(jid)) { log(`📩 Barbeiro ${jid.split("@")[0].slice(-4)} respondeu. O robô não responde: ele confirma pelo painel.`); continue; }
         const msg = m.message;
         const texto = (msg.conversation || msg.extendedTextMessage?.text || msg.imageMessage?.caption || msg.videoMessage?.caption || msg.documentMessage?.caption || "").trim();
         const anexo = !!(msg.documentMessage || msg.documentWithCaptionMessage || msg.contactMessage || msg.contactsArrayMessage);
@@ -164,7 +170,7 @@ async function conectar() {
     if (connection === "open") {
       conectado = true; estado = "conectado"; codigoAtual = null; informar();
       try { fs.unlinkSync(PAGINA_QR); } catch {}
-      log("✅ WhatsApp conectado (" + (sock.user?.id || "").split(":")[0] + "). " + (ENVIA ? "Envio ligado, com limites." : "Modo âncora: não envia nem responde; bloqueia golpe e recusa ligações."));
+      log("✅ WhatsApp conectado (" + (sock.user?.id || "").split(":")[0] + "). " + (ENVIA ? "Só avisa barbeiros (com limites); não responde, recusa ligações e bloqueia golpe." : "Envio desligado: não envia nem responde; bloqueia golpe e recusa ligações."));
     }
     if (connection === "close") {
       conectado = false; if (estado === "conectado") estado = "desconectado";
@@ -260,7 +266,7 @@ async function ciclo() {
       // Como uma pessoa: "digitando..." por alguns segundos antes de enviar.
       await sock.sendPresenceUpdate("composing", jid); await dorme(1500 + Math.random() * 2500); await sock.sendPresenceUpdate("paused", jid);
       await sock.sendMessage(jid, { text: m.texto });
-      enviados.push(Date.now()); recentes.set(m.phone + "|" + m.texto, Date.now()); falhas = 0;
+      enviados.push(Date.now()); recentes.set(m.phone + "|" + m.texto, Date.now()); falhas = 0; guardaBarbeiro(jid);
       await rpc("robo_marcar", { p_chave: config.chave, p_id: m.id, p_ok: true });
       log(`📤 Enviada para ${m.phone}: ${m.texto.split("\n")[0]}`);
       await dorme(Math.max(PAUSA_ENVIO, LIMITE.pausaMin + Math.random() * (LIMITE.pausaMax - LIMITE.pausaMin)));
@@ -273,7 +279,7 @@ async function ciclo() {
 }
 
 console.log("\n=== Robô de WhatsApp · DreewSolution ===");
-console.log("Deixe esta janela aberta. Fechou, o robô para e o app volta a pedir para o cliente enviar pelo WhatsApp dele.\n");
+console.log("Robô ligado. Ele só avisa os barbeiros dos agendamentos novos.\n");
 if (TESTE) log("Modo teste: só mostra as mensagens na tela, sem enviar.");
 else { numeroPareamento = await perguntarNumero(); await conectar(); }
 // Avisa o app que o robô está ligado, mesmo sem mensagens na fila.

@@ -28,16 +28,16 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
   - cancelou ou recusou: "Gostaria de remarcar outro horário? Escolha aqui:" + link de agendar com o mesmo barbeiro
 - Links de WhatsApp (`wa()` e `waTexto()` em `app.js`): no Android, `intent://` **sem** `package=com.whatsapp`, para abrir o WhatsApp ou o Business (o que estiver instalado); no iPhone, `whatsapp://`; no computador, `api.whatsapp.com`.
 - Saudação padrão "Olá, Nome!" com o primeiro nome em maiúscula certa (funções `ola()`, `titulo()`, `quandoTxt()` em `dev/src/app.js`).
-- **Número do app (chip da empresa) é só âncora:** conectado, mas não envia nem responde nada.
-  - Banco: trigger `zap_fila_bloqueia_ancora` bloqueia tudo que entra em `zap_fila`; `robo_resposta` ignora tudo.
-  - Edge function `notificar` (v24): `ENVIA_ZAP = false`, `zapCliente` não envia.
+- **Robô (chip do app) avisa só os barbeiros** (migração 015, 15/12/2026): pedido novo e cliente cancelou, com o link do painel. Nunca manda para cliente, para o Drew nem para o próprio chip; não responde ninguém. Aviso com mais de 2 h vence. No máximo 30 por hora por barbeiro.
+  - Banco: trigger `zap_fila_bloqueia_ancora` só deixa entrar na fila número de barbeiro cadastrado de barbearia ativa; `robo_resposta` ignora tudo.
+  - Edge function `notificar` (v25): `zapBarbeiro()` coloca na fila os avisos ao barbeiro; `ENVIA_ZAP = false` e `zapCliente` não envia (nada vai para cliente).
   - No app, `Store.zapAuto` é sempre `false`: o app não depende do robô (antes, o robô online fazia o app pular o envio pelo cliente).
 - O WhatsApp pessoal do Drew nunca envia nem recebe mensagens de barbearias.
 
 ## Robô do WhatsApp
 
 - Roda no Google Cloud, máquina `dreew-robo`, serviço systemd `dreew-robo` (liga sozinho, não precisa de SSH aberto).
-- **Versão 5, modo âncora:** não envia, não responde, não marca como lida, recusa ligações, bloqueia sozinho golpe e spam (link, Pix, código, prêmio, arquivo, 5 mensagens seguidas; até 30 bloqueios por dia).
+- **Versão 6, só barbeiros:** envia a fila (só barbeiros), não responde, não marca como lida, recusa ligações, bloqueia golpe e spam, menos de barbeiros que já receberam aviso (`barbeiros-avisados.json`).
 - Envio só volta com `ROBO_ENVIA=1` e com limites: 20 por hora, 100 por dia, 8 a 20 s entre mensagens, sem repetir, pausa de 1 h após 3 falhas.
 - Atualizar: no SSH, `curl -fsSL https://raw.githubusercontent.com/DevDreew/space-agendamento/main/robo-whatsapp/instalar-vps.sh -o instalar.sh && sudo bash instalar.sh` (mantém sessão e chave).
 - Desconectou? Painel `/admin` > Gerar código > no celular do chip, Dispositivos conectados > Conectar com número de telefone.
