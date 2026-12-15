@@ -932,3 +932,22 @@ a.btn.feito{opacity:.7}
 .compartilha .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
 .compartilha .btn svg.i{width:20px;height:20px;color:var(--ouro,#d4ab5f)}
 .ig-opcoes{display:grid;gap:6px;margin-bottom:14px}.ig-opcoes .btn{display:flex;align-items:center;justify-content:center;gap:8px}.ig-opcoes .btn svg.i{width:20px;height:20px}.ig-opcoes .dica{margin:0 0 8px}
+#ban{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;width:min(420px,calc(100vw - 20px));transform:translate(-50%,-140%);background:rgba(24,23,21,.96);color:#f4efe4;border:1px solid rgba(212,171,95,.35);border-radius:18px;padding:12px 14px 0;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .32s cubic-bezier(.2,.9,.25,1.05);overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#ban.on{transform:translate(-50%,0)}
+#ban .ban-top{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9b1a2;margin-bottom:6px}
+#ban .ban-top img{border-radius:5px}
+#ban .ban-top span{font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+#ban .ban-top small{margin-left:auto;font-size:12px}
+#ban .ban-x{background:none;border:0;color:#b9b1a2;min-width:44px;min-height:44px;margin:-14px -14px -14px 0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ban .ban-x svg.i{width:16px;height:16px}
+#ban b{display:block;font-size:16px;color:#fff;margin-bottom:2px}
+#ban p{margin:0 0 10px;font-size:14px;line-height:1.4;color:#d8d1c4}
+#ban .ban-acoes{display:flex;gap:8px;margin-bottom:12px}
+#ban .ban-barra{height:3px;margin:0 -14px;background:rgba(255,255,255,.08)}
+#ban .ban-barra i{display:block;height:100%;width:0;background:var(--ouro,#d4ab5f);border-radius:0 2px 2px 0}
+#ban.on .ban-barra i{animation:banCarrega 7s linear forwards,banPulsa 1.6s ease-in-out 7s infinite}
+@keyframes banCarrega{to{width:100%}}
+@keyframes banPulsa{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#ban{transition:none}#ban.on .ban-barra i{animation:none;width:100%}}
+.passos-ios{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.passos-ios li{margin-bottom:6px}

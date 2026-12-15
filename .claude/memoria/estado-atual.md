@@ -51,6 +51,13 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Campo "Instagram da barbearia" no cadastro (salvo em `config.instagram`, só o nome da conta).
 - Logos vêm do pacote `simple-icons` em `dev/tools` (rodar `npm i` em `dev/tools` antes do build).
 
+## Aviso de instalar o app e ativar notificações (estilo notificação do iPhone)
+
+- Desce do topo, com a barrinha dourada que carrega em 7 s e depois pulsa esperando o toque. Fecha no X, em "Agora não", com Esc ou arrastando para cima.
+- Barbeiro (painel): toda vez que abre, até instalar (Android: instalador do sistema; iPhone: passo a passo) e depois até ativar as notificações. É a rede de segurança se o cliente esquecer de enviar o WhatsApp.
+- Cliente: "Salve a barbearia na tela inicial" uma vez por visita e "Ative o aviso" depois de marcar.
+- "Agora não" vale até a próxima vez que abrir o app (`sessionStorage` `ban_*`). Código: `oferecerApp()` no fim de `app.js`. Teste: `dev/tools/real/aviso_app.py`.
+
 ## Notificações do app (funcionam sem o robô)
 
 - Barbeiro: pedido novo, cliente cancelou, "o cliente veio?" (15 min após o horário), resumo às 8h e às 18h.
@@ -73,7 +80,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v45` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v46` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

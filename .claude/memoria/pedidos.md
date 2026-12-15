@@ -2,6 +2,7 @@
 
 Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
 
+- 14/12/2026 · Drew · Opção de baixar o app e lembrete de ativar notificação, no estilo da notificação do iPhone com a barrinha carregando · feito
 - 14/12/2026 · Drew · Botões de compartilhar o link (WhatsApp, Instagram, Facebook) e campo do Instagram da barbearia, em vez de copiar e colar · feito
 - 14/12/2026 · Drew · O barbeiro não ficava sabendo dos agendamentos: receber cada pedido no WhatsApp e confirmar ou cancelar pelo painel · feito (cliente envia o pedido pelo WhatsApp dele)
 - 14/12/2026 · Drew · Empresa de agentes de IA (CEO, engenharia, marketing, financeiro, vendas e outros) que aprende o projeto com o tempo · em andamento (memória e skills feitas; rotinas ainda não)

@@ -2,6 +2,8 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 14/12/2026 · Aviso flutuante no topo cobre botões e a auditoria acusa "não deu para clicar" · a auditoria marca os avisos como já vistos (`sessionStorage ban_*`) e o aviso tem teste próprio (`aviso_app.py`)
+- 14/12/2026 · O navegador de teste nega notificação por padrão (o app mostra "bloqueado") · nos testes de notificação usar `grant_permissions(['notifications'])`
 - 14/12/2026 · A auditoria agora roda em celular (390), tablet (820) e computador (1280) · rodar sempre os três antes de dizer que está tudo funcional
 - 14/12/2026 · Daqui não dá para abrir o site no ar (WebFetch e a conexão da Vercel recusam o endereço) · confirmar a publicação pelo status do commit na Vercel e testar no servidor local
 - 14/12/2026 · O link do WhatsApp no Android forçava `package=com.whatsapp`; quem tem só o WhatsApp Business caía na loja pedindo para instalar · nunca fixar o pacote; deixar o Android escolher
