@@ -30,7 +30,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Saudação padrão "Olá, Nome!" com o primeiro nome em maiúscula certa (funções `ola()`, `titulo()`, `quandoTxt()` em `dev/src/app.js`).
 - **Robô (chip do app) avisa só os barbeiros** (migração 015, 15/12/2026): pedido novo e cliente cancelou, com o link do painel. Nunca manda para cliente, para o Drew nem para o próprio chip; não responde ninguém. Aviso com mais de 2 h vence. No máximo 30 por hora por barbeiro.
   - Banco: trigger `zap_fila_bloqueia_ancora` só deixa entrar na fila número de barbeiro cadastrado de barbearia ativa; `robo_resposta` ignora tudo.
-  - Edge function `notificar` (v25): `zapBarbeiro()` coloca na fila os avisos ao barbeiro; `ENVIA_ZAP = false` e `zapCliente` não envia (nada vai para cliente).
+  - Edge function `notificar` (v26): `zapBarbeiro()` com `avisoNovo()`/`avisoCancelou()` (texto sorteado, tom de conversa, pede um 👍 de resposta); coloca na fila os avisos ao barbeiro; `ENVIA_ZAP = false` e `zapCliente` não envia (nada vai para cliente).
   - No app, `Store.zapAuto` é sempre `false`: o app não depende do robô (antes, o robô online fazia o app pular o envio pelo cliente).
 - O WhatsApp pessoal do Drew nunca envia nem recebe mensagens de barbearias.
 

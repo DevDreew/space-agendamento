@@ -105,6 +105,24 @@ async function zapBarbeiro(shop: any, barberId: string, texto: string) {
   if (error) { console.error("fila barbeiro", error); return 0; }
   return data?.status === "pendente" ? 1 : 0;
 }
+// Anti-spam (boas práticas): cada aviso sai com palavras diferentes, em tom de conversa, e pede uma resposta.
+const sorteia = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+const primeiroNome = (t: string) => { const p = String(t || "").trim().split(/\s+/)[0] || ""; return p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : ""; };
+const nomeBonito = (t: string) => String(t || "").trim().toLowerCase().split(/\s+/).filter(Boolean).map((w, i) => i && /^(de|da|do|das|dos|e)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+function avisoNovo(shop: any, r: any, quem: string) {
+  const b = primeiroNome(quem), c = primeiroNome(r.client_name) || "Um cliente";
+  const oi = sorteia([`Fala, ${b}!`, `Opa, ${b}!`, `E aí, ${b}!`, `Oi, ${b}!`, `Salve, ${b}!`]);
+  const abre = sorteia([`Chegou um agendamento novo pra você 💈`, `${c} acabou de marcar um horário com você ✂️`, `Tem cliente novo na sua agenda 💈`, `Mais um horário pedido na ${shop.name} 🔥`, `${c} quer cortar com você 💈`]);
+  const pede = sorteia([`Confirma pra ele no seu painel:`, `Dá uma olhada e confirma aqui:`, `Pra aceitar ou recusar, é só tocar:`, `Confirma rapidinho pelo painel:`]);
+  const fim = sorteia([`Me manda um 👍 quando vir, pra eu saber que chegou.`, `Responde com um 👍 quando der uma olhada.`, `Viu? Me manda um ok aqui.`, `Manda um 👍 pra eu saber que você recebeu.`]);
+  return `${oi} ${abre}\n\n👤 ${nomeBonito(r.client_name)}\n📱 ${fone(r.client_phone)}\n💈 ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 ${dataBR(r.day)} · ⏰ ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}${r.note ? `\n📝 Recado: ${r.note}` : ""}\n\n${pede}\n${SITE}/${shop.slug}/painel\n\nAo confirmar, seu WhatsApp já abre com a mensagem pronta pro cliente.\n\n${fim}`;
+}
+function avisoCancelou(shop: any, r: any, quem: string) {
+  const b = primeiroNome(quem), c = primeiroNome(r.client_name) || "O cliente";
+  const oi = sorteia([`Oi, ${b}.`, `${b}, só avisando:`, `Opa, ${b}.`, `E aí, ${b}.`]);
+  const fim = sorteia([`O horário já ficou livre na sua agenda.`, `Já liberei esse horário na agenda.`, `A agenda já está livre nesse horário.`]);
+  return `${oi} ${c} cancelou o horário ❌\n\n💈 ${r.svc_name}\n📅 ${dataBR(r.day)} · ⏰ ${hm(r.start_min)}\n📱 ${fone(r.client_phone)}\n\n${fim} Me manda um 👍 quando vir.`;
+}
 const zapDoBarbeiro = (shop: any, id: string) => ((shop.config?.barbers || []).find((b: any) => b.id === id) || {}).whatsapp || shop.config?.whatsapp || "";
 const linhas = (r: any, shop: any, quem: string) => `💈 Serviço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 Data: ${dataBR(r.day)}\n⏰ Horário: ${hm(r.start_min)}\n🧔 Barbeiro: ${quem}`;
 const nomeBarbeiro = (shop: any, id: string) => ((shop.config?.barbers || []).find((b: any) => b.id === id) || {}).name || "o barbeiro";
@@ -127,7 +145,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   const quem = nomeBarbeiro(shop, r.barber_id);
   if (tipo === "INSERT" && r.status === "pendente") {
     const tel = String(r.client_phone || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-    const zapB = await zapBarbeiro(shop, r.barber_id, `💈 *NOVO AGENDAMENTO · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n💈 Serviço: ${r.svc_name}${Number(r.price) ? " · " + brl(r.price) : ""}\n📅 Data: ${dataBR(r.day)}\n⏰ Horário: ${hm(r.start_min)} às ${hm(r.start_min + (r.dur || 0))}\n🧔 Barbeiro: ${quem}${r.note ? `\n📝 Recado: ${r.note}` : ""}\n\n👉 Para *confirmar* ou *recusar*, toque no seu painel:\n${SITE}/${shop.slug}/painel\n\nAo confirmar, o seu WhatsApp abre com a confirmação pronta para o cliente.\n\n_Aviso automático do DreewSolution. Não responda esta mensagem._`);
+    const zapB = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem));
     return { zap: zapB, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id }) };
   }
   if (tipo === "INSERT" && r.status === "confirmado" && r.client_phone) {
@@ -150,7 +168,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   if (r.status === "recusado")
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
-    res.zap = await zapBarbeiro(shop, r.barber_id, `❌ *Horário cancelado · ${shop.name}*\n\n👤 Cliente: ${r.client_name}\n📱 WhatsApp: ${fone(r.client_phone)}\n${linhas(r, shop, quem)}\n\nO horário já está livre na agenda.\n\n_Aviso automático do DreewSolution. Não responda esta mensagem._`);
+    res.zap = await zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem));
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
     res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   if (r.status === "cancelado" && r.cancelado_por === "cliente")

@@ -125,7 +125,8 @@ async function conectar() {
         if (!m?.message || m.key?.fromMe) continue;
         const jid = m.key?.remoteJid || "";
         if (jid.endsWith("@g.us") || jid.endsWith("@broadcast") || jid.endsWith("@newsletter")) continue;
-        if (barbeiros.has(jid)) { log(`📩 Barbeiro ${jid.split("@")[0].slice(-4)} respondeu. O robô não responde: ele confirma pelo painel.`); continue; }
+        // Barbeiro respondeu (ex.: 👍): marca como lida, como numa conversa normal. Isso mostra ao WhatsApp que ele quer falar com este número.
+        if (barbeiros.has(jid)) { try { await sock.readMessages([m.key]); } catch {} log(`📩 Barbeiro ${jid.split("@")[0].slice(-4)} respondeu (marcado como lido).`); continue; }
         const msg = m.message;
         const texto = (msg.conversation || msg.extendedTextMessage?.text || msg.imageMessage?.caption || msg.videoMessage?.caption || msg.documentMessage?.caption || "").trim();
         const anexo = !!(msg.documentMessage || msg.documentWithCaptionMessage || msg.contactMessage || msg.contactsArrayMessage);
