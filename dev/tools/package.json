@@ -16,6 +16,7 @@
     "lucide-static": "^0.468.0",
     "playwright": "^1.49.1",
     "qrcode-generator": "^1.4.4",
+    "simple-icons": "^13.21.0",
     "terser": "^5.36.0",
     "web-push": "^3.6.7"
   }

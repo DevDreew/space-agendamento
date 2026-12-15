@@ -2,7 +2,7 @@
 import datetime as dt, re, json, sys
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
-PERIGO={'sair','sair-conta','excluir-conta','adm-excluir','limpar','limpar2','carregar','cancelar-exclusao','tira','rm-bar','rm-svc','rm-plano','rm-prod','mb-rm-ok','pagar-mp','pagar-anual','pagar-destaque','assinar-mp','imprimir-qr','push','geo-gps','perto-gps','reabrir'}
+PERIGO={'comp','sair','sair-conta','excluir-conta','adm-excluir','limpar','limpar2','carregar','cancelar-exclusao','tira','rm-bar','rm-svc','rm-plano','rm-prod','mb-rm-ok','pagar-mp','pagar-anual','pagar-destaque','assinar-mp','imprimir-qr','push','geo-gps','perto-gps','reabrir'}
 achados=[];cont={'cliques':0,'janelas':0,'links':0}
 def achado(tela,item,msg):
     achados.append((tela,item,msg))

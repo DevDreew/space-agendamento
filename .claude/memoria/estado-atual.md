@@ -43,6 +43,12 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Desconectou? Painel `/admin` > Gerar código > no celular do chip, Dispositivos conectados > Conectar com número de telefone.
 - Estado no banco: `private.segredos` (`robo_info`, `robo_visto`). A chave do robô é segredo: nunca escrever em arquivo, commit ou resposta.
 
+## Divulgação (painel > Ajustes > Divulgue seu link)
+
+- Botões com logo (dourado, sem azul): WhatsApp (abre com texto e link prontos), Instagram (copia o link e abre a conta da barbearia para colar na bio ou no story), Facebook (sharer com o link), Mais opções (menu de compartilhar do celular) e Copiar link.
+- Campo "Instagram da barbearia" no cadastro (salvo em `config.instagram`, só o nome da conta).
+- Logos vêm do pacote `simple-icons` em `dev/tools` (rodar `npm i` em `dev/tools` antes do build).
+
 ## Notificações do app (funcionam sem o robô)
 
 - Barbeiro: pedido novo, cliente cancelou, "o cliente veio?" (15 min após o horário), resumo às 8h e às 18h.
@@ -59,7 +65,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v42` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v43` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

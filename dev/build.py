@@ -2,11 +2,15 @@ import re,json,pathlib,sys,subprocess
 SUPA='--real' in sys.argv
 b=pathlib.Path(__file__).resolve().parent
 SAIDA=b/'deploy' if (b/'deploy').is_dir() else b.parent
-names="mail eye-off scissors qr-code printer shopping-bag circle-check calendar-days clock users check x message-circle chevron-left chevron-right plus trending-up trending-down settings chart-column ban map-pin search trash-2 pencil lock hourglass user-x arrow-right repeat store bell wallet triangle-alert lightbulb activity crown user-check eye star badge-check minus circle house log-out external-link copy calendar-clock moon".split()
+names="mail share-2 eye-off scissors qr-code printer shopping-bag circle-check calendar-days clock users check x message-circle chevron-left chevron-right plus trending-up trending-down settings chart-column ban map-pin search trash-2 pencil lock hourglass user-x arrow-right repeat store bell wallet triangle-alert lightbulb activity crown user-check eye star badge-check minus circle house log-out external-link copy calendar-clock moon".split()
 ic={}
 for n in names:
     s=(b/f'tools/node_modules/lucide-static/icons/{n}.svg').read_text()
     ic[n]=re.sub(r'\s+',' ',re.search(r'<svg[^>]*>(.*)</svg>',s,re.S).group(1)).strip()
+# Logos de marca (Simple Icons, CC0), em uma cor só (dourado do app): marca-whatsapp, marca-instagram, marca-facebook
+for n in ['whatsapp','instagram','facebook']:
+    sv=(b/f'tools/node_modules/simple-icons/icons/{n}.svg').read_text()
+    ic['marca-'+n]='<path fill="currentColor" stroke="none" d="'+re.search(r' d="([^"]+)"',sv).group(1)+'"/>'
 import time
 VER=time.strftime('%Y%m%d%H%M%S')
 js=(b/'src/app.js').read_text().replace('__VERSAO__',VER)

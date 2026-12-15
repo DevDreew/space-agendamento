@@ -927,3 +927,7 @@ a.btn.feito{opacity:.7}
 .planos-esc .pe input{flex:none;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border:0;background:none;box-shadow:none;accent-color:var(--ouro)}
 .planos-esc .pe b{display:block}
 .planos-esc .pe small{display:block;opacity:.8;margin-top:2px}
+
+.compartilha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.compartilha .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.compartilha .btn svg.i{width:20px;height:20px;color:var(--ouro,#d4ab5f)}
