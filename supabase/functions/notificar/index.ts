@@ -2,6 +2,15 @@
 // lembretes na véspera (18h de Brasília) e na manhã do dia (8h de Brasília).
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import {
+  barberPhoneAndOptIn,
+  barberTemplatePayload,
+  clientTemplatePayload,
+  metaConfig,
+  metaReady,
+  normalizePhoneBR,
+  sendMetaTemplate,
+} from "../_shared/meta-whatsapp.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 let seg: Record<string, string> | null = null;
@@ -51,10 +60,76 @@ function telZap(t: string) {
   if (d.length === 9) d = "11" + d;
   return /^[1-9][1-9]9\d{8}$/.test(d) ? d : "";
 }
-// Sem número próprio do app, quem fala com o cliente é o barbeiro, pelo WhatsApp dele (o painel abre a mensagem pronta).
-// Com número próprio do app (chip só do app ou Z-API), o cliente recebe a confirmação no WhatsApp dele automaticamente.
-// Nada sai do número do app para clientes (veja ENVIA_ZAP em zap()).
+// Cliente só recebe WhatsApp oficial nos fluxos com template aprovado e opt-in
+// registrado no agendamento. Outros textos antigos continuam sem envio.
 async function zapCliente(_tel: string, _texto: string) { return 0; }
+
+const meta = () => metaConfig(Deno.env.toObject());
+
+async function metaEnviarReservado(args: {
+  dedupe: string;
+  bookingId: string;
+  tipo: "barbeiro" | "cliente";
+  phone: string;
+  template: string;
+  payload: unknown;
+}) {
+  const config = meta();
+  if (!metaReady(config)) return 0;
+  const { data: reserva, error } = await sb.rpc("meta_whatsapp_reservar_envio", {
+    p_dedupe: args.dedupe,
+    p_booking_id: args.bookingId,
+    p_tipo: args.tipo,
+    p_telefone: args.phone,
+    p_template: args.template,
+  });
+  if (error || !reserva?.reservado) {
+    if (error) console.error("meta reserva falhou", error.code || "erro");
+    return 0;
+  }
+  const result = await sendMetaTemplate(config, args.payload);
+  await sb.from("meta_whatsapp_envios").update({
+    status: result.ok ? "enviada" : result.definite ? "falhou" : "incerta",
+    provider_message_id: result.ok ? result.messageId || null : null,
+    erro: result.ok ? null : result.error,
+    atualizado_em: new Date().toISOString(),
+  }).eq("id", reserva.id);
+  if (!result.ok) console.error("meta envio falhou", result.error);
+  return result.ok ? 1 : 0;
+}
+
+async function metaBarbeiroNovo(shop: any, r: any) {
+  const config = meta();
+  if (!metaReady(config) || !config.barberTemplateApproved) return null; // null = usar caminho atual
+  const target = barberPhoneAndOptIn(shop, r.barber_id);
+  if (!target.phone || !target.optIn) return 0;
+  return await metaEnviarReservado({
+    dedupe: `barbeiro:novo:${r.id}:${r.day}:${r.start_min}`,
+    bookingId: r.id,
+    tipo: "barbeiro",
+    phone: target.phone,
+    template: "novo_agendamento_barbeiro",
+    payload: barberTemplatePayload(target.phone, r),
+  });
+}
+
+async function metaCliente(shop: any, r: any, kind: "confirmed" | "cancelled") {
+  const config = meta();
+  const approved = kind === "confirmed"
+    ? config.clientConfirmedTemplateApproved
+    : config.clientCancelledTemplateApproved;
+  if (!metaReady(config) || !approved || r.whatsapp_opt_in !== true) return 0;
+  const phone = normalizePhoneBR(r.client_phone);
+  if (!phone) return 0;
+  return await metaEnviarReservado({
+    dedupe: `cliente:${kind}:${r.id}:${r.day}:${r.start_min}`,
+    bookingId: r.id,
+    tipo: "cliente",
+    phone,
+    template: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v2",
+    payload: clientTemplatePayload(phone, shop, r, kind, config.clientCancelledTemplateHasButton),
+  });
+}
 const linkZap = (tel: string) => { const d = String(tel || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return d.length >= 10 ? `https://wa.me/55${d}` : ""; };
 
 // Enquanto o app não tem número próprio, o robô só manda para o contato do dono (platform_config.contato_suporte).
@@ -98,7 +173,11 @@ async function zap(tel: string, texto: string) {
   } catch (e) { console.error("zap erro", e); return 0; }
 }
 // Robô manda SÓ para o barbeiro (migração 015): a trava no banco bloqueia qualquer número que não seja de barbeiro cadastrado.
-async function zapBarbeiro(shop: any, barberId: string, texto: string) {
+async function zapBarbeiro(shop: any, barberId: string, texto: string, bookingNovo?: any) {
+  if (bookingNovo) {
+    const viaMeta = await metaBarbeiroNovo(shop, bookingNovo);
+    if (viaMeta !== null) return viaMeta; // Meta ligada: não duplica no robô local/Z-API
+  }
   const n = telZap(zapDoBarbeiro(shop, barberId));
   if (!n) return 0;
   const { data, error } = await sb.from("zap_fila").insert({ phone: "55" + n, texto }).select("status").single();
@@ -145,17 +224,21 @@ async function mudanca(tipo: string, r: any, old: any) {
   const quem = nomeBarbeiro(shop, r.barber_id);
   if (tipo === "INSERT" && r.status === "pendente") {
     const tel = String(r.client_phone || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-    const zapB = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem));
+    const zapB = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r);
     return { zap: zapB, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id }) };
   }
   if (tipo === "INSERT" && r.status === "confirmado" && r.client_phone) {
-    return { zap: await zapCliente(r.client_phone, confirmacao(r, shop, quem)) };
+    return { zap: await metaCliente(shop, r, "confirmed") };
   }
   if (tipo !== "UPDATE" || !old) return {};
   const res: Record<string, number> = {};
+  if (r.status === "pendente" && (old.status !== "pendente" || old.day !== r.day || old.start_min !== r.start_min)) {
+    res.zap = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r);
+    res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: `Horário remarcado · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}. Toque para confirmar.`, url: linkPro, tag: "pedido-" + r.id });
+  }
   if (r.status === "confirmado" && old.status === "pendente") {
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `Confirmado na ${shop.name}`, body: `${r.svc_name} ${q} com ${quem}. Te esperamos!`, url: linkCli, tag: "pedido-" + r.id });
-    res.zap = await zapCliente(r.client_phone, confirmacao(r, shop, quem));
+    res.zap = await metaCliente(shop, r, "confirmed");
   }
   if (r.status === "concluido" && old.status !== "concluido" && !r.is_example) {
     const g = String(shop.config?.google_review || "");
@@ -164,13 +247,13 @@ async function mudanca(tipo: string, r: any, old: any) {
     res.zapAval = await zapCliente(r.client_phone, `⭐ *${shop.name}*\n\nOi, ${primeiro}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.\n\n${g ? `Avalie no Google: ${g}` : `Avalie aqui: ${SITE}/${shop.slug}#meus`}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   }
   if (r.status === "recusado" && old.status !== "recusado")
-    res.zap = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${quem} não conseguiu atender ${q}. Escolha outro horário aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+    res.zap = await metaCliente(shop, r, "cancelled");
   if (r.status === "recusado")
     res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
     res.zap = await zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem));
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
-    res.zapCli = await zapCliente(r.client_phone, `*${shop.name}*\n\nOlá, ${String(r.client_name || "").split(" ")[0]}! ${r.motivo ? r.motivo + ". " : ""}Seu horário de ${q} foi cancelado. Marque outro aqui: ${SITE}${agendar(shop, r.barber_id)}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+    res.zapCli = await metaCliente(shop, r, "cancelled");
   if (r.status === "cancelado" && r.cancelado_por === "cliente")
     res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: "Cliente cancelou", body: `${r.client_name} cancelou ${r.svc_name} ${q}. O horário ficou livre.`, url: linkPro });
   if (r.status === "cancelado" && r.cancelado_por !== "cliente")

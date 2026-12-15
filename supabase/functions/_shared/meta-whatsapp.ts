@@ -1,0 +1,321 @@
+// Integração oficial Meta WhatsApp (Cloud API).
+// Este módulo não guarda segredos: tudo vem de variáveis de ambiente da Edge Function.
+
+export type MetaConfig = {
+  enabled: boolean;
+  accessToken: string;
+  phoneNumberId: string;
+  appSecret: string;
+  verifyToken: string;
+  graphVersion: string;
+  barberTemplateApproved: boolean;
+  clientConfirmedTemplateApproved: boolean;
+  clientCancelledTemplateApproved: boolean;
+  clientCancelledTemplateHasButton: boolean;
+};
+
+export type BookingLike = {
+  id: string;
+  barber_id: string;
+  day: string;
+  start_min: number;
+  svc_name?: string;
+  client_name?: string;
+  client_phone?: string;
+  manage_token?: string;
+  whatsapp_opt_in?: boolean;
+};
+
+export type ShopLike = {
+  id: string;
+  slug: string;
+  name: string;
+  config?: {
+    whatsapp?: string;
+    whatsapp_opt_in?: boolean;
+    barbers?: Array<{
+      id: string;
+      name?: string;
+      whatsapp?: string;
+      whatsapp_opt_in?: boolean;
+    }>;
+  };
+};
+
+const truthy = (v: unknown) => ["1", "true", "sim", "yes"].includes(String(v || "").trim().toLowerCase());
+
+export function metaConfig(env: Record<string, string | undefined>): MetaConfig {
+  return {
+    // Desligado por padrão: só liga depois de templates aprovados, migração aplicada
+    // e segredos cadastrados no Supabase.
+    enabled: truthy(env.META_WHATSAPP_ENABLED),
+    accessToken: String(env.META_WHATSAPP_ACCESS_TOKEN || env.WHATSAPP_ACCESS_TOKEN || ""),
+    phoneNumberId: String(env.META_WHATSAPP_PHONE_NUMBER_ID || env.WHATSAPP_PHONE_NUMBER_ID || ""),
+    appSecret: String(env.META_WHATSAPP_APP_SECRET || ""),
+    verifyToken: String(env.META_WHATSAPP_VERIFY_TOKEN || ""),
+    graphVersion: String(env.META_GRAPH_VERSION || "v22.0").replace(/^\/+|\/+$/g, ""),
+    barberTemplateApproved: truthy(env.META_WHATSAPP_BARBER_TEMPLATE_APPROVED),
+    clientConfirmedTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CONFIRMED_TEMPLATE_APPROVED),
+    clientCancelledTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_APPROVED),
+    clientCancelledTemplateHasButton: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_HAS_BUTTON),
+  };
+}
+
+export function metaReady(c: MetaConfig) {
+  return !!(c.enabled && c.accessToken && c.phoneNumberId);
+}
+
+/** Normaliza celular brasileiro para o formato da Meta: 55 + DDD + 9 + 8 dígitos. */
+export function normalizePhoneBR(value: unknown): string {
+  let d = String(value || "").replace(/\D/g, "");
+  if (d.length >= 12 && d.startsWith("55")) d = d.slice(2);
+  if (d.length >= 11 && d.startsWith("0")) d = d.replace(/^0+/, "");
+  if (d.length === 9) d = "11" + d;
+  if (d.length === 10 && /^[6-9]/.test(d[2])) d = d.slice(0, 2) + "9" + d.slice(2);
+  return /^[1-9][1-9]9\d{8}$/.test(d) ? "55" + d : "";
+}
+
+export function samePhoneBR(a: unknown, b: unknown) {
+  const x = normalizePhoneBR(a);
+  return !!x && x === normalizePhoneBR(b);
+}
+
+export function formatPhoneBR(value: unknown) {
+  const d = normalizePhoneBR(value).slice(2);
+  return d ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : String(value || "");
+}
+
+export const dateBR = (day: string) => String(day || "").split("-").reverse().join("/");
+export const timeBR = (minutes: number) =>
+  String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+
+const textParam = (text: unknown) => ({ type: "text", text: String(text ?? "").slice(0, 1024) || "-" });
+const bodyParams = (values: unknown[]) => [{ type: "body", parameters: values.map(textParam) }];
+
+export function barberDecisionPayload(bookingId: string, action: "confirm" | "refuse") {
+  return `booking:${action}:${bookingId}`;
+}
+
+export function parseBarberDecisionPayload(payload: unknown) {
+  const m = String(payload || "").match(/^booking:(confirm|refuse):([0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i);
+  return m ? { action: m[1] as "confirm" | "refuse", bookingId: m[2].toLowerCase() } : null;
+}
+
+/** Sufixo do botão dinâmico: a base aprovada é https://dreewsolution.vercel.app/ */
+export function rescheduleSuffix(shop: ShopLike, booking: BookingLike) {
+  const slug = String(shop.slug || "").replace(/[^a-z0-9-]/gi, "").toLowerCase();
+  const token = String(booking.manage_token || "");
+  if (!slug || !/^[0-9a-f-]{36}$/i.test(token)) return slug;
+  return `${slug}?agendamento=${encodeURIComponent(token)}`;
+}
+
+export function barberTemplatePayload(to: string, booking: BookingLike) {
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: {
+      name: "novo_agendamento_barbeiro",
+      language: { code: "pt_BR" },
+      components: [
+        ...bodyParams([
+          booking.client_name,
+          booking.svc_name,
+          dateBR(booking.day),
+          timeBR(booking.start_min),
+          formatPhoneBR(booking.client_phone),
+        ]),
+        {
+          type: "button",
+          sub_type: "quick_reply",
+          index: "0",
+          parameters: [{ type: "payload", payload: barberDecisionPayload(booking.id, "confirm") }],
+        },
+        {
+          type: "button",
+          sub_type: "quick_reply",
+          index: "1",
+          parameters: [{ type: "payload", payload: barberDecisionPayload(booking.id, "refuse") }],
+        },
+      ],
+    },
+  };
+}
+
+export function clientTemplatePayload(
+  to: string,
+  shop: ShopLike,
+  booking: BookingLike,
+  kind: "confirmed" | "cancelled",
+  cancelledHasButton = false,
+) {
+  const components: unknown[] = bodyParams([
+    booking.client_name,
+    shop.name,
+    booking.svc_name,
+    dateBR(booking.day),
+    timeBR(booking.start_min),
+  ]);
+  if (kind === "confirmed" || cancelledHasButton) {
+    components.push({
+      type: "button",
+      sub_type: "url",
+      index: "0",
+      parameters: [textParam(rescheduleSuffix(shop, booking))],
+    });
+  }
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: {
+      name: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v2",
+      language: { code: "pt_BR" },
+      components,
+    },
+  };
+}
+
+export function barberPhoneAndOptIn(shop: ShopLike, barberId: string) {
+  const barber = (shop.config?.barbers || []).find((b) => b.id === barberId);
+  const own = normalizePhoneBR(barber?.whatsapp);
+  if (own) return { phone: own, optIn: barber?.whatsapp_opt_in !== false, source: "barber" as const };
+  return {
+    phone: normalizePhoneBR(shop.config?.whatsapp),
+    optIn: shop.config?.whatsapp_opt_in !== false,
+    source: "shop" as const,
+  };
+}
+
+export function isAuthorizedBarberSender(shop: ShopLike, barberId: string, sender: unknown) {
+  const target = barberPhoneAndOptIn(shop, barberId);
+  return !!(target.phone && target.optIn && samePhoneBR(target.phone, sender));
+}
+
+export type SendResult =
+  | { ok: true; messageId: string }
+  | { ok: false; status: number; error: string; definite: boolean };
+
+export async function sendMetaTemplate(
+  config: MetaConfig,
+  payload: unknown,
+  fetchFn: typeof fetch = fetch,
+): Promise<SendResult> {
+  if (!metaReady(config)) return { ok: false, status: 0, error: "meta_nao_configurada", definite: true };
+  try {
+    const response = await fetchFn(
+      `https://graph.facebook.com/${config.graphVersion}/${encodeURIComponent(config.phoneNumberId)}/messages`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${config.accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      },
+    );
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const code = data?.error?.code ? `meta_${data.error.code}` : `meta_http_${response.status}`;
+      return { ok: false, status: response.status, error: code, definite: response.status < 500 };
+    }
+    return { ok: true, messageId: String(data?.messages?.[0]?.id || "") };
+  } catch {
+    // Erro de rede é ambíguo: a Meta pode ter aceitado. Não reenviar automaticamente.
+    return { ok: false, status: 0, error: "meta_rede", definite: false };
+  }
+}
+
+export type WebhookDecisionEvent = {
+  messageId: string;
+  from: string;
+  action: "confirm" | "refuse";
+  bookingId: string;
+};
+
+export function extractDecisionEvents(body: any): WebhookDecisionEvent[] {
+  const events: WebhookDecisionEvent[] = [];
+  for (const entry of body?.entry || []) {
+    for (const change of entry?.changes || []) {
+      for (const message of change?.value?.messages || []) {
+        const payload = message?.button?.payload || message?.interactive?.button_reply?.id || "";
+        const parsed = parseBarberDecisionPayload(payload);
+        if (!parsed || !message?.id || !message?.from) continue;
+        events.push({
+          messageId: String(message.id),
+          from: String(message.from),
+          action: parsed.action,
+          bookingId: parsed.bookingId,
+        });
+      }
+    }
+  }
+  return events;
+}
+
+function timingSafeEqual(a: string, b: string) {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  const len = Math.max(x.length, y.length);
+  for (let i = 0; i < len; i++) diff |= (x[i] || 0) ^ (y[i] || 0);
+  return diff === 0;
+}
+
+export async function verifyMetaSignature(rawBody: string, signature: string | null, appSecret: string) {
+  if (!appSecret || !signature?.startsWith("sha256=")) return false;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(appSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return timingSafeEqual(signature.slice(7).toLowerCase(), hex);
+}
+
+export type DecideResult = {
+  changed?: boolean;
+  duplicate?: boolean;
+  ignored?: boolean;
+  reason?: string;
+  status?: string;
+};
+
+export async function handleMetaWebhook(
+  request: Request,
+  config: MetaConfig,
+  decide: (event: WebhookDecisionEvent) => Promise<DecideResult>,
+) {
+  const url = new URL(request.url);
+  if (request.method === "GET") {
+    const mode = url.searchParams.get("hub.mode");
+    const token = url.searchParams.get("hub.verify_token") || "";
+    const challenge = url.searchParams.get("hub.challenge") || "";
+    if (mode === "subscribe" && config.verifyToken && timingSafeEqual(token, config.verifyToken)) {
+      return new Response(challenge, { status: 200, headers: { "Content-Type": "text/plain" } });
+    }
+    return new Response("forbidden", { status: 403 });
+  }
+  if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+  if (!config.enabled) return Response.json({ ok: true, ignored: "disabled" });
+  if (!config.appSecret) return Response.json({ ok: false, error: "app_secret_missing" }, { status: 503 });
+
+  const raw = await request.text();
+  const valid = await verifyMetaSignature(raw, request.headers.get("x-hub-signature-256"), config.appSecret);
+  if (!valid) return Response.json({ ok: false, error: "invalid_signature" }, { status: 401 });
+
+  let body: any;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+  const results: DecideResult[] = [];
+  for (const event of extractDecisionEvents(body)) results.push(await decide(event));
+  return Response.json({ ok: true, processed: results.length, results });
+}

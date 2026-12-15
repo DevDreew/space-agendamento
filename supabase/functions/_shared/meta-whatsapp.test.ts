@@ -1,0 +1,184 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  barberPhoneAndOptIn,
+  barberTemplatePayload,
+  clientTemplatePayload,
+  extractDecisionEvents,
+  handleMetaWebhook,
+  isAuthorizedBarberSender,
+  metaConfig,
+  normalizePhoneBR,
+  parseBarberDecisionPayload,
+  rescheduleSuffix,
+  sendMetaTemplate,
+  verifyMetaSignature,
+} from "./meta-whatsapp.ts";
+
+const booking = {
+  id: "123e4567-e89b-42d3-a456-426614174000",
+  barber_id: "bryan",
+  day: "2026-12-20",
+  start_min: 870,
+  svc_name: "Corte degradê",
+  client_name: "João Silva",
+  client_phone: "11999999999",
+  manage_token: "223e4567-e89b-42d3-a456-426614174001",
+  whatsapp_opt_in: true,
+};
+const shop = {
+  id: "shop-1",
+  slug: "barbearia-bryan",
+  name: "Barbearia Bryan",
+  config: {
+    whatsapp: "11988887777",
+    barbers: [{ id: "bryan", name: "Bryan", whatsapp: "(11) 97777-6666" }],
+  },
+};
+
+test("normaliza celular brasileiro e rejeita fixo/inválido", () => {
+  assert.equal(normalizePhoneBR("(11) 99999-9999"), "5511999999999");
+  assert.equal(normalizePhoneBR("+55 11 99999-9999"), "5511999999999");
+  assert.equal(normalizePhoneBR("1133334444"), "");
+  assert.equal(normalizePhoneBR("123"), "");
+});
+
+test("payload do barbeiro tem 5 variáveis e payloads seguros por booking", () => {
+  const p: any = barberTemplatePayload("5511977776666", booking);
+  assert.equal(p.template.name, "novo_agendamento_barbeiro");
+  assert.deepEqual(
+    p.template.components[0].parameters.map((x: any) => x.text),
+    ["João Silva", "Corte degradê", "20/12/2026", "14:30", "(11) 99999-9999"],
+  );
+  assert.equal(p.template.components[1].parameters[0].payload, `booking:confirm:${booking.id}`);
+  assert.equal(p.template.components[2].parameters[0].payload, `booking:refuse:${booking.id}`);
+  assert.deepEqual(parseBarberDecisionPayload(`booking:refuse:${booking.id}`), {
+    action: "refuse",
+    bookingId: booking.id,
+  });
+  assert.equal(parseBarberDecisionPayload("booking:confirm:123"), null);
+});
+
+test("payload do cliente confirmado usa slug + manage_token no botão dinâmico", () => {
+  assert.equal(rescheduleSuffix(shop, booking), `barbearia-bryan?agendamento=${booking.manage_token}`);
+  const p: any = clientTemplatePayload("5511999999999", shop, booking, "confirmed");
+  assert.equal(p.template.name, "agendamento_confirmado_cliente");
+  assert.deepEqual(
+    p.template.components[0].parameters.map((x: any) => x.text),
+    ["João Silva", "Barbearia Bryan", "Corte degradê", "20/12/2026", "14:30"],
+  );
+  assert.equal(p.template.components[1].sub_type, "url");
+  assert.equal(p.template.components[1].parameters[0].text, `barbearia-bryan?agendamento=${booking.manage_token}`);
+});
+
+test("cancelamento só inclui botão se o template criado tiver botão", () => {
+  const sem: any = clientTemplatePayload("5511999999999", shop, booking, "cancelled", false);
+  const com: any = clientTemplatePayload("5511999999999", shop, booking, "cancelled", true);
+  assert.equal(sem.template.name, "agendamento_cancelado_cliente_v2");
+  assert.equal(sem.template.components.length, 1);
+  assert.equal(com.template.components.length, 2);
+});
+
+test("opt-in do barbeiro: cadastro antigo vale, false bloqueia", () => {
+  assert.equal(barberPhoneAndOptIn(shop, "bryan").optIn, true);
+  assert.equal(isAuthorizedBarberSender(shop, "bryan", "5511977776666"), true);
+  assert.equal(isAuthorizedBarberSender(shop, "bryan", "5511966665555"), false);
+  const optedOut = structuredClone(shop);
+  optedOut.config.barbers[0].whatsapp_opt_in = false;
+  assert.equal(isAuthorizedBarberSender(optedOut, "bryan", "5511977776666"), false);
+});
+
+test("config nasce desligada e templates não aprovados", () => {
+  const c = metaConfig({});
+  assert.equal(c.enabled, false);
+  assert.equal(c.barberTemplateApproved, false);
+  assert.equal(c.clientConfirmedTemplateApproved, false);
+  assert.equal(c.clientCancelledTemplateApproved, false);
+});
+
+test("envio usa mock local, sem rede real", async () => {
+  let seen: any;
+  const fakeFetch = async (url: string, init: any) => {
+    seen = { url, init };
+    return new Response(JSON.stringify({ messages: [{ id: "wamid.teste" }] }), { status: 200 });
+  };
+  const c = metaConfig({
+    META_WHATSAPP_ENABLED: "true",
+    META_WHATSAPP_ACCESS_TOKEN: "token-de-teste",
+    META_WHATSAPP_PHONE_NUMBER_ID: "1474428482425185",
+  });
+  const r = await sendMetaTemplate(c, { hello: "world" }, fakeFetch as typeof fetch);
+  assert.deepEqual(r, { ok: true, messageId: "wamid.teste" });
+  assert.match(seen.url, /graph\.facebook\.com\/v22\.0\/1474428482425185\/messages$/);
+  assert.equal(seen.init.headers.Authorization, "Bearer token-de-teste");
+});
+
+test("webhook GET verifica token e devolve challenge", async () => {
+  const c = metaConfig({ META_WHATSAPP_VERIFY_TOKEN: "verify-teste" });
+  const ok = await handleMetaWebhook(
+    new Request("https://example.test/hook?hub.mode=subscribe&hub.verify_token=verify-teste&hub.challenge=abc123"),
+    c,
+    async () => ({}),
+  );
+  assert.equal(ok.status, 200);
+  assert.equal(await ok.text(), "abc123");
+  const bad = await handleMetaWebhook(
+    new Request("https://example.test/hook?hub.mode=subscribe&hub.verify_token=errado&hub.challenge=abc123"),
+    c,
+    async () => ({}),
+  );
+  assert.equal(bad.status, 403);
+});
+
+async function signedRequest(body: unknown, secret: string) {
+  const raw = JSON.stringify(body);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return {
+    raw,
+    request: new Request("https://example.test/hook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-hub-signature-256": `sha256=${hex}` },
+      body: raw,
+    }),
+  };
+}
+
+test("webhook POST valida assinatura e extrai quick reply", async () => {
+  const body = {
+    entry: [{ changes: [{ value: { messages: [{ id: "wamid.1", from: "5511977776666", button: { payload: `booking:confirm:${booking.id}` } }] } }] }],
+  };
+  assert.deepEqual(extractDecisionEvents(body), [{
+    messageId: "wamid.1",
+    from: "5511977776666",
+    action: "confirm",
+    bookingId: booking.id,
+  }]);
+  const { raw, request } = await signedRequest(body, "app-secret-teste");
+  assert.equal(await verifyMetaSignature(raw, request.headers.get("x-hub-signature-256"), "app-secret-teste"), true);
+  const c = metaConfig({ META_WHATSAPP_ENABLED: "true", META_WHATSAPP_APP_SECRET: "app-secret-teste" });
+  const seen: unknown[] = [];
+  const response = await handleMetaWebhook(request, c, async (event) => {
+    seen.push(event);
+    return { changed: true, status: "confirmado" };
+  });
+  assert.equal(response.status, 200);
+  assert.equal(seen.length, 1);
+});
+
+test("webhook POST rejeita assinatura errada e não decide", async () => {
+  const c = metaConfig({ META_WHATSAPP_ENABLED: "true", META_WHATSAPP_APP_SECRET: "segredo" });
+  let called = false;
+  const response = await handleMetaWebhook(
+    new Request("https://example.test/hook", {
+      method: "POST",
+      headers: { "x-hub-signature-256": "sha256=00" },
+      body: "{}",
+    }),
+    c,
+    async () => { called = true; return {}; },
+  );
+  assert.equal(response.status, 401);
+  assert.equal(called, false);
+});

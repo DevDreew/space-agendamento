@@ -1128,6 +1128,14 @@ const BARB_LINK = PARTES[1] && PARTES[1] != "painel" && !CHEGOU ? PARTES[1] : ((
     return "";
   }
 })();
+const AGENDAMENTO_TOKEN = (() => {
+  try {
+    const t = new URLSearchParams(location.search).get("agendamento") || "";
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(t) ? t.toLowerCase() : "";
+  } catch (e) {
+    return "";
+  }
+})();
 const REAL = !!(window.supabase && location.protocol.startsWith("http"));
 const nomeDoSlug = (s) => s.split("-").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const PADRAO = {
@@ -1787,6 +1795,14 @@ const StoreSB = {
     } catch (e) {
       this.tokens = [];
     }
+    if (AGENDAMENTO_TOKEN && !U.balcao) {
+      this.tokens = [AGENDAMENTO_TOKEN, ...this.tokens.filter((t) => t != AGENDAMENTO_TOKEN)].slice(0, 50);
+      try {
+        localStorage.setItem(this.chave(), JSON.stringify(this.tokens));
+        history.replaceState(null, "", "/" + SLUG + "#meus");
+      } catch (e) {
+      }
+    }
     if ((this.cfg.produtos || []).length) this.carregaVit();
     await this.recarregaCliente();
     this.ready = true;
@@ -1867,11 +1883,21 @@ const StoreSB = {
     if (error) throw this.falha(error);
     return data || {};
   },
+  async remarcarCliente(x, day, start) {
+    const { data, error } = await this.sb.rpc("remarcar_pedido", { p_token: x.tk, p_day: day, p_start: start });
+    if (error) throw this.falha(error);
+    await this.recarregaCliente();
+    return data;
+  },
   async pedirCliente(cands, o) {
     for (const b of cands) {
       const { data, error } = await this.sb.rpc("pedir_horario", { p_slug: SLUG, p_barber: b, p_day: o.d, p_start: o.s, p_svc: o.svc, p_name: o.name, p_phone: o.phone, p_note: o.note || "" });
       if (!error) {
         const r = (data || [])[0];
+        try {
+          await this.sb.rpc("registrar_opt_in_whatsapp", { p_token: r.manage_token, p_opt_in: !!o.whatsappOptIn });
+        } catch (e) {
+        }
         this.tokens = [r.manage_token, ...this.tokens.filter((t) => t != r.manage_token)].slice(0, 50);
         const lv = itensLevar();
         if (lv.length) {
@@ -2422,7 +2448,7 @@ const U = { modoAcesso: location.hash == "#cadastro" ? "cadastro" : void 0, balc
   } catch (e) {
     return false;
   }
-})(), rota: "agendar", step: 1, svc: null, barber: "any", date: null, time: null, rapido: null, nome: "", tel: "", obs: "", enviado: null, erros: {}, pb: "todos", ad: hoje(), q: "", filtro: "todos", per: 30, sujo: false };
+})(), rota: AGENDAMENTO_TOKEN ? "meus" : "agendar", step: 1, svc: null, barber: "any", date: null, time: null, rapido: null, nome: "", tel: "", obs: "", enviado: null, erros: {}, zapOptIn: false, remarcar: null, pb: "todos", ad: hoje(), q: "", filtro: "todos", per: 30, sujo: false };
 const servico = (id) => {
   if (!id) return;
   const L = C().services;
@@ -2538,6 +2564,7 @@ function passo3() {
  <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(fone(U.tel || Store.conta && Store.conta.phone || ""))}" required>${e.tel ? `<span class="err">${e.tel}</span>` : ""}<span class="ajuda">N\xFAmero com WhatsApp. Se n\xE3o colocar DDD, usamos o 11.</span>${cobre(U.tel, U.svc) ? `<span class="ajuda" style="color:var(--ok)">${I("check")} Este servi\xE7o est\xE1 incluso no seu ${esc(cobre(U.tel, U.svc).name)}.</span>` : ""}</div>
  <div class="campo"><label for="f-obs">Recado para o barbeiro (opcional)</label><textarea id="f-obs" name="obs" maxlength="200">${esc(U.obs)}</textarea></div>
  ${REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush() ? `<label class="ck-aviso"><input type="checkbox" name="avisar" checked><span>Me avise no celular quando o barbeiro confirmar</span></label>` : ""}
+ ${REAL && !U.balcao ? `<label class="ck-aviso"><input type="checkbox" name="zap_opt_in" ${U.zapOptIn ? "checked" : ""}><span>Quero receber a confirma\xE7\xE3o ou o cancelamento deste agendamento no meu WhatsApp</span></label>` : ""}
  ${REAL && sinalOn() ? (() => {
     const v = SN().modo == "todos" ? Math.min(+SN().valor, s.price) : U.sinalTel == telZap(U.tel) ? U.sinalPrev : 0;
     return `<p class="sinal-aviso" id="sinal-aviso" role="status" ${v > 0 ? "" : "hidden"}>${v > 0 ? txtSinal(v) : ""}</p>`;
@@ -2583,7 +2610,7 @@ function meus() {
   const prox = m.filter((x) => fut(x) && ["pendente", "confirmado"].includes(x.st)).reverse(), resto = m.filter((x) => !prox.includes(x));
   const av = Store.avaliados || {}, podeAval = (x) => REAL && x.tk && (x.st == "concluido" || x.st == "confirmado" && !fut(x) && (x.d < hoje() || x.s + (x.dur || 0) <= agoraMin()));
   const lin = (x) => `<article class="etiqueta"><div class="qdo">${hm(x.s)}<small>${esc(dataCurta(x.d))}</small></div><div><h3>${esc(x.n)}</h3><p>com ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</p>${pill(x.st)}${(x.pr || []).length && ["pendente", "confirmado"].includes(x.st) ? `<p class="dica" style="margin:6px 0 0">${I("shopping-bag")} Separado: ${esc(x.pr.map((i) => i.q + "\xD7 " + i.name).join(", "))}</p>` : ""}${fut(x) ? blocoSinal(x) : ""}${podeAval(x) ? av[x.id] ? `<p class="aval-feita">Sua avalia\xE7\xE3o ${estrelas(av[x.id])}</p>` : `<div class="aval-pede"><span>Como foi o atendimento?</span><div class="aval-st">${[1, 2, 3, 4, 5].map((n) => `<button data-a="aval" data-v="${esc(x.id)}|${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div></div>` : ""}
- <div class="acoes">${["pendente", "confirmado"].includes(x.st) && fut(x) ? `<button class="btn sec peq" data-a="cli-cancela" data-v="${esc(x.id)}">Cancelar hor\xE1rio</button>` : ""}${!["pendente", "confirmado"].includes(x.st) || !fut(x) ? `<button class="btn sec peq" data-a="repetir" data-v="${esc(x.svc)}">${I("repeat")}Marcar de novo</button>` : ""}</div></div></article>`;
+ <div class="acoes">${fut(x) && ["pendente", "confirmado", "recusado", "cancelado"].includes(x.st) ? `<button class="btn sec peq" data-a="cli-remarcar" data-v="${esc(x.id)}">Remarcar hor\xE1rio</button>` : ""}${["pendente", "confirmado"].includes(x.st) && fut(x) ? `<button class="btn sec peq" data-a="cli-cancela" data-v="${esc(x.id)}">Cancelar hor\xE1rio</button>` : ""}${!["pendente", "confirmado"].includes(x.st) || !fut(x) ? `<button class="btn sec peq" data-a="repetir" data-v="${esc(x.svc)}">${I("repeat")}Marcar de novo</button>` : ""}</div></div></article>`;
   return `<main class="fluxo" id="conteudo"><h2 class="h-etapa">Meus hor\xE1rios</h2><p class="sub">Acompanhe a resposta do barbeiro aqui.</p>${blocoConta()}${minhasBarbearias()}${m.length ? cartaoPush("cliente") : ""}
  ${m.length ? (() => {
     const canc = resto.filter((x) => ["cancelado", "recusado", "nao-veio"].includes(x.st)), feitos = resto.filter((x) => !canc.includes(x));
@@ -2595,6 +2622,13 @@ function dlgAval() {
   if (!x) return;
   const rot = ["", "Ruim", "Fraco", "Bom", "Muito bom", "Excelente"];
   abre(`<h2>Avaliar atendimento</h2><p class="q">${esc(x.n)} com ${esc(barbeiro(x.b).name)} \xB7 ${esc(dataCurta(x.d))}</p><div class="aval-st grande">${[1, 2, 3, 4, 5].map((n) => `<button class="${a.n >= n ? "on" : ""}" data-a="aval-n" data-v="${n}" aria-label="${n} ${n == 1 ? "estrela" : "estrelas"}">${I("star")}</button>`).join("")}</div><p class="aval-rot">${rot[a.n] || ""}</p><div class="campo"><label for="av-c">Coment\xE1rio (opcional)</label><textarea id="av-c" maxlength="400" rows="3" placeholder="Conte como foi o corte, o atendimento, o ambiente.">${esc(a.c || "")}</textarea></div><div class="fim"><button class="btn sec" data-a="fecha">Cancelar</button><button class="btn" id="av-btn" data-a="aval-env">Enviar avalia\xE7\xE3o</button></div>`);
+}
+function dlgRemarcar() {
+  const r = U.remarcar, x = r && todos().find((i) => i.id == r.id && i.o == Store.uid);
+  if (!x) return fecha();
+  const dias = [...Array(14)].map((_, i) => soma(hoje(), i));
+  const lista = horariosServico(r.d, x.dur, x.b).filter((t) => !(r.d == x.d && t == x.s && ["pendente", "confirmado"].includes(x.st)));
+  abre(`<h2>Remarcar hor\xE1rio</h2><p class="dica" style="margin:0 0 12px">${esc(x.n)} com ${esc(barbeiro(x.b).name)}. Escolha o novo dia e hor\xE1rio; o barbeiro confirma a mudan\xE7a.</p><p class="rotulo">Dia</p><div class="dias">${dias.map((d) => `<button class="dia ${d == r.d ? "on" : ""}" data-a="cli-remarcar-dia" data-v="${d}" ${horario(d) ? "" : "disabled"}><small>${d == hoje() ? "hoje" : semana(d)}</small><b class="num">${D(d).getDate()}</b></button>`).join("")}</div><p class="rotulo">Hor\xE1rio</p>${lista.length ? `<div class="horas">${lista.map((t) => `<button class="hora ${r.s == t ? "on" : ""}" data-a="cli-remarcar-hora" data-v="${t}">${hm(t)}<small>at\xE9 ${hm(t + x.dur)}</small></button>`).join("")}</div>` : '<p class="dica">Sem vaga neste dia. Escolha outro dia.</p>'}<div class="fim"><button class="btn" data-a="cli-remarcar-ok" ${r.s == null ? "disabled" : ""}>Pedir remarca\xE7\xE3o</button><button class="btn sec" data-a="fecha">Voltar</button></div>`);
 }
 function cliente() {
   return `<div class="cli${U.rota == "agendar" && U.step > 1 ? " compacto" : ""}">${marca()}${U.rota == "meus" ? meus() : U.rota == "chegou" ? telaChegou() : agendar()}</div>`;
@@ -3099,7 +3133,7 @@ function viewAjustes() {
   const cor = U.corPrevia || c.cor || "#d4ab5f", tema = U.temaPrevia || c.tema || "escuro", nm = (s) => s.map((i) => (servico(i) || {}).name).filter(Boolean).join(", ");
   return shellPro(`<header class="topo-pro"><div><small>S\xF3 voc\xEA v\xEA esta \xE1rea</small><h1>Ajustes</h1></div></header><div class="aj">
  <h2 class="aj-grupo">Principal</h2>
- <section class="painel"><h3>Divulgue seu link</h3><p class="q">Toque na rede e compartilhe. O link para os clientes marcarem j\xE1 vai pronto.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:12px">${esc(location.origin + "/" + SLUG)}</p><div class="compartilha"><button class="btn sec" data-a="comp" data-v="whatsapp">${I("marca-whatsapp")}WhatsApp</button><button class="btn sec" data-a="comp" data-v="instagram">${I("marca-instagram")}Instagram</button><button class="btn sec" data-a="comp" data-v="facebook">${I("marca-facebook")}Facebook</button>${navigator.share ? `<button class="btn sec" data-a="comp" data-v="mais">${I("share-2")}Mais op\xE7\xF5es</button>` : ""}<button class="btn sec" data-a="copiar">${I("copy")}Copiar link</button></div>${c.instagram ? "" : `<p class="dica" style="margin:10px 0 0">Coloque o Instagram da barbearia em Barbearia, logo abaixo, para o bot\xE3o abrir direto a sua conta.</p>`}</section>${""}${REAL ? `<section class="painel"><h3>Seu acesso</h3><p class="q">O painel abre s\xF3 com o seu email e senha. Clientes nunca veem esta \xE1rea.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:10px">${esc(location.origin + "/" + SLUG + "/painel")}</p><button class="btn sec peq" data-a="sair">${I("x")}Sair da conta</button>${Store.adminVendo ? "" : Store.exclusao ? `<div class="excl-pedida" role="status"><b>${I("hourglass")}Exclus\xE3o pedida em ${esc(new Date(Store.exclusao).toLocaleDateString("pt-BR"))}</b><p>Sua barbearia, a agenda, os clientes, o hist\xF3rico e o seu acesso ser\xE3o apagados em at\xE9 7 dias. At\xE9 l\xE1, tudo continua funcionando.</p><button class="btn sec peq" data-a="cancelar-exclusao">Cancelar o pedido</button></div>` : `<div class="excl-zona"><p class="q" style="margin:16px 0 8px">Quer sair do app de vez? Voc\xEA pode apagar a conta e todos os dados da barbearia.</p><button class="btn perigo peq" data-a="excluir-conta">${I("trash-2")}Excluir minha conta</button></div>`}</section>` : ""}<section class="painel"><h3>Barbearia</h3><p class="q">Nome e contato que o cliente v\xEA.</p><form data-f="casa"><div class="campo"><label for="a-nome">Nome</label><input id="a-nome" name="name" value="${esc(c.name)}" required></div><div class="campo"><label for="a-end">Endere\xE7o</label><input id="a-end" name="address" value="${esc(c.address)}"></div><div class="campo"><label for="a-wa">WhatsApp da barbearia</label><input id="a-wa" name="whatsapp" inputmode="tel" value="${esc(fone(c.whatsapp))}"></div><div class="campo"><label for="a-ig">Instagram da barbearia</label><input id="a-ig" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@suabarbearia" value="${c.instagram ? "@" + esc(c.instagram) : ""}"></div><button class="btn peq" type="submit">Salvar</button></form>
+ <section class="painel"><h3>Divulgue seu link</h3><p class="q">Toque na rede e compartilhe. O link para os clientes marcarem j\xE1 vai pronto.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:12px">${esc(location.origin + "/" + SLUG)}</p><div class="compartilha"><button class="btn sec" data-a="comp" data-v="whatsapp">${I("marca-whatsapp")}WhatsApp</button><button class="btn sec" data-a="comp" data-v="instagram">${I("marca-instagram")}Instagram</button><button class="btn sec" data-a="comp" data-v="facebook">${I("marca-facebook")}Facebook</button>${navigator.share ? `<button class="btn sec" data-a="comp" data-v="mais">${I("share-2")}Mais op\xE7\xF5es</button>` : ""}<button class="btn sec" data-a="copiar">${I("copy")}Copiar link</button></div>${c.instagram ? "" : `<p class="dica" style="margin:10px 0 0">Coloque o Instagram da barbearia em Barbearia, logo abaixo, para o bot\xE3o abrir direto a sua conta.</p>`}</section>${""}${REAL ? `<section class="painel"><h3>Seu acesso</h3><p class="q">O painel abre s\xF3 com o seu email e senha. Clientes nunca veem esta \xE1rea.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:10px">${esc(location.origin + "/" + SLUG + "/painel")}</p><button class="btn sec peq" data-a="sair">${I("x")}Sair da conta</button>${Store.adminVendo ? "" : Store.exclusao ? `<div class="excl-pedida" role="status"><b>${I("hourglass")}Exclus\xE3o pedida em ${esc(new Date(Store.exclusao).toLocaleDateString("pt-BR"))}</b><p>Sua barbearia, a agenda, os clientes, o hist\xF3rico e o seu acesso ser\xE3o apagados em at\xE9 7 dias. At\xE9 l\xE1, tudo continua funcionando.</p><button class="btn sec peq" data-a="cancelar-exclusao">Cancelar o pedido</button></div>` : `<div class="excl-zona"><p class="q" style="margin:16px 0 8px">Quer sair do app de vez? Voc\xEA pode apagar a conta e todos os dados da barbearia.</p><button class="btn perigo peq" data-a="excluir-conta">${I("trash-2")}Excluir minha conta</button></div>`}</section>` : ""}<section class="painel"><h3>Barbearia</h3><p class="q">Nome e contato que o cliente v\xEA.</p><form data-f="casa"><div class="campo"><label for="a-nome">Nome</label><input id="a-nome" name="name" value="${esc(c.name)}" required></div><div class="campo"><label for="a-end">Endere\xE7o</label><input id="a-end" name="address" value="${esc(c.address)}"></div><div class="campo"><label for="a-wa">WhatsApp da barbearia</label><input id="a-wa" name="whatsapp" inputmode="tel" value="${esc(fone(c.whatsapp))}"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="whatsapp_opt_in" ${c.whatsapp_opt_in === false ? "" : "checked"}>Este n\xFAmero aceita receber avisos autom\xE1ticos de agendamento no WhatsApp</label><div class="campo"><label for="a-ig">Instagram da barbearia</label><input id="a-ig" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@suabarbearia" value="${c.instagram ? "@" + esc(c.instagram) : ""}"></div><button class="btn peq" type="submit">Salvar</button></form>
  ${tem ? `<hr style="border:0;border-top:1px solid var(--linha);margin:16px 0"><p class="q">Os clientes marcados como exemplo s\xE3o fict\xEDcios. Apague antes de usar de verdade.</p><div class="acoes"><button class="btn sec peq" data-a="carregar">Carregar hist\xF3rico de exemplo</button><button class="btn perigo peq" data-a="limpar">${I("trash-2")}Apagar dados de exemplo</button></div>` : `<hr style="border:0;border-top:1px solid var(--linha);margin:16px 0"><p class="q">Quer ver o painel cheio antes de usar? Os exemplos podem ser apagados depois.</p><button class="btn sec peq" data-a="carregar">Carregar hist\xF3rico de exemplo</button>`}</section>
  <h2 class="aj-grupo">Agenda e servi\xE7os</h2>
  <section class="painel"><h3>Hor\xE1rio da casa</h3><p class="q">Os hor\xE1rios andam de ${c.step} em ${c.step} minutos.</p><form data-f="horas">${ordem.map((d) => {
@@ -3457,7 +3491,7 @@ function dlgSvc(id) {
 }
 function dlgBar(id) {
   const b = id ? barbeiro(id) : { id: "", name: "", spec: "", active: true };
-  abre(`<h2>${id ? "Editar barbeiro" : "Novo barbeiro"}</h2><form data-f="bar"><input type="hidden" name="id" value="${esc(b.id)}"><div class="campo"><label for="t-n">Nome</label><input id="t-n" name="name" value="${esc(b.name)}" required></div><div class="campo"><label for="t-e">Especialidade</label><input id="t-e" name="spec" value="${esc(b.spec)}"></div><div class="campo"><label for="t-w">WhatsApp deste barbeiro (opcional)</label><input id="t-w" name="wa" inputmode="tel" placeholder="(11) 90000-0000" value="${esc(b.whatsapp ? fone(b.whatsapp) : "")}"><span class="ajuda">Os pedidos com ele chegam neste n\xFAmero. Em branco, chegam no WhatsApp da barbearia.</span></div><fieldset class="campo" style="border:0;padding:0"><legend style="margin-bottom:6px">Dias que atende</legend><div class="filtros">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<label class="chip ck-dia"><input type="checkbox" name="dia" value="${d}" ${!Array.isArray(b.dias) || b.dias.includes(d) ? "checked" : ""}>${DSEM[d]}</label>`).join("")}</div><span class="ajuda">Nos outros dias ele aparece de folga para o cliente.</span></fieldset><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="active" ${b.active ? "checked" : ""}>Aceitando agendamentos</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-bar" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
+  abre(`<h2>${id ? "Editar barbeiro" : "Novo barbeiro"}</h2><form data-f="bar"><input type="hidden" name="id" value="${esc(b.id)}"><div class="campo"><label for="t-n">Nome</label><input id="t-n" name="name" value="${esc(b.name)}" required></div><div class="campo"><label for="t-e">Especialidade</label><input id="t-e" name="spec" value="${esc(b.spec)}"></div><div class="campo"><label for="t-w">WhatsApp deste barbeiro (opcional)</label><input id="t-w" name="wa" inputmode="tel" placeholder="(11) 90000-0000" value="${esc(b.whatsapp ? fone(b.whatsapp) : "")}"><span class="ajuda">Os pedidos com ele chegam neste n\xFAmero. Em branco, chegam no WhatsApp da barbearia.</span></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="wa_opt_in" ${b.whatsapp_opt_in === false ? "" : "checked"}>Este n\xFAmero aceita receber avisos autom\xE1ticos de agendamento no WhatsApp</label><fieldset class="campo" style="border:0;padding:0"><legend style="margin-bottom:6px">Dias que atende</legend><div class="filtros">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<label class="chip ck-dia"><input type="checkbox" name="dia" value="${d}" ${!Array.isArray(b.dias) || b.dias.includes(d) ? "checked" : ""}>${DSEM[d]}</label>`).join("")}</div><span class="ajuda">Nos outros dias ele aparece de folga para o cliente.</span></fieldset><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="active" ${b.active ? "checked" : ""}>Aceitando agendamentos</label><div class="fim"><button class="btn" type="submit">Salvar</button>${id ? `<button class="btn perigo" type="button" data-a="rm-bar" data-v="${esc(id)}">Remover</button>` : `<button class="btn sec" type="button" data-a="fecha">Cancelar</button>`}</div></form>`);
 }
 function dlgPlano(id) {
   const p = id ? (C().planos || []).find((x) => x.id == id) : { id: "", name: "", price: "", svcs: [], desc: "" };
@@ -3536,7 +3570,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261214233101";
+const VERSAO = "20261215155905";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4686,6 +4720,40 @@ const ACOES = {
     U.step = servico(v) ? 2 : 1;
     R(true);
   },
+  "cli-remarcar"(v) {
+    const x = todos().find((i) => i.id == v && i.o == Store.uid);
+    if (!x) return;
+    U.remarcar = { id: v, d: x.d >= hoje() ? x.d : hoje(), s: null };
+    dlgRemarcar();
+  },
+  "cli-remarcar-dia"(v) {
+    if (U.remarcar) {
+      U.remarcar.d = v;
+      U.remarcar.s = null;
+      dlgRemarcar();
+    }
+  },
+  "cli-remarcar-hora"(v) {
+    if (U.remarcar) {
+      U.remarcar.s = +v;
+      dlgRemarcar();
+    }
+  },
+  async "cli-remarcar-ok"() {
+    const r = U.remarcar, x = r && todos().find((i) => i.id == r.id && i.o == Store.uid);
+    if (!x || r.s == null) return;
+    const ok = await protege(async () => {
+      if (REAL) await Store.remarcarCliente(x, r.d, r.s);
+      else await Store.mudar(x.o, x.id, { d: r.d, s: r.s, st: "pendente" });
+      return true;
+    }, "N\xE3o consegui remarcar. Tente de novo.");
+    if (ok) {
+      fecha();
+      U.remarcar = null;
+      R(true);
+      toast("Remarca\xE7\xE3o pedida. O barbeiro vai confirmar o novo hor\xE1rio.");
+    }
+  },
   async "cli-cancela"(v) {
     const x = todos().find((i) => i.id == v && i.o == Store.uid);
     if (!x) return;
@@ -5536,6 +5604,7 @@ ${linkMeus()}`);
     U.nome = nome;
     U.tel = tel;
     U.obs = obs;
+    U.zapOptIn = !!(f.zap_opt_in && f.zap_opt_in.checked);
     if (nome.length < 2) e.nome = "Escreva seu nome para o barbeiro saber quem chega.";
     if (!zapOk(tel)) e.tel = "Coloque seu WhatsApp com DDD, por exemplo (11) 91234-5678.";
     U.erros = e;
@@ -5586,7 +5655,7 @@ ${linkMeus()}`);
         return false;
       }
       try {
-        const r = await Store.pedirCliente(cand, { d: U.date, s: U.time, svc: s.id, name: nome, phone: tel, note: obs });
+        const r = await Store.pedirCliente(cand, { d: U.date, s: U.time, svc: s.id, name: nome, phone: tel, note: obs, whatsappOptIn: U.zapOptIn });
         U.enviado = r.id;
         return true;
       } catch (e2) {
@@ -5615,7 +5684,7 @@ ${linkMeus()}`);
         return false;
       }
       const id = novoId();
-      await Store.guardar(Store.uid, id, Object.assign({ b: alvo.id, d: U.date, s: U.time, dur: s.dur, svc: s.id, n: s.name, p: s.price, st: "pendente", at: Date.now() }, cobre(tel, s.id) ? { p: 0, pl: cobre(tel, s.id).name } : {}), { name: nome, phone: tel, note: obs }, U.balcao ? null : { name: nome, phone: tel });
+      await Store.guardar(Store.uid, id, Object.assign({ b: alvo.id, d: U.date, s: U.time, dur: s.dur, svc: s.id, n: s.name, p: s.price, st: "pendente", at: Date.now(), zapOptIn: U.zapOptIn }, cobre(tel, s.id) ? { p: 0, pl: cobre(tel, s.id).name } : {}), { name: nome, phone: tel, note: obs }, U.balcao ? null : { name: nome, phone: tel });
       U.enviado = id;
       return true;
     }, "N\xE3o consegui enviar seu pedido. Tente de novo.");
@@ -5738,7 +5807,7 @@ ${linkMeus()}`);
     }
     const wb = telZap(f.wa.value);
     if (f.wa.value.trim() && !zapOk(wb)) return toast("Confira o WhatsApp do barbeiro, com DDD.");
-    const c = Object.assign({}, C(), { barbers: C().barbers.slice() }), o = { id: f.id.value || "b" + novoId(), name: n, spec: f.spec.value.trim(), whatsapp: f.wa.value.trim() ? wb : "", active: f.active.checked, dias: [...f.querySelectorAll("input[name=dia]:checked")].map((x) => +x.value) }, i = c.barbers.findIndex((x) => x.id == o.id);
+    const c = Object.assign({}, C(), { barbers: C().barbers.slice() }), o = { id: f.id.value || "b" + novoId(), name: n, spec: f.spec.value.trim(), whatsapp: f.wa.value.trim() ? wb : "", whatsapp_opt_in: !!(f.wa_opt_in && f.wa_opt_in.checked), active: f.active.checked, dias: [...f.querySelectorAll("input[name=dia]:checked")].map((x) => +x.value) }, i = c.barbers.findIndex((x) => x.id == o.id);
     if (i >= 0) c.barbers[i] = o;
     else c.barbers.push(o);
     await protege(() => Store.salvaCfg(c));
@@ -6011,7 +6080,7 @@ ${linkMeus()}`);
     if (!name) return toast("Informe o nome da barbearia.");
     const ig = igUser(f.instagram ? f.instagram.value : "");
     if (ig === null) return toast("Instagram inv\xE1lido. Use s\xF3 o nome da conta, como @suabarbearia.");
-    const c = Object.assign({}, C(), { name, address: f.address.value.trim(), whatsapp: dig(f.whatsapp.value), instagram: ig });
+    const c = Object.assign({}, C(), { name, address: f.address.value.trim(), whatsapp: dig(f.whatsapp.value), whatsapp_opt_in: !!(f.whatsapp_opt_in && f.whatsapp_opt_in.checked), instagram: ig });
     U.sujo = false;
     await protege(() => Store.salvaCfg(c));
     toast("Dados salvos.");

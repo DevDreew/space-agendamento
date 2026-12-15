@@ -31,10 +31,11 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 
 **Regras de produto**
 - O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
-- O cliente nunca abre nem envia WhatsApp: o pedido chega sozinho no painel e na notificação do barbeiro. O barbeiro aceita ou recusa no painel e manda a confirmação ao cliente com um toque.
-- O robô (chip do app) só manda os avisos de agendamento novo e de cancelamento para o WhatsApp dos barbeiros cadastrados. Nunca manda para cliente, nunca responde ninguém (trava no banco, migração 015). O barbeiro confirma pelo link do painel.
-- O WhatsApp pessoal do Drew (11940039508) não envia nem recebe mensagens de barbearias.
-- Nada de Meta e nada de n8n, a não ser que o Drew peça.
+- O cliente nunca abre nem envia WhatsApp: o pedido chega sozinho no painel e na notificação do barbeiro.
+- WhatsApp oficial Meta foi pedido pelo Drew em 15/12/2026 e está preparado, mas desligado até templates aprovados, migração 016 aplicada e segredos no Supabase. Fluxo: robô oficial avisa o barbeiro, ele confirma/recusa no WhatsApp e o robô avisa o cliente que deu opt-in. Ver `docs/meta-whatsapp-runbook.md`.
+- Enquanto a Meta estiver desligada, vale o caminho anterior: robô local só avisa barbeiros cadastrados e cliente não recebe WhatsApp do robô.
+- O WhatsApp pessoal do Drew nunca envia nem recebe mensagens de barbearias.
+- Nada de n8n, a não ser que o Drew peça.
 - Ao responder, dar links completos e clicáveis.
 
 
@@ -43,7 +44,7 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 - `dev/src/app.js` e `dev/src/app.css`: o app inteiro (cliente, painel do barbeiro e painel do dono). Edite aqui.
 - `dev/build.py`: junta tudo e gera o `index.html` da raiz. **Nunca edite o `index.html` da raiz à mão.**
 - `buscar.html`: página inicial com o mapa (editar direto).
-- `supabase/functions/notificar/index.ts`: notificações e WhatsApp automático (edge function).
+- `supabase/functions/notificar/index.ts`: notificações e WhatsApp automático (edge function). `supabase/functions/meta-whatsapp-webhook/index.ts`: Confirmar/Recusar da Meta. Módulo comum em `supabase/functions/_shared/meta-whatsapp.ts`.
 - `sw.js`: a cada publicação, aumentar o número em `CACHE` (ex.: `space-v22` para `space-v23`).
 - `android/`: o app da Play Store (Trusted Web Activity que abre o site em tela cheia). Gerado pelo GitHub Actions (`.github/workflows/android.yml`); passo a passo em `android/LEIA-ME.md`. A chave de assinatura nunca entra no repositório.
 - `.well-known/assetlinks.json`: liga o app Android ao site (precisa da impressão digital SHA-256 da Play Store).

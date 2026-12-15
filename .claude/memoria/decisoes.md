@@ -2,6 +2,7 @@
 
 Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por quê`. Decisão que muda outra: escreva a nova e diga qual substitui.
 
+- 15/12/2026 · WhatsApp oficial Meta com robô avisando barbeiro, confirmação/recusa no WhatsApp e aviso automático ao cliente com opt-in · pedido do Drew; substitui “nada de Meta”, “robô nunca manda para cliente” e confirmação só pelo painel. Código preparado e desligado até templates aprovados, migração e segredos
 - 15/12/2026 · Robô (chip do app) volta a enviar, mas só avisos para barbeiros cadastrados; cliente não recebe nada do robô · substitui "chip conectado mas calado" (012). Pedido do Drew: o barbeiro recebe tudo no WhatsApp, confirma pelo painel e manda a confirmação ao cliente com 1 toque. Envio só para barbeiros é o uso de menor risco de bloqueio
 - 15/12/2026 · API oficial do WhatsApp (Meta) em estudo pelo Drew para o futuro (utilidade ≈ R$ 0,035 por mensagem no Brasil)
 - 14/12/2026 (noite) · O cliente volta a não abrir WhatsApp ao marcar · substitui a decisão da tarde: o Drew quer tudo automático, sem o cliente fazer nada. Próximo passo em estudo: envio automático pelo WhatsApp do próprio barbeiro

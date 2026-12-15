@@ -2,6 +2,8 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 15/12/2026 · A ferramenta de segredos da Supabase pelo MCP pode ficar pausada, o painel não mostra o valor de um segredo salvo e o VERIFY_TOKEN do webhook é inventado pelo dono (não vem da Meta) · o Drew cadastra segredos direto no painel; para conferir nomes, pedir print da lista (os valores aparecem só como SHA-256; `fcbcf165...` = "false")
+- 15/12/2026 · Template Meta aprovado não envia sozinho: o site precisa chamar a API, receber webhook assinado, registrar opt-in e deduplicar envios/eventos · integração nasce desligada por flag e cada template tem flag própria de aprovação
 - 15/12/2026 · Boas práticas anti-spam no WhatsApp: variar o texto, escrever como conversa e fazer a pessoa responder (quando o barbeiro responde, o WhatsApp entende que ele quer falar com o número) · os avisos ao barbeiro sorteiam saudação, abertura e fechamento e pedem um 👍; o robô marca a resposta do barbeiro como lida
 - 14/12/2026 · Aviso flutuante no topo cobre botões e a auditoria acusa "não deu para clicar" · a auditoria marca os avisos como já vistos (`sessionStorage ban_*`) e o aviso tem teste próprio (`aviso_app.py`)
 - 14/12/2026 · O navegador de teste nega notificação por padrão (o app mostra "bloqueado") · nos testes de notificação usar `grant_permissions(['notifications'])`

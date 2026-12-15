@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 14/12/2026 (noite)
+Última revisão: 15/12/2026
 
 ## Produto
 
@@ -81,6 +81,16 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
 - Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v47` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
+
+## WhatsApp oficial Meta (preparado, desligado)
+
+- Pedido do Drew em 15/12/2026 substitui a regra antiga de não usar Meta e de o robô nunca mandar para cliente.
+- Templates em análise na Meta: `novo_agendamento_barbeiro`, `agendamento_confirmado_cliente`, `agendamento_cancelado_cliente_v2` (a versão antiga sem `_v2`, Marketing, não deve ser usada).
+- Migração 016 aplicada (15/12). Edge Functions publicadas desligadas: `notificar` v31 e `meta-whatsapp-webhook` v1 (sem JWT).
+- Segredos no Supabase (só nomes): `META_WHATSAPP_ENABLED`, `META_WHATSAPP_ACCESS_TOKEN`, `META_WHATSAPP_PHONE_NUMBER_ID`, `META_WHATSAPP_APP_SECRET`, `META_WHATSAPP_VERIFY_TOKEN`, as 4 flags de template e `META_GRAPH_VERSION`. ENABLED e flags = false.
+- Webhook verificado na Meta, campo `messages` assinado. App Meta ainda em modo de desenvolvimento: precisa ser publicado para receber toques reais.
+- Front novo (opt-in do cliente, botão Remarcar, opt-in do barbeiro) está só na branch `meta-whatsapp`; publicar só quando os templates forem aprovados (sem isso a caixinha de opt-in não teria função).
+- Política de privacidade ganhou a seção "Avisos pelo WhatsApp" e a âncora `#excluir` (URL de exclusão de dados para a Meta).
 
 ## Em aberto
 
