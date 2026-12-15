@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v47` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v48` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

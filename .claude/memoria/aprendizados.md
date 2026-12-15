@@ -2,6 +2,7 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 15/12/2026 · O commit 72fbba8 (14/12) esvaziou o `sw.js` sem querer ao trocar o CACHE: notificações no celular e modo offline pararam · restaurado em 15/12 com `space-v48`; ao trocar o CACHE, conferir `wc -l sw.js` e `node --check sw.js` antes do commit
 - 15/12/2026 · Boas práticas anti-spam no WhatsApp: variar o texto, escrever como conversa e fazer a pessoa responder (quando o barbeiro responde, o WhatsApp entende que ele quer falar com o número) · os avisos ao barbeiro sorteiam saudação, abertura e fechamento e pedem um 👍; o robô marca a resposta do barbeiro como lida
 - 14/12/2026 · Aviso flutuante no topo cobre botões e a auditoria acusa "não deu para clicar" · a auditoria marca os avisos como já vistos (`sessionStorage ban_*`) e o aviso tem teste próprio (`aviso_app.py`)
 - 14/12/2026 · O navegador de teste nega notificação por padrão (o app mostra "bloqueado") · nos testes de notificação usar `grant_permissions(['notifications'])`
