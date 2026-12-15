@@ -21,8 +21,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 ## WhatsApp (modelo atual)
 
 - **Quem conversa é só cliente e barbeiro.**
-  - Cliente marca: o WhatsApp **do cliente** abre com o pedido pronto para o barbeiro, com o link do painel (`CLIENTE_ENVIA_ZAP=true`, `msgPedido`). A tela final diz "Falta só um passo" com o botão Enviar no WhatsApp.
-  - Cliente cancela em Meus horários: o WhatsApp dele abre com o aviso para o barbeiro.
+  - Cliente marca ou cancela: **não abre WhatsApp** (`CLIENTE_ENVIA_ZAP=false`). O pedido chega sozinho no painel e na notificação do barbeiro.
   - Barbeiro aceita, recusa, cancela ou remarca no painel: o WhatsApp **dele** abre com a mensagem pronta para o cliente (com link).
 - Toda mensagem ao cliente leva o link:
   - confirmou, lembrete, remarcou, editou: "Caso não consiga vir, cancele pelo link, por gentileza:" + `/<slug>#meus`
@@ -80,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v46` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v47` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

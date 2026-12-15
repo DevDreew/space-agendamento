@@ -2543,13 +2543,13 @@ function passo3() {
     return `<p class="sinal-aviso" id="sinal-aviso" role="status" ${v > 0 ? "" : "hidden"}>${v > 0 ? txtSinal(v) : ""}</p>`;
   })() : ""}
  ${Store.podeEscrever ? `<button class="btn larga" type="submit" id="b-pedir">Pedir este hor\xE1rio</button>` : `<p class="dica">Sua conta s\xF3 pode ver esta agenda. Pe\xE7a acesso de participante ao dono da p\xE1gina para marcar.</p>`}
- <p class="dica">${CLIENTE_ENVIA_ZAP && REAL && !U.balcao ? `Depois de pedir, o seu WhatsApp abre com o pedido pronto para ${esc(U.barber == "any" ? "o barbeiro" : bn)}. \xC9 s\xF3 tocar em enviar.` : `Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} v\xEA o pedido no painel dele.`} O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
+ <p class="dica">${CLIENTE_ENVIA_ZAP && REAL && !U.balcao ? `Depois de pedir, o seu WhatsApp abre com o pedido pronto para ${esc(U.barber == "any" ? "o barbeiro" : bn)}. \xC9 s\xF3 tocar em enviar.` : `Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} recebe o pedido na hora. Voc\xEA n\xE3o precisa enviar nada.`} O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
 }
-const CLIENTE_ENVIA_ZAP = true, APP_ZAP_CLIENTE = false, ZAP_CLI = () => APP_ZAP_CLIENTE && !!Store.zapAuto;
+const CLIENTE_ENVIA_ZAP = false, APP_ZAP_CLIENTE = false, ZAP_CLI = () => APP_ZAP_CLIENTE && !!Store.zapAuto;
 function passo4() {
   const x = todos().find((i) => i.id == U.enviado);
   if (!x) return '<p class="dica">Pedido enviado.</p>';
-  const txt = { pendente: U.zapPedido ? `Falta s\xF3 um passo: toque em Enviar no WhatsApp e depois em enviar, para ${barbeiro(x.b).name} receber seu pedido. Quando ele confirmar, voc\xEA recebe a confirma\xE7\xE3o no WhatsApp.` : `Seu pedido chegou no painel de ${barbeiro(x.b).name} e ele vai confirmar. Quando confirmar, aparece aqui como marcado${U.push == "ativo" ? " e voc\xEA recebe um aviso" : ""}, e ele te manda a confirma\xE7\xE3o no WhatsApp.`, confirmado: `Tudo certo. ${barbeiro(x.b).name} confirmou seu hor\xE1rio. At\xE9 l\xE1.`, recusado: `${barbeiro(x.b).name} n\xE3o consegue nesse hor\xE1rio. Escolha outro.`, cancelado: "Este hor\xE1rio foi cancelado." }[x.st] || "";
+  const txt = { pendente: U.zapPedido ? `Falta s\xF3 um passo: toque em Enviar no WhatsApp e depois em enviar, para ${barbeiro(x.b).name} receber seu pedido. Quando ele confirmar, voc\xEA recebe a confirma\xE7\xE3o no WhatsApp.` : `Pronto, n\xE3o precisa enviar nada. Seu pedido j\xE1 chegou para ${barbeiro(x.b).name} e ele vai confirmar. Quando confirmar, aparece aqui como marcado${U.push == "ativo" ? " e voc\xEA recebe um aviso" : ""}, e ele te manda a confirma\xE7\xE3o no WhatsApp.`, confirmado: `Tudo certo. ${barbeiro(x.b).name} confirmou seu hor\xE1rio. At\xE9 l\xE1.`, recusado: `${barbeiro(x.b).name} n\xE3o consegue nesse hor\xE1rio. Escolha outro.`, cancelado: "Este hor\xE1rio foi cancelado." }[x.st] || "";
   return `<h2 class="h-etapa${x.st == "confirmado" ? " h-ok" : ""}">${x.st == "pendente" ? "Pedido enviado" : x.st == "confirmado" ? `${I("circle-check")}Hor\xE1rio marcado` : STATUS[x.st][0]}</h2><p class="sub">${esc(txt)}</p>
  ${!U.balcao && U.zapPedido && x.st == "pendente" ? `<a class="btn larga" style="margin:4px 0 6px" href="${esc(U.zapPedido)}" target="_blank" rel="noopener">${I("message-circle")}Enviar no WhatsApp</a><p class="dica" style="margin:0 0 12px">Se o WhatsApp n\xE3o abriu sozinho, toque acima e depois em enviar.</p>` : ""}${comanda({ n: x.n, b: barbeiro(x.b).name, d: x.d, s: x.s, dur: x.dur, p: x.p, pl: x.pl, st: x.st, sg: x.sg, sp: x.sp, pr: x.pr })}${blocoSinal(x)}
  ${U.balcao ? `<div class="acoes"><button class="btn larga" data-a="novo">Pr\xF3ximo cliente</button></div><p class="volta-auto">A tela volta para o in\xEDcio sozinha em alguns segundos. Seu nome n\xE3o fica salvo neste aparelho.</p>` : `${cartaoConta(x)}${cartaoPush("cliente")}<div class="acoes"><a class="btn" href="#meus">Ver meus hor\xE1rios</a><button class="btn sec" data-a="novo">Marcar outro</button></div>`}`;
@@ -3536,7 +3536,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261214231543";
+const VERSAO = "20261214233101";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
