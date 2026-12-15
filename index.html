@@ -946,6 +946,7 @@ a.btn.feito{opacity:.7}
 .compartilha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .compartilha .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
 .compartilha .btn svg.i{width:20px;height:20px;color:var(--ouro,#d4ab5f)}
+.ig-opcoes{display:grid;gap:6px;margin-bottom:14px}.ig-opcoes .btn{display:flex;align-items:center;justify-content:center;gap:8px}.ig-opcoes .btn svg.i{width:20px;height:20px}.ig-opcoes .dica{margin:0 0 8px}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
 .sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
@@ -1043,7 +1044,13 @@ const wa = (tel, txt) => {
   const n = "55" + telZap(tel), web = `https://api.whatsapp.com/send?phone=${n}&text=${encodeURIComponent(semEmoji(txt))}`;
   if (!CEL) return web;
   const q = `send?phone=${n}&text=${encodeURIComponent(txt)}`;
-  return ANDROID ? `intent://${q}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(web)};end` : `whatsapp://${q}`;
+  return ANDROID ? `intent://${q}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(web)};end` : `whatsapp://${q}`;
+};
+const waTexto = (txt) => {
+  const web = `https://api.whatsapp.com/send?text=${encodeURIComponent(semEmoji(txt))}`;
+  if (!CEL) return web;
+  const q = `send?text=${encodeURIComponent(txt)}`;
+  return ANDROID ? `intent://${q}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(web)};end` : `whatsapp://${q}`;
 };
 const abreZap = (link, jan) => {
   if (/^(whatsapp|intent):/.test(link)) {
@@ -3510,7 +3517,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261214210142";
+const VERSAO = "20261214213027";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -5246,7 +5253,7 @@ ${linkAgendar(x.b)}`);
         } else location.href = u;
       }
     };
-    if (v == "whatsapp") return abrir((CEL ? "whatsapp://send?text=" : "https://api.whatsapp.com/send?text=") + encodeURIComponent(texto));
+    if (v == "whatsapp") return abrir(waTexto(texto));
     if (v == "facebook") return abrir("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link));
     if (v == "mais") {
       try {
@@ -5255,16 +5262,25 @@ ${linkAgendar(x.b)}`);
       }
       return;
     }
-    if (v == "instagram") {
+    if (v == "instagram") return abre(`<h2>Divulgar no Instagram</h2><p class="dica" style="margin:0 0 14px">O Instagram n\xE3o deixa outro app colocar o link sozinho. Copiamos o link e abrimos o Instagram para voc\xEA colar.</p><div class="ig-opcoes"><button class="btn larga" data-a="comp" data-v="ig-story">${I("marca-instagram")}Colocar no story</button><p class="dica">Abre a c\xE2mera do story. Depois de tirar a foto, toque na figurinha, escolha Link e cole.</p><button class="btn sec larga" data-a="comp" data-v="ig-bio">${I("marca-instagram")}Colocar na bio</button><p class="dica">Abre o seu perfil. Toque em Editar perfil, depois em Links, e cole.</p></div><div class="fim"><button class="btn sec" data-a="fecha">Voltar</button></div>`);
+    if (v == "ig-story" || v == "ig-bio") {
       let ok = false;
       try {
         await navigator.clipboard.writeText(link);
         ok = true;
       } catch (e) {
       }
-      toast(ok ? "Link copiado. No Instagram, cole na bio (Editar perfil, Links) ou num story." : "Copie o link acima e cole na bio ou num story do Instagram.");
-      const u = C().instagram;
-      setTimeout(() => abrir(u ? `https://www.instagram.com/${encodeURIComponent(u)}/` : "https://www.instagram.com/"), 900);
+      fecha();
+      toast(ok ? "Link copiado. Agora \xE9 s\xF3 colar no Instagram." : "Copie o link no topo da tela e cole no Instagram.");
+      const u = C().instagram, site = v == "ig-bio" && u ? `https://www.instagram.com/${encodeURIComponent(u)}/` : "https://www.instagram.com/";
+      setTimeout(() => {
+        if (CEL) {
+          location.href = v == "ig-story" ? "instagram://story-camera" : u ? `instagram://user?username=${encodeURIComponent(u)}` : "instagram://app";
+          setTimeout(() => {
+            if (document.visibilityState == "visible") abrir(site);
+          }, 1600);
+        } else abrir(site);
+      }, 700);
     }
   },
   async copiar() {

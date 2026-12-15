@@ -931,3 +931,4 @@ a.btn.feito{opacity:.7}
 .compartilha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .compartilha .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
 .compartilha .btn svg.i{width:20px;height:20px;color:var(--ouro,#d4ab5f)}
+.ig-opcoes{display:grid;gap:6px;margin-bottom:14px}.ig-opcoes .btn{display:flex;align-items:center;justify-content:center;gap:8px}.ig-opcoes .btn svg.i{width:20px;height:20px}.ig-opcoes .dica{margin:0 0 8px}

@@ -27,6 +27,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Toda mensagem ao cliente leva o link:
   - confirmou, lembrete, remarcou, editou: "Caso não consiga vir, cancele pelo link, por gentileza:" + `/<slug>#meus`
   - cancelou ou recusou: "Gostaria de remarcar outro horário? Escolha aqui:" + link de agendar com o mesmo barbeiro
+- Links de WhatsApp (`wa()` e `waTexto()` em `app.js`): no Android, `intent://` **sem** `package=com.whatsapp`, para abrir o WhatsApp ou o Business (o que estiver instalado); no iPhone, `whatsapp://`; no computador, `api.whatsapp.com`.
 - Saudação padrão "Olá, Nome!" com o primeiro nome em maiúscula certa (funções `ola()`, `titulo()`, `quandoTxt()` em `dev/src/app.js`).
 - **Número do app (chip da empresa) é só âncora:** conectado, mas não envia nem responde nada.
   - Banco: trigger `zap_fila_bloqueia_ancora` bloqueia tudo que entra em `zap_fila`; `robo_resposta` ignora tudo.
@@ -45,7 +46,8 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 ## Divulgação (painel > Ajustes > Divulgue seu link)
 
-- Botões com logo (dourado, sem azul): WhatsApp (abre com texto e link prontos), Instagram (copia o link e abre a conta da barbearia para colar na bio ou no story), Facebook (sharer com o link), Mais opções (menu de compartilhar do celular) e Copiar link.
+- Botões com logo (dourado, sem azul): WhatsApp (abre com texto e link prontos), Instagram (janela com "Colocar no story", que copia o link e abre a câmera do story, e "Colocar na bio", que abre o perfil), Facebook (sharer com o link), Mais opções (menu de compartilhar do celular) e Copiar link.
+- O Instagram não deixa app nenhum colocar link sozinho no story ou na bio: o barbeiro cola na figurinha Link ou em Editar perfil > Links.
 - Campo "Instagram da barbearia" no cadastro (salvo em `config.instagram`, só o nome da conta).
 - Logos vêm do pacote `simple-icons` em `dev/tools` (rodar `npm i` em `dev/tools` antes do build).
 
@@ -65,7 +67,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v43` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v44` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

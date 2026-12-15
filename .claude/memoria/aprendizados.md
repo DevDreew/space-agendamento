@@ -2,6 +2,8 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 14/12/2026 · O link do WhatsApp no Android forçava `package=com.whatsapp`; quem tem só o WhatsApp Business caía na loja pedindo para instalar · nunca fixar o pacote; deixar o Android escolher
+- 14/12/2026 · Abrir o perfil do Instagram não ajuda a colocar o link no story · abrir `instagram://story-camera` com o link copiado e explicar a figurinha Link
 - 14/12/2026 · `window.open(url,'_blank','noopener')` sempre devolve null, e o código achava que a janela foi bloqueada e trocava a página do painel · abrir sem `noopener` e zerar `w.opener` depois
 - 14/12/2026 · Na auditoria, botões que abrem WhatsApp ou outro app saem da página no navegador de teste · ficam na lista PERIGO da `auditoria.py` e são testados à parte
 - 14/12/2026 · Desligar o WhatsApp automático (12/12) deixou o barbeiro sem aviso de pedido novo por 2 dias, e a função `zap_auto_ativo` continuava dizendo "ligado" porque o robô estava online · ao mudar quem envia mensagens, conferir o caminho inteiro: quem avisa o barbeiro de um pedido novo e quem avisa o cliente
