@@ -56,6 +56,12 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Barbeiro: pedido novo, cliente cancelou, "o cliente veio?" (15 min após o horário), resumo às 8h e às 18h.
 - Cliente que permitiu notificações: confirmação, lembretes (véspera e 8h), cancelamento ou recusa com link, pedido de avaliação.
 
+## Regras de agendamento do cliente (banco, `pedir_horario`)
+
+- Sem limite de agendamentos no total. Só barra quem tem **3 pedidos esperando confirmação** ao mesmo tempo (`muitos_pedidos`); confirmado ou cancelado não conta.
+- Até 30 dias para frente. Cancelar libera o horário na hora. Testado em 14/12/2026 (marca sábado, cancela, marca outro dia e horário, volta para o mesmo sábado).
+- Limite por barbearia: 20 pedidos novos em 10 minutos (`loja_cheia`).
+
 ## Painel do barbeiro (o que ele pode fazer)
 
 - Aceitar, recusar, remarcar (qualquer dia, qualquer situação, menos bloqueado), editar serviços, cancelar.
@@ -67,7 +73,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v44` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v45` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## Em aberto

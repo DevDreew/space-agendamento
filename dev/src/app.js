@@ -384,8 +384,8 @@ function passo3(){const s=servico(U.svc),e=U.erros;const bn=U.barber=='any'?'Pri
  ${REAL&&!U.balcao&&U.push!='ativo'&&U.push!='negado'&&temPush()?`<label class="ck-aviso"><input type="checkbox" name="avisar" checked><span>Me avise no celular quando o barbeiro confirmar</span></label>`:''}
  ${REAL&&sinalOn()?(()=>{const v=SN().modo=='todos'?Math.min(+SN().valor,s.price):U.sinalTel==telZap(U.tel)?U.sinalPrev:0;return`<p class="sinal-aviso" id="sinal-aviso" role="status" ${v>0?'':'hidden'}>${v>0?txtSinal(v):''}</p>`})():''}
  ${Store.podeEscrever?`<button class="btn larga" type="submit" id="b-pedir">Pedir este horário</button>`:`<p class="dica">Sua conta só pode ver esta agenda. Peça acesso de participante ao dono da página para marcar.</p>`}
- <p class="dica">Ao pedir, ${esc(U.barber=='any'?'o barbeiro':bn)} recebe na hora no celular dele. O horário fica guardado até ele responder. Seus dados são usados só para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`}
-// O cliente nunca envia nada pelo WhatsApp: o pedido chega sozinho no painel do barbeiro (e no WhatsApp dele, pelo número do app).
+ <p class="dica">${CLIENTE_ENVIA_ZAP&&REAL&&!U.balcao?`Depois de pedir, o seu WhatsApp abre com o pedido pronto para ${esc(U.barber=='any'?'o barbeiro':bn)}. É só tocar em enviar.`:`Ao pedir, ${esc(U.barber=='any'?'o barbeiro':bn)} vê o pedido no painel dele.`} O horário fica guardado até ele responder. Seus dados são usados só para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`}
+// (regra antiga, trocada em 14/12/2026: agora o cliente envia o pedido ao barbeiro pelo WhatsApp dele) O cliente nunca envia nada pelo WhatsApp: o pedido chega sozinho no painel do barbeiro (e no WhatsApp dele, pelo número do app).
 // O número do app nunca escreve para clientes (anti-spam): APP_ZAP_CLIENTE=false.
 const CLIENTE_ENVIA_ZAP=true,APP_ZAP_CLIENTE=false,ZAP_CLI=()=>APP_ZAP_CLIENTE&&!!Store.zapAuto;
 function passo4(){const x=todos().find(i=>i.id==U.enviado);if(!x)return'<p class="dica">Pedido enviado.</p>';

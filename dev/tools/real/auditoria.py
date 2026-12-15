@@ -85,7 +85,7 @@ def janelas_internas(p,tela,abre_js):
 errs=[]
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    for W,H,nome in [(390,844,'celular'),(1280,860,'computador')]:
+    for W,H,nome in [(390,844,'celular'),(820,1180,'tablet'),(1280,860,'computador')]:
         c=b.new_context(viewport={'width':W,'height':H},timezone_id='America/Sao_Paulo')
         c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
         c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1;window.open=()=>null')

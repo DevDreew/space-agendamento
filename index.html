@@ -2524,7 +2524,7 @@ function passo3() {
     return `<p class="sinal-aviso" id="sinal-aviso" role="status" ${v > 0 ? "" : "hidden"}>${v > 0 ? txtSinal(v) : ""}</p>`;
   })() : ""}
  ${Store.podeEscrever ? `<button class="btn larga" type="submit" id="b-pedir">Pedir este hor\xE1rio</button>` : `<p class="dica">Sua conta s\xF3 pode ver esta agenda. Pe\xE7a acesso de participante ao dono da p\xE1gina para marcar.</p>`}
- <p class="dica">Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} recebe na hora no celular dele. O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
+ <p class="dica">${CLIENTE_ENVIA_ZAP && REAL && !U.balcao ? `Depois de pedir, o seu WhatsApp abre com o pedido pronto para ${esc(U.barber == "any" ? "o barbeiro" : bn)}. \xC9 s\xF3 tocar em enviar.` : `Ao pedir, ${esc(U.barber == "any" ? "o barbeiro" : bn)} v\xEA o pedido no painel dele.`} O hor\xE1rio fica guardado at\xE9 ele responder. Seus dados s\xE3o usados s\xF3 para este agendamento (<a href="/privacidade" target="_blank" rel="noopener">privacidade</a>).</p></form>`;
 }
 const CLIENTE_ENVIA_ZAP = true, APP_ZAP_CLIENTE = false, ZAP_CLI = () => APP_ZAP_CLIENTE && !!Store.zapAuto;
 function passo4() {
@@ -3517,7 +3517,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261214213027";
+const VERSAO = "20261214221437";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
