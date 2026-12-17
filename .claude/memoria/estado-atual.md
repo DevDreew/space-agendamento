@@ -107,3 +107,11 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Limites: 30 perguntas por IP por hora (tabela `ajuda_uso`, migração 020), 5 chamados por IP por hora, 20 mensagens e 1000 caracteres por mensagem.
 - Chamados: tabela `chamados` (migração 019), só a função escreve; o dono vê em /admin > Chamados (RPCs `admin_chamados`, `admin_chamado_atualizar`): status aberto/em andamento/resolvido, anotação interna, contato com link de WhatsApp ou e-mail. Aviso só no portal (decisão do Drew).
 - Teste: `dev/tools/real/ajuda.py`.
+
+## Página do mapa /buscar (17/12/2026, sugestões do Samuka)
+- Mapa claro em preto e branco (filtro `grayscale(1) contrast(1.12) brightness(1.04)` nos tiles do OpenStreetMap), sem `detectRetina` para os nomes das ruas ficarem grandes. Vale para a busca e para o GPS "Como chegar".
+- Cores vivas: `--vivo:#ffb000` (pinos, botões no mapa) e `--laranja:#ff6a00` (você está aqui com pulso, rota do GPS, pino selecionado). Sem azul.
+- Nome da barbearia (e distância) aparece ao lado de cada pino.
+- Celular (até 959px): estilo Google Maps. Mapa em tela cheia que arrasta com um dedo, busca branca fixa em cima, atalhos com ícone, lista numa gaveta (baixo/meio/alto) com alça, botão laranja "minha localização". Cabeçalho numa linha só. Links de Privacidade, Termos e crédito do mapa dentro da gaveta. Computador continua com lista e mapa lado a lado.
+- O enquadramento (`folgaMapa()`) deixa espaço para a busca e para a gaveta; um ResizeObserver mantém o tamanho do mapa certo.
+- Testes: `busca.py`, `gps.py`, `perto.py`, `semmapa.py`, `gestos.py` (atualizado para o arraste direto no celular).
