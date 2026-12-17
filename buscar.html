@@ -89,8 +89,8 @@ h1 span{color:var(--ouro)}
 .leaflet-container{background:#f2efe9;font-family:var(--texto)}
 .leaflet-tile-pane{filter:saturate(1.25) contrast(1.04)}
 /* GPS (Como chegar): mapa escuro de navegação com cores naturais e rota acesa */
-#nav .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(1.35)}
-#nav .leaflet-container{background:#1b1d22}
+#nav .leaflet-tile-pane{filter:url(#noite)}
+#nav .leaflet-container{background:#1c1d21}
 .nav-linha{filter:drop-shadow(0 0 6px rgba(255,138,0,.9))}
 .leaflet-control-zoom{border:0!important;border-radius:10px!important;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.28)!important}
 .leaflet-control-zoom a{background:#fff!important;color:#111!important;border-color:#e2e2e2!important;width:44px!important;height:44px!important;line-height:42px!important;font-size:18px!important}
@@ -387,6 +387,8 @@ if(document.readyState=='complete')tira();else addEventListener('load',tira);set
   </div>
 </header>
 
+<!-- Modo noturno do GPS (estilo apps de carro): fundo grafite, ruas claras, nomes claros. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="noite" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/><feFuncG type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/><feFuncB type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/></feComponentTransfer><feColorMatrix type="matrix" values="0.95 0 0 0 0  0 0.98 0 0 0  0 0 1.06 0 0  0 0 0 1 0"/></filter></svg>
 <main class="wrap" id="conteudo" tabindex="-1">
 <section id="v-encontrar" class="vista">
   <p class="eyebrow">Barbearias com agenda online</p>
