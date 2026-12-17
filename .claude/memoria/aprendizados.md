@@ -2,6 +2,7 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 17/12/2026 · O "Confirmar" da Meta falhava no banco: a regra antiga `bookings_confirmado_por_check` só aceitava 'app'/'whatsapp' e a 016 grava 'whatsapp_meta' (a 016 usou `add column if not exists` numa coluna que já existia com CHECK) · migração 017 amplia a regra; antes de migração com `if not exists`, conferir as regras (CHECK) da coluna que já existe. Testar RPC nova com `begin; ... rollback;`
 - 15/12/2026 · O commit 72fbba8 (14/12) esvaziou o `sw.js` sem querer ao trocar o CACHE: notificações no celular e modo offline pararam · restaurado em 15/12 com `space-v48`; ao trocar o CACHE, conferir `wc -l sw.js` e `node --check sw.js` antes do commit
 - 15/12/2026 · A ferramenta de segredos da Supabase pelo MCP pode ficar pausada, o painel não mostra o valor de um segredo salvo e o VERIFY_TOKEN do webhook é inventado pelo dono (não vem da Meta) · o Drew cadastra segredos direto no painel; para conferir nomes, pedir print da lista (os valores aparecem só como SHA-256; `fcbcf165...` = "false")
 - 15/12/2026 · Template Meta aprovado não envia sozinho: o site precisa chamar a API, receber webhook assinado, registrar opt-in e deduplicar envios/eventos · integração nasce desligada por flag e cada template tem flag própria de aprovação
