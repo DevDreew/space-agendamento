@@ -25,3 +25,7 @@ Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por qu
 - 11/12/2026 · Horário noturno com adicional, marcado só pelo barbeiro · pedido do Bryan
 - 11/12/2026 · Toda janela do painel tem botão de fechar
 - 11/12/2026 · Robô do WhatsApp no Google Cloud com serviço que reinicia sozinho
+
+
+## 17/12/2026 — Mapa da página /buscar volta ao original
+- Tentei mapa claro preto e branco, depois colorido, depois escuro "modo carro" com layout de tela cheia no celular. O Drew pediu para voltar tudo como estava. Próximas mudanças no mapa: mostrar prévia e esperar aprovação antes de publicar.

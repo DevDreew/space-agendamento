@@ -108,10 +108,5 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Chamados: tabela `chamados` (migração 019), só a função escreve; o dono vê em /admin > Chamados (RPCs `admin_chamados`, `admin_chamado_atualizar`): status aberto/em andamento/resolvido, anotação interna, contato com link de WhatsApp ou e-mail. Aviso só no portal (decisão do Drew).
 - Teste: `dev/tools/real/ajuda.py`.
 
-## Página do mapa /buscar (17/12/2026, sugestões do Samuka)
-- Mapa da busca e GPS no mesmo modo escuro estilo app de carro (filtro SVG `#noite`), sem `detectRetina` para os nomes das ruas ficarem grandes. O Drew não quer mapa colorido nem preto e branco claro (17/12). Pinos amarelo vivo com nome e distância em branco; busca, atalhos e botões escuros no celular. GPS "Como chegar": modo noturno estilo app de carro com filtro SVG `#noite` (tons de cinza + curva própria: fundo grafite, ruas claras, nomes claros); rota laranja acesa com brilho. Não usar invert: deixa as ruas mais escuras que o fundo.
-- Cores vivas: `--vivo:#ffb000` (pinos, botões no mapa) e `--laranja:#ff6a00` (você está aqui com pulso, rota do GPS, pino selecionado). Sem azul.
-- Nome da barbearia (e distância) aparece ao lado de cada pino.
-- Celular (até 959px): estilo Google Maps. Mapa em tela cheia que arrasta com um dedo, busca branca fixa em cima, atalhos com ícone, lista numa gaveta (baixo/meio/alto) com alça, botão laranja "minha localização". Cabeçalho numa linha só. Links de Privacidade, Termos e crédito do mapa dentro da gaveta. Computador continua com lista e mapa lado a lado.
-- O enquadramento (`folgaMapa()`) deixa espaço para a busca e para a gaveta; um ResizeObserver mantém o tamanho do mapa certo.
-- Testes: `busca.py`, `gps.py`, `perto.py`, `semmapa.py`, `gestos.py` (atualizado para o arraste direto no celular).
+## Página do mapa /buscar
+- 17/12/2026: o Drew pediu para voltar ao mapa e ao GPS como estavam (mapa escuro com tom dourado, lista e mapa na página, segurar para mover no celular). As tentativas de mapa claro, colorido e "modo carro" foram desfeitas. Não mudar o visual do mapa sem o Drew aprovar uma prévia antes.
