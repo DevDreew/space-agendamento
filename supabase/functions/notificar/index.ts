@@ -3,8 +3,10 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import {
+  barberCancelPayload,
   barberPhoneAndOptIn,
   barberTemplatePayload,
+  clientReminderPayload,
   clientTemplatePayload,
   metaConfig,
   metaReady,
@@ -110,6 +112,38 @@ async function metaBarbeiroNovo(shop: any, r: any) {
     phone: target.phone,
     template: "novo_agendamento_barbeiro",
     payload: barberTemplatePayload(target.phone, r),
+  });
+}
+
+// Cliente cancelou: avisa o barbeiro pela Meta. null = modelo ainda não aprovado (usa o caminho antigo).
+async function metaBarbeiroCancelou(shop: any, r: any) {
+  const config = meta();
+  if (!metaReady(config) || !config.barberCancelTemplateApproved) return null;
+  const target = barberPhoneAndOptIn(shop, r.barber_id);
+  if (!target.phone || !target.optIn) return 0;
+  return await metaEnviarReservado({
+    dedupe: `barbeiro:cancelou:${r.id}:${r.day}:${r.start_min}`,
+    bookingId: r.id,
+    tipo: "barbeiro",
+    phone: target.phone,
+    template: "aviso_cancelamento_barbeiro",
+    payload: barberCancelPayload(target.phone, r),
+  });
+}
+
+// Lembrete da véspera para o cliente pela Meta (só com opt-in e modelo aprovado).
+async function metaLembrete(shop: any, r: any) {
+  const config = meta();
+  if (!metaReady(config) || !config.clientReminderTemplateApproved || r.whatsapp_opt_in !== true) return 0;
+  const phone = normalizePhoneBR(r.client_phone);
+  if (!phone) return 0;
+  return await metaEnviarReservado({
+    dedupe: `cliente:lembrete:${r.id}:${r.day}:${r.start_min}`,
+    bookingId: r.id,
+    tipo: "cliente",
+    phone,
+    template: "lembrete_agendamento_cliente",
+    payload: clientReminderPayload(phone, shop, r),
   });
 }
 
@@ -254,7 +288,7 @@ async function mudanca(tipo: string, r: any, old: any) {
   if (r.status === "recusado")
     res.cliente = pushCliente({ title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
-    res.zap = zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem));
+    res.zap = (async () => { const v = await metaBarbeiroCancelou(shop, r); return v !== null ? v : await zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem)); })();
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
     res.zapCli = metaCliente(shop, r, "cancelled");
   if (r.status === "cancelado" && r.cancelado_por === "cliente")
@@ -289,7 +323,8 @@ async function lembretes() {
   for (const r of rows || []) {
     (porLoja[r.shop_id] ||= []).push(r);
     const shop = await loja(r.shop_id);
-    clientes += await enviar(await subsCliente(r.manage_token), { title: `Amanhã é dia de ${r.svc_name.toLowerCase()}`, body: `${shop.name}, amanhã às ${hm(r.start_min)} com ${nomeBarbeiro(shop, r.barber_id)}. Não pode ir? Toque para cancelar.`, url: `/${shop.slug}#meus` });
+    const [pushOk] = await Promise.all([enviar(await subsCliente(r.manage_token), { title: `Amanhã é dia de ${r.svc_name.toLowerCase()}`, body: `${shop.name}, amanhã às ${hm(r.start_min)} com ${nomeBarbeiro(shop, r.barber_id)}. Não pode ir? Toque para cancelar.`, url: `/${shop.slug}#meus` }), metaLembrete(shop, r)]);
+    clientes += pushOk;
     await sb.from("bookings").update({ lembrete_enviado: true }).eq("id", r.id);
   }
   let barbeiros = 0;

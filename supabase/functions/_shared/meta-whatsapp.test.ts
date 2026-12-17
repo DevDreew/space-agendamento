@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   barberPhoneAndOptIn,
+  barberCancelPayload,
   barberTemplatePayload,
+  clientReminderPayload,
   clientTemplatePayload,
   extractDecisionEvents,
   handleMetaWebhook,
@@ -181,4 +183,24 @@ test("webhook POST rejeita assinatura errada e não decide", async () => {
   );
   assert.equal(response.status, 401);
   assert.equal(called, false);
+});
+
+test("aviso de cancelamento ao barbeiro: 4 variáveis, sem botão", () => {
+  const p: any = barberCancelPayload("5511977776666", booking);
+  assert.equal(p.template.name, "aviso_cancelamento_barbeiro");
+  assert.deepEqual(p.template.components[0].parameters.map((x: any) => x.text), ["João Silva", "Corte degradê", "20/12/2026", "14:30"]);
+  assert.equal(p.template.components.length, 1);
+});
+
+test("lembrete ao cliente: 5 variáveis e botão Remarcar com slug + token", () => {
+  const p: any = clientReminderPayload("5511999999999", shop, booking);
+  assert.equal(p.template.name, "lembrete_agendamento_cliente");
+  assert.deepEqual(p.template.components[0].parameters.map((x: any) => x.text), ["João", "Barbearia Bryan", "Corte degradê", "20/12/2026", "14:30"]);
+  assert.equal(p.template.components[1].parameters[0].text, `barbearia-bryan?agendamento=${booking.manage_token}`);
+});
+
+test("flags novas nascem desligadas", () => {
+  const c = metaConfig({});
+  assert.equal(c.barberCancelTemplateApproved, false);
+  assert.equal(c.clientReminderTemplateApproved, false);
 });

@@ -12,6 +12,8 @@ export type MetaConfig = {
   clientConfirmedTemplateApproved: boolean;
   clientCancelledTemplateApproved: boolean;
   clientCancelledTemplateHasButton: boolean;
+  barberCancelTemplateApproved: boolean;
+  clientReminderTemplateApproved: boolean;
 };
 
 export type BookingLike = {
@@ -58,6 +60,8 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     clientConfirmedTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CONFIRMED_TEMPLATE_APPROVED),
     clientCancelledTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_APPROVED),
     clientCancelledTemplateHasButton: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_HAS_BUTTON),
+    barberCancelTemplateApproved: truthy(env.META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED),
+    clientReminderTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED),
   };
 }
 
@@ -138,6 +142,40 @@ export function barberTemplatePayload(to: string, booking: BookingLike) {
           index: "1",
           parameters: [{ type: "payload", payload: barberDecisionPayload(booking.id, "refuse") }],
         },
+      ],
+    },
+  };
+}
+
+/** Cliente cancelou: avisa o barbeiro (modelo aviso_cancelamento_barbeiro, sem botão). */
+export function barberCancelPayload(to: string, booking: BookingLike) {
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: {
+      name: "aviso_cancelamento_barbeiro",
+      language: { code: "pt_BR" },
+      components: bodyParams([booking.client_name, booking.svc_name, dateBR(booking.day), timeBR(booking.start_min)]),
+    },
+  };
+}
+
+/** Lembrete da véspera para o cliente (modelo lembrete_agendamento_cliente, botão Remarcar horário). */
+export function clientReminderPayload(to: string, shop: ShopLike, booking: BookingLike) {
+  const primeiro = String(booking.client_name || "").trim().split(/\s+/)[0] || booking.client_name;
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: {
+      name: "lembrete_agendamento_cliente",
+      language: { code: "pt_BR" },
+      components: [
+        ...bodyParams([primeiro, shop.name, booking.svc_name, dateBR(booking.day), timeBR(booking.start_min)]),
+        { type: "button", sub_type: "url", index: "0", parameters: [textParam(rescheduleSuffix(shop, booking))] },
       ],
     },
   };

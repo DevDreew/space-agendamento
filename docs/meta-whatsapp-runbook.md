@@ -201,3 +201,15 @@ ao caminho anterior da fila do barbeiro; cliente não recebe WhatsApp oficial.
   WhatsApp oficial até existirem templates aprovados próprios.
 - Se a Meta retornar erro de rede ambíguo, o envio fica `incerta` e não é reenviado
   automaticamente, para não duplicar. Conferir em `meta_whatsapp_envios`.
+
+## Modelos novos (17/12/2026)
+
+Criados como Utilidade, pt_BR, em análise na Meta:
+
+- `aviso_cancelamento_barbeiro` — cliente cancelou: avisa o barbeiro. Variáveis: cliente, serviço, data, horário. Sem botão.
+  Flag: `META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED` (enquanto `false`, o aviso vai pelo caminho antigo da fila).
+- `lembrete_agendamento_cliente` — lembrete da véspera (18h) para o cliente. Variáveis: primeiro nome, barbearia, serviço,
+  data, horário. Botão dinâmico "Remarcar horário" (base `https://dreewsolution.vercel.app/`, rastreamento de cliques desligado).
+  Flag: `META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED`.
+
+Ligar cada flag (`true`) só depois que o modelo aparecer "Ativo" na Meta.

@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v49` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v50` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (preparado, desligado)
@@ -97,3 +97,5 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Empresa de agentes de IA ("Sala dos agentes"): decidido rodar no Claude, não dentro do site. Ainda não construída.
 - Ofertas sem resposta: alerta quando o robô desconectar, ligar ou desligar o lembrete das 8h, mudar o limite de 30 dias para o cliente marcar, login por barbeiro (`nome@barbearia`).
 - Redesenho visual do painel: o Drew pediu para deixar por último.
+
+- 17/12: WhatsApp oficial funcionando de ponta a ponta (aviso ao barbeiro, Confirmar/Recusar no WhatsApp, resposta ao cliente em ~1 s). Cliente sempre recebe (sem caixinha). Modelos `aviso_cancelamento_barbeiro` e `lembrete_agendamento_cliente` em análise; código pronto (notificar v55) atrás das flags `META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED` e `META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED`.
