@@ -7,6 +7,7 @@ import {
   clientReminderPayload,
   clientTemplatePayload,
   extractDecisionEvents,
+  extractStatusEvents,
   handleMetaWebhook,
   isAuthorizedBarberSender,
   metaConfig,
@@ -203,4 +204,19 @@ test("flags novas nascem desligadas", () => {
   const c = metaConfig({});
   assert.equal(c.barberCancelTemplateApproved, false);
   assert.equal(c.clientReminderTemplateApproved, false);
+});
+
+test("extractStatusEvents lê recibos de entrega com o horário da Meta", () => {
+  const body = { entry: [{ changes: [{ value: { statuses: [
+    { id: "wamid.A", status: "sent", timestamp: "1797538800" },
+    { id: "wamid.A", status: "delivered", timestamp: "1797538802" },
+    { id: "wamid.B", status: "failed", timestamp: "1797538803", errors: [{ code: 131026 }] },
+    { id: "wamid.C", status: "deleted", timestamp: "1797538804" },
+  ] } }] }] };
+  const ev = extractStatusEvents(body);
+  assert.equal(ev.length, 3);
+  assert.equal(ev[1].status, "delivered");
+  assert.equal(ev[1].at, new Date(1797538802000).toISOString());
+  assert.equal(ev[2].errorCode, "meta_131026");
+  assert.equal(extractDecisionEvents(body).length, 0);
 });

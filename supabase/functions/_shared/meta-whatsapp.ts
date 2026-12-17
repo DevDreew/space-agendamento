@@ -293,6 +293,34 @@ export function extractDecisionEvents(body: any): WebhookDecisionEvent[] {
   return events;
 }
 
+export type WebhookStatusEvent = {
+  messageId: string;
+  status: "sent" | "delivered" | "read" | "failed";
+  at: string; // ISO, horário informado pela Meta
+  errorCode: string | null;
+};
+
+/** Recibos de entrega que a Meta manda no campo `messages` (value.statuses). */
+export function extractStatusEvents(body: any): WebhookStatusEvent[] {
+  const events: WebhookStatusEvent[] = [];
+  for (const entry of body?.entry || []) {
+    for (const change of entry?.changes || []) {
+      for (const s of change?.value?.statuses || []) {
+        const status = String(s?.status || "");
+        if (!s?.id || !["sent", "delivered", "read", "failed"].includes(status)) continue;
+        const ts = Number(s?.timestamp);
+        events.push({
+          messageId: String(s.id),
+          status: status as WebhookStatusEvent["status"],
+          at: new Date(Number.isFinite(ts) && ts > 0 ? ts * 1000 : Date.now()).toISOString(),
+          errorCode: s?.errors?.[0]?.code ? `meta_${s.errors[0].code}` : null,
+        });
+      }
+    }
+  }
+  return events;
+}
+
 function timingSafeEqual(a: string, b: string) {
   const x = new TextEncoder().encode(a);
   const y = new TextEncoder().encode(b);
@@ -328,6 +356,7 @@ export async function handleMetaWebhook(
   request: Request,
   config: MetaConfig,
   decide: (event: WebhookDecisionEvent) => Promise<DecideResult>,
+  onStatus?: (event: WebhookStatusEvent) => Promise<void>,
 ) {
   const url = new URL(request.url);
   if (request.method === "GET") {
@@ -359,5 +388,11 @@ export async function handleMetaWebhook(
   }
   const results: DecideResult[] = [];
   for (const event of extractDecisionEvents(body)) results.push(await decide(event));
-  return Response.json({ ok: true, processed: results.length, results });
+  let statuses = 0;
+  if (onStatus) {
+    for (const event of extractStatusEvents(body)) {
+      try { await onStatus(event); statuses++; } catch { /* recibo é só registro: nunca derruba o webhook */ }
+    }
+  }
+  return Response.json({ ok: true, processed: results.length, results, statuses });
 }

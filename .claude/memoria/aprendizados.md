@@ -34,3 +34,8 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - O modelo de cancelamento na Meta se chama `agendamento_cancelado_cliente_v` (sem o "2"). O código mandava `_v2` e a Meta respondia 132001 (modelo não existe). Corrigido no código e na função `notificar` v56.
 - Lição: antes de ligar um modelo, abrir os detalhes dele no Gerenciador do WhatsApp e copiar o nome exato; a lista corta nomes longos.
 - Push do barbeiro vai para todos os aparelhos da barbearia (`push_subs` não tem `barber_id`). Para cada barbeiro receber só os clientes dele, precisa de migração (coluna `barber_id`) — pendente de aprovação do Drew.
+
+## 17/12/2026 — Caminho completo do WhatsApp auditado
+- Caso 13:17/13:19 (`37cd3e33`): o toque Confirmar chegou e foi gravado (whatsapp_meta), mas o agendamento tinha `whatsapp_opt_in=false` (feito antes de a caixinha virar obrigatória), então nada foi enviado ao cliente. Agendamentos novos já saem com opt-in.
+- Recusar falhava por nome de modelo (_v2 → _v). Confirmar sai 1 a 2 s depois do toque.
+- Migração 018 + webhook v25: grava recibos da Meta (meta_status, meta_enviada_em, entregue_em, lida_em, falha_entrega) com o horário da própria Meta. Use para provar entrega real.
