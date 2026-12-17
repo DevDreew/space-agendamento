@@ -222,47 +222,52 @@ async function mudanca(tipo: string, r: any, old: any) {
   const linkCli = `/${shop.slug}#meus`, linkPro = `/${shop.slug}/painel#hoje`;
   const q = `${quando(r.day)} às ${hm(r.start_min)}`;
   const quem = nomeBarbeiro(shop, r.barber_id);
+  // Rapidez: WhatsApp e notificação no celular saem ao mesmo tempo (não um depois do outro).
+  const pushCliente = async (msg: any) => enviar(await subsCliente(r.manage_token), msg);
+  const pushBarbeiro = async (msg: any) => enviar(await subsBarbeiro(shop.id), msg);
   if (tipo === "INSERT" && r.status === "pendente") {
     const tel = String(r.client_phone || "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-    const zapB = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r);
-    return { zap: zapB, barbeiro: await enviar(await subsBarbeiro(shop.id), { title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id }) };
+    const [zapB, barbeiro] = await Promise.all([zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r), pushBarbeiro({ title: `Novo agendamento · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}${tel ? ` · ${tel}` : ""}. Toque para ver.`, url: linkPro, tag: "pedido-" + r.id })]);
+    return { zap: zapB, barbeiro };
   }
   if (tipo === "INSERT" && r.status === "confirmado" && r.client_phone) {
     return { zap: await metaCliente(shop, r, "confirmed") };
   }
   if (tipo !== "UPDATE" || !old) return {};
-  const res: Record<string, number> = {};
+  const res: Record<string, Promise<number>> = {};
   if (r.status === "pendente" && (old.status !== "pendente" || old.day !== r.day || old.start_min !== r.start_min)) {
-    res.zap = await zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r);
-    res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: `Horário remarcado · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}. Toque para confirmar.`, url: linkPro, tag: "pedido-" + r.id });
+    res.zap = zapBarbeiro(shop, r.barber_id, avisoNovo(shop, r, quem), r);
+    res.barbeiro = pushBarbeiro({ title: `Horário remarcado · ${r.client_name}`, body: `${r.svc_name} · ${q} com ${quem}. Toque para confirmar.`, url: linkPro, tag: "pedido-" + r.id });
   }
   if (r.status === "confirmado" && old.status === "pendente") {
-    res.cliente = await enviar(await subsCliente(r.manage_token), { title: `Confirmado na ${shop.name}`, body: `${r.svc_name} ${q} com ${quem}. Te esperamos!`, url: linkCli, tag: "pedido-" + r.id });
-    res.zap = await metaCliente(shop, r, "confirmed");
+    res.cliente = pushCliente({ title: `Confirmado na ${shop.name}`, body: `${r.svc_name} ${q} com ${quem}. Te esperamos!`, url: linkCli, tag: "pedido-" + r.id });
+    res.zap = metaCliente(shop, r, "confirmed");
   }
   if (r.status === "concluido" && old.status !== "concluido" && !r.is_example) {
     const g = String(shop.config?.google_review || "");
     const primeiro = String(r.client_name || "").split(" ")[0];
-    res.aval = await enviar(await subsCliente(r.manage_token), { title: `Como foi seu ${String(r.svc_name || "atendimento").toLowerCase()}?`, body: `Avalie ${shop.name} em menos de 1 minuto.`, url: `/${shop.slug}#meus`, tag: "aval-" + r.id });
-    res.zapAval = await zapCliente(r.client_phone, `⭐ *${shop.name}*\n\nOi, ${primeiro}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.\n\n${g ? `Avalie no Google: ${g}` : `Avalie aqui: ${SITE}/${shop.slug}#meus`}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
+    res.aval = pushCliente({ title: `Como foi seu ${String(r.svc_name || "atendimento").toLowerCase()}?`, body: `Avalie ${shop.name} em menos de 1 minuto.`, url: `/${shop.slug}#meus`, tag: "aval-" + r.id });
+    res.zapAval = zapCliente(r.client_phone, `⭐ *${shop.name}*\n\nOi, ${primeiro}! Obrigado pela visita. Gostaria de avaliar o atendimento? Leva menos de 1 minuto.\n\n${g ? `Avalie no Google: ${g}` : `Avalie aqui: ${SITE}/${shop.slug}#meus`}${falar(shop, r.barber_id)}\n\n_Mensagem automática. Este número não recebe respostas._`);
   }
   if (r.status === "recusado" && old.status !== "recusado")
-    res.zap = await metaCliente(shop, r, "cancelled");
+    res.zap = metaCliente(shop, r, "cancelled");
   if (r.status === "recusado")
-    res.cliente = await enviar(await subsCliente(r.manage_token), { title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
+    res.cliente = pushCliente({ title: `${shop.name} não conseguiu esse horário`, body: `${quem} não pode ${q}. Toque para escolher outro.`, url: agendar(shop, r.barber_id), tag: "pedido-" + r.id });
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por === "cliente")
-    res.zap = await zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem));
+    res.zap = zapBarbeiro(shop, r.barber_id, avisoCancelou(shop, r, quem));
   if (r.status === "cancelado" && old.status !== "cancelado" && r.cancelado_por !== "cliente" && old.status !== "pendente")
-    res.zapCli = await metaCliente(shop, r, "cancelled");
+    res.zapCli = metaCliente(shop, r, "cancelled");
   if (r.status === "cancelado" && r.cancelado_por === "cliente")
-    res.barbeiro = await enviar(await subsBarbeiro(shop.id), { title: "Cliente cancelou", body: `${r.client_name} cancelou ${r.svc_name} ${q}. O horário ficou livre.`, url: linkPro });
+    res.barbeiro = pushBarbeiro({ title: "Cliente cancelou", body: `${r.client_name} cancelou ${r.svc_name} ${q}. O horário ficou livre.`, url: linkPro });
   if (r.status === "cancelado" && r.cancelado_por !== "cliente")
-    res.cliente = await enviar(await subsCliente(r.manage_token), {
+    res.cliente = pushCliente({
       title: r.motivo ? `${shop.name} não vai abrir ${quando(r.day)}` : `${shop.name} cancelou seu horário`,
       body: r.motivo ? `${r.motivo}. Seu horário das ${hm(r.start_min)} foi cancelado. Toque para marcar outro dia.` : `${r.svc_name} ${q} foi cancelado. Toque para marcar outro.`,
       url: agendar(shop, r.barber_id),
     });
-  return res;
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(res)) out[k] = await v;
+  return out;
 }
 
 async function assinatura(b: any) {

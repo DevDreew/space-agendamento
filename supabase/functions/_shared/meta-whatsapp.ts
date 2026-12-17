@@ -49,11 +49,11 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     // Desligado por padrão: só liga depois de templates aprovados, migração aplicada
     // e segredos cadastrados no Supabase.
     enabled: truthy(env.META_WHATSAPP_ENABLED),
-    accessToken: String(env.META_WHATSAPP_ACCESS_TOKEN || env.WHATSAPP_ACCESS_TOKEN || ""),
-    phoneNumberId: String(env.META_WHATSAPP_PHONE_NUMBER_ID || env.WHATSAPP_PHONE_NUMBER_ID || ""),
-    appSecret: String(env.META_WHATSAPP_APP_SECRET || ""),
-    verifyToken: String(env.META_WHATSAPP_VERIFY_TOKEN || ""),
-    graphVersion: String(env.META_GRAPH_VERSION || "v22.0").replace(/^\/+|\/+$/g, ""),
+    accessToken: String(env.META_WHATSAPP_ACCESS_TOKEN || env.WHATSAPP_ACCESS_TOKEN || "").trim(),
+    phoneNumberId: String(env.META_WHATSAPP_PHONE_NUMBER_ID || env.WHATSAPP_PHONE_NUMBER_ID || "").trim(),
+    appSecret: String(env.META_WHATSAPP_APP_SECRET || "").trim(),
+    verifyToken: String(env.META_WHATSAPP_VERIFY_TOKEN || "").trim(),
+    graphVersion: String(env.META_GRAPH_VERSION || "v22.0").trim().replace(/^\/+|\/+$/g, ""),
     barberTemplateApproved: truthy(env.META_WHATSAPP_BARBER_TEMPLATE_APPROVED),
     clientConfirmedTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CONFIRMED_TEMPLATE_APPROVED),
     clientCancelledTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_APPROVED),
@@ -307,7 +307,11 @@ export async function handleMetaWebhook(
 
   const raw = await request.text();
   const valid = await verifyMetaSignature(raw, request.headers.get("x-hub-signature-256"), config.appSecret);
-  if (!valid) return Response.json({ ok: false, error: "invalid_signature" }, { status: 401 });
+  if (!valid) {
+    // Diagnóstico sem expor segredo: só tamanhos e se o cabeçalho veio.
+    console.error("assinatura_invalida", JSON.stringify({ secretLen: config.appSecret.length, temHeader: !!request.headers.get("x-hub-signature-256"), bodyLen: raw.length }));
+    return Response.json({ ok: false, error: "invalid_signature" }, { status: 401 });
+  }
 
   let body: any;
   try {

@@ -6,9 +6,10 @@ const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
 const migration = readFileSync(new URL("../../supabase/016_meta_whatsapp.sql", import.meta.url), "utf8");
 const notificar = readFileSync(new URL("../../supabase/functions/notificar/index.ts", import.meta.url), "utf8");
 
-test("cliente tem opt-in explícito e ele é registrado por manage_token", () => {
-  assert.match(app, /name="zap_opt_in"/);
-  assert.match(app, /Quero receber a confirmação ou o cancelamento deste agendamento no meu WhatsApp/);
+test("cliente sempre recebe no WhatsApp (decisão do Drew em 17/12) e o aceite é registrado por manage_token", () => {
+  assert.doesNotMatch(app, /name="zap_opt_in"/);
+  assert.match(app, /U\.zapOptIn=true;/);
+  assert.match(app, /Você recebe a confirmação ou o cancelamento deste horário no seu WhatsApp/);
   assert.match(app, /registrar_opt_in_whatsapp/);
   assert.match(app, /p_opt_in:!!o\.whatsappOptIn/);
 });

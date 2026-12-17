@@ -124,7 +124,7 @@ META_GRAPH_VERSION=v22.0
 ```
 
 IDs não secretos conhecidos: phone number ID `1474428482425185`,
-WABA `1180413261563356`, app ID `1798989797766745`.
+WABA `1180413261563356`, app ID `1799898797766745`.
 
 ## 6. Publicar as Edge Functions ainda desligadas
 

@@ -2564,7 +2564,7 @@ function passo3() {
  <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(fone(U.tel || Store.conta && Store.conta.phone || ""))}" required>${e.tel ? `<span class="err">${e.tel}</span>` : ""}<span class="ajuda">N\xFAmero com WhatsApp. Se n\xE3o colocar DDD, usamos o 11.</span>${cobre(U.tel, U.svc) ? `<span class="ajuda" style="color:var(--ok)">${I("check")} Este servi\xE7o est\xE1 incluso no seu ${esc(cobre(U.tel, U.svc).name)}.</span>` : ""}</div>
  <div class="campo"><label for="f-obs">Recado para o barbeiro (opcional)</label><textarea id="f-obs" name="obs" maxlength="200">${esc(U.obs)}</textarea></div>
  ${REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush() ? `<label class="ck-aviso"><input type="checkbox" name="avisar" checked><span>Me avise no celular quando o barbeiro confirmar</span></label>` : ""}
- ${REAL && !U.balcao ? `<label class="ck-aviso"><input type="checkbox" name="zap_opt_in" ${U.zapOptIn ? "checked" : ""}><span>Quero receber a confirma\xE7\xE3o ou o cancelamento deste agendamento no meu WhatsApp</span></label>` : ""}
+ ${REAL ? `<p class="dica" id="aviso-zap">${I("marca-whatsapp")}Voc\xEA recebe a confirma\xE7\xE3o ou o cancelamento deste hor\xE1rio no seu WhatsApp.</p>` : ""}
  ${REAL && sinalOn() ? (() => {
     const v = SN().modo == "todos" ? Math.min(+SN().valor, s.price) : U.sinalTel == telZap(U.tel) ? U.sinalPrev : 0;
     return `<p class="sinal-aviso" id="sinal-aviso" role="status" ${v > 0 ? "" : "hidden"}>${v > 0 ? txtSinal(v) : ""}</p>`;
@@ -3570,7 +3570,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261217122738";
+const VERSAO = "20261217134054";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -5604,7 +5604,7 @@ ${linkMeus()}`);
     U.nome = nome;
     U.tel = tel;
     U.obs = obs;
-    U.zapOptIn = !!(f.zap_opt_in && f.zap_opt_in.checked);
+    U.zapOptIn = true;
     if (nome.length < 2) e.nome = "Escreva seu nome para o barbeiro saber quem chega.";
     if (!zapOk(tel)) e.tel = "Coloque seu WhatsApp com DDD, por exemplo (11) 91234-5678.";
     U.erros = e;
