@@ -85,7 +85,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 ## WhatsApp oficial Meta (preparado, desligado)
 
 - Pedido do Drew em 15/12/2026 substitui a regra antiga de não usar Meta e de o robô nunca mandar para cliente.
-- Templates em análise na Meta: `novo_agendamento_barbeiro`, `agendamento_confirmado_cliente`, `agendamento_cancelado_cliente_v2` (a versão antiga sem `_v2`, Marketing, não deve ser usada).
+- Templates em análise na Meta: `novo_agendamento_barbeiro`, `agendamento_confirmado_cliente`, `agendamento_cancelado_cliente_v` (nome real na Meta, Utilidade; a versão antiga `agendamento_cancelado_cliente`, Marketing, não deve ser usada).
 - Migração 016 aplicada (15/12). Edge Functions publicadas desligadas: `notificar` v31 e `meta-whatsapp-webhook` v1 (sem JWT).
 - Segredos no Supabase (só nomes): `META_WHATSAPP_ENABLED`, `META_WHATSAPP_ACCESS_TOKEN`, `META_WHATSAPP_PHONE_NUMBER_ID`, `META_WHATSAPP_APP_SECRET`, `META_WHATSAPP_VERIFY_TOKEN`, as 4 flags de template e `META_GRAPH_VERSION`. ENABLED e flags = false.
 - Webhook verificado na Meta, campo `messages` assinado. App Meta ainda em modo de desenvolvimento: precisa ser publicado para receber toques reais.

@@ -209,7 +209,7 @@ export function clientTemplatePayload(
     to,
     type: "template",
     template: {
-      name: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v2",
+      name: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v",
       language: { code: "pt_BR" },
       components,
     },

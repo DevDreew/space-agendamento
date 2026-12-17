@@ -29,3 +29,8 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 12/12/2026 · O botão do painel de admin se chama "Gerar código", não "Conectar" · conferir o nome real na tela antes de orientar o Drew
 - 11/12/2026 · Diálogo sem botão de fechar prendia o barbeiro · `abre()` agora coloca um X automático; todo diálogo novo precisa de saída
 - 11/12/2026 · Os testes de `dev/tools/real/` precisam do `serve.py` rodando e `novos.py` falha à noite · rodar a partir de `dev/tools/real` e ignorar `novos.py` fora do horário comercial
+
+## 17/12/2026 — Recusa não chegava ao cliente (meta_132001)
+- O modelo de cancelamento na Meta se chama `agendamento_cancelado_cliente_v` (sem o "2"). O código mandava `_v2` e a Meta respondia 132001 (modelo não existe). Corrigido no código e na função `notificar` v56.
+- Lição: antes de ligar um modelo, abrir os detalhes dele no Gerenciador do WhatsApp e copiar o nome exato; a lista corta nomes longos.
+- Push do barbeiro vai para todos os aparelhos da barbearia (`push_subs` não tem `barber_id`). Para cada barbeiro receber só os clientes dele, precisa de migração (coluna `barber_id`) — pendente de aprovação do Drew.

@@ -15,14 +15,14 @@ Pendente: aprovação dos 3 templates, publicar o app na Meta (modo ativo) e o t
 - `agendamento_confirmado_cliente` — em análise.
   - Variáveis: cliente, barbearia, serviço, data, horário.
   - Botão dinâmico “Remarcar horário”, base `https://dreewsolution.vercel.app/`.
-- `agendamento_cancelado_cliente_v2` — Utilidade, em análise.
+- `agendamento_cancelado_cliente_v` — Utilidade, em análise.
   - Variáveis: cliente, barbearia, serviço, data, horário.
   - Botão dinâmico “Remarcar horário”, base `https://dreewsolution.vercel.app/`.
   - A versão anterior `agendamento_cancelado_cliente`, listada como Marketing, não deve ser usada.
 
 ## 1. Template de cancelamento
 
-O template `agendamento_cancelado_cliente_v2` já foi criado como **Utilidade**
+O template `agendamento_cancelado_cliente_v` já foi criado como **Utilidade**
 e enviado para análise, com cabeçalho `Agendamento cancelado`, corpo direto
 informando que o agendamento não foi confirmado e que o horário não ficou
 reservado, rodapé `DreewSolution • aviso automático`, botão dinâmico
@@ -183,7 +183,7 @@ o opt-in. Não use cliente real no primeiro teste.
    Remarque e confira que é o mesmo agendamento, agora pendente, sem duplicar.
 9. Faça outro pedido e toque em Recusar.
 10. Só ligue a flag de cancelamento depois que
-    `agendamento_cancelado_cliente_v2` estiver aprovado.
+    `agendamento_cancelado_cliente_v` estiver aprovado.
 11. Teste também cliente sem opt-in: ele não deve receber WhatsApp oficial.
 12. Teste barbeiro com opt-in desmarcado: ele não deve receber template Meta.
 

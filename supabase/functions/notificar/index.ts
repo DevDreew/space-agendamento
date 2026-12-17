@@ -160,7 +160,7 @@ async function metaCliente(shop: any, r: any, kind: "confirmed" | "cancelled") {
     bookingId: r.id,
     tipo: "cliente",
     phone,
-    template: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v2",
+    template: kind === "confirmed" ? "agendamento_confirmado_cliente" : "agendamento_cancelado_cliente_v",
     payload: clientTemplatePayload(phone, shop, r, kind, config.clientCancelledTemplateHasButton),
   });
 }

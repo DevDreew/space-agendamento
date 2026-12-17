@@ -76,7 +76,7 @@ test("payload do cliente confirmado usa slug + manage_token no botão dinâmico"
 test("cancelamento só inclui botão se o template criado tiver botão", () => {
   const sem: any = clientTemplatePayload("5511999999999", shop, booking, "cancelled", false);
   const com: any = clientTemplatePayload("5511999999999", shop, booking, "cancelled", true);
-  assert.equal(sem.template.name, "agendamento_cancelado_cliente_v2");
+  assert.equal(sem.template.name, "agendamento_cancelado_cliente_v");
   assert.equal(sem.template.components.length, 1);
   assert.equal(com.template.components.length, 2);
 });
