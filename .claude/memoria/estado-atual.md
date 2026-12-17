@@ -109,7 +109,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Teste: `dev/tools/real/ajuda.py`.
 
 ## Página do mapa /buscar (17/12/2026, sugestões do Samuka)
-- Mapa claro em preto e branco (filtro `grayscale(1) contrast(1.12) brightness(1.04)` nos tiles do OpenStreetMap), sem `detectRetina` para os nomes das ruas ficarem grandes. Vale para a busca e para o GPS "Como chegar".
+- Mapa da busca colorido no padrão dos apps de GPS (cores do OpenStreetMap com `saturate(1.25)`), sem `detectRetina` para os nomes das ruas ficarem grandes. O Drew achou o preto e branco feio (17/12). GPS "Como chegar": mapa escuro de navegação (`invert + hue-rotate(180deg)`) com rota laranja acesa e brilho.
 - Cores vivas: `--vivo:#ffb000` (pinos, botões no mapa) e `--laranja:#ff6a00` (você está aqui com pulso, rota do GPS, pino selecionado). Sem azul.
 - Nome da barbearia (e distância) aparece ao lado de cada pino.
 - Celular (até 959px): estilo Google Maps. Mapa em tela cheia que arrasta com um dedo, busca branca fixa em cima, atalhos com ícone, lista numa gaveta (baixo/meio/alto) com alça, botão laranja "minha localização". Cabeçalho numa linha só. Links de Privacidade, Termos e crédito do mapa dentro da gaveta. Computador continua com lista e mapa lado a lado.

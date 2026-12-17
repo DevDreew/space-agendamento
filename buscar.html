@@ -86,8 +86,12 @@ h1 span{color:var(--ouro)}
   .mapa-w{order:2;position:sticky;top:96px;height:calc(100vh - 120px);max-height:720px}
   .lista-w{order:1}
 }
-.leaflet-container{background:#eeeeec;font-family:var(--texto)}
-.leaflet-tile-pane{filter:grayscale(1) contrast(1.12) brightness(1.04)}
+.leaflet-container{background:#f2efe9;font-family:var(--texto)}
+.leaflet-tile-pane{filter:saturate(1.25) contrast(1.04)}
+/* GPS (Como chegar): mapa escuro de navegação com cores naturais e rota acesa */
+#nav .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(1.35)}
+#nav .leaflet-container{background:#1b1d22}
+.nav-linha{filter:drop-shadow(0 0 6px rgba(255,138,0,.9))}
 .leaflet-control-zoom{border:0!important;border-radius:10px!important;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.28)!important}
 .leaflet-control-zoom a{background:#fff!important;color:#111!important;border-color:#e2e2e2!important;width:44px!important;height:44px!important;line-height:42px!important;font-size:18px!important}
 .leaflet-control-zoom a:hover{background:#f3f3f3!important}
@@ -696,7 +700,7 @@ async function tracaRota(nova){const l=NAV.l,p=NAV.pos;if(!p)return;NAV.buscando
     NAV.rota=rt.geometry.coordinates.map(c=>[c[1],c[0]]);NAV.cum=[0];for(let i=1;i<NAV.rota.length;i++)NAV.cum.push(NAV.cum[i-1]+dist(NAV.rota[i-1],NAV.rota[i]));NAV.total=NAV.cum[NAV.cum.length-1];NAV.dur=rt.duration;
     NAV.passos=[];let k=0;for(const s of rt.legs[0].steps){if(s.maneuver.type=='depart')continue;const pr=projeta([s.maneuver.location[1],s.maneuver.location[0]]);NAV.passos.push({id:k++,al:pr.al,tipo:s.maneuver.type,mod:s.maneuver.modifier,nome:s.name||s.ref||'',saida:s.maneuver.exit})}
     NAV.falou={};NAV.fora=0;
-    if(!NAV.casca){NAV.casca=L.polyline(NAV.rota,{color:'#8a3300',weight:12,opacity:.9,lineCap:'round',lineJoin:'round',interactive:false}).addTo(NAV.mapa);NAV.linha=L.polyline(NAV.rota,{color:'#ff7a00',weight:7,opacity:1,lineCap:'round',lineJoin:'round',className:'nav-linha',interactive:false}).addTo(NAV.mapa)}
+    if(!NAV.casca){NAV.casca=L.polyline(NAV.rota,{color:'#ff6a00',weight:18,opacity:.35,lineCap:'round',lineJoin:'round',interactive:false}).addTo(NAV.mapa);NAV.linha=L.polyline(NAV.rota,{color:'#ffa21a',weight:8,opacity:1,lineCap:'round',lineJoin:'round',className:'nav-linha',interactive:false}).addTo(NAV.mapa)}
     else{NAV.casca.setLatLngs(NAV.rota);NAV.linha.setLatLngs(NAV.rota)}
     if(!nova){NAV.seguir=false;NAV.mapa.fitBounds(L.latLngBounds(NAV.rota),{paddingTopLeft:[30,130],paddingBottomRight:[30,190],maxZoom:17});setTimeout(()=>{if(NAV.aberto&&$('#nav-centro').hidden){NAV.seguir=true;NAV.mapa.flyTo(NAV.pos,17,{duration:1})}},2200)}
     progresso(p,true)}
