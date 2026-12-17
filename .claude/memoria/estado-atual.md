@@ -99,3 +99,11 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Redesenho visual do painel: o Drew pediu para deixar por último.
 
 - 17/12: WhatsApp oficial funcionando de ponta a ponta (aviso ao barbeiro, Confirmar/Recusar no WhatsApp, resposta ao cliente em ~1 s). Cliente sempre recebe (sem caixinha). Modelos `aviso_cancelamento_barbeiro` e `lembrete_agendamento_cliente` em análise; código pronto (notificar v55) atrás das flags `META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED` e `META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED`.
+
+## Central de ajuda com IA e chamados (17/12/2026)
+- Botão "Ajuda" flutuante na página da barbearia e no painel do barbeiro (não aparece no /admin). Abre conversa com a IA (Claude, função `ajuda`) que só responde sobre o app e abre chamado quando não resolve. Também tem "Falar com a equipe (abrir chamado)".
+- Base de conhecimento: `supabase/functions/ajuda/conhecimento.ts` (alimentar a IA = editar esse texto e publicar a função `ajuda`). Modelo padrão `claude-haiku-5-5` (segredo opcional `AJUDA_MODELO`).
+- Precisa do segredo `ANTHROPIC_API_KEY` no Supabase (o Drew cadastra). Sem ele, o botão vai direto ao formulário de chamado.
+- Limites: 30 perguntas por IP por hora (tabela `ajuda_uso`, migração 020), 5 chamados por IP por hora, 20 mensagens e 1000 caracteres por mensagem.
+- Chamados: tabela `chamados` (migração 019), só a função escreve; o dono vê em /admin > Chamados (RPCs `admin_chamados`, `admin_chamado_atualizar`): status aberto/em andamento/resolvido, anotação interna, contato com link de WhatsApp ou e-mail. Aviso só no portal (decisão do Drew).
+- Teste: `dev/tools/real/ajuda.py`.
