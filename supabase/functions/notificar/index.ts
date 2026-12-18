@@ -93,6 +93,7 @@ async function metaEnviarReservado(args: {
   await sb.from("meta_whatsapp_envios").update({
     status: result.ok ? "enviada" : result.definite ? "falhou" : "incerta",
     provider_message_id: result.ok ? result.messageId || null : null,
+    meta_resposta: result.ok ? result.messageStatus || "sem_status" : null,
     erro: result.ok ? null : result.error,
     atualizado_em: new Date().toISOString(),
   }).eq("id", reserva.id);

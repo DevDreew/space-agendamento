@@ -233,7 +233,7 @@ export function isAuthorizedBarberSender(shop: ShopLike, barberId: string, sende
 }
 
 export type SendResult =
-  | { ok: true; messageId: string }
+  | { ok: true; messageId: string; messageStatus?: string }
   | { ok: false; status: number; error: string; definite: boolean };
 
 export async function sendMetaTemplate(
@@ -259,7 +259,8 @@ export async function sendMetaTemplate(
       const code = data?.error?.code ? `meta_${data.error.code}` : `meta_http_${response.status}`;
       return { ok: false, status: response.status, error: code, definite: response.status < 500 };
     }
-    return { ok: true, messageId: String(data?.messages?.[0]?.id || "") };
+    const ms = data?.messages?.[0]?.message_status;
+    return ms ? { ok: true, messageId: String(data?.messages?.[0]?.id || ""), messageStatus: String(ms) } : { ok: true, messageId: String(data?.messages?.[0]?.id || "") };
   } catch {
     // Erro de rede é ambíguo: a Meta pode ter aceitado. Não reenviar automaticamente.
     return { ok: false, status: 0, error: "meta_rede", definite: false };

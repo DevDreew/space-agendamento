@@ -220,3 +220,11 @@ test("extractStatusEvents lê recibos de entrega com o horário da Meta", () => 
   assert.equal(ev[2].errorCode, "meta_131026");
   assert.equal(extractDecisionEvents(body).length, 0);
 });
+
+test("sendMetaTemplate devolve o message_status da Meta (accepted/held)", async () => {
+  const cfg = metaConfig({ META_WHATSAPP_ENABLED: "true", META_WHATSAPP_ACCESS_TOKEN: "x", META_WHATSAPP_PHONE_NUMBER_ID: "1" });
+  const f = (async () => new Response(JSON.stringify({ messages: [{ id: "wamid.1", message_status: "held_for_quality_assessment" }] }), { status: 200 })) as unknown as typeof fetch;
+  const r = await sendMetaTemplate(cfg, {}, f);
+  assert.equal(r.ok, true);
+  assert.equal((r as any).messageStatus, "held_for_quality_assessment");
+});
