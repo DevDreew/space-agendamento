@@ -109,5 +109,5 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Teste: `dev/tools/real/ajuda.py`.
 
 ## Página do mapa /buscar
-- 18/12/2026: v1.5 aprovada pelo Drew (vídeo comparando com a v1.0). Só mudou a cor: filtro SVG `#noite` (grafite, ruas cinza claro, nomes claros) no lugar do filtro preto/dourado. Comportamento igual (segurar para mover, rolagem, pinos, card, GPS). A v1.0 fica na tag git `mapa-v1.0`; para voltar: `git checkout mapa-v1.0 -- buscar.html`.
+- 18/12/2026: v1.5 aprovada pelo Drew (vídeo comparando com a v1.0). Só mudou a cor: filtro SVG `#noite` (grafite, ruas cinza claro, nomes claros) no lugar do filtro preto/dourado. Comportamento igual (segurar para mover, rolagem, pinos, card, GPS). A v1.0 é o buscar.html do commit `1b27ac8`; para voltar: `git checkout 1b27ac8 -- buscar.html` e publicar.
 - 17/12/2026: o Drew pediu para voltar ao mapa e ao GPS como estavam (mapa escuro com tom dourado, lista e mapa na página, segurar para mover no celular). As tentativas de mapa claro, colorido e "modo carro" foram desfeitas. Não mudar o visual do mapa sem o Drew aprovar uma prévia antes.
