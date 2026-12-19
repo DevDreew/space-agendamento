@@ -14,6 +14,7 @@ export type MetaConfig = {
   clientCancelledTemplateHasButton: boolean;
   barberCancelTemplateApproved: boolean;
   clientReminderTemplateApproved: boolean;
+  barberDeliveryNotice: boolean;
 };
 
 export type BookingLike = {
@@ -62,6 +63,9 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     clientCancelledTemplateHasButton: truthy(env.META_WHATSAPP_CLIENT_CANCELLED_TEMPLATE_HAS_BUTTON),
     barberCancelTemplateApproved: truthy(env.META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED),
     clientReminderTemplateApproved: truthy(env.META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED),
+    // Aviso de volta ao barbeiro (confirmação entregue / não chegou). Ligado por padrão;
+    // META_WHATSAPP_AVISO_ENTREGA=false desliga sem publicar código.
+    barberDeliveryNotice: String(env.META_WHATSAPP_AVISO_ENTREGA ?? "true").trim().toLowerCase() !== "false",
   };
 }
 
@@ -230,6 +234,43 @@ export function barberPhoneAndOptIn(shop: ShopLike, barberId: string) {
 export function isAuthorizedBarberSender(shop: ShopLike, barberId: string, sender: unknown) {
   const target = barberPhoneAndOptIn(shop, barberId);
   return !!(target.phone && target.optIn && samePhoneBR(target.phone, sender));
+}
+
+/** Link wa.me que abre o WhatsApp do próprio barbeiro na conversa com o cliente. */
+export function waMeLink(phone: unknown, text = "") {
+  const n = normalizePhoneBR(phone);
+  if (!n) return "";
+  return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}
+
+/**
+ * Aviso de volta ao barbeiro depois que a Meta informa o que aconteceu com a confirmação do cliente.
+ * Texto livre (não é modelo): só chega se a conversa do barbeiro com o número do app estiver aberta
+ * (até 24 h depois de ele tocar em Confirmar ou mandar qualquer mensagem). Fora disso a Meta recusa
+ * e o painel continua mostrando o status.
+ */
+export function barberDeliveryText(shop: ShopLike, booking: BookingLike, kind: "entregue" | "falhou") {
+  const primeiro = String(booking.client_name || "o cliente").trim().split(/\s+/)[0] || "o cliente";
+  const quando = `${dateBR(booking.day)} às ${timeBR(booking.start_min)}`;
+  if (kind === "entregue") {
+    const link = waMeLink(booking.client_phone);
+    return `✅ *Confirmação entregue*\n\n${primeiro} recebeu a confirmação de ${booking.svc_name || "atendimento"} no dia ${quando}.` +
+      (link ? `\n\nQuer falar com ${primeiro} pelo seu WhatsApp? Toque aqui:\n${link}` : "");
+  }
+  const pronta = `Olá, ${primeiro}! Seu horário na ${shop.name} está confirmado: ${booking.svc_name || "atendimento"}, ${quando}. Te espero!`;
+  const link = waMeLink(booking.client_phone, pronta);
+  return `⚠️ *A confirmação não chegou*\n\nNão consegui entregar a confirmação para ${primeiro} (${booking.svc_name || "atendimento"}, ${quando}).` +
+    (link ? `\n\nAvise pelo seu WhatsApp, a mensagem já vai pronta:\n${link}` : "");
+}
+
+export function textPayload(to: string, body: string) {
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "text",
+    text: { preview_url: false, body: body.slice(0, 4096) },
+  };
 }
 
 export type SendResult =

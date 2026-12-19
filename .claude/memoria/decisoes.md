@@ -2,6 +2,7 @@
 
 Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por quê`. Decisão que muda outra: escreva a nova e diga qual substitui.
 
+- 19/12/2026 · Número do app continua mandando a confirmação ao cliente; o barbeiro passa a ver o status de entrega no painel, recebe aviso de volta no WhatsApp e tem botão para falar com o cliente pelo número dele · os barbeiros não sabiam se a confirmação chegava. Envio pelo número do próprio barbeiro (Coexistência da Meta) fica para depois da verificação da empresa
 - 17/12/2026 · Cliente sempre recebe confirmação/recusa/cancelamento no WhatsApp oficial (sem caixinha; aviso no formulário) · pedido do Drew ("é obrigatório"). Privacidade atualizada; agendamentos antigos continuam com o opt-in que tinham
 - 15/12/2026 · WhatsApp oficial Meta com robô avisando barbeiro, confirmação/recusa no WhatsApp e aviso automático ao cliente com opt-in · pedido do Drew; substitui “nada de Meta”, “robô nunca manda para cliente” e confirmação só pelo painel. Código preparado e desligado até templates aprovados, migração e segredos
 - 15/12/2026 · Robô (chip do app) volta a enviar, mas só avisos para barbeiros cadastrados; cliente não recebe nada do robô · substitui "chip conectado mas calado" (012). Pedido do Drew: o barbeiro recebe tudo no WhatsApp, confirma pelo painel e manda a confirmação ao cliente com 1 toque. Envio só para barbeiros é o uso de menor risco de bloqueio

@@ -754,6 +754,8 @@ input,select,textarea{font-size:16px}
 .selo{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;line-height:1.2;padding:4px 9px;border-radius:999px;border:1px solid var(--linha);color:var(--texto);background:var(--grafite)}
 .selo svg.i{width:13px;height:13px;flex:none}
 .selo.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
+.selo.ruim{border-color:color-mix(in srgb,var(--ruim) 55%,transparent);color:var(--ruim);background:color-mix(in srgb,var(--ruim) 8%,transparent)}
+a.selo{text-decoration:none;cursor:pointer}a.selo:active{transform:scale(.97)}
 .selo.alerta{border-color:var(--ouro-apagado);color:var(--ouro-claro);background:color-mix(in srgb,var(--ouro) 10%,transparent)}
 .sinal-aviso{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;padding:12px 14px;margin:4px 0 14px;border:1px solid var(--ouro-apagado);border-radius:var(--r);background:color-mix(in srgb,var(--ouro) 8%,transparent)}
 .sinal-aviso[hidden]{display:none}

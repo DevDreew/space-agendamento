@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 15/12/2026
+Última revisão: 19/12/2026
 
 ## Produto
 
@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v50` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v58` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (preparado, desligado)
@@ -98,6 +98,9 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Ofertas sem resposta: alerta quando o robô desconectar, ligar ou desligar o lembrete das 8h, mudar o limite de 30 dias para o cliente marcar, login por barbeiro (`nome@barbearia`).
 - Redesenho visual do painel: o Drew pediu para deixar por último.
 
+- 19/12: **Status de entrega no painel** (migração 022, função `zap_entrega_painel`): selo em cada cliente confirmado — "Enviada, aguardando", "Entregue · hh:mm", "Cliente viu · hh:mm" ou "Não chegou · avisar cliente" (abre o WhatsApp do barbeiro com a confirmação pronta). Código: `entregaSelo()` em `app.js`, carregado em `recarregaPainel()`.
+- 19/12: **Aviso de volta ao barbeiro** (`meta-whatsapp-webhook` v27): quando a confirmação ao cliente é entregue (ou falha), o número do app manda ao barbeiro um texto livre "Confirmação entregue" com link wa.me do cliente, ou "A confirmação não chegou" com a mensagem pronta. Um aviso por confirmação (dedupe `barbeiro:entrega:<id do envio>`). Só chega se a conversa do barbeiro com o número estiver aberta (24 h); senão a Meta recusa (`meta_131047`) e vale o selo do painel. Desliga com o segredo `META_WHATSAPP_AVISO_ENTREGA=false`.
+- 19/12: botão "WhatsApp" do cartão virou "Falar com o cliente" (abre o WhatsApp do próprio barbeiro).
 - 17/12: WhatsApp oficial funcionando de ponta a ponta (aviso ao barbeiro, Confirmar/Recusar no WhatsApp, resposta ao cliente em ~1 s). Cliente sempre recebe (sem caixinha). Modelos `aviso_cancelamento_barbeiro` e `lembrete_agendamento_cliente` em análise; código pronto (notificar v55) atrás das flags `META_WHATSAPP_BARBER_CANCEL_TEMPLATE_APPROVED` e `META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED`.
 
 ## Central de ajuda com IA e chamados (17/12/2026)
