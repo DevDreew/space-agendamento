@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v58` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v59` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (preparado, desligado)
@@ -114,3 +114,10 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 ## Página do mapa /buscar
 - 18/12/2026: v1.5 aprovada pelo Drew (vídeo comparando com a v1.0). Só mudou a cor: filtro SVG `#noite` (grafite, ruas cinza claro, nomes claros) no lugar do filtro preto/dourado. Comportamento igual (segurar para mover, rolagem, pinos, card, GPS). A v1.0 é o buscar.html do commit `1b27ac8`; para voltar: `git checkout 1b27ac8 -- buscar.html` e publicar.
 - 17/12/2026: o Drew pediu para voltar ao mapa e ao GPS como estavam (mapa escuro com tom dourado, lista e mapa na página, segurar para mover no celular). As tentativas de mapa claro, colorido e "modo carro" foram desfeitas. Não mudar o visual do mapa sem o Drew aprovar uma prévia antes.
+
+## Página de vendas para barbeiros /barbearias (19/12/2026)
+- Arquivo `barbearias.html` (editar direto, não passa pelo build), rota `/barbearias` no `vercel.json`. Aprovada pelo Drew com prévia.
+- Serve para conseguir barbearias novas: link para WhatsApp, bio do Instagram, anúncios, QR em panfleto e Google.
+- Só dados reais: Solo R$ 69,90 (1 barbeiro), Barbearia R$ 89,90 (até 4, +R$ 15 por barbeiro), 15 dias grátis, anual com 2 meses grátis, Destaque R$ 29,90/30 dias, Pix/cartão/débito automático. Sem depoimentos inventados; o celular do topo é "exemplo ilustrativo".
+- Botões levam ao cadastro com o plano: `/painel?plano=solo#cadastro` e `/painel?plano=barbearia#cadastro`. Se o preço mudar no app, mudar aqui também.
+- O link "barbearias" não é reservado no banco (`001_schema.sql` só reserva painel, api, admin, index, assets): reservar numa migração futura, com aprovação do Drew.

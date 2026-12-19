@@ -3645,7 +3645,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261219125804";
+const VERSAO = "20261219171135";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {

@@ -3,6 +3,7 @@
 Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
 
 - 19/12/2026 · Drew · Barbeiro saber se a confirmação chegou ao cliente (status no painel, aviso de volta, botão falar com o cliente) · feito
+- 19/12/2026 · Drew · Página de vendas para barbeiros (/barbearias) para conseguir barbearias novas · feito
 - 19/12/2026 · Drew · Envio da confirmação pelo número do próprio barbeiro (Coexistência da Meta) · aguardando o Drew (depois da verificação da empresa)
 - 15/12/2026 · Drew · Mensagem automática de cada cliente para o barbeiro, confirmação/recusa no WhatsApp e aviso automático ao cliente, com link direto de remarcar por barbearia/agendamento · em andamento (migração, segredos, Edge Functions desligadas e webhook prontos em 15/12; falta aprovação dos templates, publicar o app na Meta, teste controlado e publicar o front)
 - 14/12/2026 · Drew · Opção de baixar o app e lembrete de ativar notificação, no estilo da notificação do iPhone com a barrinha carregando · feito
