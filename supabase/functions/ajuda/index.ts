@@ -19,7 +19,7 @@ import {
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const CHAVE = () => (Deno.env.get("ANTHROPIC_API_KEY") || "").trim();
 const MODELO = () => (Deno.env.get("AJUDA_MODELO") || "claude-haiku-5-5").trim();
-const ORIGENS = ["https://dreewsolution.vercel.app", "http://localhost:8000", "http://127.0.0.1:8000"];
+const ORIGENS = ["https://dreewsolution.vercel.app", "https://dreewsolution.com.br", "https://www.dreewsolution.com.br", "http://localhost:8000", "http://127.0.0.1:8000"];
 
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";

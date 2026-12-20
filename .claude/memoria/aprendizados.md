@@ -49,3 +49,4 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 20/12/2026 · Página nova do site: copiar o CSS e os componentes de uma página que já existe (ex.: /buscar) em vez de inventar estilo. O Drew rejeita visual "com cara de IA" (degradê, brilho, mockup colorido).
 - 20/12/2026 · Canonical nunca aponta para um endereço que redireciona: como / redireciona para /buscar, o canonical e o sitemap usam /buscar.
 - 20/12/2026 · Registro.br: o modo simples (Configurar endereçamento) não aceita TXT; é preciso o Modo avançado, que deixa o domínio "em transição" por alguns minutos (o site continua no ar).
+- 20/12/2026 · Domínio novo exige liberar a origem nas edge functions com lista própria de CORS: a `ajuda` só aceitava dreewsolution.vercel.app e o chamado falhava em dreewsolution.com.br (só OPTIONS nos logs, nenhum POST). Corrigido na v3 (aceita .com.br e www). Ao criar função nova, incluir os três domínios.
