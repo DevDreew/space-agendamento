@@ -135,3 +135,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - CSP do `vercel.json` libera www.googletagmanager.com (script) e *.google-analytics.com / *.analytics.google.com / *.googletagmanager.com (connect).
 - `sitemap.xml` (/, /barbearias, /termos, /privacidade em dreewsolution.com.br) e `robots.txt` (bloqueia /painel, /*/painel, /admin) na raiz.
 - Search Console: Drew está verificando o domínio por TXT no Registro.br; depois enviar `sitemap.xml` em Sitemaps.
+- Domínio oficial nas páginas públicas: canonical + og:url + og:image em https://dreewsolution.com.br. A página inicial oficial é /buscar (a raiz / redireciona para ela; o index.html da raiz é o app, então não dá para servir o mapa em /). Sitemap lista /buscar.
+- Títulos SEO: /buscar "Barbearias perto de você · Agende online | DreewSolution"; /barbearias "Agenda online para barbearia no WhatsApp · DreewSolution". JSON-LD: Organization (+ WebSite em /buscar, SoftwareApplication em /barbearias), sem preço.
+- Agente "SEO semanal DreewSolution" (segunda 9h07) atualizado com domínio novo, sitemap, robots e GA; segue só leitura.
+- O app Android (android/twa-manifest.json) continua em dreewsolution.vercel.app: não trocar sem refazer o assetlinks e a Play Store.

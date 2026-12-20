@@ -47,3 +47,5 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 20/12/2026 · O número oficial (Cloud API) não tem aplicativo de conversa: texto que chega só existe se o webhook guardar. Antes da migração 023 essas mensagens eram perdidas.
 - 20/12/2026 · A Meta manda o telefone com 55 na frente; na tela, tirar o 55 antes de formatar (senão vira "(55) 1191...").
 - 20/12/2026 · Página nova do site: copiar o CSS e os componentes de uma página que já existe (ex.: /buscar) em vez de inventar estilo. O Drew rejeita visual "com cara de IA" (degradê, brilho, mockup colorido).
+- 20/12/2026 · Canonical nunca aponta para um endereço que redireciona: como / redireciona para /buscar, o canonical e o sitemap usam /buscar.
+- 20/12/2026 · Registro.br: o modo simples (Configurar endereçamento) não aceita TXT; é preciso o Modo avançado, que deixa o domínio "em transição" por alguns minutos (o site continua no ar).

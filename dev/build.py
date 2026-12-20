@@ -27,7 +27,7 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#0b0b0c">
 <title>DreewSolution · Agendamento online</title>
 <meta name="description" content="Agende seu corte e barba pelo celular, sem cadastro.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="DreewSolution"><meta property="og:description" content="Escolha o serviço, veja o próximo horário livre e marque pelo celular, sem cadastro."><meta property="og:image" content="https://dreewsolution.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DreewSolution"><meta property="og:description" content="Escolha o serviço, veja o próximo horário livre e marque pelo celular, sem cadastro."><meta property="og:image" content="https://dreewsolution.com.br/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
