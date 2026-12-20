@@ -15,6 +15,7 @@ export type MetaConfig = {
   barberCancelTemplateApproved: boolean;
   clientReminderTemplateApproved: boolean;
   barberDeliveryNotice: boolean;
+  inboxAutoReply: boolean;
 };
 
 export type BookingLike = {
@@ -66,6 +67,9 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     // Aviso de volta ao barbeiro (confirmação entregue / não chegou). Ligado por padrão;
     // META_WHATSAPP_AVISO_ENTREGA=false desliga sem publicar código.
     barberDeliveryNotice: String(env.META_WHATSAPP_AVISO_ENTREGA ?? "true").trim().toLowerCase() !== "false",
+    // Mensagem escrita para o número do app vira chamado no /admin. A resposta automática
+    // ("Recebemos sua mensagem") sai uma vez por chamado novo; META_WHATSAPP_AUTO_RESPOSTA=false desliga.
+    inboxAutoReply: String(env.META_WHATSAPP_AUTO_RESPOSTA ?? "true").trim().toLowerCase() !== "false",
   };
 }
 
@@ -363,6 +367,83 @@ export function extractStatusEvents(body: any): WebhookStatusEvent[] {
   return events;
 }
 
+export type WebhookInboundMessage = {
+  messageId: string;
+  from: string; // só dígitos, como a Meta manda (ex.: 5511...)
+  name: string; // nome do perfil do WhatsApp, se a Meta mandar
+  kind: string; // text, audio, image, video, document, sticker, location, contacts...
+  text: string; // texto escrito ou uma descrição curta do que foi enviado
+  at: string; // ISO
+};
+
+const INBOUND_LABEL: Record<string, string> = {
+  audio: "[Mandou um áudio. O app não toca áudio: peça para escrever.]",
+  voice: "[Mandou um áudio. O app não toca áudio: peça para escrever.]",
+  image: "[Mandou uma foto.]",
+  video: "[Mandou um vídeo.]",
+  document: "[Mandou um arquivo.]",
+  sticker: "[Mandou uma figurinha.]",
+  location: "[Mandou uma localização.]",
+  contacts: "[Mandou um contato.]",
+};
+
+/**
+ * Mensagens que alguém escreveu para o número do app (não são toques em Confirmar/Recusar).
+ * Reações, avisos do sistema e mensagens sem remetente são ignorados.
+ */
+export function extractInboundMessages(body: any): WebhookInboundMessage[] {
+  const out: WebhookInboundMessage[] = [];
+  for (const entry of body?.entry || []) {
+    for (const change of entry?.changes || []) {
+      const value = change?.value || {};
+      const names = new Map<string, string>();
+      for (const c of value?.contacts || []) {
+        if (c?.wa_id) names.set(String(c.wa_id), String(c?.profile?.name || "").slice(0, 80));
+      }
+      for (const m of value?.messages || []) {
+        if (!m?.id || !m?.from) continue;
+        const kind = String(m?.type || "");
+        if (["reaction", "system", "unsupported", "request_welcome", "ephemeral"].includes(kind)) continue;
+        // Toque em botão de Confirmar/Recusar já é tratado como decisão.
+        const payload = m?.button?.payload || m?.interactive?.button_reply?.id || "";
+        if (parseBarberDecisionPayload(payload)) continue;
+        let text = "";
+        if (kind === "text") text = String(m?.text?.body || "");
+        else if (kind === "button") text = String(m?.button?.text || "");
+        else if (kind === "interactive") text = String(m?.interactive?.button_reply?.title || m?.interactive?.list_reply?.title || "");
+        else {
+          const legenda = String(m?.[kind]?.caption || "").trim();
+          text = (INBOUND_LABEL[kind] || `[Mandou uma mensagem do tipo ${kind || "desconhecido"}.]`) + (legenda ? ` ${legenda}` : "");
+        }
+        text = text.trim().slice(0, 4000);
+        if (!text) continue;
+        const ts = Number(m?.timestamp);
+        out.push({
+          messageId: String(m.id),
+          from: String(m.from).replace(/\D/g, ""),
+          name: names.get(String(m.from)) || "",
+          kind,
+          text,
+          at: new Date(Number.isFinite(ts) && ts > 0 ? ts * 1000 : Date.now()).toISOString(),
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/** Resposta automática, uma vez por chamado novo (texto livre: a conversa acabou de abrir). */
+export const INBOX_AUTO_REPLY =
+  "Olá! Aqui é a DreewSolution. Recebemos sua mensagem e vamos responder por aqui o quanto antes. " +
+  "Se for sobre um horário, fale direto com a sua barbearia pelo link de agendamento.";
+
+/** A Meta só aceita texto livre até 24 h depois da última mensagem da pessoa. */
+export function inboxWindowOpen(lastInboundAt: string | null | undefined, now = Date.now()) {
+  if (!lastInboundAt) return false;
+  const t = Date.parse(lastInboundAt);
+  return Number.isFinite(t) && now - t < 24 * 60 * 60 * 1000 - 60 * 1000;
+}
+
 function timingSafeEqual(a: string, b: string) {
   const x = new TextEncoder().encode(a);
   const y = new TextEncoder().encode(b);
@@ -399,6 +480,7 @@ export async function handleMetaWebhook(
   config: MetaConfig,
   decide: (event: WebhookDecisionEvent) => Promise<DecideResult>,
   onStatus?: (event: WebhookStatusEvent) => Promise<void>,
+  onMessage?: (event: WebhookInboundMessage) => Promise<void>,
 ) {
   const url = new URL(request.url);
   if (request.method === "GET") {
@@ -436,5 +518,11 @@ export async function handleMetaWebhook(
       try { await onStatus(event); statuses++; } catch { /* recibo é só registro: nunca derruba o webhook */ }
     }
   }
-  return Response.json({ ok: true, processed: results.length, results, statuses });
+  let inbound = 0;
+  if (onMessage) {
+    for (const event of extractInboundMessages(body)) {
+      try { await onMessage(event); inbound++; } catch { /* guardar a mensagem nunca derruba o webhook */ }
+    }
+  }
+  return Response.json({ ok: true, processed: results.length, results, statuses, inbound });
 }

@@ -1,4 +1,5 @@
-// Webhook oficial da Meta: recebe Confirmar/Recusar do barbeiro.
+// Webhook oficial da Meta: recebe Confirmar/Recusar do barbeiro e guarda mensagens escritas
+// para o número do app como chamado no /admin (migração 023).
 // Publicar com --no-verify-jwt: quem autentica é a assinatura X-Hub-Signature-256.
 // A alteração do agendamento é atômica/idempotente na RPC meta_whatsapp_decidir;
 // a mudança de status dispara o gatilho existente que chama `notificar`.
@@ -7,9 +8,13 @@ import {
   barberDeliveryText,
   barberPhoneAndOptIn,
   handleMetaWebhook,
+  INBOX_AUTO_REPLY,
   metaConfig,
+  normalizePhoneBR,
+  samePhoneBR,
   sendMetaTemplate,
   textPayload,
+  type WebhookInboundMessage,
 } from "../_shared/meta-whatsapp.ts";
 
 const sb = createClient(
@@ -52,6 +57,50 @@ async function avisarBarbeiroEntrega(config: ReturnType<typeof metaConfig>, mess
   }).eq("id", reserva.id);
 }
 
+// Quem escreveu para o número do app: barbeiro cadastrado, cliente de alguma barbearia ou visitante.
+async function quemEscreveu(from: string): Promise<{ papel: string; slug: string | null }> {
+  const { data: lojas } = await sb.from("shops").select("slug,config").neq("status", "suspenso");
+  for (const l of lojas || []) {
+    const c: any = l.config || {};
+    if (samePhoneBR(c.whatsapp, from) || (c.barbers || []).some((b: any) => samePhoneBR(b?.whatsapp, from))) {
+      return { papel: "barbeiro", slug: l.slug };
+    }
+  }
+  const local = normalizePhoneBR(from).replace(/^55/, "");
+  if (local) {
+    const { data: b } = await sb.from("bookings").select("shop_id").in("client_phone", [local, "55" + local])
+      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (b?.shop_id) {
+      const { data: l } = await sb.from("shops").select("slug").eq("id", b.shop_id).maybeSingle();
+      return { papel: "cliente", slug: l?.slug || null };
+    }
+  }
+  return { papel: "visitante", slug: null };
+}
+
+// Mensagem escrita para o número do app (migração 023): vira chamado no /admin.
+// No primeiro contato de cada chamado, responde uma vez: "Recebemos sua mensagem".
+async function guardarEntrada(config: ReturnType<typeof metaConfig>, m: WebhookInboundMessage) {
+  const quem = await quemEscreveu(m.from);
+  const { data, error } = await sb.rpc("whatsapp_entrada", {
+    p_wamid: m.messageId, p_from: m.from, p_nome: m.name, p_texto: m.text,
+    p_papel: quem.papel, p_slug: quem.slug, p_em: m.at,
+  });
+  if (error) { console.error("whatsapp_entrada falhou", error.code || "erro"); return; }
+  if (!data?.novo || !data?.chamado_id || !config.inboxAutoReply) return;
+  const r = await sendMetaTemplate(config, textPayload(m.from, INBOX_AUTO_REPLY));
+  await sb.from("chamado_mensagens").insert({
+    chamado_id: data.chamado_id, direcao: "saida", automatica: true, texto: INBOX_AUTO_REPLY,
+    wamid: r.ok ? r.messageId || null : null, status: r.ok ? "enviada" : "falhou", erro: r.ok ? null : r.error,
+  });
+}
+
+// Recibo de entrega também para as respostas do /admin (status só avança).
+const ORDEM_MSG: Record<string, string[]> = {
+  sent: ["ok"], delivered: ["ok", "enviada"], read: ["ok", "enviada", "entregue"], failed: ["ok", "enviada", "entregue", "lida"],
+};
+const NOME_MSG: Record<string, string> = { sent: "enviada", delivered: "entregue", read: "lida", failed: "falhou" };
+
 Deno.serve((req) => {
   const config = metaConfig(Deno.env.toObject());
   return handleMetaWebhook(req, config, async (event) => {
@@ -82,5 +131,10 @@ Deno.serve((req) => {
       .update({ meta_status: st.status, ...(st.status === "failed" ? { falha_entrega: st.errorCode || "meta_falhou" } : {}) })
       .eq("provider_message_id", st.messageId).or(filtro);
     try { await avisarBarbeiroEntrega(config, st.messageId, st.status); } catch (e) { console.error("aviso_entrega", String(e).slice(0, 120)); }
+    await sb.from("chamado_mensagens")
+      .update({ status: NOME_MSG[st.status], ...(st.status === "failed" ? { erro: st.errorCode || "meta_falhou" } : {}) })
+      .eq("wamid", st.messageId).in("status", ORDEM_MSG[st.status]);
+  }, async (m) => {
+    try { await guardarEntrada(config, m); } catch (e) { console.error("entrada", String(e).slice(0, 120)); }
   });
 });

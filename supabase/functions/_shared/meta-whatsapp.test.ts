@@ -7,6 +7,8 @@ import {
   clientReminderPayload,
   clientTemplatePayload,
   extractDecisionEvents,
+  extractInboundMessages,
+  inboxWindowOpen,
   extractStatusEvents,
   handleMetaWebhook,
   isAuthorizedBarberSender,
@@ -227,4 +229,53 @@ test("sendMetaTemplate devolve o message_status da Meta (accepted/held)", async 
   const r = await sendMetaTemplate(cfg, {}, f);
   assert.equal(r.ok, true);
   assert.equal((r as any).messageStatus, "held_for_quality_assessment");
+});
+
+test("mensagem escrita para o número do app vira entrada; botão de decisão e reação não", () => {
+  const body = { entry: [{ changes: [{ value: {
+    contacts: [{ wa_id: "5511912345678", profile: { name: "Carlos" } }],
+    messages: [
+      { id: "w1", from: "5511912345678", timestamp: "1766000000", type: "text", text: { body: "  Quero saber do plano  " } },
+      { id: "w2", from: "5511912345678", type: "audio", audio: { id: "a" } },
+      { id: "w3", from: "5511912345678", type: "image", image: { caption: "minha fachada" } },
+      { id: "w4", from: "5511912345678", type: "reaction", reaction: { emoji: "👍" } },
+      { id: "w5", from: "5511912345678", type: "button", button: { payload: "booking:confirm:11111111-1111-4111-8111-111111111111", text: "Confirmar" } },
+      { id: "w6", from: "5511912345678", type: "text", text: { body: "   " } },
+    ],
+  } }] }] };
+  const m = extractInboundMessages(body);
+  assert.deepEqual(m.map((x) => x.messageId), ["w1", "w2", "w3"]);
+  assert.equal(m[0].text, "Quero saber do plano");
+  assert.equal(m[0].name, "Carlos");
+  assert.equal(m[0].at, new Date(1766000000 * 1000).toISOString());
+  assert.match(m[1].text, /áudio/);
+  assert.match(m[2].text, /foto.*minha fachada/);
+});
+
+test("janela de 24 h para responder", () => {
+  const agora = Date.parse("2026-12-20T12:00:00Z");
+  assert.equal(inboxWindowOpen("2026-12-20T00:00:00Z", agora), true);
+  assert.equal(inboxWindowOpen("2026-12-19T12:00:30Z", agora), false); // menos de 1 min de folga
+  assert.equal(inboxWindowOpen("2026-12-19T11:00:00Z", agora), false);
+  assert.equal(inboxWindowOpen(null, agora), false);
+});
+
+test("webhook chama onMessage só para mensagens escritas", async () => {
+  const secret = "segredo-teste";
+  const corpo = JSON.stringify({ entry: [{ changes: [{ value: { messages: [
+    { id: "x1", from: "5511912345678", type: "text", text: { body: "oi" } },
+  ] } }] }] });
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = [...new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(corpo)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const recebidas: string[] = [];
+  const res = await handleMetaWebhook(
+    new Request("https://x/y", { method: "POST", body: corpo, headers: { "x-hub-signature-256": "sha256=" + sig } }),
+    { enabled: true, appSecret: secret } as any,
+    async () => ({ ignored: true }),
+    async () => {},
+    async (m) => { recebidas.push(m.text); },
+  );
+  const j = await res.json();
+  assert.equal(j.inbound, 1);
+  assert.deepEqual(recebidas, ["oi"]);
 });

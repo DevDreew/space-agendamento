@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v59` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v60` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (preparado, desligado)
@@ -116,8 +116,16 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - 17/12/2026: o Drew pediu para voltar ao mapa e ao GPS como estavam (mapa escuro com tom dourado, lista e mapa na página, segurar para mover no celular). As tentativas de mapa claro, colorido e "modo carro" foram desfeitas. Não mudar o visual do mapa sem o Drew aprovar uma prévia antes.
 
 ## Página de vendas para barbeiros /barbearias (19/12/2026)
-- Arquivo `barbearias.html` (editar direto, não passa pelo build), rota `/barbearias` no `vercel.json`. Aprovada pelo Drew com prévia.
+- Arquivo `barbearias.html` (editar direto, não passa pelo build), rota `/barbearias` no `vercel.json`. 20/12: refeita com o mesmo CSS e componentes da aba "Adicionar barbearia" do `/buscar` (topo com abas, cartões de plano, lista de recursos), a pedido do Drew ("muita cor e cara de AI"). Não usar degradê, brilho nem cor fora do padrão.
 - Serve para conseguir barbearias novas: link para WhatsApp, bio do Instagram, anúncios, QR em panfleto e Google.
 - Só dados reais: Solo R$ 69,90 (1 barbeiro), Barbearia R$ 89,90 (até 4, +R$ 15 por barbeiro), 15 dias grátis, anual com 2 meses grátis, Destaque R$ 29,90/30 dias, Pix/cartão/débito automático. Sem depoimentos inventados; o celular do topo é "exemplo ilustrativo".
 - Botões levam ao cadastro com o plano: `/painel?plano=solo#cadastro` e `/painel?plano=barbearia#cadastro`. Se o preço mudar no app, mudar aqui também.
 - O link "barbearias" não é reservado no banco (`001_schema.sql` só reserva painel, api, admin, index, assets): reservar numa migração futura, com aprovação do Drew.
+
+## Caixa de entrada do WhatsApp do app (20/12/2026, migração 023)
+- Mensagem escrita para o número do app (11 92793-1815) vira chamado em /admin > Chamados (origem `whatsapp`). Antes disso, texto escrito para o número era perdido.
+- Banco: `chamados.ultima_entrada` (janela de 24 h), tabela `chamado_mensagens` (entrada/saída, wamid, status enviada/entregue/lida/falhou), função `whatsapp_entrada` (só service role; junta no chamado aberto do mesmo número, limite 60 por hora) e `admin_chamado_mensagens` (só o dono).
+- Webhook `meta-whatsapp-webhook` v28: `extractInboundMessages` (ignora reação e botões Confirmar/Recusar), identifica barbeiro/cliente/visitante, resposta automática uma vez por chamado novo (`INBOX_AUTO_REPLY`; desliga com o segredo `META_WHATSAPP_AUTO_RESPOSTA=false`). Recibos também atualizam `chamado_mensagens`.
+- Função nova `admin-whatsapp` v1 (sem JWT no gateway; confere o dono em `platform_admins`): envia a resposta do /admin como texto livre, só se `ultima_entrada` tiver menos de 24 h (senão `janela_fechada`).
+- Tela: `cardZap()` em `telaChamados()` (app.js): conversa, caixa de resposta com o horário limite, sem link wa.me (o WhatsApp pessoal do Drew não fala com barbearias). Teste: `dev/tools/real/chamados_zap.py`.
+- Contato do site: mapa (Dúvidas e rodapé), /barbearias, termos e privacidade apontam para o número do app (antes era o pessoal do Drew).

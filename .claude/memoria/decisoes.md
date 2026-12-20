@@ -32,3 +32,4 @@ Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por qu
 - Tentei mapa claro preto e branco, depois colorido, depois escuro "modo carro" com layout de tela cheia no celular. O Drew pediu para voltar tudo como estava. Próximas mudanças no mapa: mostrar prévia e esperar aprovação antes de publicar.
 
 - 19/12/2026 · Página de vendas separada (/barbearias) em vez de mudar a página inicial: a página inicial continua sendo o mapa para clientes.
+- 20/12/2026 · Contato do site (dúvidas, termos, privacidade) é o número do app, com caixa de entrada no /admin. Escolha do Drew (opção 1 + caminho B). O número pessoal do Drew sai do site.

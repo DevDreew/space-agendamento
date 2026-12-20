@@ -1010,6 +1010,13 @@ a.btn.feito{opacity:.7}
 .ch-conv{margin:0 0 12px}.ch-conv summary{cursor:pointer;color:var(--ouro-claro);min-height:44px;display:flex;align-items:center}
 .ch-conv[open]{display:flex;flex-direction:column;gap:8px}
 .ch-card .dl a{color:var(--ouro-claro);display:inline-flex;align-items:center;gap:4px}
+/* Chamados do WhatsApp do app (migração 023) */
+.ch-wa{display:inline-flex;align-items:center;gap:5px}.ch-wa .i{width:14px;height:14px}
+.ch-fio{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:var(--preto);border:1px solid var(--linha);border-radius:10px}
+.ch-fio .ajd-m{max-width:88%}
+.ch-hora{display:block;margin-top:4px;font-size:11.5px;opacity:.75}
+.ch-fechada{display:flex;gap:8px;align-items:flex-start;color:var(--cinza);font-size:14px;margin:0 0 12px}.ch-fechada .i{width:16px;height:16px;flex:none;margin-top:2px}
+.ch-zap .acoes{margin-bottom:14px}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
 .sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
@@ -2145,6 +2152,12 @@ const StoreSB = {
         this.chamados = chm && !chm.error && chm.data || [];
       } catch (e) {
         this.chamados = [];
+      }
+      try {
+        const mm = await this.sb.rpc("admin_chamado_mensagens");
+        this.chMsgs = mm && !mm.error && mm.data || [];
+      } catch (e) {
+        this.chMsgs = [];
       }
       try {
         const ex = await this.sb.rpc("admin_exclusoes");
@@ -3645,7 +3658,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261219171135";
+const VERSAO = "20261220100356";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -6575,13 +6588,38 @@ Object.assign(ACOES, {
   },
   async "adm-ch-recarregar"() {
     try {
-      const r = await Store.sb.rpc("admin_chamados");
+      const [r, mm] = await Promise.all([Store.sb.rpc("admin_chamados"), Store.sb.rpc("admin_chamado_mensagens")]);
       if (!r.error) {
         Store.chamados = r.data || [];
+        if (mm && !mm.error) Store.chMsgs = mm.data || [];
         R(true);
       }
     } catch (e) {
     }
+  },
+  async "adm-ch-responder"(id) {
+    const c = (Store.chamados || []).find((x) => x.id == id), el = document.getElementById("chr-" + id), texto = el ? el.value.trim() : "";
+    if (!c || !texto || Store.chEnviando) return;
+    Store.chEnviando = id;
+    R(true);
+    let r;
+    try {
+      const x = await Store.sb.functions.invoke("admin-whatsapp", { body: { chamado_id: id, texto } });
+      r = x && x.data || { ok: false };
+    } catch (e) {
+      r = { ok: false };
+    }
+    Store.chEnviando = null;
+    if (r.mensagem) (Store.chMsgs = Store.chMsgs || []).push(r.mensagem);
+    if (r.ok) {
+      U.chRasc = Object.assign(U.chRasc || {}, { [id]: "" });
+      if (c.status == "aberto") c.status = "andamento";
+      toast("Resposta enviada pelo WhatsApp do app.");
+    } else {
+      U.chRasc = Object.assign(U.chRasc || {}, { [id]: texto });
+      toast(r.erro == "janela_fechada" ? "Passaram 24 h desde a \xFAltima mensagem. S\xF3 d\xE1 para responder quando a pessoa escrever de novo." : r.erro == "sem_permissao" ? "S\xF3 o dono do app pode responder." : "N\xE3o consegui enviar. Tente de novo.");
+    }
+    R(true);
   },
   async "adm-ch-status"(v) {
     const [id, st] = String(v).split("|");
@@ -6636,6 +6674,7 @@ function telaChamados() {
     return t.length >= 10 ? `<a href="${wa(t, "Ol\xE1, " + String(c.nome || "").split(" ")[0] + "! Aqui \xE9 da equipe DreewSolution, sobre o seu chamado: ")}" target="_blank" rel="noopener">${I("marca-whatsapp")}${esc(fone(t))}</a>` : esc(v);
   };
   const card = (c) => {
+    if (c.origem == "whatsapp") return cardZap(c);
     const s = st[c.status] || st.aberto, num = String(c.id).slice(0, 8).toUpperCase(), conv = Array.isArray(c.conversa) ? c.conversa : [];
     return `<article class="painel ch-card"><div class="ch-topo"><span class="pill ${s[0]}">${s[1]}</span><small>#${num} \xB7 ${esc(new Date(c.criado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))} \xB7 ${c.origem == "ia" ? "aberto pela IA" : "formul\xE1rio"}</small></div>
   <h3>${esc(c.assunto)}</h3><dl class="dl"><dt>Quem</dt><dd>${esc(c.nome || "Sem nome")} \xB7 ${pap[c.papel] || "Visitante"}</dd><dt>Contato</dt><dd>${contato(c)}</dd><dt>Barbearia</dt><dd>${c.shop_slug ? `<a href="/${esc(c.shop_slug)}" target="_blank" rel="noopener">/${esc(c.shop_slug)}</a>` : "\u2014"}</dd></dl>
@@ -6644,9 +6683,24 @@ function telaChamados() {
   <div class="campo"><label for="chn-${c.id}">Anota\xE7\xE3o interna</label><textarea id="chn-${c.id}" rows="2" maxlength="2000" placeholder="O que foi feito, pr\xF3ximo passo\u2026">${esc(c.nota || "")}</textarea></div>
   <div class="acoes">${c.status != "andamento" && c.status != "resolvido" ? `<button class="btn sec peq" data-a="adm-ch-status" data-v="${c.id}|andamento">${I("clock")}Em andamento</button>` : ""}${c.status != "resolvido" ? `<button class="btn peq" data-a="adm-ch-status" data-v="${c.id}|resolvido">${I("check")}Resolvido</button>` : `<button class="btn sec peq" data-a="adm-ch-status" data-v="${c.id}|aberto">Reabrir</button>`}</div></article>`;
   };
+  const foneZap = (v) => {
+    const d = String(v || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+    return d ? fone(d) : "";
+  };
+  const stMsg = { enviada: "enviada", entregue: "entregue", lida: "lida", falhou: "n\xE3o chegou" };
+  const cardZap = (c) => {
+    const s = st[c.status] || st.aberto, num = String(c.id).slice(0, 8).toUpperCase(), msgs = (Store.chMsgs || []).filter((m) => m.chamado_id == c.id), fim = c.ultima_entrada ? Date.parse(c.ultima_entrada) + 864e5 : 0, aberta = fim - 6e4 > Date.now(), env = Store.chEnviando == c.id, rasc = (U.chRasc || {})[c.id] || "";
+    const hora = (d) => new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    return `<article class="painel ch-card ch-zap"><div class="ch-topo"><span class="pill ${s[0]}">${s[1]}</span><span class="pill ch-wa">${I("marca-whatsapp")}WhatsApp do app</span><small>#${num} \xB7 ${esc(hora(c.criado_em))}</small></div>
+  <h3>${esc(c.nome || foneZap(c.contato) || "Sem nome")}</h3><dl class="dl"><dt>N\xFAmero</dt><dd>${esc(foneZap(c.contato))}</dd><dt>Quem</dt><dd>${pap[c.papel] || "Visitante"}${c.shop_slug ? ` \xB7 <a href="/${esc(c.shop_slug)}" target="_blank" rel="noopener">/${esc(c.shop_slug)}</a>` : ""}</dd></dl>
+  <div class="ch-fio" role="log" aria-label="Conversa no WhatsApp">${(msgs.length ? msgs : [{ direcao: "entrada", texto: c.mensagem, criado_em: c.criado_em, status: "ok" }]).map((m) => `<p class="ajd-m ${m.direcao == "saida" ? "ajd-eu" : "ajd-ia"}">${ajdTexto(m.texto)}<small class="ch-hora">${m.automatica ? "Resposta autom\xE1tica \xB7 " : ""}${esc(hora(m.criado_em))}${m.direcao == "saida" && stMsg[m.status] ? " \xB7 " + stMsg[m.status] : ""}${m.status == "falhou" && m.erro ? " (" + esc(m.erro) + ")" : ""}</small></p>`).join("")}</div>
+  ${c.status == "resolvido" ? "" : aberta ? `<div class="campo"><label for="chr-${c.id}">Responder pelo WhatsApp do app</label><textarea id="chr-${c.id}" rows="3" maxlength="4000" placeholder="Escreva a resposta\u2026">${esc(rasc)}</textarea><span class="ajuda">Pode responder at\xE9 ${esc(hora(fim))}. Depois disso, s\xF3 quando a pessoa escrever de novo (regra da Meta).</span></div><div class="acoes"><button class="btn peq" data-a="adm-ch-responder" data-v="${c.id}"${env ? " disabled" : ""}>${I("send")}${env ? "Enviando\u2026" : "Enviar resposta"}</button></div>` : `<p class="ch-fechada">${I("clock")}Passaram 24 h desde a \xFAltima mensagem. A Meta s\xF3 deixa responder quando a pessoa escrever de novo.</p>`}
+  <div class="campo"><label for="chn-${c.id}">Anota\xE7\xE3o interna</label><textarea id="chn-${c.id}" rows="2" maxlength="2000" placeholder="O que foi feito, pr\xF3ximo passo\u2026">${esc(c.nota || "")}</textarea></div>
+  <div class="acoes">${c.status != "resolvido" ? `<button class="btn sec peq" data-a="adm-ch-status" data-v="${c.id}|resolvido">${I("check")}Resolvido</button>` : `<button class="btn sec peq" data-a="adm-ch-status" data-v="${c.id}|aberto">Reabrir</button>`}</div></article>`;
+  };
   const ab = L.filter((c) => c.status != "resolvido"), fe = L.filter((c) => c.status == "resolvido");
   return `<div class="acoes" style="margin:0 0 14px"><button class="btn sec peq" data-a="adm-ch-recarregar">${I("refresh-cw")}Atualizar</button></div>
- ${L.length ? "" : `<section class="painel"><h3>Nenhum chamado ainda</h3><p class="q">Quando um barbeiro ou cliente pedir ajuda pelo bot\xE3o Ajuda do app e a IA n\xE3o resolver, o chamado aparece aqui.</p></section>`}
+ ${L.length ? "" : `<section class="painel"><h3>Nenhum chamado ainda</h3><p class="q">Quando um barbeiro ou cliente pedir ajuda pelo bot\xE3o Ajuda do app, ou escrever para o WhatsApp do app, o chamado aparece aqui.</p></section>`}
  ${ab.length ? `<h2 class="ch-sec">Abertos (${ab.length})</h2>${ab.map(card).join("")}` : ""}${fe.length ? `<h2 class="ch-sec">Resolvidos (${fe.length})</h2>${fe.map(card).join("")}` : ""}`;
 }
 ajdInit();

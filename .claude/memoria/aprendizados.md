@@ -44,3 +44,6 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - Desde 17/12 18h: 12 envios (barbeiro e cliente), 12 entregues e lidos. 1 toque de Confirmar pelo WhatsApp (Bryan, 20:21:37) gravou e o cliente recebeu. Nenhum erro no webhook (38 chamadas, todas 200), nenhum erro de pagamento (os únicos erros já registrados foram 132001 do nome do modelo e 2500 da configuração, ambos de 17/12 e corrigidos).
 - Tempo: nosso lado 0,5 a 1,2 s; a Meta segura toda mensagem ~50 s antes de enviar (sent); a entrega no celular sai ~1 s depois do sent. Vale igual para confirmação pelo app e pelo botão.
 - Migração 021 + notificar v58: grava `meta_resposta` (message_status da resposta imediata da Meta) para provar se é retenção por avaliação de qualidade.
+- 20/12/2026 · O número oficial (Cloud API) não tem aplicativo de conversa: texto que chega só existe se o webhook guardar. Antes da migração 023 essas mensagens eram perdidas.
+- 20/12/2026 · A Meta manda o telefone com 55 na frente; na tela, tirar o 55 antes de formatar (senão vira "(55) 1191...").
+- 20/12/2026 · Página nova do site: copiar o CSS e os componentes de uma página que já existe (ex.: /buscar) em vez de inventar estilo. O Drew rejeita visual "com cara de IA" (degradê, brilho, mockup colorido).
