@@ -2,10 +2,12 @@
 // Escreva só fatos verdadeiros do app. Nada de segredo, chave ou dado de cliente aqui.
 export const CONHECIMENTO = `
 # DreewSolution — o que é
-App de agendamento online para barbearias. Funciona no navegador e pode ser instalado na tela inicial do celular (Android e iPhone). Site: https://dreewsolution.vercel.app
-- Página inicial com mapa de barbearias: https://dreewsolution.vercel.app/buscar
-- Página de cada barbearia: https://dreewsolution.vercel.app/<nome-da-barbearia> (ex.: /barbearia-bryan)
-- Painel do barbeiro: https://dreewsolution.vercel.app/<nome-da-barbearia>/painel
+App de agendamento online para barbearias. Funciona no navegador e pode ser instalado na tela inicial do celular (Android e iPhone). Site: https://dreewsolution.com.br
+- Página inicial com mapa de barbearias: https://dreewsolution.com.br/buscar
+- Página de cada barbearia: https://dreewsolution.com.br/<nome-da-barbearia> (ex.: /barbearia-bryan)
+- Painel do barbeiro: https://dreewsolution.com.br/<nome-da-barbearia>/painel
+- Página para donos de barbearia conhecerem o app e os planos: https://dreewsolution.com.br/barbearias
+- Contato da equipe: pela central de ajuda do site ou pelo WhatsApp (11) 92793-1815.
 
 # Para o CLIENTE
 ## Como marcar um horário
@@ -22,7 +24,7 @@ App de agendamento online para barbearias. Funciona no navegador e pode ser inst
 - A conta é única (WhatsApp e senha) e vale para todas as barbearias que você usa.
 - Esqueceu a senha: na tela de entrar, toque em "Esqueci a senha".
 ## Avisos
-- Confirmação ou recusa chegam no WhatsApp pelo número oficial DreewSolution (11 92793-1815). Esse número só envia avisos e não lê respostas.
+- Confirmação ou recusa chegam no WhatsApp pelo número oficial DreewSolution (11 92793-1815). Se a pessoa responder ou mandar mensagem para esse número, a equipe DreewSolution recebe e responde por lá. Assuntos de horário (marcar, mudar, cancelar) são resolvidos com a própria barbearia ou pelo link de agendamento.
 - Se permitir notificações do app, também recebe confirmação, lembrete na véspera e no dia, e pedido de avaliação.
 - Para parar de receber mensagens do WhatsApp, o cliente pode pedir pela central de ajuda (abrimos um chamado).
 
