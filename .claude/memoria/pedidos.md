@@ -27,3 +27,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - Drew pediu feedback/ajuda no site com IA que responde barbeiro e cliente sobre o app e abre chamado; chamados num portal na conta de dono. Escolhas: IA Claude (Anthropic); aviso só no portal; e-mail de referência endrewfaisca0@gmail.com; robô só responde e abre chamado (não mexe em dados).
 - Pendente: Drew cadastrar `ANTHROPIC_API_KEY` no Supabase. Sugestões do Samuka para a página /buscar (mapa em tela cheia estilo Google Maps, busca fixa com atalhos, lista por proximidade com GPS, cores preto + laranja/amarelo vivo) ficaram anotadas, não feitas.
 - Pedido do Bryan: esconder o domínio DreewSolution (domínio próprio por barbearia). Aguardando decisão do Drew.
+- 20/12/2026 · Drew: daqui pra frente foco só em agentes e site. Pediu Google Analytics e Search Console no site (GA instalado; Search Console em verificação).

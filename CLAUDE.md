@@ -78,3 +78,4 @@ As skills são genéricas (servem para qualquer projeto e área) e, aqui, seguem
 | Procurar e instalar skills novas (skills.sh) | find-skills |
 | Planejar conteúdo e marketing (temas, calendário, o que postar) | content-strategy |
 | Revisar animações e movimento das telas (chamar com /review-animations) | review-animations |
+| Auditoria de SEO do site (títulos, sitemap, indexação, Search Console) | seo-audit |

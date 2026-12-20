@@ -1,5 +1,6 @@
 import re,json,pathlib,sys,subprocess
 SUPA='--real' in sys.argv
+GA="<script>(function(){var p=location.pathname,h=location.hostname;if(/painel|admin/.test(p)||!/dreewsolution\\.(com\\.br|vercel\\.app)$/.test(h))return;var s=document.createElement(\"script\");s.async=1;s.src=\"https://www.googletagmanager.com/gtag/js?id=G-NZRKWW8KV1\";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag(\"js\",new Date());gtag(\"config\",\"G-NZRKWW8KV1\")})();</script>"
 b=pathlib.Path(__file__).resolve().parent
 SAIDA=b/'deploy' if (b/'deploy').is_dir() else b.parent
 names="refresh-cw life-buoy send bot inbox message-circle-question mail share-2 share eye-off scissors qr-code printer shopping-bag circle-check calendar-days clock users check x message-circle chevron-left chevron-right plus trending-up trending-down settings chart-column ban map-pin search trash-2 pencil lock hourglass user-x arrow-right repeat store bell wallet triangle-alert lightbulb activity crown user-check eye star badge-check minus circle house log-out external-link copy calendar-clock moon check-check circle-alert".split()
@@ -35,7 +36,7 @@ html=f'''<!doctype html>
 <meta name="apple-mobile-web-app-title" content="DreewSolution">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{(b/'src/app.css').read_text()}</style></head>
+<style>{(b/'src/app.css').read_text()}</style>'''+(GA if SUPA else '')+f'''</head>
 <body>@@SPLASH@@<div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 ''' + ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n' if SUPA else '') + f'''<script>const ICONS={json.dumps(ic,ensure_ascii=False)};
 {js}</script></body></html>

@@ -129,3 +129,9 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Função nova `admin-whatsapp` v1 (sem JWT no gateway; confere o dono em `platform_admins`): envia a resposta do /admin como texto livre, só se `ultima_entrada` tiver menos de 24 h (senão `janela_fechada`).
 - Tela: `cardZap()` em `telaChamados()` (app.js): conversa, caixa de resposta com o horário limite, sem link wa.me (o WhatsApp pessoal do Drew não fala com barbearias). Teste: `dev/tools/real/chamados_zap.py`.
 - Contato do site: mapa (Dúvidas e rodapé), /barbearias, termos e privacidade apontam para o número do app (antes era o pessoal do Drew).
+
+## Google Analytics, sitemap e robots (20/12/2026)
+- GA4 `G-NZRKWW8KV1` (ID público) em buscar, barbearias, termos, privacidade e no app (`dev/build.py`, variável `GA`, só no build `--real`). O script não carrega em caminhos com `painel`/`admin` nem fora de dreewsolution.com.br/.vercel.app (testes locais ficam de fora).
+- CSP do `vercel.json` libera www.googletagmanager.com (script) e *.google-analytics.com / *.analytics.google.com / *.googletagmanager.com (connect).
+- `sitemap.xml` (/, /barbearias, /termos, /privacidade em dreewsolution.com.br) e `robots.txt` (bloqueia /painel, /*/painel, /admin) na raiz.
+- Search Console: Drew está verificando o domínio por TXT no Registro.br; depois enviar `sitemap.xml` em Sitemaps.

@@ -33,3 +33,4 @@ Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por qu
 
 - 19/12/2026 · Página de vendas separada (/barbearias) em vez de mudar a página inicial: a página inicial continua sendo o mapa para clientes.
 - 20/12/2026 · Contato do site (dúvidas, termos, privacidade) é o número do app, com caixa de entrada no /admin. Escolha do Drew (opção 1 + caminho B). O número pessoal do Drew sai do site.
+- 20/12/2026 · Google Analytics só nas páginas públicas e de agendamento, nunca nos painéis de barbearia/admin; privacidade cita o GA. Sem conector pago de GA/Search Console por enquanto: Drew manda prints e o agente de SEO analisa.
