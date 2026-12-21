@@ -8,7 +8,7 @@
           "value": "space-agendamento.vercel.app"
         }
       ],
-      "destination": "https://dreewsolution.vercel.app/:path*",
+      "destination": "https://dreewsolution.com.br/:path*",
       "permanent": true
     },
     {

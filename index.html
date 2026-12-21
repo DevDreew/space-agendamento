@@ -3639,7 +3639,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261220123948";
+const VERSAO = "20261221105143";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4095,7 +4095,22 @@ addEventListener("resize", () => {
   clearTimeout(window._tAj);
   window._tAj = setTimeout(ajustaTitulos, 120);
 });
+function canonico() {
+  let l = document.querySelector("link[rel=canonical]");
+  const ok = REAL && SLUG && !PAINEL && Store.mode == "cliente";
+  if (!ok) {
+    if (l) l.remove();
+    return;
+  }
+  if (!l) {
+    l = document.createElement("link");
+    l.rel = "canonical";
+    document.head.appendChild(l);
+  }
+  l.href = "https://dreewsolution.com.br/" + SLUG;
+}
 function R(forca) {
+  canonico();
   setTimeout(ajustaTitulos, 0);
   setTimeout(mostraBarbeiro, 0);
   setTimeout(tiraSplash, REAL && !Store.ready && PAINEL ? 900 : 250);

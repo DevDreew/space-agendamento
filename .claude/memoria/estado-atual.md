@@ -79,7 +79,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 014 (`supabase/014_plano_app.sql`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
-- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v60` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real`. `sw.js` `CACHE` atual: `space-v63` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/test.py` e `dev/tools/real/*.py` (subir `python3 serve.py` em `dev/tools/real`). `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (preparado, desligado)
@@ -133,9 +133,11 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 ## Google Analytics, sitemap e robots (20/12/2026)
 - GA4 `G-NZRKWW8KV1` (ID público) em buscar, barbearias, termos, privacidade e no app (`dev/build.py`, variável `GA`, só no build `--real`). O script não carrega em caminhos com `painel`/`admin` nem fora de dreewsolution.com.br/.vercel.app (testes locais ficam de fora).
 - CSP do `vercel.json` libera www.googletagmanager.com (script) e *.google-analytics.com / *.analytics.google.com / *.googletagmanager.com (connect).
-- `sitemap.xml` (/, /barbearias, /termos, /privacidade em dreewsolution.com.br) e `robots.txt` (bloqueia /painel, /*/painel, /admin) na raiz.
+- `sitemap.xml` (/buscar, /barbearias, /termos, /privacidade em dreewsolution.com.br) e `robots.txt` (bloqueia /painel, /*/painel, /admin) na raiz.
 - Search Console: Drew está verificando o domínio por TXT no Registro.br; depois enviar `sitemap.xml` em Sitemaps.
 - Domínio oficial nas páginas públicas: canonical + og:url + og:image em https://dreewsolution.com.br. A página inicial oficial é /buscar (a raiz / redireciona para ela; o index.html da raiz é o app, então não dá para servir o mapa em /). Sitemap lista /buscar.
 - Títulos SEO: /buscar "Barbearias perto de você · Agende online | DreewSolution"; /barbearias "Agenda online para barbearia no WhatsApp · DreewSolution". JSON-LD: Organization (+ WebSite em /buscar, SoftwareApplication em /barbearias), sem preço.
 - Agente "SEO semanal DreewSolution" (segunda 9h07) atualizado com domínio novo, sitemap, robots e GA; segue só leitura.
+- 21/12: rodapé do `/buscar` tem link para `/barbearias`; `/termos` e `/privacidade` têm og:image; `space-agendamento.vercel.app` redireciona direto para dreewsolution.com.br.
+- 21/12: canonical das páginas de barbearia: `canonico()` em `app.js`, chamado em `R()`, sempre `https://dreewsolution.com.br/<slug>` (também em `/slug/barbeiro`); painel, admin, loja suspensa ou inexistente ficam sem. Teste em `dev/tools/real/link.py`. Barbearias ainda não estão no sitemap.
 - O app Android (android/twa-manifest.json) continua em dreewsolution.vercel.app: não trocar sem refazer o assetlinks e a Play Store.

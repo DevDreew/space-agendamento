@@ -28,3 +28,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - Pendente: Drew cadastrar `ANTHROPIC_API_KEY` no Supabase. Sugestões do Samuka para a página /buscar (mapa em tela cheia estilo Google Maps, busca fixa com atalhos, lista por proximidade com GPS, cores preto + laranja/amarelo vivo) ficaram anotadas, não feitas.
 - Pedido do Bryan: esconder o domínio DreewSolution (domínio próprio por barbearia). Aguardando decisão do Drew.
 - 20/12/2026 · Drew: daqui pra frente foco só em agentes e site. Pediu Google Analytics e Search Console no site (GA instalado; Search Console em verificação).
+- 21/12/2026 · Drew: "pode fazer tudo" nas 3 melhorias do SEO semanal (link para /barbearias, canonical por barbearia, og:image e redirecionamento). Feito.
