@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 19/12/2026
+Última revisão: 25/12/2026
 
 ## Produto
 
@@ -141,3 +141,8 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - 21/12: rodapé do `/buscar` tem link para `/barbearias`; `/termos` e `/privacidade` têm og:image; `space-agendamento.vercel.app` redireciona direto para dreewsolution.com.br.
 - 21/12: canonical das páginas de barbearia: `canonico()` em `app.js`, chamado em `R()`, sempre `https://dreewsolution.com.br/<slug>` (também em `/slug/barbeiro`); painel, admin, loja suspensa ou inexistente ficam sem. Teste em `dev/tools/real/link.py`. Barbearias ainda não estão no sitemap.
 - O app Android (android/twa-manifest.json) continua em dreewsolution.vercel.app: não trocar sem refazer o assetlinks e a Play Store.
+
+## App premium (branch `app-premium`, em andamento)
+- Pedido do Drew em 24/12/2026: 4 etapas (diagnóstico, código dividido, sistema de design, telas uma por vez), com parada e OK dele em cada uma. Nada vai para a `main` sem ele escrever "aprovo".
+- 25/12: etapa 1 pronta em `dev/premium/etapa-1-diagnostico.md` (problemas, mapa das telas, plano e testes). O app não foi alterado. Prints só na máquina do Drew, em `dev/premium/etapa-1-prints/`, fora do git.
+- Cinco roteiros já falham na `main`: `design`, `plano`, `reagendar`, `teste_real` e `zapauto`. Motivos no diagnóstico; o ajuste espera o OK do Drew.

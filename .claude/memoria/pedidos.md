@@ -2,6 +2,7 @@
 
 Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
 
+- 24/12/2026 · Drew · App premium em 4 etapas (diagnóstico, fundação do código, sistema de design, telas) · em andamento (etapa 1 pronta em 25/12, aguardando o Drew)
 - 19/12/2026 · Drew · Barbeiro saber se a confirmação chegou ao cliente (status no painel, aviso de volta, botão falar com o cliente) · feito
 - 20/12/2026 · Drew · Responder pelo número do app quem escreve para ele (caixa de entrada no /admin) e tirar o número pessoal do site · feito
 - 20/12/2026 · Drew · Página /barbearias com as mesmas cores e cara do resto do site · feito

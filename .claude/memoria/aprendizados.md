@@ -2,6 +2,9 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 25/12/2026 · No Windows, `build.py` não acha `npx` nem `/tmp`, pula o esbuild só com um aviso e gera um app sem conversão para celulares antigos · não publicar um build feito assim; com `npx.cmd` e uma pasta temporária que existe, o resultado fica idêntico ao da `main`
+- 25/12/2026 · Os roteiros usam caminhos de Linux (`/usr/bin/google-chrome`, `/tmp`) e os do mapa precisam de `/tmp/lf` (leaflet 1.9.4) e `/tmp/tile.png` · no Windows, rodar numa cópia adaptada, no máximo 3 em paralelo; a `auditoria.py` leva uns 4 minutos por tamanho de tela
+- 25/12/2026 · `auditoria.py` termina sem erro mesmo quando acha problemas · ler a linha ACHADOS, não só o resultado final
 - 17/12/2026 · Webhook da Meta dava 401: o APP_SECRET salvo tinha 11 caracteres (a chave real tem 32; a Meta pede a senha do Facebook para mostrar) e faltava ligar a WABA ao app (POST {WABA}/subscribed_apps). Erro 2500 no envio = PHONE_NUMBER_ID virou "true" ao recadastrar flags · o webhook agora loga só o tamanho da chave (`secretLen`) quando a assinatura falha; o ID real do app é 1799898797766745
 - 17/12/2026 · O "Confirmar" da Meta falhava no banco: a regra antiga `bookings_confirmado_por_check` só aceitava 'app'/'whatsapp' e a 016 grava 'whatsapp_meta' (a 016 usou `add column if not exists` numa coluna que já existia com CHECK) · migração 017 amplia a regra; antes de migração com `if not exists`, conferir as regras (CHECK) da coluna que já existe. Testar RPC nova com `begin; ... rollback;`
 - 15/12/2026 · O commit 72fbba8 (14/12) esvaziou o `sw.js` sem querer ao trocar o CACHE: notificações no celular e modo offline pararam · restaurado em 15/12 com `space-v48`; ao trocar o CACHE, conferir `wc -l sw.js` e `node --check sw.js` antes do commit
