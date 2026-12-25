@@ -1,7 +1,8 @@
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -12,7 +13,7 @@ with sync_playwright() as pw:
     p.fill('#a-gg','https://g.page/r/CSpaceTeste/review');p.click('form[data-f=google] button');p.wait_for_timeout(500)
     assert p.evaluate('C().google_review')=='https://g.page/r/CSpaceTeste/review'
     assert 'R$ 29,90' in p.inner_text('.vitrine')
-    p.locator('.vitrine').screenshot(path='/tmp/vitrine.png')
+    p.locator('.vitrine').screenshot(path=TMP+'/vitrine.png')
     p.route('**/*mercadopago*/**',lambda r:r.fulfill(status=200,body='<html><body>MP</body></html>',content_type='text/html'))
     p.click('[data-a=pagar-destaque]');p.wait_for_url('**mercadopago**',timeout=5000);print('destaque abre MP')
     p.go_back();p.wait_for_timeout(800)
@@ -34,15 +35,15 @@ with sync_playwright() as pw:
     q.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('__mockdb'));s.bookings.forEach(b=>{if(b.client_name=='Carlos Silva')b.status='concluido'});localStorage.setItem('__mockdb',JSON.stringify(s))})()");q.close()
     k=c.new_page();k.on('pageerror',lambda e:errs.append(str(e)));k.goto(U+'/space#meus');k.wait_for_timeout(1500)
     assert k.locator('.aval-pede').count()==1, k.inner_text('main')[:500]
-    k.screenshot(path='/tmp/aval-meus.png')
+    k.screenshot(path=TMP+'/aval-meus.png')
     k.locator('.aval-pede [data-a=aval]').nth(3).click();k.wait_for_timeout(300)
     k.locator('#dlg [data-a=aval-n][data-v="5"]').click();k.wait_for_timeout(200);k.fill('#av-c','Corte impecável, atendimento pontual.')
-    k.locator('#dlg').screenshot(path='/tmp/aval-dlg.png')
+    k.locator('#dlg').screenshot(path=TMP+'/aval-dlg.png')
     k.click('#av-btn');k.wait_for_timeout(1000)
     t=k.inner_text('#dlg');print(t);assert 'Avaliar no Google' in t and k.locator('#dlg a[href="https://g.page/r/CSpaceTeste/review"]').count()==1
-    k.locator('#dlg').screenshot(path='/tmp/aval-google.png')
+    k.locator('#dlg').screenshot(path=TMP+'/aval-google.png')
     k.locator('#dlg [data-a=fecha]').last.click();k.wait_for_timeout(800)
     assert k.locator('.aval-feita').count()==1
     k.goto(U+'/space');k.wait_for_timeout(1200);print(k.inner_text('.marca-nota'))
-    k.click('[data-a=ver-aval]');k.wait_for_timeout(300);print(k.inner_text('#dlg'));k.screenshot(path='/tmp/aval-pag.png')
+    k.click('[data-a=ver-aval]');k.wait_for_timeout(300);print(k.inner_text('#dlg'));k.screenshot(path=TMP+'/aval-pag.png')
     print('erros',errs);assert not errs

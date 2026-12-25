@@ -1,0 +1,40 @@
+/* comanda */
+.comanda{position:relative;background:var(--papel);color:var(--tinta);padding:20px 18px 26px;border-radius:6px 6px 0 0;--d:7px;
+  -webkit-mask:radial-gradient(circle var(--d) at 50% 100%,#0000 98%,#000) 50% 100%/calc(var(--d)*3) 100% repeat-x;
+  mask:radial-gradient(circle var(--d) at 50% 100%,#0000 98%,#000) 50% 100%/calc(var(--d)*3) 100% repeat-x;margin-bottom:16px}
+.comanda::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--poste);border-radius:6px 6px 0 0}
+.c-topo{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--tinta);padding:6px 0 8px;gap:12px}
+.c-topo b{font:900 26px/1 var(--titulo);text-transform:uppercase}
+.c-topo span{font-size:12px;color:var(--tinta-2);white-space:nowrap}
+.c-l{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dashed #cfc8b8;font-size:15px}
+.c-l span{color:var(--tinta-2)}.c-l i{flex:1}.c-l b{font-weight:600;text-align:right}
+.c-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
+.c-total span{font-weight:600}.c-total b{font:900 40px/1 var(--titulo)}
+.carimbo{transform:rotate(-4deg);border:3px solid;border-radius:6px;padding:2px 12px;font:900 26px/1.2 var(--titulo);letter-spacing:.04em;text-transform:uppercase;display:inline-flex;gap:6px;align-items:center;margin-top:14px}
+.carimbo svg{width:18px;height:18px}
+.carimbo.pendente{color:#8a5a00}.carimbo.confirmado{color:#14713f}.carimbo.recusado,.carimbo.cancelado{color:#a42c20}.carimbo.concluido{color:#3f3b33}.carimbo.nao-veio{color:#a42c20}
+.campo{display:grid;gap:6px;margin-bottom:14px;font-size:14px;font-weight:500}
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:12px;background:var(--carvao);border:1px solid var(--linha);border-radius:8px;font-size:16px}
+.campo textarea{min-height:76px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--ouro);outline:none}
+.campo .ajuda{color:var(--cinza);font-size:13px;font-weight:400}
+.campo .err{color:var(--ruim);font-size:13px;font-weight:500}
+.seta{transition:transform .2s ease-out}.rapido:hover .seta{transform:translateX(3px)}
+.etiqueta{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha);align-items:start}
+.etiqueta .qdo{font:800 34px/1 var(--titulo);font-variant-numeric:tabular-nums;min-width:82px}
+.etiqueta .qdo small{display:block;font:500 13px var(--texto);color:var(--cinza);text-transform:capitalize;margin-top:3px}
+.etiqueta h3{font-size:24px;text-transform:uppercase}
+.etiqueta p{color:var(--cinza);font-size:14px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill svg{width:15px;height:15px}
+.pill.pendente{color:var(--espera)}.pill.confirmado,.pill.concluido{color:var(--ok)}.pill.recusado,.pill.cancelado,.pill.nao-veio{color:var(--ruim)}.pill.bloqueado{color:var(--neutro)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--preto);border-top:2px solid var(--ouro);padding-bottom:var(--base);z-index:5}
+.tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:var(--branco);font-size:12px;font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tabbar .on{color:var(--ouro);font-weight:800}
+.tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.2}
+.tabbar a:active>svg,.tabbar button:active>svg{transform:scale(.92)}
+.tabbar>a>svg,.tabbar>button>svg{transition:transform .15s ease-out}
+.badge{position:absolute;top:4px;left:calc(50% + 12px);box-shadow:0 0 0 2px var(--preto);min-width:18px;height:18px;border-radius:9px;background:var(--ouro);color:var(--sobre-ouro);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.titulo-sec{font-size:32px;text-transform:uppercase;margin:6px 0 2px}
+

@@ -2,13 +2,14 @@
 # 1) página inicial: os cartões dos planos levam ao cadastro com o plano escolhido;
 # 2) cadastro no Solo: nasce com 1 barbeiro e não deixa adicionar outro; mostra o botão de mudar para o Barbearia;
 # 3) mudar para o Barbearia libera "Adicionar barbeiro"; 4) cadastro sem escolha continua no Barbearia.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
-S='/tmp/claude-0/s/501507988866/scratchpad/'
+S=TMP+'/'
 def ok(c,m):
     if not c:falhas.append(m)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     def ctx():
         c=b.new_context(viewport={'width':390,'height':844});c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else r.abort())
         # no banco falso a 1a conta vira dona do app: aqui a dona é outra conta

@@ -1,0 +1,39 @@
+/* Direção: quadro de preços de barbearia em preto, com a comanda branca como peça central e o dourado só no que pede ação. */
+:root{
+  color-scheme:dark;--barra:#101011;--pend-bg:#2a2415;
+  --preto:#0b0b0c;--carvao:#161617;--grafite:#232325;--linha:#37342d;
+  --branco:#f7f5f0;--cinza:#aca89e;
+  --ouro:#d4ab5f;--ouro-claro:#efd59f;--ouro-apagado:#6e5a35;--sobre-ouro:#14110a;--ouro-rgb:212,171,95;
+  --papel:#fbf8f1;--tinta:#151515;--tinta-2:#5d584e;
+  --ok:#7ed7a4;--espera:#f4c95d;--ruim:#f39488;--neutro:#b5b1a8;
+  --titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --texto:"Figtree","Segoe UI",system-ui,sans-serif;
+  --r:10px;--poste:repeating-linear-gradient(-45deg,var(--ouro) 0 9px,var(--branco) 9px 18px,var(--preto) 18px 27px);
+  --topo:env(safe-area-inset-top,0px);--base:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--preto);-webkit-text-size-adjust:100%}
+body{background:var(--preto);color:var(--branco);font:400 16px/1.5 var(--texto);min-height:100%;padding-top:var(--topo)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:disabled{cursor:not-allowed}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.02;text-wrap:balance;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pole{height:6px;background:var(--poste)}
+.aviso{font-size:13px;color:var(--cinza);padding:8px 16px;border-bottom:1px solid var(--linha);text-align:center}
+.aviso.erro{color:var(--ruim)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);background:var(--ouro);color:var(--sobre-ouro);font-weight:700;transition:transform .15s ease-out;text-decoration:none;text-align:center}
+.btn:hover{background:var(--ouro-claro)}.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--grafite);color:var(--cinza)}
+.btn.sec{background:none;border:1px solid var(--linha);color:var(--branco)}.btn.sec:hover{border-color:var(--ouro);background:none}
+.btn.peq{min-height:44px;padding:0 14px;font-size:14px}
+.btn.larga{width:100%}
+.btn.perigo{background:none;border:1px solid #7a4039;color:var(--ruim)}.btn.perigo:hover{border-color:var(--ruim);background:none}
+.link{color:var(--ouro-claro);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+

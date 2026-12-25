@@ -4,6 +4,7 @@
 #    a fila aparece até a 2a tela e os lembretes não usam botão dourado;
 # 3) pedido para responder compacto: Aceitar e Recusar à vista, o resto em "Mais opções";
 # 4) cliente: ao enviar com erro, o cursor vai para o campo errado.
+from ambiente import *
 import datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
@@ -13,7 +14,7 @@ def ok(c,msg):
 def rota(r):
     return r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort())
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,timezone_id='America/Sao_Paulo');c.route('**/*',rota);c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1;window.open=()=>null')
     def pg(u):
         p=c.new_page();p.clock.install(time=dt.datetime(2026,12,14,11,0,tzinfo=SP));p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:d.accept());p.goto(U+u);p.wait_for_timeout(2000);return p
@@ -55,7 +56,7 @@ with sync_playwright() as pw:
         mais.click();p.wait_for_timeout(200)
         ok(ped.locator('[data-a=remarcar]').is_visible() and ped.locator('[data-a=editar]').is_visible(),'Pedido: Mais opções deveria mostrar Remarcar e Serviços')
         ok('CONFIRMAR ' not in ped.inner_text() and 'Pelo WhatsApp' not in ped.inner_text(),'Pedido: o número do app não responde, então não pode pedir para responder CONFIRMAR no WhatsApp')
-    p.screenshot(path='/tmp/atendimento-hoje.png')
+    p.screenshot(path=TMP+'/atendimento-hoje.png')
     # 1b) Atendido no cartão Agora dá baixa no cliente da vez e o cartão passa para o próximo
     if ag.count():
         ag.locator('[data-v$="|concluido"]').first.click();p.wait_for_timeout(900)

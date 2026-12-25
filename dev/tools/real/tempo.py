@@ -1,8 +1,9 @@
 # Busca: com o GPS ligado, a bolinha do cliente e as distâncias acompanham ele andando.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 exec(open('busca.py').read().split('with sync_playwright()')[0])
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},geolocation={'latitude':-23.5230,'longitude':-46.8640,'accuracy':20},permissions=['geolocation'])
     c.route('**/*',rota);p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)))
     p.goto(U+'/buscar.html');p.wait_for_timeout(1300)

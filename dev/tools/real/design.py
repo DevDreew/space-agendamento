@@ -2,6 +2,7 @@
 # nas telas do cliente e do painel:
 # 1) contraste de todo texto visível pelo menos 4.5:1 (3:1 para texto grande: 24 px, ou 18.66 px em negrito);
 # 2) "cor total": com uma cor diferente do ouro, nenhum elemento fica dourado (o ouro fixo não acompanha a loja).
+from ambiente import *
 import datetime as dt, sys
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
@@ -38,7 +39,7 @@ def varre(p,tela):
                 for f in p.evaluate(OURO):falhas.append(f'cor total · {tela} · {tema} · Azul: ainda dourado em {f}')
     p.evaluate("()=>{U.corPrevia=null;U.temaPrevia=null;R(true)}")
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,timezone_id='America/Sao_Paulo');c.route('**/*',rota);c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1;window.open=()=>null')
     def pg(u):
         p=c.new_page();p.clock.install(time=dt.datetime(2026,12,14,11,0,tzinfo=SP));p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:d.accept());p.goto(U+u);p.wait_for_timeout(2000);return p

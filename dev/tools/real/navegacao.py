@@ -2,6 +2,7 @@
 # - toda tela de entrar tem caminho de volta (página da barbearia ou página inicial);
 # - botões, links soltos e caixas de marcar com pelo menos 44 px (links dentro de uma frase ficam de fora);
 # - nenhum botão só de ícone sem nome; campo escondido fora da ordem do Tab.
+from ambiente import *
 import datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
@@ -26,7 +27,7 @@ def saida(p,tela,href):
 def rota(r):
     return r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort())
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,timezone_id='America/Sao_Paulo');c.route('**/*',rota);c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1;window.open=()=>null')
     def pg(u):
         p=c.new_page();p.clock.install(time=dt.datetime(2026,12,14,11,0));p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:d.dismiss());p.goto(U+u);p.wait_for_timeout(2000);return p

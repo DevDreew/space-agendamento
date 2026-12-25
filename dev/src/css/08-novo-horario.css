@@ -1,0 +1,62 @@
+/* quantidade de serviços */
+.item.multi{padding:0}
+.item-b{display:grid;gap:2px;width:100%;text-align:left;padding:14px 4px;min-height:64px}
+.item-q{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 12px 34px;font-size:13px;color:var(--cinza)}
+.item-q small{color:var(--cinza);opacity:.8}
+.qtd-st{display:inline-flex;align-items:center;border:1px solid var(--ouro-apagado);border-radius:10px;overflow:hidden;flex:none}
+.qtd-st button{width:36px;height:34px;display:grid;place-items:center;color:var(--ouro)}
+.qtd-st button:first-child svg{width:14px;height:14px}
+.qtd-st button svg{width:16px;height:16px}
+.qtd-st b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums;color:var(--branco)}
+/* novo horário no painel */
+dialog.mn{width:min(560px,calc(100vw - 16px))}
+.mn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mn-cab h2{margin:0}
+.mn-cab .x{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--linha)}
+.mn-dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.mn-dupla{grid-template-columns:1fr}}
+.mn-rot{font-size:13px;font-weight:700;color:var(--cinza);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.mn-rot small{text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px}
+.mn-svcs{display:grid;gap:6px;max-height:280px;overflow:auto;padding-right:2px}
+.mn-svc{display:flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:10px;padding-right:6px}
+.mn-svc.on{border-color:var(--ouro);background:#1c1810}
+.mn-svc-b{flex:1;display:flex;align-items:center;gap:10px;padding:10px 4px 10px 10px;text-align:left;min-width:0}
+.mn-svc .ck{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--ouro-apagado);display:grid;place-items:center}
+.mn-svc.on .ck{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}.mn-svc .ck svg{width:14px;height:14px}
+.mn-svc .n{flex:1;font-weight:600;overflow-wrap:anywhere}.mn-svc .t{color:var(--cinza);font-size:12px;white-space:nowrap}.mn-svc .p{color:var(--ouro-claro);font-weight:700;white-space:nowrap}
+.mn-tot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--grafite);font-size:14px}
+.mn-tot b{color:var(--ouro-claro);font-size:18px}
+.mn-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mn-chip{border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--cinza)}
+.mn-chip.on{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}
+.mn-data{height:38px;border-radius:999px;border:1px solid var(--linha);background:transparent;padding:0 12px;color:var(--branco)}
+.mn-modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 10px;padding:4px;border:1px solid var(--linha);border-radius:12px}
+.mn-modo button{padding:9px;border-radius:9px;font-weight:700;font-size:14px;color:var(--cinza)}
+.mn-modo button.on{background:var(--ouro);color:var(--sobre-ouro)}
+.mn-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;max-height:210px;overflow:auto}
+.mn-h{height:40px;border-radius:9px;border:1px solid var(--linha);font-weight:700;font-variant-numeric:tabular-nums}
+.mn-h:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.mn-h.on{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}
+.mn-hora{display:flex;gap:6px}.mn-hora input{flex:1;min-width:0}
+.mn-alerta{display:flex;gap:10px;padding:12px;border-radius:10px;border:1px solid #7a3b33;background:#2a1513;margin:4px 0 10px;font-size:14px}
+.mn-alerta>svg{color:var(--ruim);flex:none;width:20px;height:20px}
+.mn-alerta b{display:block;margin-bottom:8px}.mn-alerta .btn{margin:0 6px 6px 0}
+.mn-ok{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ouro-claro);margin:4px 0 10px}.mn-ok svg{width:16px;height:16px}
+/* ===== auditoria: toque, acessibilidade e acabamento ===== */
+a,button,[role=button],label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.chip:active,.mn-chip:active,.mn-h:active,.perto-fab:active{transform:scale(.97)}
+input,select,textarea{font-size:16px}
+.cli{min-height:100dvh}.pro{min-height:100dvh}
+@media(min-width:900px){.marca{height:100dvh}.lado{height:100dvh}}
+.mn-chip,.perto-fab{min-height:44px}
+.qtd-st button{width:44px;height:44px}
+.perto-ctl button,.perto-cab .x,.mn-cab .x{width:44px;height:44px}
+#mapa-perto .leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:42px!important}
+.aqui-tag{color:#b8b3a7}
+.dica.legal{font-size:13px;margin:6px 0 12px}
+.dica a,.legal a{color:var(--ouro-claro);text-decoration:underline;text-underline-offset:2px}
+.push-card .acoes{gap:8px;flex-wrap:wrap}
+/* volta para todas as barbearias */
+.volta-inicio{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin:-8px 0 2px -6px;padding:0 8px 0 2px;border-radius:10px;color:var(--cinza);font-size:14px;font-weight:600;text-decoration:none}
+.volta-inicio svg{width:18px;height:18px}
+.volta-inicio:hover{color:var(--ouro-claro)}

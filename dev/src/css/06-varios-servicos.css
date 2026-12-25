@@ -1,0 +1,13 @@
+/* ---------- vários serviços no mesmo horário ---------- */
+.item.multi .ln{align-items:center}
+.item .ck{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--ouro-apagado);display:grid;place-items:center;align-self:center;}
+.item.on .ck{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}
+.item .ck .i{width:16px;height:16px;stroke-width:3}
+.item.multi small{padding-left:34px}
+.svc-barra{position:sticky;bottom:12px;z-index:5;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;background:var(--carvao);border:1px solid var(--ouro-apagado);border-radius:14px;box-shadow:0 10px 30px #0009;animation:sobe .2s ease-out}
+.svc-barra div{display:grid;min-width:0}
+.svc-barra small{color:var(--cinza);font-size:13px}
+.svc-barra b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-barra .btn{flex:none;white-space:nowrap}
+@keyframes sobe{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:420px){.svc-barra{flex-direction:column;align-items:stretch}.svc-barra .btn{width:100%;justify-content:center}}

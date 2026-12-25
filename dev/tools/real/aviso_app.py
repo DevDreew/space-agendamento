@@ -1,4 +1,5 @@
 # Aviso no estilo do iPhone: instalar o app e ativar as notificações (painel e cliente).
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
 AND='Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
@@ -12,7 +13,7 @@ def ctx(b,ua,fake=False):
     if fake:c.add_init_script(FAKE)
     return c
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=ctx(b,AND,True);p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
     p.goto(U+'/space/painel');p.wait_for_timeout(500);p.click('[data-a=acesso][data-v=cadastro]');p.fill('#l-e','v@b.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(500)
     p.fill('#c-n','Barbearia Bryan');p.fill('#c-s','space');p.fill('#c-w','11978996199');p.click('button[type=submit]')

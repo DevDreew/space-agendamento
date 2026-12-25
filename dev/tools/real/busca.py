@@ -1,6 +1,7 @@
+from ambiente import *
 import json,datetime
 from playwright.sync_api import sync_playwright
-U='http://127.0.0.1:8765';LF='/tmp/lf/node_modules/leaflet/dist/';errs=[]
+U='http://127.0.0.1:8765';LF=LEAFLET;errs=[]
 hrs={str(d):[540,1200] for d in range(1,7)};hrs['0']=None
 hoje=datetime.date.today().isoformat()
 lojas=[
@@ -12,32 +13,32 @@ def rota(r):
     if u.startswith(U):return r.continue_()
     if 'unpkg.com/leaflet' in u:
         f=u.split('/dist/')[1];return r.fulfill(path=LF+f)
-    if 'tile.openstreetmap' in u:return r.fulfill(path='/tmp/tile.png')
+    if 'tile.openstreetmap' in u:return r.fulfill(path=TILE)
     if 'busca_barbearias' in u:
         body=json.loads(r.request.post_data or '{}');return r.fulfill(json=lojas if body.get('p_lat') else [dict(l,dist_km=None) for l in lojas])
     if 'horarios_ocupados' in u:
         b=json.loads(r.request.post_data);return r.fulfill(json=[{'barber_id':'ze','day':b['p_de'],'start_min':m,'dur':30} for m in range(540,1200,30)] if b['p_slug']=='seu-ze' else [])
     return r.abort()
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},geolocation={'latitude':-23.5230,'longitude':-46.8640},permissions=['geolocation'],device_scale_factor=2)
     c.route('**/*',rota);p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)))
-    p.goto(U+'/buscar.html');p.wait_for_timeout(250);p.screenshot(path='/tmp/home-sk.png');p.wait_for_timeout(1000)
+    p.goto(U+'/buscar.html');p.wait_for_timeout(250);p.screenshot(path=TMP+'/home-sk.png');p.wait_for_timeout(1000)
     assert p.locator('.card').count()==3,p.inner_text('body')[:500]
     p.click('#gps');p.wait_for_timeout(1500)
     t=p.inner_text('#lista');print(t[:900])
     assert 'destaque' in t.lower() and '450 m' in t and 'Próximo horário livre' in t and 'Agendar horário' in t
     assert p.locator('.leaflet-marker-icon').count()==4
-    p.screenshot(path='/tmp/busca-m.png',full_page=True)
+    p.screenshot(path=TMP+'/busca-m.png',full_page=True)
     p.click('.chip[data-f=aberto]');p.wait_for_timeout(300);print('abertos',p.locator('.card').count())
     p.click('.chip[data-f=aberto]');p.click('.chip[data-f=ate50]');p.wait_for_timeout(300);print('ate50',p.locator('.card').count())
-    p.click('.chip[data-f=ate50]');p.evaluate("document.querySelector('.mapa-w').scrollIntoView({block:'center'})");p.wait_for_timeout(300);p.locator('.leaflet-marker-icon[title="Space Barberia"]').click();p.wait_for_timeout(400);p.screenshot(path='/tmp/busca-pop.png')
-    p.set_viewport_size({'width':1280,'height':900});p.wait_for_timeout(400);p.screenshot(path='/tmp/busca-d.png',full_page=True)
+    p.click('.chip[data-f=ate50]');p.evaluate("document.querySelector('.mapa-w').scrollIntoView({block:'center'})");p.wait_for_timeout(300);p.locator('.leaflet-marker-icon[title="Space Barberia"]').click();p.wait_for_timeout(400);p.screenshot(path=TMP+'/busca-pop.png')
+    p.set_viewport_size({'width':1280,'height':900});p.wait_for_timeout(400);p.screenshot(path=TMP+'/busca-d.png',full_page=True)
     p.set_viewport_size({'width':390,'height':844});p.wait_for_timeout(300)
     p.click('[data-precos=space]');p.wait_for_timeout(200);assert 'Luzes e corte' in p.inner_text('#lista')
-    p.goto(U+'/buscar.html');p.wait_for_timeout(1200);p.screenshot(path='/tmp/home-m.png')
+    p.goto(U+'/buscar.html');p.wait_for_timeout(1200);p.screenshot(path=TMP+'/home-m.png')
     p.click('.abas a[data-aba=adicionar]');p.wait_for_timeout(400);assert not p.is_hidden('#v-adicionar') and p.is_hidden('#v-encontrar')
-    p.screenshot(path='/tmp/home-add.png',full_page=True)
+    p.screenshot(path=TMP+'/home-add.png',full_page=True)
     p.click('.abas a[data-aba=encontrar]');p.wait_for_timeout(300);assert p.is_hidden('#v-adicionar')
-    p.set_viewport_size({'width':1280,'height':900});p.wait_for_timeout(500);p.screenshot(path='/tmp/home-d.png')
+    p.set_viewport_size({'width':1280,'height':900});p.wait_for_timeout(500);p.screenshot(path=TMP+'/home-d.png')
     print('erros',errs);assert not errs

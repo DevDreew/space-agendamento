@@ -151,13 +151,12 @@ No app Meta DreewSolution, configurar WhatsApp Webhooks com a URL acima e o mesm
 
 ## 8. Publicar o front
 
-O front foi alterado em `dev/src/app.js`. Antes de publicar:
+O front fica em `dev/src/js/`. Antes de publicar:
 
 1. Instalar as dependências já previstas em `dev/tools` pelo caminho normal do projeto.
-2. Rodar `node --check dev/src/app.js`.
-3. Rodar os testes novos e a suíte existente.
-4. Rodar `python3 dev/build.py --real`.
-5. Conferir `sw.js`/cache conforme o estado real do repositório no momento da publicação.
+2. Rodar `python3 dev/build.py --real`, que para com erro se o código tiver falha de sintaxe.
+3. Rodar `node --test dev/tools/meta-whatsapp-front.test.mjs` e `python3 dev/tools/todos.py`.
+4. Conferir `sw.js`/cache conforme o estado real do repositório no momento da publicação.
 6. Só então commit/push com aprovação.
 
 O front novo tolera ser publicado antes da migração: se

@@ -1,8 +1,9 @@
+from ambiente import *
 import json
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();errs=[];U='http://127.0.0.1:8765'
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='text/css') if 'fonts.googleapis' in r.request.url else (r.fulfill(body='/*cdn*/',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort())))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -57,7 +58,7 @@ with sync_playwright() as pw:
     k2.fill('#f-nome','Cliente Fechado');k2.fill('#f-tel','944443333')
     if k2.locator('input[name=avisar]').count():k2.uncheck('input[name=avisar]')
     k2.click('button[type=submit]');k2.wait_for_timeout(800)
-    assert k2.locator('a:has-text("Avisar o barbeiro")').count()==0 and 'já recebeu seu pedido' in k2.inner_text('main'), k2.inner_text('main')[:300]
+    assert k2.locator('a:has-text("Avisar o barbeiro")').count()==0 and 'Seu pedido já chegou para' in k2.inner_text('main'), k2.inner_text('main')[:300]
     assert k2.locator('[data-a=push]').count()==1, k2.inner_text('main')[:400]
     d.evaluate(f"U.ad='{dia}';location.hash='agenda'");d.wait_for_timeout(300);d.evaluate("Store.recarregaPainel().then(atualiza)");d.wait_for_timeout(400)
     d.click('[data-a=fechar]');d.fill('#fz-m','Feriado municipal');d.click('#dlg button[type=submit]');d.wait_for_timeout(200)

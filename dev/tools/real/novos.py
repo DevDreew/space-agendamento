@@ -1,4 +1,5 @@
 # Sinal no Pix, produtos, check-in pelo QR e capa da barbearia.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();errs=[];U='http://127.0.0.1:8765'
 def crc(s):
@@ -8,10 +9,10 @@ def crc(s):
         for _ in range(8): c=((c<<1)^0x1021)&0xFFFF if c&0x8000 else (c<<1)&0xFFFF
     return '%04X'%c
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='text/css') if 'fonts.googleapis' in r.request.url else (r.fulfill(body='/*cdn*/',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort())))
-    c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
+    c.add_init_script("try{['instalar','push','instalar-cli','push-cli'].forEach(k=>sessionStorage.setItem('ban_'+k,'1'))}catch(e){}");c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
     def pg(u):
         p=c.new_page();p.on('pageerror',lambda e:errs.append(u+': '+str(e)));p.goto(U+u);p.wait_for_timeout(600);return p
     p=pg('/modelo/painel')

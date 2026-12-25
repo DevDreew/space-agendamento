@@ -1,7 +1,8 @@
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -19,7 +20,7 @@ with sync_playwright() as pw:
         if p.locator('.mn-h:not([disabled])').count():break
         DIA=(dt.date.today()+dt.timedelta(days=i)).isoformat();p.fill('#m-d2',DIA);p.dispatch_event('#m-d2','change');p.wait_for_timeout(250)
     p.locator('.mn-h:not([disabled])').first.click();p.wait_for_timeout(200)
-    p.locator('#dlg').screenshot(path='/tmp/mn-1.png')
+    p.locator('#dlg').screenshot(path=TMP+'/mn-1.png')
     p.uncheck('#dlg input[name=zap]');p.click('#dlg button[type=submit]');p.wait_for_timeout(900)
     bk=p.evaluate("__st().bookings.find(x=>x.client_name=='João Pai')");print(bk['svc'],bk['dur'],bk['price'],bk['start_min'])
     assert bk['svc']=='corte+corte+barba' and bk['dur']==2*corte['d']+barba['d'] and bk['price']==2*corte['p']+barba['p']
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
     p.click('[data-a=mn-modo][data-v=livre]');p.wait_for_timeout(200)
     p.fill('#m-hora',f"{bk['start_min']//60:02d}:{bk['start_min']%60:02d}");p.dispatch_event('#m-hora','change');p.wait_for_timeout(300)
     t=p.inner_text('#dlg');assert 'já tem cliente nesse horário' in t,t
-    p.locator('#dlg').screenshot(path='/tmp/mn-2.png')
+    p.locator('#dlg').screenshot(path=TMP+'/mn-2.png')
     p.locator('[data-a=mn-hora]').first.click();p.wait_for_timeout(200)
     p.uncheck('#dlg input[name=zap]');p.click('#dlg button[type=submit]');p.wait_for_timeout(900)
     bk2=p.evaluate("__st().bookings.find(x=>x.client_name=='Cliente Balcão')");print('encaixe',bk2['start_min'],bk2['dur']);assert bk2['start_min']==bk['start_min']+bk['dur']
@@ -44,5 +45,5 @@ with sync_playwright() as pw:
     k=c.new_page();k.on('pageerror',lambda e:errs.append(str(e)));k.goto(U+'/space');k.wait_for_timeout(900)
     k.click('.item-b[data-v=corte]');k.click('[data-a=svc-mais][data-v=corte]');k.wait_for_timeout(200)
     bar=k.inner_text('.svc-barra');print(bar);assert '2× Corte' in bar
-    k.screenshot(path='/tmp/cli-qtd.png')
+    k.screenshot(path=TMP+'/cli-qtd.png')
     print('erros',errs);assert not errs

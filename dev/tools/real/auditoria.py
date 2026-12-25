@@ -1,4 +1,5 @@
 # Auditoria: entra em cada tela, clica em cada botão e confere erros, janelas sem saída e links errados.
+from ambiente import *
 import datetime as dt, re, json, sys
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
@@ -84,7 +85,7 @@ def janelas_internas(p,tela,abre_js):
 
 errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     for W,H,nome in [(390,844,'celular'),(820,1180,'tablet'),(1280,860,'computador')]:
         c=b.new_context(viewport={'width':W,'height':H},timezone_id='America/Sao_Paulo')
         # o aviso de instalar/notificações tem teste próprio; aqui simula que o usuário já fechou
@@ -120,12 +121,12 @@ with sync_playwright() as pw:
             k.locator('[data-a=svc]').first.click();k.wait_for_timeout(200)
             if k.locator('[data-a=svc-ok]').count():k.click('[data-a=svc-ok]');k.wait_for_timeout(400)
             k.locator('.hora:not([disabled])').first.click();k.wait_for_timeout(400)
-            k.screenshot(path=f'/tmp/aud/cliente-{nome}-dados.png')
+            k.screenshot(path=TMP+f'/aud/cliente-{nome}-dados.png')
             k.fill('#f-nome','Cliente Auditoria')
             k.fill('#f-tel','11977771234');k.locator('#f-tel').evaluate('e=>e.form.requestSubmit()');k.wait_for_timeout(1200)
             # o WhatsApp do cliente abre com o pedido para o barbeiro; no teste o navegador sai do app, então volta
             if not k.url.startswith(U):cont['whatsapp']=cont.get('whatsapp',0)+1;k.goto(U+'/barbearia-bryan#meus');k.wait_for_timeout(1500)
-            k.screenshot(path=f'/tmp/aud/cliente-{nome}-fim.png')
+            k.screenshot(path=TMP+f'/aud/cliente-{nome}-fim.png')
             ok=any(x['client_name']=='Cliente Auditoria' for x in k.evaluate('__st().bookings'))
             if not ok:achado(f'cliente-{nome}','agendar','pedido do cliente não foi salvo')
         except Exception as x:achado(f'cliente-{nome}','agendar','fluxo de agendamento travou: '+str(x)[:120])

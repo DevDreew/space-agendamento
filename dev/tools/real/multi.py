@@ -1,4 +1,5 @@
 # Conta única do cliente: uma conta (WhatsApp + senha) vale em todas as barbearias, com vínculo por barbearia.
+from ambiente import *
 import json
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
@@ -7,11 +8,11 @@ def rota(r):
     u=r.request.url
     if u.startswith(U):return r.continue_()
     if 'jsdelivr' in u:return r.fulfill(body='/*cdn*/',content_type='application/javascript')
-    if 'unpkg.com/leaflet' in u:return r.fulfill(path='/tmp/lf/node_modules/leaflet/dist/'+u.split('/dist/')[1])
-    if 'tile.openstreetmap' in u:return r.fulfill(path='/tmp/tile.png')
+    if 'unpkg.com/leaflet' in u:return r.fulfill(path=LEAFLET+u.split('/dist/')[1])
+    if 'tile.openstreetmap' in u:return r.fulfill(path=TILE)
     return r.abort()
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2);c.add_init_script('window._pediuAviso=1');c.route('**/*',rota);c.add_init_script(MOCK)
     def pg(u,ctx=c):
         p=ctx.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+u);p.wait_for_timeout(700);p.evaluate("window.open=()=>({close(){},location:{},document:{write(){}}})");return p

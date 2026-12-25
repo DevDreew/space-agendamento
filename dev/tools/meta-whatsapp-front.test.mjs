@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
-const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
+const js = new URL("../src/js/", import.meta.url);
+const app = readdirSync(js).sort().map((f) => readFileSync(new URL(f, js), "utf8")).join("");
 const migration = readFileSync(new URL("../../supabase/016_meta_whatsapp.sql", import.meta.url), "utf8");
 const notificar = readFileSync(new URL("../../supabase/functions/notificar/index.ts", import.meta.url), "utf8");
 

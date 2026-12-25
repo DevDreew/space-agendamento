@@ -1,8 +1,9 @@
 # Plano por tamanho e plano anual no painel do barbeiro (barbearia antiga, sem plano salvo, com 1 barbeiro = Solo).
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else (r.fulfill(status=200,body='<html><body>MP</body></html>',content_type='text/html') if 'mercadopago' in r.request.url else r.abort())))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -14,6 +15,6 @@ with sync_playwright() as pw:
     p.locator('.assin-resumo summary').click();p.wait_for_timeout(200)
     t=p.inner_text('.banner-pag');print(t.replace('\n',' | '))
     assert 'Plano Solo' in t and '69,90' in t and 'Plano anual' in t and '699' in t
-    p.locator('.banner-pag').screenshot(path='/tmp/plano.png')
+    p.locator('.banner-pag').screenshot(path=TMP+'/plano.png')
     p.click('[data-a=pagar-anual]');p.wait_for_url('**mercadopago**',timeout=6000);print('anual abre MP')
     print('erros',errs);assert not errs;print('PLANO OK')

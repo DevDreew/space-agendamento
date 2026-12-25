@@ -2,6 +2,7 @@
 # Regra: a grade do barbeiro + o encaixe logo depois de cada atendimento + o primeiro horário possível de hoje.
 # Dois horários oferecidos nunca ficam a menos de 10 minutos um do outro, a não ser que um deles seja encaixe.
 # Os atalhos "Horários livres" do início mostram os mesmos primeiros horários da tela de horários.
+from ambiente import *
 import datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
@@ -12,7 +13,7 @@ def rota(r):
 hm=lambda m:f'{m//60:02d}:{m%60:02d}'
 falhas=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844});c.route('**/*',rota);c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
     def pg(u):
         p=c.new_page();p.clock.set_fixed_time(AGORA);p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+u);p.wait_for_timeout(1300);return p

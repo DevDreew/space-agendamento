@@ -1,10 +1,11 @@
 # Regra atual (14/12/2026, noite): o cliente nunca abre o WhatsApp. O pedido cai sozinho no painel e na
 # notificação do barbeiro; o barbeiro aceita ou recusa no painel e manda a confirmação ao cliente.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
 SPY="""window._zap=[];window.open=function(){const j={closed:false,close(){this.closed=true;_zap.push('FECHOU')},document:{write(){}},location:{}};Object.defineProperty(j.location,'href',{set(v){_zap.push(v)}});return j}"""
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='/*cdn*/',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK)

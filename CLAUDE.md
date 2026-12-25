@@ -13,8 +13,8 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 ## Regras do DreewSolution (valem antes de tudo)
 
 **O projeto**
-- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: `src/app.js`, `src/app.css` e `deploy/buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site: https://dreewsolution.vercel.app (Vercel). Código: repositório DevDreew/space-agendamento.
+- SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: código em `dev/src/js` e `dev/src/css`, e `buscar.html` (página inicial com o mapa).
+- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site oficial: https://dreewsolution.com.br (Vercel; https://dreewsolution.vercel.app continua valendo para o app Android). Código: repositório DevDreew/space-agendamento.
 - Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
 
 **Dados e acesso**
@@ -32,8 +32,7 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 **Regras de produto**
 - O mapa aparece só na página inicial. Quem entra pelo link de uma barbearia não vê outras barbearias.
 - O cliente nunca abre nem envia WhatsApp: o pedido chega sozinho no painel e na notificação do barbeiro.
-- WhatsApp oficial Meta foi pedido pelo Drew em 15/12/2026 e está preparado, mas desligado até templates aprovados, migração 016 aplicada e segredos no Supabase. Fluxo: robô oficial avisa o barbeiro, ele confirma/recusa no WhatsApp e o robô avisa o cliente que deu opt-in. Ver `docs/meta-whatsapp-runbook.md`.
-- Enquanto a Meta estiver desligada, vale o caminho anterior: robô local só avisa barbeiros cadastrados e cliente não recebe WhatsApp do robô.
+- WhatsApp oficial da Meta está **ligado** desde 17/12/2026: o número do app avisa o barbeiro, ele confirma ou recusa no WhatsApp e o cliente recebe a resposta. O robô antigo foi desligado. Não mexer nele, nos modelos nem nos segredos sem o Drew pedir. Ver `docs/meta-whatsapp-runbook.md` e a memória.
 - O WhatsApp pessoal do Drew nunca envia nem recebe mensagens de barbearias.
 - Nada de n8n, a não ser que o Drew peça.
 - Ao responder, dar links completos e clicáveis.
@@ -41,11 +40,11 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 
 ## Como o projeto está organizado
 
-- `dev/src/app.js` e `dev/src/app.css`: o app inteiro (cliente, painel do barbeiro e painel do dono). Edite aqui.
-- `dev/build.py`: junta tudo e gera o `index.html` da raiz. **Nunca edite o `index.html` da raiz à mão.**
+- `dev/src/js/` e `dev/src/css/`: o app inteiro (cliente, painel do barbeiro e painel do dono), um arquivo por assunto. O número no nome é a ordem em que o build junta tudo num script só. Edite aqui.
+- `dev/build.py`: junta os arquivos e gera o `index.html` da raiz. **Nunca edite o `index.html` da raiz à mão.**
 - `buscar.html`: página inicial com o mapa (editar direto).
 - `supabase/functions/notificar/index.ts`: notificações e WhatsApp automático (edge function). `supabase/functions/meta-whatsapp-webhook/index.ts`: Confirmar/Recusar da Meta. Módulo comum em `supabase/functions/_shared/meta-whatsapp.ts`.
-- `sw.js`: a cada publicação, aumentar o número em `CACHE` (ex.: `space-v22` para `space-v23`).
+- `sw.js`: a cada publicação, aumentar o número em `CACHE` (ex.: `space-v63` para `space-v64`).
 - `android/`: o app da Play Store (Trusted Web Activity que abre o site em tela cheia). Gerado pelo GitHub Actions (`.github/workflows/android.yml`); passo a passo em `android/LEIA-ME.md`. A chave de assinatura nunca entra no repositório.
 - `.well-known/assetlinks.json`: liga o app Android ao site (precisa da impressão digital SHA-256 da Play Store).
 - `.claude/skills/`: skills do projeto, cada uma com uma função (veja a tabela abaixo).
@@ -53,11 +52,11 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 ## Fluxo de trabalho
 
 1. Ler o código e, se precisar, o banco (Supabase, projeto `yxfhlmgxgyystthnfhfd`) antes de mudar.
-2. Editar `dev/src/` e rodar `python3 dev/build.py --real` (gera `index.html` e `versao.txt` na raiz).
-3. Testar (skill `engenharia`, modo Verificar): `python3 dev/tools/test.py` e os roteiros em `dev/tools/real/` (rodar `python3 serve.py` dentro de `dev/tools/real` antes). Os testes usam banco falso (`mock.js`) e não tocam em dados reais.
+2. Editar `dev/src/` e rodar `python3 dev/build.py --real` (no Windows, `python`) (gera `index.html` e `versao.txt` na raiz).
+3. Testar (skill `engenharia`, modo Verificar): `python3 dev/tools/todos.py` roda tudo (o `test.py` e os roteiros de `dev/tools/real/`, já ligando o servidor). Os testes usam banco falso (`mock.js`) e não tocam em dados reais.
 4. Mudança no banco: migração pelo Supabase, sempre com aprovação do Drew.
 5. Atualizar a memória do projeto (`.claude/memoria/`).
-6. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.vercel.app.
+6. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.com.br.
 
 ## Skills e funções (cada uma só faz a sua parte)
 

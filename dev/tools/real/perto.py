@@ -1,6 +1,7 @@
 # Isolamento: a página de cada barbearia não mostra mapa nem outras barbearias (o mapa é da página inicial, testado em busca.py).
+from ambiente import *
 from playwright.sync_api import sync_playwright
-MOCK=open('mock.js').read();U='http://127.0.0.1:8765';LF='/tmp/lf/node_modules/leaflet/dist/';errs=[]
+MOCK=open('mock.js').read();U='http://127.0.0.1:8765';LF=LEAFLET;errs=[]
 def rota(r):
     u=r.request.url
     if u.startswith(U):return r.continue_()
@@ -8,7 +9,7 @@ def rota(r):
     if 'unpkg.com/leaflet' in u:return r.fulfill(path=LF+u.split('/dist/')[1])
     return r.abort()
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844},geolocation={'latitude':-23.523,'longitude':-46.864},permissions=['geolocation'],device_scale_factor=2)
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844},geolocation={'latitude':-23.523,'longitude':-46.864},permissions=['geolocation'],device_scale_factor=2)
     c.route('**/*',rota);c.add_init_script(MOCK)
     def pg(u):
         p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+u);p.wait_for_timeout(700);return p

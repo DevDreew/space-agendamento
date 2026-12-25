@@ -1,9 +1,10 @@
 # Barbeiro vê os clientes de amanhã e lembra com um toque (WhatsApp do próprio barbeiro).
+from ambiente import *
 from playwright.sync_api import sync_playwright
 import urllib.parse
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -21,6 +22,6 @@ with sync_playwright() as pw:
     h=p.locator('section.bloco:has-text("de amanhã") a[data-lembra]').first.get_attribute('href')
     m=urllib.parse.unquote(h);print(m[:200])
     assert 'amanhã' in m and 'Carlos' in m and '5511999998888' in h
-    p.locator('section.bloco:has-text("de amanhã")').screenshot(path='/tmp/lembrete.png')
+    p.locator('section.bloco:has-text("de amanhã")').screenshot(path=TMP+'/lembrete.png')
     print('erros',errs);assert not errs
     print('LEMBRETE OK')

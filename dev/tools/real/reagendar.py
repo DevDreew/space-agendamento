@@ -1,12 +1,13 @@
 # Recusa e cancelamento: a mensagem pronta (que o barbeiro manda do WhatsApp dele) leva o link
 # para o cliente marcar de novo já com o mesmo barbeiro: o link do barbeiro que já existe (/<barbearia>/<barbeiro>).
 # O link abre o agendamento com o barbeiro marcado; barbeiro que não existe vira "Qualquer um".
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
 def ok(c,m):
     if not c:falhas.append(m)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else r.abort())
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1;window.open=()=>null')
@@ -23,16 +24,16 @@ with sync_playwright() as pw:
     msg=p.locator('dialog textarea, .modal textarea, textarea[readonly]').first.input_value()
     link=f'{U}/modelo/{nome.lower()}'
     ok(link in msg,'recusa sem link do barbeiro: '+msg)
-    ok(f'com {nome}' in msg and msg.startswith('Oi, Lucas!'),'recusa sem nome do barbeiro ou do cliente: '+msg)
+    ok('às 10:00' in msg and msg.startswith('Olá, Lucas!'),'recusa sem nome do cliente ou sem o horário: '+msg) # o barbeiro vai no link
     href=p.locator('a:has-text("Abrir WhatsApp")').first.get_attribute('href') or ''
     ok('modelo%2F'+nome.lower() in href or 'modelo/'+nome.lower() in href,'botão Abrir WhatsApp sem o link: '+href[:200])
-    p.evaluate("document.querySelectorAll('textarea[readonly]').forEach(e=>e.style.height=e.scrollHeight+4+'px')");p.screenshot(path='/tmp/claude-0/s/501507988866/scratchpad/reagendar-recusa.png')
+    p.evaluate("document.querySelectorAll('textarea[readonly]').forEach(e=>e.style.height=e.scrollHeight+4+'px')");p.screenshot(path=TMP+'/reagendar-recusa.png')
     # cliente abre o link: barbeiro já vem marcado
     k=pg(f'/modelo/{nome.lower()}')
     k.locator('.item').first.click();k.click('[data-a=svc-ok]');k.wait_for_timeout(500)
     ok(k.locator(f'[data-a=barber][data-v="{bar}"][aria-pressed=true]').count()==1,'link não marcou o barbeiro')
     ok('barbearia modelo' in k.inner_text('body').lower() and 'buscar' not in k.url,'link não abriu a barbearia certa '+k.url+' '+k.inner_text('body')[:150].replace(chr(10),' | '))
-    k.wait_for_timeout(2500);k.screenshot(path='/tmp/claude-0/s/501507988866/scratchpad/reagendar-link.png')
+    k.wait_for_timeout(2500);k.screenshot(path=TMP+'/reagendar-link.png')
     # barbeiro que não existe: Qualquer um
     k2=pg('/modelo/naoexiste')
     k2.locator('.item').first.click();k2.click('[data-a=svc-ok]');k2.wait_for_timeout(500)

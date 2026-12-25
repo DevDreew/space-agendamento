@@ -1,10 +1,11 @@
+from ambiente import *
 import datetime as dt,sys
 from playwright.sync_api import sync_playwright
-MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/ux'
+MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];OUT=sys.argv[1] if len(sys.argv)>1 else TMP+'/ux'
 d=dt.date.today()
 DIA=d.isoformat()
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')

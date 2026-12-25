@@ -1,8 +1,9 @@
 # Horários que já passaram como Confirmado aparecem no topo de Hoje para o barbeiro dar baixa.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
     c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
@@ -15,7 +16,7 @@ with sync_playwright() as pw:
     p.evaluate("""(ontem)=>{for(const k of Object.keys(localStorage)){try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.bookings){s.bookings.filter(x=>!x.is_example).forEach(x=>{x.status='confirmado';x.day=ontem});localStorage.setItem(k,JSON.stringify(s))}}catch(e){}}}""",ontem)
     p.reload();p.wait_for_timeout(1300)
     t=p.inner_text('.bloco.baixa');print(t.replace('\n',' | '));assert 'sem baixa' in t.lower() and 'Carlos' in t
-    n0=p.locator('.bx-l').count();p.locator('.bloco.baixa').screenshot(path='/tmp/baixa.png')
+    n0=p.locator('.bx-l').count();p.locator('.bloco.baixa').screenshot(path=TMP+'/baixa.png')
     p.locator('.bx-l [data-v$="|concluido"]').first.click();p.wait_for_timeout(800);p.evaluate("if(document.querySelector('#dlg')&&document.querySelector('#dlg').open&&/Atendimento registrado/i.test(document.querySelector('#dlg').innerText))document.querySelector('#dlg').close()")
     n1=p.locator('.bx-l').count();print('antes',n0,'depois',n1);assert n1==n0-1
     p.locator('.bx-l [data-v$="|nao-veio"]').first.click();p.wait_for_timeout(800)

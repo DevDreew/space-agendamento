@@ -16,13 +16,14 @@ python -m playwright install chromium
 Você precisa ter Node.js e Python instalados no computador.
 
 ## 3. Mudar o app
-- Edite `dev/src/app.js` e `dev/src/app.css`.
+- Edite os arquivos de `dev/src/js/` e `dev/src/css/`: um por assunto. O número no começo do nome é a ordem em que eles são juntados.
 - Gere o app: `python dev/build.py --real`
 - Veja no navegador: dentro de `dev/tools/real`, rode `python serve.py` e abra http://127.0.0.1:8765/teste
 
 ## 4. Testar
-- Rode `python dev/tools/test.py` (deve terminar com `TUDO OK`).
-- Rode os roteiros de `dev/tools/real/` com o servidor ligado (cada um termina com `OK`).
+- Tudo de uma vez: `python dev/tools/todos.py` (liga o servidor sozinho e termina com `TUDO OK`). Computador fraco: `-n 2`.
+- Só um roteiro: `python dev/tools/todos.py plano.py`.
+- Caminhos de cada computador (Chrome, pasta temporária) ficam em `dev/tools/real/ambiente.py`. Chrome em outro lugar: defina `CHROME_BIN`.
 - Os testes usam banco de mentira. A Space e os dados reais não são tocados.
 
 ## 5. Publicar

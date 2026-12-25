@@ -1,7 +1,8 @@
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844})
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844})
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()));c.add_init_script(MOCK)
     def pg(u):
         p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+u);p.wait_for_timeout(600);return p
@@ -19,15 +20,15 @@ with sync_playwright() as pw:
     a=pg('/admin');a.fill('#l-e','dono@app.com');a.fill('#l-s','senha1234');a.click('button[type=submit]');a.wait_for_timeout(900)
     assert 'precisa de atenção' in a.inner_text('main').lower();a.click('[data-a=adm-aba][data-v=analise]');a.wait_for_timeout(500);t=(a.inner_text('.adm-lado')+a.inner_text('main')).lower().replace('painel do dono','dono do app');assert 'dono do app' in t and 'para onde vão os pedidos' in t and 'o que eu recomendo' in t,t[:500]
     # análise: período, tabela e detalhe da barbearia
-    a.set_viewport_size({'width':1366,'height':900});a.wait_for_timeout(200);a.screenshot(path='/tmp/an-d.png',full_page=True)
+    a.set_viewport_size({'width':1366,'height':900});a.wait_for_timeout(200);a.screenshot(path=TMP+'/an-d.png',full_page=True)
     a.click('[data-a=adm-dias][data-v="7"]');a.wait_for_timeout(500);assert a.locator('.chip.on:has-text("7 dias")').count()==1
     a.locator('tr.an-linha:has-text("Space Barberia")').click();a.wait_for_timeout(700)
     dt=a.inner_text('#dlg');assert 'Vinícius' in dt and 'David' in dt and 'Clube Corte' in dt and 'Cliente cancelou' in dt and 'o que fazer' in dt.lower(), dt[:600]
-    a.screenshot(path='/tmp/an-dlg-d.png');a.locator('#dlg').screenshot(path='/tmp/an-dlg-d-full.png')
+    a.screenshot(path=TMP+'/an-dlg-d.png');a.locator('#dlg').screenshot(path=TMP+'/an-dlg-d-full.png')
     a.click('#dlg [data-a=fecha] >> nth=0');a.wait_for_timeout(200)
-    a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.screenshot(path='/tmp/an-m.png',full_page=True)
-    a.locator('tr.an-linha:has-text("Space Barberia")').click();a.wait_for_timeout(700);a.screenshot(path='/tmp/an-dlg-m.png');a.click('#dlg [data-a=fecha] >> nth=0');a.wait_for_timeout(200)
-    a.click('[data-a=adm-aba][data-v=contas]');a.wait_for_timeout(300);ct=a.inner_text('main');assert 'semloja@gmail.com' in ct and 'Sem barbearia' in ct, ct[:400];a.screenshot(path='/tmp/an-contas.png',full_page=True)
+    a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.screenshot(path=TMP+'/an-m.png',full_page=True)
+    a.locator('tr.an-linha:has-text("Space Barberia")').click();a.wait_for_timeout(700);a.screenshot(path=TMP+'/an-dlg-m.png');a.click('#dlg [data-a=fecha] >> nth=0');a.wait_for_timeout(200)
+    a.click('[data-a=adm-aba][data-v=contas]');a.wait_for_timeout(300);ct=a.inner_text('main');assert 'semloja@gmail.com' in ct and 'Sem barbearia' in ct, ct[:400];a.screenshot(path=TMP+'/an-contas.png',full_page=True)
     a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
     assert a.locator('h2:has-text("Assinaturas do app")').count()==1
     a.click('[data-a=adm-aba][data-v=lojas]');a.wait_for_timeout(300);assert 'barbearia do joao' in a.inner_text('main').lower()
@@ -39,8 +40,8 @@ with sync_playwright() as pw:
     a.click('[data-a=adm-robo-ligar]');a.wait_for_timeout(600);assert len(a.input_value('#rb-k'))==48 and a.locator('a[href="/robo-whatsapp.zip"]').count()>=1
     a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
     assert a.locator('h2:has-text("Assinaturas do app")').count()==1
-    a.set_viewport_size({'width':1366,'height':900});a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path='/tmp/as-d.png')
-    a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path='/tmp/as-m.png')
+    a.set_viewport_size({'width':1366,'height':900});a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path=TMP+'/as-d.png')
+    a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path=TMP+'/as-m.png')
     a.click('[data-a=adm-aba][data-v=lojas]');a.wait_for_timeout(300)
     card=a.locator('.loja:has-text("Barbearia do Joao")');
     msgs=[]
@@ -57,10 +58,10 @@ with sync_playwright() as pw:
     a.evaluate("Store.sb.auth.signOut()")
     j=pg('/joao/painel');j.fill('#l-e','joao@b.com');j.fill('#l-s','senha1234');j.click('button[type=submit]');j.wait_for_timeout(900)
     assert j.locator('.banner-pag').count()==1 and j.locator('.banner-pag [data-a=pagar-mp]').count()==1,j.inner_text('main')[:400]
-    j.screenshot(path='/tmp/bp-aviso.png')
+    j.screenshot(path=TMP+'/bp-aviso.png')
     j.evaluate("location.hash='ajustes'");j.wait_for_timeout(500)  # débito automático fica em Ajustes
     (j.locator('.assin-resumo:not([open]) summary').click() if j.locator('.assin-resumo:not([open])').count() else None);j.wait_for_timeout(200)
-    j.click('.banner-pag [data-a=assinar-mp]');j.wait_for_timeout(300);j.screenshot(path='/tmp/bp-dlg.png');j.click('#dlg button[type=submit]');j.wait_for_timeout(1200)
+    j.click('.banner-pag [data-a=assinar-mp]');j.wait_for_timeout(300);j.screenshot(path=TMP+'/bp-dlg.png');j.click('#dlg button[type=submit]');j.wait_for_timeout(1200)
     assert 'esperando o cartão' in j.inner_text('main').lower(), j.inner_text('main')[:300]
     j.goto(j.url.split('#')[0]+'#ajustes');j.wait_for_timeout(600);assert j.locator('.banner-pag').count()==1
     j.screenshot(path='../s/a-aviso.png')

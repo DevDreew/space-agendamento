@@ -1,5 +1,6 @@
 # Horário de início livre: qualquer minuto dentro das faixas livres; o fim sai da duração do serviço;
 # o próximo cliente pode começar no minuto exato em que o anterior termina; sobreposição é recusada.
+from ambiente import *
 import json,datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
@@ -9,7 +10,7 @@ DIA=d.isoformat()
 def rota(r):
     return r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort())
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844});c.add_init_script('window._pediuAviso=1');c.route('**/*',rota);c.add_init_script(MOCK)
     def pg(u):
         p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+u);p.wait_for_timeout(1300);p.evaluate("window.open=()=>({close(){},location:{},document:{write(){}}})");return p

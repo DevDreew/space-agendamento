@@ -1,4 +1,6 @@
 import pathlib as _pl;RAIZ=str(_pl.Path(__file__).resolve().parents[1])
+import sys as _s;_s.path.insert(0,RAIZ+'/tools/real')
+from ambiente import *
 import base64,pathlib,sys,json
 from playwright.sync_api import sync_playwright
 T=pathlib.Path(RAIZ+'/tools/node_modules/@fontsource')
@@ -26,7 +28,7 @@ def nova(b,w,h,mock=False):
 O=RAIZ+'/tools/s'
 pathlib.Path(O).mkdir(exist_ok=True)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     # fluxo no modo local
     p=nova(b,390,844)
     p.screenshot(path=f'{O}/1-inicio.png')

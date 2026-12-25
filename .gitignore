@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+/dev/index.html
+/dev/index-real.html
+/dev/tools/s/
+/dev/premium/etapa-*-prints/

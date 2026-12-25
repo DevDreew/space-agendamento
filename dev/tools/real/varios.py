@@ -1,8 +1,9 @@
 # Cliente escolhe vários serviços: soma tempo e valor, e a agenda bloqueia o tempo todo.
+from ambiente import *
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[]
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     for vw in [{'width':390,'height':844},{'width':1366,'height':900}]:
         c=b.new_context(viewport=vw)
         c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
@@ -15,7 +16,7 @@ with sync_playwright() as pw:
         k.click(f'.item-b[data-v="{a["id"]}"]');k.click(f'.item-b[data-v="{z["id"]}"]');k.wait_for_timeout(200)
         bar=k.inner_text('.svc-barra');tot=a['d']+z['d']
         assert '2 serviços' in bar and a['n'] in bar and z['n'] in bar, bar
-        k.screenshot(path=f"/tmp/varios-{vw['width']}.png")
+        k.screenshot(path=TMP+f"/varios-{vw['width']}.png")
         # desmarca e marca de novo
         k.click(f'.item-b[data-v="{z["id"]}"]');k.wait_for_timeout(100);assert '1 serviço' in k.inner_text('.svc-barra')
         k.click(f'.item-b[data-v="{z["id"]}"]');k.click('[data-a=svc-ok]');k.wait_for_timeout(300)

@@ -1,5 +1,6 @@
 # Segurança: aplica a mesma CSP do vercel.json nas páginas e confere que nada do app é bloqueado
 # (página inicial, página da barbearia com pedido, painel do barbeiro).
+from ambiente import *
 import json, datetime as dt
 from playwright.sync_api import sync_playwright
 MOCK=open('mock.js').read();U='http://127.0.0.1:8765'
@@ -15,7 +16,7 @@ def rota(r):
     return r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in u else r.abort()
 SPY="document.addEventListener('securitypolicyviolation',e=>{(window._csp=window._csp||[]).push(e.violatedDirective+' '+e.blockedURI)})"
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844});c.route('**/*',rota);c.add_init_script(MOCK);c.add_init_script(SPY);c.add_init_script('window._pediuAviso=1;window.open=()=>null')
     def olha(p,nome):
         for v in p.evaluate('window._csp||[]'):viol.append(nome+': '+v)

@@ -1,0 +1,40 @@
+/* horários livres no topo da página do cliente */
+.hl{margin:0 0 26px}
+.hl-t{font:800 26px/1 var(--titulo);text-transform:uppercase;margin:0}
+.hl-sub{color:var(--cinza);font-size:14px;margin:6px 0 12px}
+.hl-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hl-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;padding:10px 4px;border:1px solid var(--ouro-esc,var(--linha));border-radius:14px;background:var(--carvao);color:var(--branco);text-align:center;}
+.hl-c:hover{background:var(--grafite);border-color:var(--ouro)}
+.hl-c small{font-size:12px;color:var(--cinza);line-height:1.2}
+.hl-c b{font:800 26px/1 var(--titulo);color:var(--ouro-claro)}
+.hl-c em{font-style:normal;font-size:11.5px;color:var(--ouro);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-todos{border-style:dashed;border-color:var(--linha)}
+.hl-todos b{color:var(--ouro);display:flex}
+.hl-todos b svg{width:24px;height:24px}
+.hl-todos small{color:var(--branco);font-weight:600}
+.hl-escolhido{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--ouro);border-radius:var(--r);background:var(--carvao);margin:0 0 22px}
+.hl-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--ouro);color:#0b0b0c;display:flex;align-items:center;justify-content:center}
+.hl-ic svg{width:20px;height:20px}
+.hl-tx{flex:1;min-width:0;display:grid}
+.hl-tx small{font-size:12.5px;color:var(--cinza)}
+.hl-tx b{font:800 26px/1.05 var(--titulo)}
+.hl-tx em{font-style:normal;color:var(--ouro-claro);font-size:14px}
+.hl-trocar{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);color:var(--branco);font-weight:600;font-size:14px}
+.hl-trocar:hover{border-color:var(--ouro)}
+@media (max-width:340px){.hl-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.h-etapa.h-ok{display:flex;align-items:center;gap:10px;color:#6fd394}
+.h-etapa.h-ok svg{width:.9em;height:.9em;flex:none}
+
+/* horários sem baixa */
+.bloco.baixa{border:1px solid var(--ouro-apagado);border-left:4px solid var(--ouro);border-radius:var(--r);padding:14px 16px;background:var(--carvao);margin:0 0 18px}
+.bloco.baixa h2{display:block}
+.bloco.baixa h2 svg{width:.8em;height:.8em;color:var(--ouro);vertical-align:-.05em;margin-right:8px}
+.bloco.baixa h2 small{display:block;margin-top:6px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--cinza);font-size:13px}
+.bx-l{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--linha)}
+.bx-l:first-child{border-top:0}
+.bx-i{flex:1 1 200px;min-width:0;display:grid;gap:2px}
+.bx-i b{font-size:15px;overflow-wrap:anywhere}
+.bx-i small{color:var(--cinza);font-size:13px}
+.bx-b{display:flex;gap:8px;flex:none}
+@media (max-width:480px){.bx-b{width:100%}.bx-b .btn{flex:1}}
