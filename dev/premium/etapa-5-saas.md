@@ -24,7 +24,7 @@ Branch `app-saas`. Nada publicado. Banco e função de cobrança escritos e não
 
 1. Aplicar `supabase/024_modo_gratis.sql`.
 2. Publicar a função `cobranca`.
-3. Levar a branch para a `main` (cache `space-v66`).
+3. Levar a branch para a `main` (cache `space-v67`).
 4. Criar uma barbearia de teste, cadastrar um cartão de verdade, conferir os 10 dias e a data da cobrança, e cancelar.
 
 Se o site subir antes do banco, as páginas prometem 10 dias e o cadastro ainda dá 15.

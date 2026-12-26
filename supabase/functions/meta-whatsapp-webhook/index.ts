@@ -3,8 +3,11 @@
 // Publicar com --no-verify-jwt: quem autentica é a assinatura X-Hub-Signature-256.
 // A alteração do agendamento é atômica/idempotente na RPC meta_whatsapp_decidir;
 // a mudança de status dispara o gatilho existente que chama `notificar`.
+import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import {
+  barberDeliveryPush,
+  barberDeliveryTemplatePayload,
   barberDeliveryText,
   barberPhoneAndOptIn,
   handleMetaWebhook,
@@ -23,11 +26,35 @@ const sb = createClient(
   { auth: { persistSession: false } },
 );
 
+// Notificação do app para os celulares do painel da barbearia (mesmas chaves VAPID da `notificar`).
+let vapidPronto = false;
+async function pushBarbeiro(shopId: string, msg: { title: string; body: string; url: string; tag: string }) {
+  if (!vapidPronto) {
+    const { data, error } = await sb.rpc("segredos_notificacao");
+    if (error || !data?.vapid_publica || !data?.vapid_privada) { console.error("push_entrega sem chaves"); return 0; }
+    webpush.setVapidDetails("mailto:contato@space-agendamento.app", data.vapid_publica, data.vapid_privada);
+    vapidPronto = true;
+  }
+  const { data: subs } = await sb.from("push_subs").select("id,endpoint,p256dh,auth").eq("papel", "barbeiro").eq("shop_id", shopId);
+  let ok = 0;
+  for (const s of subs || []) {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(msg), { TTL: 86400, urgency: "high" });
+      ok++;
+    } catch (e: any) {
+      if (e?.statusCode === 404 || e?.statusCode === 410) await sb.from("push_subs").delete().eq("id", s.id);
+      else console.error("push_entrega falhou", e?.statusCode);
+    }
+  }
+  return ok;
+}
+
 // Aviso de volta ao barbeiro: uma vez por confirmação (dedupe pelo id do envio ao cliente).
 // "entregue" no primeiro delivered/read; "falhou" se a Meta não conseguiu entregar.
+// Sai por dois caminhos: notificação do app (sempre) e WhatsApp (modelo aprovado, ou texto livre se ainda não).
 async function avisarBarbeiroEntrega(config: ReturnType<typeof metaConfig>, messageId: string, status: string) {
-  if (!config.barberDeliveryNotice || !["delivered", "read", "failed"].includes(status)) return;
-  const { data: envio } = await sb.from("meta_whatsapp_envios").select("id,booking_id,tipo,template")
+  if (!["delivered", "read", "failed"].includes(status)) return;
+  const { data: envio } = await sb.from("meta_whatsapp_envios").select("id,booking_id,tipo,template,entregue_em")
     .eq("provider_message_id", messageId).maybeSingle();
   if (!envio?.booking_id || envio.tipo !== "cliente" || envio.template !== "agendamento_confirmado_cliente") return;
   const { data: b } = await sb.from("bookings").select("id,shop_id,barber_id,day,start_min,svc_name,client_name,client_phone,status")
@@ -35,19 +62,29 @@ async function avisarBarbeiroEntrega(config: ReturnType<typeof metaConfig>, mess
   if (!b || b.status !== "confirmado") return;
   const { data: shop } = await sb.from("shops").select("id,slug,name,config").eq("id", b.shop_id).maybeSingle();
   if (!shop) return;
+  const kind = status === "failed" ? "falhou" : "entregue";
+  // Notificação: no "read" só se o "delivered" nunca chegou (a tag evita aviso repetido no aparelho).
+  if (status !== "read" || !envio.entregue_em) {
+    try { await pushBarbeiro(shop.id, barberDeliveryPush(shop, b, kind)); } catch (e) { console.error("push_entrega", String(e).slice(0, 120)); }
+  }
+  if (!config.barberDeliveryNotice) return;
   const alvo = barberPhoneAndOptIn(shop, b.barber_id);
   if (!alvo.phone || !alvo.optIn) return;
-  const kind = status === "failed" ? "falhou" : "entregue";
   // Um aviso só por confirmação: se já avisou "entregue", não avisa de novo no "read".
   const { data: reserva, error } = await sb.rpc("meta_whatsapp_reservar_envio", {
     p_dedupe: `barbeiro:entrega:${envio.id}`,
     p_booking_id: b.id,
     p_tipo: "barbeiro",
     p_telefone: alvo.phone,
-    p_template: kind === "entregue" ? "texto_entregue" : "texto_nao_chegou",
+    p_template: config.barberDeliveryTemplateApproved
+      ? (kind === "entregue" ? "confirmacao_entregue_barbeiro" : "confirmacao_nao_chegou_barbeiro")
+      : (kind === "entregue" ? "texto_entregue" : "texto_nao_chegou"),
   });
   if (error || !reserva?.reservado) return;
-  const r = await sendMetaTemplate(config, textPayload(alvo.phone, barberDeliveryText(shop, b, kind)));
+  const payload = config.barberDeliveryTemplateApproved
+    ? barberDeliveryTemplatePayload(alvo.phone, b, kind)
+    : textPayload(alvo.phone, barberDeliveryText(shop, b, kind));
+  const r = await sendMetaTemplate(config, payload);
   await sb.from("meta_whatsapp_envios").update({
     status: r.ok ? "enviada" : r.definite ? "falhou" : "incerta",
     provider_message_id: r.ok ? r.messageId || null : null,
