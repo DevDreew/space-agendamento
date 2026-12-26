@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     p.evaluate("Store.sb.auth.signOut()");p.wait_for_timeout(300)
     a=pg('/admin');a.fill('#l-e','dono@app.com');a.fill('#l-s','senha1234');a.click('button[type=submit]');a.wait_for_timeout(1500);confere(a,'dono início')
     for v in ['lojas','analise','financeiro','ajustes']:
-        a.click(f'[data-a=adm-aba][data-v={v}]');a.wait_for_timeout(600);confere(a,'dono '+v)
+        (a.locator(f'[data-a=adm-aba][data-v={v}]').first.is_visible() or a.click('[data-a=adm-mais]'));a.click(f'[data-a=adm-aba][data-v={v}]');a.wait_for_timeout(600);confere(a,'dono '+v)
     b.close()
 if errs:falhas.append(f'erros: {errs[:2]}')
 for f in falhas:print(' -',f)

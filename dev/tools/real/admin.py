@@ -28,17 +28,17 @@ with sync_playwright() as pw:
     a.click('#dlg [data-a=fecha] >> nth=0');a.wait_for_timeout(200)
     a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.screenshot(path=TMP+'/an-m.png',full_page=True)
     a.locator('tr.an-linha:has-text("Space Barberia")').click();a.wait_for_timeout(700);a.screenshot(path=TMP+'/an-dlg-m.png');a.click('#dlg [data-a=fecha] >> nth=0');a.wait_for_timeout(200)
-    a.click('[data-a=adm-aba][data-v=contas]');a.wait_for_timeout(300);ct=a.inner_text('main');assert 'semloja@gmail.com' in ct and 'Sem barbearia' in ct, ct[:400];a.screenshot(path=TMP+'/an-contas.png',full_page=True)
-    a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
+    a.click('[data-a=adm-mais]');a.click('[data-a=adm-aba][data-v=contas]');a.wait_for_timeout(300);ct=a.inner_text('main');assert 'semloja@gmail.com' in ct and 'Sem barbearia' in ct, ct[:400];a.screenshot(path=TMP+'/an-contas.png',full_page=True)
+    a.click('[data-a=adm-mais]');a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
     assert a.locator('h2:has-text("Assinaturas do app")').count()==1
     a.click('[data-a=adm-aba][data-v=lojas]');a.wait_for_timeout(300);assert 'barbearia do joao' in a.inner_text('main').lower()
-    a.click('[data-a=adm-aba][data-v=ajustes]');a.wait_for_timeout(300)
+    a.click('[data-a=adm-mais]');a.click('[data-a=adm-aba][data-v=ajustes]');a.wait_for_timeout(300)
     a.fill('#ac-l','https://link.mercadopago.com.br/space');a.fill('#ac-w','11978996199');a.click('form[data-f=admconf] button[type=submit]');a.wait_for_timeout(400)
     a.fill('#mp-t','chave-errada');a.click('form[data-f=admmp] button[type=submit]');a.wait_for_timeout(300)
     a.fill('#mp-t','APP_USR-1234567890123456789012345678-abcd');a.click('form[data-f=admmp] button[type=submit]');a.wait_for_timeout(600)
     assert 'conectado' in a.inner_text('main').lower()
     a.click('[data-a=adm-robo-ligar]');a.wait_for_timeout(600);assert len(a.input_value('#rb-k'))==48 and a.locator('a[href="/robo-whatsapp.zip"]').count()>=1
-    a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
+    a.click('[data-a=adm-mais]');a.click('[data-a=adm-aba][data-v=financeiro]');a.wait_for_timeout(300)
     assert a.locator('h2:has-text("Assinaturas do app")').count()==1
     a.set_viewport_size({'width':1366,'height':900});a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path=TMP+'/as-d.png')
     a.set_viewport_size({'width':390,'height':844});a.wait_for_timeout(200);assert a.evaluate('document.documentElement.scrollWidth-innerWidth')<=0;a.locator('h2:has-text("Assinaturas do app")').scroll_into_view_if_needed();a.screenshot(path=TMP+'/as-m.png')
