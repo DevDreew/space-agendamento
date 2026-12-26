@@ -30,4 +30,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - Pedido do Bryan: esconder o domínio DreewSolution (domínio próprio por barbearia). Aguardando decisão do Drew.
 - 20/12/2026 · Drew: daqui pra frente foco só em agentes e site. Pediu Google Analytics e Search Console no site (GA instalado; Search Console em verificação).
 - 21/12/2026 · Drew: "pode fazer tudo" nas 3 melhorias do SEO semanal (link para /barbearias, canonical por barbearia, og:image e redirecionamento). Feito.
-- 25/12/2026 · Drew · Etapas 2 e 3 do app premium sem parar entre elas, com todas as sugestões aceitas · feito na branch `app-premium`; publicar depende do "aprovo"
+- 25/12/2026 · Drew · Etapas 2 e 3 do app premium sem parar entre elas, com todas as sugestões aceitas · feito e publicado em 25/12 com o "aprovo" (cache space-v64)
