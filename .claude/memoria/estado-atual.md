@@ -74,7 +74,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 023 (arquivos em `supabase/`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
 - Código do app: `dev/src/js/*.js` e `dev/src/css/*.css`, um arquivo por assunto, juntados na ordem do número (um script só: função de um arquivo enxerga a do outro).
-- Build: `python3 dev/build.py --real` (Windows: `python`). Para com erro se a conversão falhar. `sw.js` `CACHE` atual: `space-v64` (aumentar a cada publicação).
+- Build: `python3 dev/build.py --real` (Windows: `python`). Para com erro se a conversão falhar. `sw.js` `CACHE` atual: `space-v65` (aumentar a cada publicação).
 - Testes: `python3 dev/tools/todos.py` roda tudo e liga o servidor. Caminhos do computador em `dev/tools/real/ambiente.py`. `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (ligado)
@@ -134,10 +134,10 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - 21/12: canonical das páginas de barbearia: `canonico()`, chamado em `R()`, sempre `https://dreewsolution.com.br/<slug>` (também em `/slug/barbeiro`); painel, admin, loja suspensa ou inexistente ficam sem. Teste em `dev/tools/real/link.py`. Barbearias ainda não estão no sitemap.
 - O app Android (android/twa-manifest.json) continua em dreewsolution.vercel.app: não trocar sem refazer o assetlinks e a Play Store.
 
-## App premium (branch `app-premium`, em andamento)
+## App premium (4 etapas publicadas)
 - Pedido do Drew em 24/12/2026: 4 etapas (diagnóstico, código dividido, sistema de design, telas uma por vez), com parada e OK dele em cada uma. Nada vai para a `main` sem ele escrever "aprovo".
 - 25/12: etapa 1 (`dev/premium/etapa-1-diagnostico.md`), etapa 2 (`etapa-2-codigo.md`) e etapa 3 (`etapa-3-design.md`) prontas; 2 e 3 publicadas na `main` com o "aprovo" do Drew (cache space-v64). Prints só na máquina do Drew, em `dev/premium/etapa-*-prints/`.
-- 26/12: etapa 4 (`etapa-4-telas.md`) pronta na branch, um commit por tela: cliente, painel da barbearia, /admin e páginas do site. **Ainda não publicada**: espera o "aprovo" do Drew. Na publicação, `CACHE` do `sw.js` vai para `space-v65`.
+- 26/12: etapa 4 (`etapa-4-telas.md`) publicada na `main` com o "aprovo" do Drew (cache space-v65), um commit por tela: cliente, painel da barbearia, /admin e páginas do site.
 - Ajustes no celular é uma lista que abre e fecha (`ajAbertos`, `sessionStorage` `aj-abertos`). No /admin, ações menos usadas ficam em "Mais dados e ações".
 - Foco do teclado: `guardaFoco()` e `focaTitulo()` em `12-acesso-e-tela.js`.
 - Barbearia nova nasce sem barbeiros, serviços e clubes. `faltaBase()` e `checklistLoja()` (`10-notificacoes.js`) cuidam do passo a passo. Teste: `loja_nova.py`.
