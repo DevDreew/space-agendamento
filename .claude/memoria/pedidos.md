@@ -2,7 +2,8 @@
 
 Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
 
-- 26/12/2026 · Drew · App com cara de SaaS: admin com gráfico ao vivo e controle das barbearias, gráfico fácil para o barbeiro, visual novo do cliente e do site, três planos com modo grátis, agentes e skills de design · em andamento (pronto na branch `app-saas`; aguardando o Drew aprovar banco, cobrança e publicação)
+- 26/12/2026 · Drew · Visual igual às fotos de referência, sem cara de IA; conferir em todos os aparelhos e procurar bugs de cadastro, conta e API · em andamento (branch `visual-novo`, aguardando aprovação da prévia)
+- 26/12/2026 · Drew · App com cara de SaaS: admin com gráfico ao vivo e controle das barbearias, gráfico fácil para o barbeiro, visual novo do cliente e do site, três planos com modo grátis, agentes e skills de design · feito e publicado em 26/12 com o "aprovo" (cache space-v67)
 - 24/12/2026 · Drew · App premium em 4 etapas (diagnóstico, fundação do código, sistema de design, telas) · feito (publicado em 26/12)
 - 19/12/2026 · Drew · Barbeiro saber se a confirmação chegou ao cliente (status no painel, aviso de volta, botão falar com o cliente) · feito
 - 20/12/2026 · Drew · Responder pelo número do app quem escreve para ele (caixa de entrada no /admin) e tirar o número pessoal do site · feito
