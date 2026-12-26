@@ -3776,7 +3776,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261226094652";
+const VERSAO = "20261226100319";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4068,7 +4068,7 @@ function telaAdmin() {
   const tit = { inicio: "Vis\xE3o geral", lojas: "Barbearias", chamados: "Chamados", analise: "An\xE1lise", financeiro: "Mensalidades", contas: "Contas", ajustes: "Ajustes do app" }[aba];
   const pend = L.filter((l) => l.destaque_pedido && !(l.destaque_ate && l.destaque_ate >= hj)).length + L.filter((l) => l.status != "suspenso" && l.vence < hj).length;
   return `<div class="adm-app"><aside class="adm-lado"><div class="adm-marca"><img src="/logo.svg" width="34" height="34" alt=""><div><b translate="no">DreewSolution</b><small>Painel do dono</small></div></div>
- <nav class="adm-abas" aria-label="Se\xE7\xF5es do painel">${abas.map(([k, ic, t]) => `<button class="${aba == k ? "on" : ""}" data-a="adm-aba" data-v="${k}"${aba == k ? ' aria-current="page"' : ""}>${I(ic)}<span>${t}</span>${k == "inicio" && pend ? `<em class="adm-badge">${pend}<span class="sr"> para resolver</span></em>` : ""}${k == "chamados" && chAbertos() ? `<em class="adm-badge">${chAbertos()}<span class="sr"> abertos</span></em>` : ""}</button>`).join("")}</nav>
+ <nav class="adm-abas" aria-label="Se\xE7\xF5es do painel">${abas.map(([k, ic, t]) => `<button class="${aba == k ? "on" : ""}" data-a="adm-aba" data-v="${k}"${aba == k ? ' aria-current="page"' : ""}>${I(ic)}<span>${t}</span>${k == "inicio" && pend ? `<em class="adm-badge">${pend}</em><span class="sr"> para resolver</span>` : ""}${k == "chamados" && chAbertos() ? `<em class="adm-badge">${chAbertos()}</em><span class="sr"> em aberto</span>` : ""}</button>`).join("")}</nav>
  <div class="adm-pe"><a class="btn sec peq" href="/" target="_blank" rel="noopener">${I("external-link")}Ver o app</a><button class="btn sec peq" data-a="sair">${I("log-out")}Sair</button></div></aside>
  <main class="admin" id="conteudo"><header class="adm-topo"><div><small>${esc((/* @__PURE__ */ new Date()).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }))}</small><h1>${tit}</h1></div></header>
  ${aba == "inicio" ? telaAdmInicio(L) : ""}${aba == "chamados" ? telaChamados() : ""}${aba == "analise" ? telaAnalise() : ""}${aba == "contas" ? telaContas() : ""}${aba == "financeiro" ? visaoGeral() : ""}${aba == "ajustes" ? `

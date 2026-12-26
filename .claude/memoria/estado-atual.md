@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 25/12/2026
+Última revisão: 26/12/2026
 
 ## Produto
 
@@ -136,7 +136,10 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 ## App premium (branch `app-premium`, em andamento)
 - Pedido do Drew em 24/12/2026: 4 etapas (diagnóstico, código dividido, sistema de design, telas uma por vez), com parada e OK dele em cada uma. Nada vai para a `main` sem ele escrever "aprovo".
-- 25/12: etapa 1 (`dev/premium/etapa-1-diagnostico.md`), etapa 2 (`etapa-2-codigo.md`) e etapa 3 (`etapa-3-design.md`) prontas; 2 e 3 publicadas na `main` com o "aprovo" do Drew (cache space-v64). Etapa 4 (telas uma por vez) ainda não começou. Prints só na máquina do Drew, em `dev/premium/etapa-*-prints/`.
+- 25/12: etapa 1 (`dev/premium/etapa-1-diagnostico.md`), etapa 2 (`etapa-2-codigo.md`) e etapa 3 (`etapa-3-design.md`) prontas; 2 e 3 publicadas na `main` com o "aprovo" do Drew (cache space-v64). Prints só na máquina do Drew, em `dev/premium/etapa-*-prints/`.
+- 26/12: etapa 4 (`etapa-4-telas.md`) pronta na branch, um commit por tela: cliente, painel da barbearia, /admin e páginas do site. **Ainda não publicada**: espera o "aprovo" do Drew. Na publicação, `CACHE` do `sw.js` vai para `space-v65`.
+- Ajustes no celular é uma lista que abre e fecha (`ajAbertos`, `sessionStorage` `aj-abertos`). No /admin, ações menos usadas ficam em "Mais dados e ações".
+- Foco do teclado: `guardaFoco()` e `focaTitulo()` em `12-acesso-e-tela.js`.
 - Barbearia nova nasce sem barbeiros, serviços e clubes. `faltaBase()` e `checklistLoja()` (`10-notificacoes.js`) cuidam do passo a passo. Teste: `loja_nova.py`.
 - Sistema de design: variáveis em `dev/src/css/01-base.css`; cores do tema também em `04-cor-e-clube.js` (manter iguais). Amostra: `python dev/premium/amostra.py`.
 - Celular: o botão Ajuda fica no topo da página e a janela sobe de baixo.

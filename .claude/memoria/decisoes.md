@@ -36,3 +36,4 @@ Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por qu
 - 20/12/2026 · Google Analytics só nas páginas públicas e de agendamento, nunca nos painéis de barbearia/admin; privacidade cita o GA. Sem conector pago de GA/Search Console por enquanto: Drew manda prints e o agente de SEO analisa.
 - 21/12/2026 · SEO: endereço oficial de cada barbearia é https://dreewsolution.com.br/<slug>. Os links de `notificar` e `cobranca` continuam no domínio antigo até conferir os modelos do WhatsApp na Meta.
 - 25/12/2026 · Código dividido em `dev/src/js` e `dev/src/css`; dourado só na ação principal, no item ativo e no número mais importante; fonte de placa só em nome, horário e valor; barbearia nova sem dados de exemplo · app premium, etapas 2 e 3
+- 26/12/2026 · Etapa 4 com um commit por tela e acessibilidade em todas; o mapa e a navegação do `/buscar` guardam as cores antigas (`.mapa-w,.nav`) · o desenho do mapa só muda com prévia e aprovação
