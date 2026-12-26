@@ -9,6 +9,7 @@
 @media (prefers-reduced-motion:reduce){.btn:active,.chip:active,.mn-chip:active,.mn-h:active,.perto-fab:active{transform:none}}
 .checklist{border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);padding:16px;margin:22px 0 8px}
 .ck-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ck-topo b{font-size:16px}.ck-topo span{color:var(--ouro-claro);font-weight:700;font-variant-numeric:tabular-nums}
+.ck-intro{margin:6px 0 0;color:var(--cinza);font-size:14px}
 .ck-barra{height:6px;border-radius:99px;background:var(--grafite);margin:10px 0 12px;overflow:hidden}.ck-barra i{display:block;height:100%;background:var(--ouro);border-radius:99px}
 .checklist ul{list-style:none;display:grid;gap:0;padding:0;margin:0}
 .checklist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--linha)}

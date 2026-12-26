@@ -8,9 +8,13 @@ LOG=pathlib.Path(tempfile.gettempdir())/'dreew-testes'/'log';LOG.mkdir(parents=T
 FORA={'serve.py','ambiente.py','tiles.py'};AMB=dict(os.environ,PYTHONUTF8='1',PYTHONIOENCODING='utf-8')
 def um(n):
     t=time.time();limite=900 if n=='auditoria.py' else 240
-    try:
-        r=subprocess.run([sys.executable,n],cwd=AQUI if n=='test.py' else REAL,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=limite,env=AMB);rc,o=r.returncode,r.stdout+r.stderr
-    except subprocess.TimeoutExpired as e:rc,o='tempo',f'passou de {limite}s'
+    p=subprocess.Popen([sys.executable,n],cwd=AQUI if n=='test.py' else REAL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env=AMB,start_new_session=os.name!='nt')
+    try:o=p.communicate(timeout=limite)[0];rc=p.returncode
+    except subprocess.TimeoutExpired:
+        # fecha também o navegador que o roteiro abriu; sem isso o Windows fica esperando para sempre
+        if os.name=='nt':subprocess.run(['taskkill','/F','/T','/PID',str(p.pid)],capture_output=True)
+        else:os.killpg(p.pid,9)
+        rc,o='tempo',(p.communicate()[0] or '')+f'\npassou de {limite}s'
     (LOG/(n+'.log')).write_text(o,encoding='utf-8');u=[l for l in o.splitlines() if l.strip()]
     print(f"{'ok   ' if rc==0 else 'FALHA'} {n:22}{time.time()-t:5.0f}s  {(u or [''])[-1][:140]}",flush=True);return n,rc
 a=sys.argv[1:];n=3

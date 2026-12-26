@@ -624,6 +624,7 @@ input,select,textarea{font-size:16px}
 @media (prefers-reduced-motion:reduce){.btn:active,.chip:active,.mn-chip:active,.mn-h:active,.perto-fab:active{transform:none}}
 .checklist{border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);padding:16px;margin:22px 0 8px}
 .ck-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ck-topo b{font-size:16px}.ck-topo span{color:var(--ouro-claro);font-weight:700;font-variant-numeric:tabular-nums}
+.ck-intro{margin:6px 0 0;color:var(--cinza);font-size:14px}
 .ck-barra{height:6px;border-radius:99px;background:var(--grafite);margin:10px 0 12px;overflow:hidden}.ck-barra i{display:block;height:100%;background:var(--ouro);border-radius:99px}
 .checklist ul{list-style:none;display:grid;gap:0;padding:0;margin:0}
 .checklist li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--linha)}
@@ -2685,8 +2686,9 @@ function dlgRemarcar() {
   abre(`<h2>Remarcar hor\xE1rio</h2><p class="dica" style="margin:0 0 12px">${esc(x.n)} com ${esc(barbeiro(x.b).name)}. Escolha o novo dia e hor\xE1rio; o barbeiro confirma a mudan\xE7a.</p><p class="rotulo">Dia</p><div class="dias">${dias.map((d) => `<button class="dia ${d == r.d ? "on" : ""}" data-a="cli-remarcar-dia" data-v="${d}" ${horario(d) ? "" : "disabled"}><small>${d == hoje() ? "hoje" : semana(d)}</small><b class="num">${D(d).getDate()}</b></button>`).join("")}</div><p class="rotulo">Hor\xE1rio</p>${lista.length ? `<div class="horas">${lista.map((t) => `<button class="hora ${r.s == t ? "on" : ""}" data-a="cli-remarcar-hora" data-v="${t}">${hm(t)}<small>at\xE9 ${hm(t + x.dur)}</small></button>`).join("")}</div>` : '<p class="dica">Sem vaga neste dia. Escolha outro dia.</p>'}<div class="fim"><button class="btn" data-a="cli-remarcar-ok" ${r.s == null ? "disabled" : ""}>Pedir remarca\xE7\xE3o</button><button class="btn sec" data-a="fecha">Voltar</button></div>`);
 }
 function cliente() {
-  return `<div class="cli${U.rota == "agendar" && U.step > 1 ? " compacto" : ""}">${marca()}${U.rota == "meus" ? meus() : U.rota == "chegou" ? telaChegou() : agendar()}</div>`;
+  return `<div class="cli${U.rota == "agendar" && U.step > 1 ? " compacto" : ""}">${marca()}${U.rota == "meus" ? meus() : U.rota == "chegou" ? telaChegou() : faltaBase() && U.step < 4 ? semBase() : agendar()}</div>`;
 }
+const semBase = () => `<main class="fluxo" id="conteudo"><div class="vazio"><h3>Agenda em prepara\xE7\xE3o</h3><p>Esta barbearia ainda est\xE1 montando a lista de servi\xE7os e barbeiros. Volte em breve para marcar.</p></div></main>`;
 const pixLimpa = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
 const pixCampo = (id, v) => id + String(v.length).padStart(2, "0") + v;
 function pixCRC(s) {
@@ -2998,7 +3000,7 @@ function viewHoje() {
     const v = vendas().filter((y) => y.day == k);
     return `<div class="kpi"><span>Produtos hoje</span><b>${brl(totVendas(v))}</b><em>${v.length} ${v.length == 1 ? "venda" : "vendas"}</em></div>`;
   })() : ""}</section>`;
-  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn sec" data-a="feito">${I("check")}Atendi sem hor\xE1rio</button><button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${chipsB()}${agora}${ped.length ? `<section class="bloco"><h2>Responder agora <small>o hor\xE1rio fica reservado at\xE9 voc\xEA responder</small></h2><div class="pedidos">${ped.map(pedido).join("")}</div></section>` : ""}${baixa}<section class="bloco"><h2>Fila de hoje</h2>${dia.length ? `<div class="fila">${dia.map(linha).join("")}</div>` : `<div class="vazio"><h3>Agenda livre hoje</h3><p>Mande o link para os clientes ou marque algu\xE9m.</p><button class="btn sec" data-a="manual">Novo hor\xE1rio</button></div>`}</section>${cartaoPush("barbeiro")}${estoqueBaixo()}
+  return shellPro(`<header class="topo-pro"><div><small>${esc(dataLonga(k))}</small><h1>Hoje</h1></div><div class="topo-b">${REAL && produtos().length ? `<button class="btn sec" data-a="vender">${I("shopping-bag")}Vender produto</button>` : ""}<button class="btn sec" data-a="feito">${I("check")}Atendi sem hor\xE1rio</button><button class="btn" data-a="manual">${I("plus")}Novo hor\xE1rio</button></div></header>${fechado(k) && fechado(k).b == "todos" ? `<p class="leitura">Hoje a barbearia est\xE1 fechada: ${esc(fechado(k).motivo || "")}.</p>` : ""}${faltaBase() ? checklistLoja() : chipsB()}${agora}${ped.length ? `<section class="bloco"><h2>Responder agora <small>o hor\xE1rio fica reservado at\xE9 voc\xEA responder</small></h2><div class="pedidos">${ped.map(pedido).join("")}</div></section>` : ""}${baixa}<section class="bloco"><h2>Fila de hoje</h2>${dia.length ? `<div class="fila">${dia.map(linha).join("")}</div>` : `<div class="vazio"><h3>Agenda livre hoje</h3><p>Mande o link para os clientes ou marque algu\xE9m.</p><button class="btn sec" data-a="manual">Novo hor\xE1rio</button></div>`}</section>${cartaoPush("barbeiro")}${estoqueBaixo()}
   ${(() => {
     const lb = lembrados(), v = dia.filter((x) => x.st == "confirmado" && x.s > n && pii(x).phone);
     return k == hoje() && v.length ? `<section class="bloco"><h2>Lembrar os clientes de hoje <small>um toque abre o WhatsApp com a mensagem pronta</small></h2><div class="fila">${v.map((x) => {
@@ -3017,9 +3019,10 @@ function viewHoje() {
  ${(() => {
     const v = clientesDados().filter((c) => c.naHora);
     return v.length ? `<section class="bloco"><h2>Hora de voltar <small>clientes no ritmo de corte deles, sem hor\xE1rio marcado</small></h2><div class="fila">${v.slice(0, 5).map(linhaCli).join("")}</div>${v.length > 5 ? `<a class="link" href="#clientes" data-a="filtro" data-v="volta">Ver os ${v.length}</a>` : ""}</section>` : "";
-  })()}${recompraHoje()}${resumoDia}${checklistLoja()}`);
+  })()}${recompraHoje()}${resumoDia}${faltaBase() ? "" : checklistLoja()}`);
 }
 function viewAgenda() {
+  if (!C().barbers.length) return shellPro(`<header class="topo-pro"><div><h1>Agenda</h1></div></header><div class="vazio"><h3>Cadastre o primeiro barbeiro</h3><p>A agenda tem uma coluna para cada barbeiro. Ela aparece assim que voc\xEA cadastrar o primeiro.</p><button class="btn" data-a="ed-bar" data-v="">Cadastrar barbeiro</button></div>`);
   const k = U.ad, fz = fechado(k), h = horario(k), bs = C().barbers.filter((b) => U.pb == "todos" || b.id == U.pb), px = 1.5;
   const dias = [...Array(14)].map((_, i) => soma(hoje(), i - 1));
   let g = "";
@@ -3347,7 +3350,7 @@ const planoApp = () => {
 };
 const avisoPlano = () => {
   const pl = planoApp();
-  if (pl == "solo") return `<div class="plano-limite"><p><b>Plano Solo: 1 barbeiro.</b> Para cadastrar mais barbeiros, mude para o Plano Barbearia: at\xE9 4 barbeiros por R$&nbsp;89,90 por m\xEAs.</p><button class="btn peq" data-a="plano-app" data-v="barbearia">Mudar para o Plano Barbearia</button></div>`;
+  if (pl == "solo" && C().barbers.length) return `<div class="plano-limite"><p><b>Plano Solo: 1 barbeiro.</b> Para cadastrar mais barbeiros, mude para o Plano Barbearia: at\xE9 4 barbeiros por R$&nbsp;89,90 por m\xEAs.</p><button class="btn peq" data-a="plano-app" data-v="barbearia">Mudar para o Plano Barbearia</button></div>`;
   return `<div class="acoes"><button class="btn sec peq" data-a="ed-bar" data-v="">${I("plus")}Adicionar barbeiro</button>${pl == "barbearia" && C().barbers.length <= 1 ? '<button class="link" data-a="plano-app" data-v="solo">Voltar para o Plano Solo</button>' : ""}</div>`;
 };
 const linkAgendar = (b) => {
@@ -3639,7 +3642,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261225205711";
+const VERSAO = "20261225212831";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3724,13 +3727,14 @@ async function ativarPush(papel) {
   R(true);
   toast(papel == "barbeiro" ? "Pronto. Voc\xEA vai ser avisado de cada pedido." : "Pronto. Voc\xEA vai ser avisado quando o barbeiro responder.");
 }
+const faltaBase = () => !REAL ? "" : !C().barbers.length ? "Cadastre o primeiro barbeiro antes de marcar." : !C().services.length ? "Cadastre o primeiro servi\xE7o antes de marcar." : !ativos().length ? PAINEL ? "" : "pausada" : "";
 function checklistLoja() {
   if (!REAL || Store.adminVendo) return "";
-  const c = C();
-  const itens = [[!!c.logo, "Logo da barbearia", "Aparece no mapa e na busca."], [!!c.fachada, "Foto da fachada", "Passa confian\xE7a para quem ainda n\xE3o conhece."], [!!c.address && !!(c.geo && c.geo.lat), "Endere\xE7o no mapa", "Para aparecer em Barbearias perto."], [!!c.whatsapp, "WhatsApp", "Para receber os pedidos."], [!!c.google_review, "Link de avalia\xE7\xE3o do Google", "Para o cliente avaliar tamb\xE9m no Google."]];
+  const c = C(), falta = faltaBase();
+  const itens = [[!!c.barbers.length, "Primeiro barbeiro", "Quem vai atender. Pode ser voc\xEA.", "ed-bar"], [!!c.services.length, "Primeiro servi\xE7o", "Nome, dura\xE7\xE3o e pre\xE7o. O cliente v\xEA esta lista.", "ed-svc"], [!!c.logo, "Logo da barbearia", "Aparece no mapa e na busca."], [!!c.fachada, "Foto da fachada", "Passa confian\xE7a para quem ainda n\xE3o conhece."], [!!c.address && !!(c.geo && c.geo.lat), "Endere\xE7o no mapa", "Para aparecer em Barbearias perto."], [!!c.whatsapp, "WhatsApp", "Para receber os pedidos."], [!!c.google_review, "Link de avalia\xE7\xE3o do Google", "Para o cliente avaliar tamb\xE9m no Google."]];
   const ok = itens.filter((x) => x[0]).length;
   if (ok == itens.length) return "";
-  return `<section class="checklist"><div class="ck-topo"><b>Complete sua barbearia</b><span>${ok} de ${itens.length}</span></div><div class="ck-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${itens.length}" aria-valuenow="${ok}" aria-label="Perfil completo"><i style="width:${ok / itens.length * 100}%"></i></div><ul>${itens.filter((x) => !x[0]).map(([f, t, d]) => `<li>${I("circle")}<div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ul><a href="#ajustes" class="btn sec peq" style="margin-top:10px">Completar em Ajustes</a></section>`;
+  return `<section class="checklist"><div class="ck-topo"><b>${falta ? "Comece por aqui" : "Complete sua barbearia"}</b><span>${ok} de ${itens.length}</span></div>${falta ? '<p class="ck-intro">Com um barbeiro e um servi\xE7o, os clientes j\xE1 podem marcar. Confira tamb\xE9m os dias e hor\xE1rios em Ajustes.</p>' : ""}<div class="ck-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${itens.length}" aria-valuenow="${ok}" aria-label="Perfil completo"><i style="width:${ok / itens.length * 100}%"></i></div><ul>${itens.filter((x) => !x[0]).map(([f, t, d, a]) => `<li>${I("circle")}<div><b>${t}</b><small>${d}</small></div>${a ? `<button class="btn peq" data-a="${a}" data-v="" aria-label="Cadastrar: ${t.toLowerCase()}">Cadastrar</button>` : ""}</li>`).join("")}</ul><a href="#ajustes" class="btn sec peq" style="margin-top:10px">Completar em Ajustes</a></section>`;
 }
 function cartaoPush(papel) {
   if (!REAL || U.balcao) return "";
@@ -4936,6 +4940,7 @@ O hor\xE1rio j\xE1 est\xE1 livre no app.`);
   },
   detalhe,
   manual() {
+    if (faltaBase()) return toast(faltaBase());
     dlgManual();
   },
   "mn-svc"(v) {
@@ -5886,7 +5891,7 @@ ${linkMeus()}`);
   async bar(f) {
     const n = f.name.value.trim();
     if (!n) return toast("Informe o nome.");
-    if (!f.id.value && planoApp() == "solo") {
+    if (!f.id.value && planoApp() == "solo" && C().barbers.length) {
       fecha();
       return toast("O Plano Solo tem 1 barbeiro. Mude para o Plano Barbearia para cadastrar mais.");
     }
@@ -6145,10 +6150,9 @@ ${linkMeus()}`);
     }
     const plano = f.plano && f.plano.value || "barbearia";
     U.cPlano = plano;
-    const cfg = Object.assign({}, PADRAO, { name: void 0, address: "", whatsapp: wa2, assinantes: void 0, plano_app: plano });
+    const cfg = Object.assign({}, PADRAO, { name: void 0, address: "", whatsapp: wa2, assinantes: void 0, plano_app: plano, barbers: [], services: [], planos: [] });
     delete cfg.name;
     delete cfg.assinantes;
-    if (plano == "solo") cfg.barbers = PADRAO.barbers.slice(0, 1);
     const b = f.querySelector("button");
     b.disabled = true;
     b.textContent = "Criando\u2026";
