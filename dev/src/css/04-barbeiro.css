@@ -14,7 +14,7 @@
 .kpi em svg{width:14px;height:14px}.kpi em.sobe{color:var(--ok)}.kpi em.desce{color:var(--ruim)}
 .kpi.alerta b{color:var(--espera)}
 .bloco{margin-bottom:26px}
-.bloco>h2{font-size:var(--t5);margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.bloco>h2{font-size:var(--t5);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
 .bloco>h2 small{font:500 var(--t2) var(--texto);color:var(--cinza);}
 .pedido{background:var(--carvao);border:1px solid var(--linha);border-radius:var(--r);padding:var(--e4);display:grid;gap:10px;margin-bottom:10px}
 .pedido .qdo{font:800 var(--t6)/1 var(--titulo);font-variant-numeric:tabular-nums}
@@ -106,7 +106,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
   #toast{bottom:28px}
   .pro{display:grid;grid-template-columns:232px 1fr;padding-bottom:0}
   .lado{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--linha)}
-  .lado h1{font-family:var(--titulo);font-weight:800;line-height:1.05;font-size:var(--t6);margin-bottom:18px;padding:0 10px}
+  .lado-n{font-family:var(--titulo);font-weight:800;line-height:1.05;font-size:var(--t6);margin-bottom:18px;padding:0 10px}
   .lado a{display:flex;gap:10px;align-items:center;min-height:46px;padding:0 10px;border-radius:var(--r2);color:var(--cinza);text-decoration:none;font-weight:600;position:relative}
   .lado a:hover{color:var(--branco)}.lado a.on{background:var(--ouro);color:var(--sobre-ouro);font-weight:700}
   .lado .badge{position:static;margin-left:auto}
@@ -221,4 +221,20 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .cli-l .tel-cli.tel-zap{display:inline-flex;margin:0 0 0 8px;color:var(--zap,#25D366)}
 /* celular: as duas ações do topo dividem a mesma linha */
 @media(max-width:599px){.topo-pro .topo-b,.topo-pro>.acoes{width:100%;gap:var(--e2)}.topo-pro .topo-b .btn,.topo-pro>.acoes .btn{flex:1 1 auto;padding:0 10px;font-size:var(--t2)}}
-
+/* pedido mais antigo no topo de Hoje, com Aceitar ao alcance */
+.ped-topo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--e3);padding:var(--e3) var(--e4) var(--e1);margin-bottom:var(--e4);border:1px solid var(--espera);border-radius:var(--r);background:var(--pend-bg)}
+.ped-topo b{display:block;overflow-wrap:anywhere}.ped-topo small{display:block;font-size:var(--t2);color:var(--cinza)}.ped-topo .link{justify-self:start;grid-column:1/-1}
+#responder{scroll-margin-top:var(--e4)}
+@media(max-width:599px){.kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}}
+/* Ajustes no celular: lista de assuntos, um toque abre */
+.aj-abre{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);width:100%;min-height:56px;text-align:left;font-weight:600}
+.aj-abre .i{color:var(--cinza);transition:transform .15s ease-out}.aj-abre[aria-expanded=true] .i{transform:rotate(90deg)}
+@media(max-width:899px){
+  .aj:has(.aj-abre){gap:0}.aj-ind:has(+.aj .aj-abre){display:none}
+  .aj .painel:has(.aj-abre){background:none;border-width:0 0 1px;border-radius:0;padding:0 0 var(--e5)}
+  .aj .painel.fechado{padding-bottom:0}.aj .painel.fechado>:not(h3){display:none}
+  .aj .painel h3{font-size:var(--t3)}.aj .aj-grupo{margin:var(--e6) 0 var(--e1);color:var(--cinza);font-size:var(--t2);font-weight:600}.aj .aj-grupo:first-child{margin-top:0}
+}
+/* o botão Ajuda fica no canto de cima: a faixa da mensalidade deixa o lugar dele livre */
+@media(max-width:899px){.pro main>:is(.assin-resumo,.banner-pag):first-child{margin-right:52px}}
+.ag-x .tel-zap{font-size:var(--t2)}

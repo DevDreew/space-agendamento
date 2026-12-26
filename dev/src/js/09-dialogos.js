@@ -1,6 +1,6 @@
 /* ---------- diálogos ---------- */
 const dlg=()=>$('#dlg');
-function abre(html,cls=''){const d=dlg();d.className=cls;d.innerHTML=html;if(!d.querySelector('[data-a=fecha]'))d.insertAdjacentHTML('afterbegin',`<button class="x x-solto" type="button" data-a="fecha" aria-label="Fechar">${I('x')}</button>`);if(!d.open)d.showModal();preencheQR()}
+function abre(html,cls=''){const d=dlg();d.className=cls;d.innerHTML=html;if(!d.querySelector('[data-a=fecha]'))d.insertAdjacentHTML('afterbegin',`<button class="x x-solto" type="button" data-a="fecha" aria-label="Fechar">${I('x')}</button>`);const t=d.querySelector('h2,h3');d.setAttribute('aria-label',t?t.textContent.trim():'Janela');if(!d.open)d.showModal();preencheQR()}
 const fecha=()=>{if(dlg().open)dlg().close()};
 const achar=v=>{const[o,id]=v.split('|');const x=todos().find(i=>i.id==id&&i.o==o);return x};
 const somaSvc=ids=>{const L=ids.map(i=>(C().services||[]).find(s=>s.id==i)).filter(Boolean);return{svc:L.map(s=>s.id).join('+'),n:L.map(s=>s.name).join(' + '),dur:L.reduce((t,s)=>t+(+s.dur||0),0),p:L.reduce((t,s)=>t+(+s.price||0),0)}};

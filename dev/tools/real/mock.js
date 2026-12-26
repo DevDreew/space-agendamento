@@ -1,3 +1,5 @@
+/* Ajustes no celular abre fechado; aqui começa com tudo aberto para os roteiros chegarem direto nos campos. Quem testa o abre e fecha é o ajustes_celular.py. */
+try{if(!sessionStorage.getItem('aj-abertos'))sessionStorage.setItem('aj-abertos','["*"]')}catch(e){}
 (()=>{const K='__mockdb';const load=()=>{try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}};
 let st=load()||{shops:[],bookings:[],subscribers:[],vendas:[],users:{},cur:null};const save=()=>localStorage.setItem(K,JSON.stringify(st));
 const uid=()=>crypto.randomUUID();

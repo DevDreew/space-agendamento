@@ -51,7 +51,7 @@ label.ck{display:flex;align-items:center;gap:8px;min-height:44px}
 .ag-c .t{font:800 var(--t6)/1 var(--titulo);font-variant-numeric:tabular-nums}
 .ag-n{display:grid;gap:2px;min-width:0}.ag-n b{font-size:var(--t3);overflow-wrap:anywhere}.ag-n small{color:var(--cinza);font-size:var(--t2)}
 .ag-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ag-b .btn{width:100%;min-height:52px;justify-content:center}
-.ag-x{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.ag-x .i{width:16px;height:16px}
+.ag-x{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}.ag-x .i{width:16px;height:16px}
 .ag-dep{margin:0;font-size:var(--t2);color:var(--cinza)}.ag-dep b{color:var(--branco);font-weight:600}
 /* pedido para responder compacto: o resto fica em Mais opções */
 .pedido .dt-prim{margin:2px 0 0}

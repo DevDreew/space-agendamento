@@ -89,6 +89,7 @@ const ACOES={
  'mb-rm'(v){const x=(Store.minhas||[]).find(y=>y.slug==v);if(!x)return;abre(`<h2>Tirar da sua lista?</h2><p class="q">${esc(x.name)} sai de Minhas barbearias. Seus horários nela continuam valendo. Ela volta para a lista se você marcar lá de novo.</p><div class="fim"><button class="btn" data-a="mb-rm-ok" data-v="${esc(v)}">Tirar da lista</button><button class="btn sec" data-a="fecha">Cancelar</button></div>`)},
  async 'mb-rm-ok'(v){fecha();await protege(()=>Store.removerVinculo(v));R(true);toast('Barbearia tirada da sua lista.')},
  'ver-senha'(){const i=$('#l-s'),b=$('.ac-olho');if(!i||!b)return;const v=i.type=='password';i.type=v?'text':'password';b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Esconder senha':'Mostrar senha');b.innerHTML=I(v?'eye-off':'eye');i.focus()},
+ 'ver-pedidos'(){const s=$('#responder');if(!s)return;s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});const h=s.querySelector('h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})},
  'ver-entrar'(){U.verEntrar=true;R(true);setTimeout(()=>{const e=$('#ec-t');e&&e.focus()},50)},
  async 'sair-conta'(){await Store.sairConta();U.verEntrar=false;R(true);toast('Você saiu da conta neste aparelho.')},per(v){U.per=+v;R(true)},filtro(v){U.filtro=v;if(location.hash!='#clientes')location.hash='clientes';else R(true)},
  ad(v){U.ad=soma(U.ad,+v);R(true)},adh(){U.ad=hoje();R(true)},adset(v){U.ad=v;R(true)},
