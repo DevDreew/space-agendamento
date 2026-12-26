@@ -59,7 +59,8 @@ with sync_playwright() as pw:
     if k2.locator('input[name=avisar]').count():k2.uncheck('input[name=avisar]')
     k2.click('button[type=submit]');k2.wait_for_timeout(800)
     assert k2.locator('a:has-text("Avisar o barbeiro")').count()==0 and 'Seu pedido já chegou para' in k2.inner_text('main'), k2.inner_text('main')[:300]
-    assert k2.locator('[data-a=push]').count()==1, k2.inner_text('main')[:400]
+    # notificação é padrão: o app pede a permissão sozinho ao enviar (o navegador de teste nega, então aparece o aviso de bloqueado)
+    assert k2.locator('[data-a=push]').count()==1 or 'Notificações bloqueadas' in k2.inner_text('main'), k2.inner_text('main')[:400]
     d.evaluate(f"U.ad='{dia}';location.hash='agenda'");d.wait_for_timeout(300);d.evaluate("Store.recarregaPainel().then(atualiza)");d.wait_for_timeout(400)
     d.click('[data-a=fechar]');d.fill('#fz-m','Feriado municipal');d.click('#dlg button[type=submit]');d.wait_for_timeout(200)
     assert 'Cliente Fechado' in d.inner_text('#dlg'),d.inner_text('#dlg');d.click('#dlg button[type=submit]');d.wait_for_timeout(900)
@@ -76,7 +77,8 @@ with sync_playwright() as pw:
     assert 6 not in [b for b in d.evaluate("C().barbers.find(b=>b.id=='rafael').dias")]
     assert d.evaluate("(()=>{let k=hoje();while(D(k).getDay()!=6)k=soma(k,1);return atende('rafael',k)})()")==False
     # 12 cartão de notificação do barbeiro
-    d.evaluate("location.hash='hoje'");d.wait_for_timeout(300);assert d.locator('[data-a=push][data-v=barbeiro]').count()==1
+    # cliente e barbeiro estão no mesmo navegador de teste: a permissão negada ao cliente vale para o site todo
+    d.evaluate("location.hash='hoje'");d.wait_for_timeout(300);assert d.locator('[data-a=push][data-v=barbeiro]').count()==1 or (d.evaluate("Notification.permission")=='denied' and 'Notificações bloqueadas' in d.inner_text('main'))
     # 9 barbearia inexistente
     x=pg('/nao-existe');assert 'não encontrada' in x.inner_text('body').lower()
     b.close()

@@ -212,3 +212,18 @@ Criados como Utilidade, pt_BR, em análise na Meta:
   Flag: `META_WHATSAPP_CLIENT_REMINDER_TEMPLATE_APPROVED`.
 
 Ligar cada flag (`true`) só depois que o modelo aparecer "Ativo" na Meta.
+
+## Modelos do aviso de entrega ao barbeiro (26/12/2026)
+
+Criar no WhatsApp Manager > Modelos de mensagem, categoria **Utilidade**, idioma **Português (BR)**,
+rodapé `DreewSolution • aviso automático`, sem botão.
+
+- `confirmacao_entregue_barbeiro`
+  - Corpo: `A confirmação do agendamento de {{1}} foi entregue no WhatsApp do cliente. Serviço: {{2}}. Data: {{3}} às {{4}}. Nenhuma ação é necessária.`
+  - Exemplos: Ana, Corte, 29/12/2026, 10:00
+- `confirmacao_nao_chegou_barbeiro`
+  - Corpo: `A confirmação do agendamento de {{1}} não chegou ao WhatsApp do cliente. Serviço: {{2}}. Data: {{3}} às {{4}}. Telefone informado: {{5}}. Confira o número e avise o cliente pelo seu WhatsApp.`
+  - Exemplos: Ana, Corte, 29/12/2026, 10:00, (11) 98765-4321
+
+Depois que os dois aparecerem como **Ativo**, cadastrar o segredo
+`META_WHATSAPP_BARBER_DELIVERY_TEMPLATE_APPROVED=true` no Supabase (não precisa publicar código).

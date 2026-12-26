@@ -32,3 +32,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - 21/12/2026 · Drew: "pode fazer tudo" nas 3 melhorias do SEO semanal (link para /barbearias, canonical por barbearia, og:image e redirecionamento). Feito.
 - 25/12/2026 · Drew · Etapas 2 e 3 do app premium sem parar entre elas, com todas as sugestões aceitas · feito e publicado em 25/12 com o "aprovo" (cache space-v64)
 - 26/12/2026 · Drew · Etapa 4 inteira (cliente, barbearia, admin e site), commit em cada tela e mais acessibilidade · feito e publicado em 26/12 com o "aprovo" (cache space-v65)
+- 26/12/2026 · Drew: aviso de entrega ao barbeiro por notificação do app, notificação padrão para todo cliente e o aviso virar modelo aprovado da Meta · notificação feita e publicada (webhook v29, cache space-v66); modelos prontos para o Drew enviar à Meta

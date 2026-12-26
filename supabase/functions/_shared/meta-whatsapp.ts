@@ -15,6 +15,7 @@ export type MetaConfig = {
   barberCancelTemplateApproved: boolean;
   clientReminderTemplateApproved: boolean;
   barberDeliveryNotice: boolean;
+  barberDeliveryTemplateApproved: boolean;
   inboxAutoReply: boolean;
 };
 
@@ -67,6 +68,9 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     // Aviso de volta ao barbeiro (confirmação entregue / não chegou). Ligado por padrão;
     // META_WHATSAPP_AVISO_ENTREGA=false desliga sem publicar código.
     barberDeliveryNotice: String(env.META_WHATSAPP_AVISO_ENTREGA ?? "true").trim().toLowerCase() !== "false",
+    // Modelos confirmacao_entregue_barbeiro e confirmacao_nao_chegou_barbeiro: chegam mesmo com a
+    // conversa do barbeiro fechada (texto livre só vale 24 h). Só ligar depois de aprovados na Meta.
+    barberDeliveryTemplateApproved: truthy(env.META_WHATSAPP_BARBER_DELIVERY_TEMPLATE_APPROVED),
     // Mensagem escrita para o número do app vira chamado no /admin. A resposta automática
     // ("Recebemos sua mensagem") sai uma vez por chamado novo; META_WHATSAPP_AUTO_RESPOSTA=false desliga.
     inboxAutoReply: String(env.META_WHATSAPP_AUTO_RESPOSTA ?? "true").trim().toLowerCase() !== "false",
@@ -265,6 +269,38 @@ export function barberDeliveryText(shop: ShopLike, booking: BookingLike, kind: "
   const link = waMeLink(booking.client_phone, pronta);
   return `⚠️ *A confirmação não chegou*\n\nNão consegui entregar a confirmação para ${primeiro} (${booking.svc_name || "atendimento"}, ${quando}).` +
     (link ? `\n\nAvise pelo seu WhatsApp, a mensagem já vai pronta:\n${link}` : "");
+}
+
+/**
+ * Mesmo aviso como modelo aprovado (Utilidade), para chegar fora da janela de 24 h.
+ * confirmacao_entregue_barbeiro: {{1}} cliente, {{2}} serviço, {{3}} data, {{4}} horário.
+ * confirmacao_nao_chegou_barbeiro: os mesmos e {{5}} telefone informado pelo cliente.
+ */
+export function barberDeliveryTemplatePayload(to: string, booking: BookingLike, kind: "entregue" | "falhou") {
+  const primeiro = String(booking.client_name || "").trim().split(/\s+/)[0] || "Cliente";
+  const base = [primeiro, booking.svc_name || "Atendimento", dateBR(booking.day), timeBR(booking.start_min)];
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: {
+      name: kind === "entregue" ? "confirmacao_entregue_barbeiro" : "confirmacao_nao_chegou_barbeiro",
+      language: { code: "pt_BR" },
+      components: bodyParams(kind === "entregue" ? base : [...base, formatPhoneBR(booking.client_phone) || "não informado"]),
+    },
+  };
+}
+
+/** Notificação do app (Web Push) para o barbeiro: chega sempre, sem depender da Meta. */
+export function barberDeliveryPush(shop: ShopLike, booking: BookingLike, kind: "entregue" | "falhou") {
+  const primeiro = String(booking.client_name || "Cliente").trim().split(/\s+/)[0] || "Cliente";
+  const quando = `${dateBR(booking.day)} às ${timeBR(booking.start_min)}`;
+  const url = `/${shop.slug}/painel#hoje`;
+  const tag = "entrega-" + booking.id;
+  return kind === "entregue"
+    ? { title: `${primeiro} recebeu a confirmação`, body: `${booking.svc_name || "Atendimento"} · ${quando}. Chegou no WhatsApp do cliente.`, url, tag }
+    : { title: `A confirmação de ${primeiro} não chegou`, body: `${booking.svc_name || "Atendimento"} · ${quando}. O número pode estar errado ou sem WhatsApp. Toque para avisar o cliente.`, url, tag };
 }
 
 export function textPayload(to: string, body: string) {

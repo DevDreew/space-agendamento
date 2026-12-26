@@ -205,7 +205,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .banner-pag .bp-auto{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--t2);color:var(--ok)}.banner-pag .bp-auto.pend{color:var(--espera)}
 .banner-pag .bp-auto svg{width:16px;height:16px}.banner-pag .acoes .btn{flex:1 1 220px}
 .banner-pag .acoes.peq .btn{min-height:44px;padding:8px 14px;font-size:var(--t2)}
-.ck-aviso{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:11px;margin:0 0 4px;font-size:var(--t3);cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}
+.ck-aviso{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:11px;margin:0 0 4px;font-size:var(--t3);cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}p.ck-aviso{cursor:default;color:var(--cinza)}.ck-aviso svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--ouro)}
 #sem-rede{position:fixed;left:0;right:0;top:0;z-index:99;background:#7a2e2e;color:#fff;font:600 var(--t2)/1.35 var(--texto);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center}
 
 .conta-card{background:var(--carvao);border:1px solid var(--linha);border-radius:var(--r3);padding:18px;margin:14px 0}

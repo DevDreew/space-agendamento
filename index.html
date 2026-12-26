@@ -400,7 +400,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .banner-pag .bp-auto{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--t2);color:var(--ok)}.banner-pag .bp-auto.pend{color:var(--espera)}
 .banner-pag .bp-auto svg{width:16px;height:16px}.banner-pag .acoes .btn{flex:1 1 220px}
 .banner-pag .acoes.peq .btn{min-height:44px;padding:8px 14px;font-size:var(--t2)}
-.ck-aviso{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:11px;margin:0 0 4px;font-size:var(--t3);cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}
+.ck-aviso{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:11px;margin:0 0 4px;font-size:var(--t3);cursor:pointer}.ck-aviso input{width:20px;height:20px;margin-top:1px;accent-color:var(--ouro);flex:none}p.ck-aviso{cursor:default;color:var(--cinza)}.ck-aviso svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--ouro)}
 #sem-rede{position:fixed;left:0;right:0;top:0;z-index:99;background:#7a2e2e;color:#fff;font:600 var(--t2)/1.35 var(--texto);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center}
 
 .conta-card{background:var(--carvao);border:1px solid var(--linha);border-radius:var(--r3);padding:18px;margin:14px 0}
@@ -2730,7 +2730,7 @@ function passo3() {
  <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" value="${esc(U.nome || Store.conta && Store.conta.nome || "")}" required ${e.nome ? 'aria-invalid="true" aria-describedby="e-nome"' : ""}>${e.nome ? `<span class="err" id="e-nome">${e.nome}</span>` : ""}</div>
  <div class="campo"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(fone(U.tel || Store.conta && Store.conta.phone || ""))}" required ${e.tel ? 'aria-invalid="true" aria-describedby="e-tel a-tel"' : 'aria-describedby="a-tel"'}>${e.tel ? `<span class="err" id="e-tel">${e.tel}</span>` : ""}<span class="ajuda" id="a-tel">N\xFAmero com WhatsApp. Se n\xE3o colocar DDD, usamos o 11.</span>${cobre(U.tel, U.svc) ? `<span class="ajuda" style="color:var(--ok)">${I("check")} Este servi\xE7o est\xE1 incluso no seu ${esc(cobre(U.tel, U.svc).name)}.</span>` : ""}</div>
  <div class="campo"><label for="f-obs">Recado para o barbeiro (opcional)</label><textarea id="f-obs" name="obs" maxlength="200">${esc(U.obs)}</textarea></div>
- ${REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush() ? `<label class="ck-aviso"><input type="checkbox" name="avisar" checked><span>Me avise no celular quando o barbeiro confirmar</span></label>` : ""}
+ ${REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush() ? `<p class="ck-aviso">${I("bell")}<span>Ao enviar, permita as notifica\xE7\xF5es para saber na hora quando o barbeiro confirmar.</span></p>` : ""}
  ${REAL ? `<p class="dica" id="aviso-zap">${I("marca-whatsapp")}<span>Voc\xEA recebe a confirma\xE7\xE3o ou o cancelamento deste hor\xE1rio no seu WhatsApp.</span></p>` : ""}
  ${REAL && sinalOn() ? (() => {
     const v = SN().modo == "todos" ? Math.min(+SN().valor, s.price) : U.sinalTel == telZap(U.tel) ? U.sinalPrev : 0;
@@ -3776,7 +3776,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261226161928";
+const VERSAO = "20261226180309";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -3820,6 +3820,10 @@ document.addEventListener("click", () => {
       window._pediuAviso = 1;
       ativarPush("barbeiro").catch(() => {
       });
+    } else if (REAL && !PAINEL && !ADMIN && !U.balcao && !window._pediuAviso && (Store.tokens || []).length && temPush() && Notification.permission == "default") {
+      window._pediuAviso = 1;
+      ativarPush("cliente", true).catch(() => {
+      });
     }
   } catch (e) {
   }
@@ -3845,13 +3849,13 @@ function alertaNovo() {
   } catch (e) {
   }
 }
-async function ativarPush(papel) {
-  if (!temPush()) return toast(ehIOS && !instalado() ? "No iPhone, adicione o app \xE0 Tela de In\xEDcio para receber avisos." : "Este navegador n\xE3o recebe notifica\xE7\xF5es.");
+async function ativarPush(papel, auto) {
+  if (!temPush()) return auto ? 0 : toast(ehIOS && !instalado() ? "No iPhone, adicione o app \xE0 Tela de In\xEDcio para receber avisos." : "Este navegador n\xE3o recebe notifica\xE7\xF5es.");
   const p = await Notification.requestPermission();
   if (p != "granted") {
-    U.push = "negado";
+    if (p == "denied") U.push = "negado";
     R(true);
-    return toast("Notifica\xE7\xF5es bloqueadas. Libere nas configura\xE7\xF5es do navegador.");
+    return auto ? 0 : toast("Notifica\xE7\xF5es bloqueadas. Libere nas configura\xE7\xF5es do navegador.");
   }
   const reg = swReg || await navigator.serviceWorker.ready;
   let s = await reg.pushManager.getSubscription();
@@ -5931,8 +5935,8 @@ ${linkMeus()}`);
       toast("Sem internet agora. Seu pedido ainda n\xE3o foi enviado. Tente de novo quando a conex\xE3o voltar.");
       return;
     }
-    if (REAL && !U.balcao && f.avisar && f.avisar.checked && U.push != "ativo" && temPush()) {
-      ativarPush("cliente").catch(() => {
+    if (REAL && !U.balcao && U.push != "ativo" && U.push != "negado" && temPush()) {
+      ativarPush("cliente", true).catch(() => {
       });
     }
     const s = servico(U.svc), b = $("#b-pedir");

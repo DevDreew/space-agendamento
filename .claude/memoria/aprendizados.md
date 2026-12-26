@@ -57,3 +57,4 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 26/12/2026 · Linhas finas entre os quadros do mapa aparecem quando algo acima dele tem altura com fração de pixel · usar `line-height` em pixels inteiros nos títulos do `/buscar`
 - 26/12/2026 · Texto só para leitor de tela (`.sr`) fica fora do contador `.adm-badge` · dentro dele o `ajuda.py` lê "1 abertos" em vez de "1"
 - 26/12/2026 · `sw.js` guarda qualquer página que não seja `/buscar` como `/index.html`: quem abre `/termos` e fica sem internet pode ver os termos no lugar do app · correção pendente, falta o OK do Drew
+- 26/12/2026 · Texto livre do número do app para o barbeiro só chega até 24 h depois da última mensagem dele: 9 de 15 avisos de entrega falharam com `meta_131047` · aviso importante vai por modelo aprovado ou notificação do app. Nos testes, cliente e barbeiro no mesmo navegador dividem a permissão de notificação

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  barberDeliveryPush,
+  barberDeliveryTemplatePayload,
   barberPhoneAndOptIn,
   barberCancelPayload,
   barberTemplatePayload,
@@ -278,4 +280,20 @@ test("webhook chama onMessage só para mensagens escritas", async () => {
   const j = await res.json();
   assert.equal(j.inbound, 1);
   assert.deepEqual(recebidas, ["oi"]);
+});
+
+test("aviso de entrega ao barbeiro como modelo aprovado e como notificação", () => {
+  const b = { id: "b1", barber_id: "x", day: "2026-12-29", start_min: 600, svc_name: "Corte", client_name: "Ana Souza", client_phone: "11987654321" };
+  const ok = barberDeliveryTemplatePayload("5511900000000", b, "entregue") as any;
+  assert.equal(ok.template.name, "confirmacao_entregue_barbeiro");
+  assert.deepEqual(ok.template.components[0].parameters.map((p: any) => p.text), ["Ana", "Corte", "29/12/2026", "10:00"]);
+  const nao = barberDeliveryTemplatePayload("5511900000000", b, "falhou") as any;
+  assert.equal(nao.template.name, "confirmacao_nao_chegou_barbeiro");
+  assert.equal(nao.template.components[0].parameters[4].text, "(11) 98765-4321");
+  assert.equal(metaConfig({}).barberDeliveryTemplateApproved, false);
+  assert.equal(metaConfig({ META_WHATSAPP_BARBER_DELIVERY_TEMPLATE_APPROVED: "true" }).barberDeliveryTemplateApproved, true);
+  const p = barberDeliveryPush({ id: "s", slug: "loja", name: "Loja" }, b, "falhou");
+  assert.equal(p.url, "/loja/painel#hoje");
+  assert.equal(p.tag, "entrega-b1");
+  assert.match(p.title, /não chegou/);
 });
