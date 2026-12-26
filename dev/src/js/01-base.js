@@ -13,6 +13,7 @@ const D=k=>new Date(k+'T12:00:00');
 const hoje=()=>K(new Date());
 const agoraMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const soma=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return K(d)};
+const diaFalado=k=>D(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const semana=k=>D(k).toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
 const dataCurta=k=>k==hoje()?'hoje':k==soma(hoje(),1)?'amanhã':D(k).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
 const dataLonga=k=>D(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});

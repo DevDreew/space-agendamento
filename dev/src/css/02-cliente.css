@@ -1,5 +1,5 @@
 /* app do cliente */
-.cli{min-height:100vh;display:grid;grid-template-columns:1fr;padding-bottom:calc(76px + var(--base))}
+.cli{min-height:100vh;display:grid;align-content:start;grid-template-columns:1fr;padding-bottom:calc(76px + var(--base))}
 .marca{padding:22px 18px 18px;border-bottom:1px solid var(--linha)}
 .marca small{display:flex;align-items:center;gap:8px;color:var(--cinza);font-size:var(--t2)}
 .marca h1{font-size:clamp(42px,14vw,84px);overflow-wrap:break-word;font-family:var(--titulo);font-weight:900;line-height:1;color:var(--branco);margin:6px 0 10px}
@@ -29,6 +29,7 @@
 .trilho{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .pedaco{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--linha);border-radius:var(--r-pill);font-size:var(--t2);color:var(--branco)}
 .pedaco:hover{border-color:var(--ouro)}.pedaco svg{width:14px;height:14px;color:var(--ouro)}
+.p-topo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e3);margin-bottom:var(--e4)}.p-topo .trilho{margin:0;flex:1;min-width:0}.pedaco{max-width:100%}.pedaco span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .voltar{display:inline-flex;align-items:center;gap:4px;color:var(--cinza);min-height:44px;font-size:var(--t2)}
 .voltar:hover{color:var(--branco)}
 .rotulo{font-size:var(--t2);font-weight:600;color:var(--cinza);margin:18px 0 8px}
@@ -52,4 +53,27 @@
 .dica{font-size:var(--t2);color:var(--cinza);margin-top:12px}
 .vazio{border-radius:var(--r);background:var(--carvao);padding:var(--e6) var(--e5);text-align:center;color:var(--cinza);display:grid;gap:12px;justify-items:center}
 .vazio h3{font-size:var(--t4);color:var(--branco);}
-
+/* a barbearia: equipe, horário de funcionamento e endereço, depois dos serviços no celular */
+.sobre{margin-top:var(--e7);padding-top:var(--e6);border-top:1px solid var(--linha)}
+.sb-end{display:flex;gap:var(--e2);align-items:flex-start;margin:0 0 var(--e5);color:var(--branco)}.sb-end svg{margin-top:2px;color:var(--cinza)}
+.resumo{display:grid;gap:var(--e5)}
+.resumo h2{font-size:var(--t2);color:var(--cinza);font-weight:600;margin:0 0 var(--e2);letter-spacing:0}
+.rs-b{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--e2)}
+.rs-b li{display:flex;align-items:center;gap:var(--e2);padding:5px 12px 5px 5px;border:1px solid var(--linha);border-radius:var(--r-pill);font-size:var(--t2);font-weight:600}
+.rs-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--grafite);color:var(--branco);font-size:var(--t1);font-weight:700}
+.rs-h{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rs-h li{display:flex;justify-content:space-between;gap:var(--e3);padding:6px 0;font-size:var(--t2);color:var(--cinza)}
+.rs-h li b{font-weight:600;color:var(--branco)}.rs-h li.hj span{color:var(--branco);font-weight:700}.rs-h li.hj b{font-weight:800}
+.marca .resumo{display:none}
+@media(min-width:900px){
+  .sobre{display:none}
+  .marca .esp{display:flex;flex-direction:column;justify-content:safe center;min-height:0;overflow-y:auto;padding:28px 0 18px;scrollbar-width:thin}
+  .marca .resumo{display:grid;gap:22px}
+  .cli>.fluxo{margin:0 auto;max-width:760px;padding-bottom:96px}
+}
+/* pedir: resumo e botão sempre ao alcance; no computador a comanda fica ao lado do formulário */
+.pedir-b{margin:var(--e4) 0 0;box-shadow:none}.pedir-b b.num{font:800 var(--t6)/1 var(--titulo)}
+#aviso-zap{display:flex;gap:var(--e2);align-items:flex-start}
+@media(max-width:420px){.svc-barra.pedir-b{flex-direction:row;align-items:center}.svc-barra.pedir-b .btn{width:auto}}
+@media(max-width:899px){.p3 .c-topo{padding-top:2px}.p3 .c-l{padding:7px 0}.p3 .comanda{padding-top:16px;padding-bottom:22px}}
+@media(min-width:1180px){.cli>.fluxo:has(.p3){max-width:1040px}.p3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e8);align-items:start}.p3-c{position:sticky;top:var(--e6)}}

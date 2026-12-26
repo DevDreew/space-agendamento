@@ -46,7 +46,7 @@ html=f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{junta('css')}</style>'''+(GA if SUPA else '')+f'''</head>
-<body>@@SPLASH@@<div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
+<body>@@SPLASH@@<a class="pula" href="#conteudo">Pular para o conteúdo</a><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
 ''' + ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n' if SUPA else '') + f'''<script>const ICONS={json.dumps(ic,ensure_ascii=False)};
 {js}</script></body></html>
 '''

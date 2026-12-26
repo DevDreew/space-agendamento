@@ -34,6 +34,9 @@ h1,h2,h3{font-family:var(--texto);font-weight:700;line-height:1.2;text-wrap:bala
 :focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px;border-radius:var(--r1)}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pula{position:fixed;left:var(--e3);top:calc(var(--e3) + var(--topo));z-index:90;padding:12px 18px;border-radius:var(--r2);background:var(--branco);color:var(--preto);font-weight:700;transform:translateY(-200%)}.pula:focus{transform:none}
+[tabindex="-1"]:focus{outline:none}
+html{scroll-padding:80px 0 calc(150px + var(--base))}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pole{height:6px;background:var(--poste)}
 .aviso{font-size:var(--t2);color:var(--cinza);padding:8px 16px;border-bottom:1px solid var(--linha);text-align:center}
@@ -53,4 +56,5 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .carregando{display:flex;align-items:center;gap:var(--e2);color:var(--cinza);font-size:var(--t2)}
 .carregando i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:ajdPisca 1s infinite ease-in-out}
 .carregando i:nth-child(2){animation-delay:.15s}.carregando i:nth-child(3){animation-delay:.3s;margin-right:var(--e1)}
-
+/* quem pede mais contraste no aparelho recebe linhas e textos de apoio mais fortes */
+@media (prefers-contrast:more){:root{--linha:#8f8574!important;--cinza:#d9d2c5!important}:root[style*="color-scheme: light"]{--linha:#6b6455!important;--cinza:#3a352b!important}}

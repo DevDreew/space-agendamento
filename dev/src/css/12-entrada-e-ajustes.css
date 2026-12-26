@@ -13,25 +13,6 @@
 .ac-in input[type=password],.ac-in input[name=senha]{padding-right:48px!important}
 .ac-ok{justify-content:space-between!important;padding-left:20px;padding-right:16px}
 .ac-ok svg.i{transition:transform .2s ease}.ac-ok:hover svg.i{transform:translateX(3px)}
-/* página da barbearia no computador */
-.marca .resumo{display:none}
-@media(min-width:900px){
-  .marca .esp{display:flex;flex-direction:column;justify-content:safe center;min-height:0;overflow-y:auto;padding:28px 0 18px;scrollbar-width:thin}
-  .marca .resumo{display:grid;gap:22px}
-  .resumo h2{font-size:var(--t1);color:var(--cinza);font-weight:700;margin:0 0 10px;font-family:inherit}
-  .rs-b{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .rs-b li{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--linha);border-radius:var(--r-pill);font-size:var(--t2);font-weight:600}
-  .rs-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--grafite);color:var(--ouro);font-size:var(--t1);font-weight:800}
-  .rs-s{list-style:none;margin:0;padding:0;display:grid}
-  .rs-s a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);color:inherit;text-decoration:none}
-  .rs-s li:last-child a{border-bottom:0}
-  .rs-s a:hover b,.rs-s a:focus-visible b{color:var(--ouro-claro)}
-  .rs-s span{display:flex;flex-direction:column;font-weight:600;font-size:var(--t3);min-width:0}.rs-s small{color:var(--cinza);font-weight:500;font-size:var(--t2)}
-  .rs-s b{color:var(--ouro);font-size:var(--t3);white-space:nowrap}
-  .rs-h{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rs-h li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:var(--t2);color:var(--cinza)}.rs-h li b{font-weight:600;color:var(--branco,#f7f5f0)}.rs-h li.hj span,.rs-h li.hj b{color:var(--ouro-claro)}
-  .rs-mais{display:inline-block;margin-top:8px;color:var(--ouro-claro);font-size:var(--t2);font-weight:700;text-decoration:none}
-}
-
 /* horários do cliente: início e fim */
 .hora small{display:block;font:600 var(--t1)/1.1 var(--texto);color:var(--cinza);letter-spacing:0;margin-top:2px}
 .hora.on small{color:inherit;opacity:.8}
