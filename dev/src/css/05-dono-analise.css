@@ -1,5 +1,5 @@
 /* ---------- painel do dono: abas e análise ---------- */
-.adm-abas{display:flex;gap:6px;overflow-x:auto;margin:0 0 20px;padding:4px;background:var(--carvao);border:1px solid var(--linha);border-radius:var(--r3);scrollbar-width:none}
+.adm-abas{display:flex;gap:6px;overflow-x:auto;margin:0 0 20px;padding:4px;background:var(--carvao);border:1px solid transparent;border-radius:var(--r3);scrollbar-width:none}
 .adm-abas::-webkit-scrollbar{display:none}
 .adm-abas button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r2);font-size:var(--t2);font-weight:600;color:var(--cinza);white-space:nowrap}
 .adm-abas button:hover{color:var(--branco)}
@@ -18,7 +18,7 @@
 .an-leg li b{margin-left:auto;font-variant-numeric:tabular-nums}.an-leg li small{color:var(--cinza);width:38px;text-align:right;font-variant-numeric:tabular-nums}
 .an-cor{width:12px;height:12px;border-radius:3px;flex:none}
 .an-alertas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.an-alertas li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--linha);background:var(--grafite)}
+.an-alertas li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r2);border:1px solid transparent;background:var(--grafite)}
 .an-alertas li .i{width:20px;height:20px;flex:none;margin-top:2px}
 .an-alertas li div{display:grid;gap:3px}.an-alertas li b{font-size:var(--t3)}.an-alertas li span{font-size:var(--t2);color:var(--cinza)}
 .an-alertas li.ruim{border-color:color-mix(in srgb,var(--ruim) 45%,transparent)}.an-alertas li.ruim .i{color:var(--ruim)}

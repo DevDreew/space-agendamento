@@ -2,6 +2,8 @@
 
 Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por quê`. Decisão que muda outra: escreva a nova e diga qual substitui.
 
+- 26/12/2026 · Três planos em quadros (Grátis, Solo R$ 69,90, Pro R$ 89,90), teste de 10 dias em vez de 15 e só com cartão; barbearia nova começa no Grátis e as atuais não mudam · pedido do Drew: o grátis tem pouca função para a pessoa comprar. O que entra no Grátis e os 30 dias de destaque do Pro são proposta, aguardando o Drew
+- 26/12/2026 · Visual de aplicativo: blocos sem borda, botões em pílula, sem faixa listrada nas telas · pedido do Drew com fotos de referência; o mapa fica como está até ter prévia aprovada
 - 19/12/2026 · Número do app continua mandando a confirmação ao cliente; o barbeiro passa a ver o status de entrega no painel, recebe aviso de volta no WhatsApp e tem botão para falar com o cliente pelo número dele · os barbeiros não sabiam se a confirmação chegava. Envio pelo número do próprio barbeiro (Coexistência da Meta) fica para depois da verificação da empresa
 - 17/12/2026 · Cliente sempre recebe confirmação/recusa/cancelamento no WhatsApp oficial (sem caixinha; aviso no formulário) · pedido do Drew ("é obrigatório"). Privacidade atualizada; agendamentos antigos continuam com o opt-in que tinham
 - 15/12/2026 · WhatsApp oficial Meta com robô avisando barbeiro, confirmação/recusa no WhatsApp e aviso automático ao cliente com opt-in · pedido do Drew; substitui “nada de Meta”, “robô nunca manda para cliente” e confirmação só pelo painel. Código preparado e desligado até templates aprovados, migração e segredos

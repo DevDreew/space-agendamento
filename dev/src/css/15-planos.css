@@ -1,0 +1,19 @@
+/* planos do app: três quadros. A pessoa lê só o quadro, por isso cada linha tem no máximo 5 palavras */
+.quadros{display:grid;gap:var(--e3);margin:0 0 var(--e3)}
+.quadro{display:flex;flex-direction:column;gap:var(--e3);padding:var(--e5);border-radius:var(--r3);background:var(--tile);border:2px solid transparent}
+.quadro.dest{border-color:var(--ouro)}
+.quadro h3{font-size:var(--t4)}
+.qd-p{display:flex;align-items:baseline;gap:4px;margin:0;color:var(--cinza);font-size:var(--t2)}.qd-p b{font:700 var(--t6)/1 var(--texto);letter-spacing:-.02em;color:var(--branco)}
+.quadro ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--e2);flex:1;align-content:start}
+.quadro li{display:flex;gap:var(--e2);align-items:flex-start;font-size:var(--t3);line-height:1.35}.quadro li svg{margin-top:1px;color:var(--ok)}
+.quadro li.nao{color:var(--cinza)}.quadro li.nao svg{color:var(--cinza)}
+.qd-atual{min-height:44px;margin:0;display:grid;place-items:center;color:var(--cinza);font-size:var(--t2);font-weight:600}
+@media(max-width:699px){.quadro.dest{order:-2}.quadro:nth-child(2){order:-1}.qd-atual{min-height:0;place-items:start}.qd-atual:empty{display:none}}
+@media(min-width:700px){.quadros{grid-template-columns:repeat(3,minmax(0,1fr))}dialog.largo{width:min(860px,calc(100vw - 32px))}}
+.gratis-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3) var(--e5);margin:0 0 var(--e5);padding:var(--e4) var(--e5);border-radius:var(--r3);background:var(--carvao)}
+.gratis-b p{margin:2px 0 0;color:var(--cinza);font-size:var(--t2)}.gratis-b .btn{flex:none}@media(max-width:599px){.gratis-b .btn{width:100%}}
+.gratis-aj{margin:0 0 var(--e6)}.gratis-aj h2{font-size:var(--t5);margin:0 0 var(--e3)}.gratis-aj .quadro{background:var(--carvao)}
+.trancado{display:grid;justify-items:center;gap:var(--e3);margin:var(--e4) 0;padding:var(--e7) var(--e5);border-radius:var(--r3);background:var(--carvao);text-align:center}
+.trancado>span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--grafite);color:var(--ouro)}.trancado p{margin:0;color:var(--cinza);max-width:36ch}.trancado h2{font-size:var(--t5)}
+.so-vitrine .sb-end{margin:var(--e4) 0}.sv-l{list-style:none;margin:0 0 var(--e5);padding:var(--e2) var(--e4);border-radius:var(--r3);background:var(--carvao)}
+.sv-l li{display:flex;justify-content:space-between;align-items:center;gap:var(--e3);padding:var(--e3) 0}.sv-l li+li{border-top:1px solid var(--linha)}.sv-l small{display:block;color:var(--cinza);font-size:var(--t2)}

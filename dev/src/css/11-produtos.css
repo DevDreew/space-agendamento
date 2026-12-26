@@ -1,7 +1,7 @@
 /* ---------- sinal no Pix, check-in e produtos ---------- */
 .topo-b{display:flex;gap:8px;flex-wrap:wrap}
 .selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.selo{display:inline-flex;align-items:center;gap:5px;font-size:var(--t1);font-weight:600;line-height:1.2;padding:4px 9px;border-radius:var(--r-pill);border:1px solid var(--linha);color:var(--branco);background:var(--grafite)}
+.selo{display:inline-flex;align-items:center;gap:5px;font-size:var(--t1);font-weight:600;line-height:1.2;padding:4px 9px;border-radius:var(--r-pill);border:1px solid transparent;color:var(--branco);background:var(--grafite)}
 .selo svg.i{width:13px;height:13px;flex:none}
 .selo.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
 .selo.ruim{border-color:color-mix(in srgb,var(--ruim) 55%,transparent);color:var(--ruim);background:color-mix(in srgb,var(--ruim) 8%,transparent)}
@@ -23,18 +23,18 @@ a.selo{text-decoration:none;cursor:pointer}a.selo:active{transform:scale(.97)}
 @media(max-width:480px){.sn-2{grid-template-columns:1fr}}
 .vitrine{margin-top:30px}
 .vt-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.vt-c{display:flex;flex-direction:column;gap:4px;padding:10px 10px 12px;border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);min-width:0}
+.vt-c{display:flex;flex-direction:column;gap:4px;padding:10px 10px 12px;border:1px solid transparent;border-radius:var(--r);background:var(--carvao);min-width:0}
 .vt-c img,.vt-ic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r2);background:var(--grafite);margin-bottom:6px;display:grid;place-items:center;color:var(--ouro)}
 .vt-ic svg.i{width:38px;height:38px}
 .vt-c b{font-size:var(--t3);line-height:1.25;overflow-wrap:anywhere}
 .vt-c small{color:var(--cinza);font-size:var(--t2);line-height:1.35}
-.vt-p{font:800 var(--t5)/1 var(--titulo);color:var(--branco);margin:2px 0 6px}
+.vt-p{font:700 var(--t4)/1 var(--texto);letter-spacing:-.02em;color:var(--branco);margin:2px 0 6px}
 .vt-c .btn{margin-top:auto;justify-content:center}
 .vd-l{display:grid;gap:8px}
-.vd-i{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2)}
+.vd-i{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid transparent;border-radius:var(--r2);background:var(--tile)}
 .vd-i span{display:grid}.vd-i small{color:var(--cinza)}
 .vd-tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;font-size:var(--t4)}
-.vd-tot b{font:800 var(--t6)/1 var(--titulo);color:var(--ouro)}
+.vd-tot b{font:700 var(--t5)/1 var(--texto);letter-spacing:-.02em;color:var(--ouro)}
 .aval-google .ag-t{display:flex;align-items:center;gap:8px;font-size:var(--t4)!important;font-weight:700;color:var(--branco)!important;margin-bottom:6px!important}
 .aval-google .ag-t svg.i{color:var(--ouro)}
 /* capa da barbearia no celular */
@@ -44,17 +44,17 @@ a.selo{text-decoration:none;cursor:pointer}a.selo:active{transform:scale(.97)}
 @media(max-width:599px){
  .marca.tem-capa{padding-top:0}
  .marca .capa{margin:0 -18px 30px}
- .marca .capa .fachada{border-radius:0;margin:0;aspect-ratio:16/9;border-bottom:1px solid var(--linha)}
+ .marca .capa .fachada{border-radius:0 0 var(--r3) var(--r3);margin:0;aspect-ratio:16/9}
  .logo-capa{display:block;position:absolute;left:18px;bottom:-22px;width:76px;height:76px;object-fit:cover;border-radius:var(--r3);border:3px solid var(--preto);background:var(--preto);box-shadow:0 10px 24px rgba(0,0,0,.45)}
  .marca.tem-capa small:has(.logo) .logo{display:none}
 }
 .cli.compacto .marca .capa{display:none}
 .cli.compacto .marca.tem-capa{padding-top:calc(14px + var(--topo))}
 /* oferta na hora de marcar, combo e mais vendido */
-.levar{margin:6px 0 18px;padding:var(--e4);border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao)}
+.levar{margin:6px 0 18px;padding:var(--e4);border:1px solid transparent;border-radius:var(--r);background:var(--carvao)}
 .levar h3{font-size:var(--t4);margin:0 0 2px}
 .lv-l{display:grid;gap:8px}
-.lv-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;min-height:68px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--grafite);color:var(--branco);cursor:pointer}
+.lv-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;min-height:68px;border:1px solid transparent;border-radius:var(--r3);background:var(--grafite);color:var(--branco);cursor:pointer}
 .lv-i img,.lv-ic{width:52px;height:52px;flex:none;border-radius:var(--r2);object-fit:cover;background:var(--carvao);display:grid;place-items:center;color:var(--ouro)}
 .lv-tx{flex:1;min-width:0;display:grid;gap:2px}
 .lv-tx b{font-size:var(--t3);overflow-wrap:anywhere}
@@ -76,7 +76,7 @@ a.selo{text-decoration:none;cursor:pointer}a.selo:active{transform:scale(.97)}
 .adv-l{list-style:none;margin:0;padding:0}.adv-l li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linha,rgba(255,255,255,.08))}.adv-l li:first-child{border-top:0}.adv-l li>div{min-width:0}.adv-l small{display:block;color:var(--cinza);overflow-wrap:anywhere}.adv-v{text-align:right;flex:none}
 
 .minhas{margin:4px 0 18px}.mb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--carvao)}
+.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid transparent;border-radius:var(--r3);background:var(--carvao)}
 .mb-l li.aqui{border-color:var(--ouro-apagado)}
 .mb-ic{flex:none;width:40px;height:40px;border-radius:var(--r3);display:grid;place-items:center;overflow:hidden;background:var(--grafite);color:var(--mb,var(--ouro));font-weight:800;font-size:var(--t4)}
 .mb-ic img{width:100%;height:100%;object-fit:cover}

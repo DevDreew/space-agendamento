@@ -20,9 +20,9 @@ with sync_playwright() as pw:
     c=ctx()
     # 1 página inicial
     h=pg(c,'/buscar.html#adicionar');h.wait_for_timeout(2500)
-    ok(h.locator('a.plano[href="/painel?plano=solo#cadastro"]').count()==1,'cartão Solo sem link de escolha')
-    ok(h.locator('a.plano[href="/painel?plano=barbearia#cadastro"]').count()==1,'cartão Barbearia sem link de escolha')
-    h.locator('a.plano.dest').scroll_into_view_if_needed();h.wait_for_timeout(300);h.locator('.add .pl').screenshot(path=S+'plano-inicial.png')
+    ok(h.locator('a.quadro[href="/painel?plano=solo#cadastro"]').count()==1,'cartão Solo sem link de escolha')
+    ok(h.locator('a.quadro[href="/painel?plano=barbearia#cadastro"]').count()==1,'cartão Barbearia sem link de escolha')
+    h.locator('a.quadro.dest').scroll_into_view_if_needed();h.wait_for_timeout(300);h.locator('#v-adicionar .quadros').screenshot(path=S+'plano-inicial.png')
     # 2 cadastro no Solo
     p=pg(c,'/painel?plano=solo#cadastro')
     if p.locator('#l-e').count()==0:p.click('[data-a=acesso][data-v=cadastro]')

@@ -3,10 +3,10 @@
 .hl-t{font:700 var(--t5)/1.2 var(--texto);margin:0}
 .hl-sub{color:var(--cinza);font-size:var(--t2);margin:6px 0 12px}
 .hl-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.hl-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;padding:10px 4px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--carvao);color:var(--branco);text-align:center;}
+.hl-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;padding:10px 4px;border:1px solid transparent;border-radius:var(--r3);background:var(--carvao);color:var(--branco);text-align:center;}
 .hl-c:hover{background:var(--grafite);border-color:var(--ouro)}
 .hl-c small{font-size:var(--t1);color:var(--cinza);line-height:1.2}
-.hl-c b{font:800 var(--t6)/1 var(--titulo);color:var(--branco)}
+.hl-c b{font:700 var(--t5)/1 var(--texto);letter-spacing:-.02em;color:var(--branco)}
 .hl-c em{font-style:normal;font-size:var(--t1);color:var(--cinza);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hl-todos{border-style:dashed;border-color:var(--linha)}
 .hl-todos b{color:var(--cinza);display:flex}
@@ -17,9 +17,9 @@
 .hl-ic svg{width:20px;height:20px}
 .hl-tx{flex:1;min-width:0;display:grid}
 .hl-tx small{font-size:var(--t1);color:var(--cinza)}
-.hl-tx b{font:800 var(--t6)/1.05 var(--titulo)}
+.hl-tx b{font:700 var(--t5)/1.05 var(--texto);letter-spacing:-.02em}
 .hl-tx em{font-style:normal;color:var(--ouro-claro);font-size:var(--t2)}
-.hl-trocar{flex:none;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--linha);color:var(--branco);font-weight:600;font-size:var(--t2)}
+.hl-trocar{flex:none;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid transparent;color:var(--branco);font-weight:600;font-size:var(--t2);background:var(--tile)}
 .hl-trocar:hover{border-color:var(--ouro)}
 @media (max-width:340px){.hl-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 

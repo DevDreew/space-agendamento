@@ -2,6 +2,8 @@
 
 O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizado: `- DD/MM/AAAA · o que aconteceu · o que fazer`.
 
+- 26/12/2026 · No banco falso toda conta é dono do app: entrar por `/painel` sem o nome da barbearia cai no `/admin` · nos roteiros, usar `/space/painel`
+- 26/12/2026 · Dá para testar uma migração sem tocar no banco real com o PGlite (`@electric-sql/pglite`): cria tabelas mínimas, aplica o arquivo e confere as regras · fazer isso antes de pedir aprovação
 - 25/12/2026 · No Windows, `build.py` não acha `npx` nem `/tmp`, pula o esbuild só com um aviso e gera um app sem conversão para celulares antigos · não publicar um build feito assim; com `npx.cmd` e uma pasta temporária que existe, o resultado fica idêntico ao da `main`
 - 25/12/2026 · Os roteiros usam caminhos de Linux (`/usr/bin/google-chrome`, `/tmp`) e os do mapa precisam de `/tmp/lf` (leaflet 1.9.4) e `/tmp/tile.png` · no Windows, rodar numa cópia adaptada, no máximo 3 em paralelo; a `auditoria.py` leva uns 4 minutos por tamanho de tela
 - 25/12/2026 · `auditoria.py` termina sem erro mesmo quando acha problemas · ler a linha ACHADOS, não só o resultado final
@@ -57,3 +59,5 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 26/12/2026 · Linhas finas entre os quadros do mapa aparecem quando algo acima dele tem altura com fração de pixel · usar `line-height` em pixels inteiros nos títulos do `/buscar`
 - 26/12/2026 · Texto só para leitor de tela (`.sr`) fica fora do contador `.adm-badge` · dentro dele o `ajuda.py` lê "1 abertos" em vez de "1"
 - 26/12/2026 · `sw.js` guarda qualquer página que não seja `/buscar` como `/index.html`: quem abre `/termos` e fica sem internet pode ver os termos no lugar do app · correção pendente, falta o OK do Drew
+- 26/12/2026 · Texto `.sr` dentro de tabela com `overflow-x:auto` escapa da caixa e faz a página inteira rolar de lado · a célula precisa de `position:relative`; no tablet os botões do controle das barbearias ficam um embaixo do outro
+- 26/12/2026 · O banco falso não recalculava a mensalidade ao trocar de plano e o print mostrava R$ 69,90 no Pro · agora o `mock.js` imita o `preco_por_tamanho` quando `preco_auto` é verdadeiro, e o `gratis.py` cobra os R$ 89,90

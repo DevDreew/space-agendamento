@@ -7,7 +7,7 @@
   .cli.compacto .marca .info{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.btn:active,.chip:active,.mn-chip:active,.mn-h:active,.perto-fab:active{transform:none}}
-.checklist{border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);padding:16px;margin:22px 0 8px}
+.checklist{border:1px solid transparent;border-radius:var(--r);background:var(--carvao);padding:16px;margin:22px 0 8px}
 .ck-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ck-topo b{font-size:var(--t3)}.ck-topo span{color:var(--cinza);font-weight:700;font-variant-numeric:tabular-nums}
 .ck-intro{margin:6px 0 0;color:var(--cinza);font-size:var(--t2)}
 .ck-barra{height:6px;border-radius:var(--r-pill);background:var(--grafite);margin:10px 0 12px;overflow:hidden}.ck-barra i{display:block;height:100%;background:var(--ouro);border-radius:var(--r-pill)}
@@ -36,7 +36,7 @@
 @media(min-width:760px){.adm-atencao li{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.adm-atencao li .acoes{justify-content:flex-end}}
 .admin>.painel{margin-bottom:18px}
 .adm-atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.adm-atalhos>*{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:14px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--grafite);color:var(--branco);text-decoration:none;min-height:64px;}
+.adm-atalhos>*{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:14px;border:1px solid transparent;border-radius:var(--r3);background:var(--grafite);color:var(--branco);text-decoration:none;min-height:64px;}
 .adm-atalhos>*:hover{border-color:var(--ouro-apagado)}
 .adm-atalhos svg{grid-row:1/3;width:22px;height:22px;color:var(--cinza)}.adm-atalhos b{font-size:var(--t2)}.adm-atalhos small{color:var(--cinza);font-size:var(--t1)}
 .adm-filtro{display:grid;gap:10px;margin-bottom:14px}
@@ -77,14 +77,14 @@
 
 /* plano e anual na mensalidade */
 .bp-plano{font-size:var(--t2);color:var(--cinza);margin:-4px 0 8px}
-.bp-anual{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;padding:12px 14px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--grafite)}
+.bp-anual{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;padding:12px 14px;border:1px solid transparent;border-radius:var(--r3);background:var(--grafite)}
 .bp-anual>div{flex:1 1 220px;min-width:0}
 .bp-anual b{display:block;color:var(--branco);font-size:var(--t2)}
 .bp-anual small{display:block;color:var(--cinza);font-size:var(--t2);margin-top:2px;line-height:1.4}
 @media (max-width:560px){.bp-anual .btn{width:100%}}
 
 /* assinatura em dia: resumo compacto em Ajustes */
-.assin-resumo{border:1px solid var(--linha);border-radius:var(--r3);background:var(--carvao);margin:0 0 18px}
+.assin-resumo{border:1px solid transparent;border-radius:var(--r3);background:var(--carvao);margin:0 0 18px}
 .assin-resumo>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}
 .assin-resumo>summary::-webkit-details-marker{display:none}
 .assin-resumo .ar-i{flex:none;width:34px;height:34px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;background:var(--ok);color:var(--preto)}
@@ -104,7 +104,7 @@
 /* índice de Ajustes */
 .aj-ind{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:0 0 6px;background:var(--preto)}
 .aj-ind::-webkit-scrollbar{display:none}
-.aj-ind a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--linha);background:var(--carvao);color:var(--cinza);font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
+.aj-ind a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid transparent;background:var(--carvao);color:var(--cinza);font-weight:600;font-size:var(--t2);text-decoration:none;white-space:nowrap}
 .aj-ind a:hover{color:var(--branco);border-color:var(--ouro)}
 .aj .painel{scroll-margin-top:64px}
 

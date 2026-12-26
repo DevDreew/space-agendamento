@@ -1,6 +1,6 @@
 // Cobrança do app pelo Mercado Pago.
 // acao "link": pagamento avulso da mensalidade (Pix, débito ou crédito) pelo Checkout Pro.
-// acao "assinar": débito automático mensal no cartão de crédito (assinatura do Mercado Pago).
+// acao "assinar": débito automático mensal no cartão de crédito (assinatura do Mercado Pago). Barbearia no Grátis ganha 10 dias antes da primeira cobrança.
 // acao "cancelar_auto": cancela o débito automático.
 // acao "anual": paga 12 meses de uma vez pelo preço de 10 (Pix, débito ou crédito).
 // acao "destaque": pagamento do destaque no topo da busca (30 dias). Não mexe na mensalidade.
@@ -19,6 +19,7 @@ const SITE = "https://dreewsolution.vercel.app";
 const AVISO_MP = `${URL_SB}/functions/v1/cobranca?src=mp`;
 const DESTAQUE_PRECO = 29.9;
 const DESTAQUE_DIAS = 30;
+const TESTE_DIAS = 10;
 
 async function segredos(): Promise<any> {
   const { data } = await adm.rpc("segredos_notificacao");
@@ -230,7 +231,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, novos });
     }
 
-    const { data: shop } = await adm.from("shops").select("id,slug,name,mensalidade,mp_assinatura_id,mp_assinatura_status").eq("owner", user.id).maybeSingle();
+    const { data: shop } = await adm.from("shops").select("id,slug,name,mensalidade,status,mp_assinatura_id,mp_assinatura_status").eq("owner", user.id).maybeSingle();
     if (!shop) return json({ erro: "sem_barbearia" }, 404);
     if (!token) return json({ erro: "sem_chave" }, 400);
     const volta = `${origem}/${shop.slug}/painel`;
@@ -291,13 +292,15 @@ Deno.serve(async (req) => {
       if (!/^\S+@\S+\.\S+$/.test(email)) return json({ erro: "email_invalido" }, 400);
       if (shop.mp_assinatura_id && shop.mp_assinatura_status === "authorized") return json({ erro: "ja_assinado" }, 400);
       if (shop.mp_assinatura_id) { try { await mp(`/preapproval/${shop.mp_assinatura_id}`, token, { method: "PUT", body: JSON.stringify({ status: "cancelled" }) }); } catch (_) { /* já estava encerrada */ } }
+      // Quem está no Grátis começa com 10 dias de teste: o cartão fica cadastrado e a primeira cobrança só acontece no fim deles.
+      const inicio = shop.status === "gratis" ? { start_date: new Date(Date.now() + TESTE_DIAS * 864e5).toISOString() } : {};
       const s = await mp("/preapproval", token, {
         method: "POST",
         body: JSON.stringify({
           reason: `Mensalidade DreewSolution · ${shop.name}`,
           external_reference: shop.id,
           payer_email: email,
-          auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: Number(shop.mensalidade), currency_id: "BRL" },
+          auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: Number(shop.mensalidade), currency_id: "BRL", ...inicio },
           back_url: volta,
           status: "pending",
         }),

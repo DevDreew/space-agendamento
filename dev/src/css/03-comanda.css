@@ -21,15 +21,15 @@
 .campo .err{color:var(--ruim);font-size:var(--t2);font-weight:500}
 .seta{transition:transform .2s ease-out}.rapido:hover .seta{transform:translateX(3px)}
 .etiqueta{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha);align-items:start}
-.etiqueta .qdo{font:800 var(--t7)/1 var(--titulo);font-variant-numeric:tabular-nums;min-width:82px}
+.etiqueta .qdo{font:700 var(--t6)/1 var(--texto);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:82px}
 .etiqueta .qdo small{display:block;font:500 var(--t2) var(--texto);color:var(--cinza);text-transform:capitalize;margin-top:3px}
 .etiqueta h3{font-size:var(--t4);}
 .etiqueta p{color:var(--cinza);font-size:var(--t2)}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:var(--t2);font-weight:600;white-space:nowrap}
 .pill svg{width:15px;height:15px}
-.pill.pendente{color:var(--espera)}.pill.confirmado,.pill.concluido{color:var(--ok)}.pill.recusado,.pill.cancelado,.pill.nao-veio{color:var(--ruim)}.pill.bloqueado{color:var(--neutro)}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--preto);border-top:1px solid var(--linha);padding-bottom:var(--base);z-index:5}
+.pill.pendente{color:var(--espera)}.pill.confirmado,.pill.concluido{color:var(--ok)}.pill.recusado,.pill.cancelado,.pill.nao-veio{color:var(--ruim)}.pill.bloqueado,.pill.neutro{color:var(--neutro)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--carvao);border-radius:var(--r3) var(--r3) 0 0;padding-bottom:var(--base);z-index:5}
 .tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:var(--branco);font-size:var(--t1);font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tabbar .on{color:var(--ouro);font-weight:800}
 .tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:var(--r-pill);background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.2}

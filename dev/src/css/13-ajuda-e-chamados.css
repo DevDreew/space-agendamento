@@ -35,13 +35,13 @@
 .ch-sec{font:700 var(--t4) var(--texto);margin:6px 0 10px}
 .ch-card{margin-bottom:14px}.ch-card h3{margin:8px 0 10px}
 .ch-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ch-topo small{color:var(--cinza)}
-.ch-msg{white-space:normal;background:var(--preto);border:1px solid var(--linha);border-radius:var(--r2);padding:10px 12px;margin:10px 0;line-height:1.5;overflow-wrap:anywhere}
+.ch-msg{white-space:normal;background:var(--preto);border:1px solid transparent;border-radius:var(--r2);padding:10px 12px;margin:10px 0;line-height:1.5;overflow-wrap:anywhere}
 .ch-conv{margin:0 0 12px}.ch-conv summary{cursor:pointer;color:var(--ouro-claro);min-height:44px;display:flex;align-items:center}
 .ch-conv[open]{display:flex;flex-direction:column;gap:8px}
 .ch-card .dl a{color:var(--ouro-claro);display:inline-flex;align-items:center;gap:4px}
 /* Chamados do WhatsApp do app (migração 023) */
 .ch-wa{display:inline-flex;align-items:center;gap:5px}.ch-wa .i{width:14px;height:14px}
-.ch-fio{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:var(--preto);border:1px solid var(--linha);border-radius:var(--r2)}
+.ch-fio{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding:10px;background:var(--preto);border:1px solid transparent;border-radius:var(--r2)}
 .ch-fio .ajd-m{max-width:88%}
 .ch-hora{display:block;margin-top:4px;font-size:var(--t1);opacity:.75}
 .ch-fechada{display:flex;gap:8px;align-items:flex-start;color:var(--cinza);font-size:var(--t2);margin:0 0 12px}.ch-fechada .i{width:16px;height:16px;flex:none;margin-top:2px}

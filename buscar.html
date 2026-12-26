@@ -254,32 +254,6 @@ body.nav-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mapa-dica{transition:none}}
 
 /* planos */
-.pl-topo{display:block;color:var(--cinza);font-size:14px}
-.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.plano{border:1px solid var(--linha-2);border-radius:14px;padding:14px;background:var(--grafite);display:grid;gap:4px;min-width:0}
-.plano.dest{border-color:var(--ouro);background:var(--ouro);color:var(--sobre-ouro)}
-.plano.dest span,.plano.dest b,.plano.dest b i,.plano.dest small{color:var(--sobre-ouro)}
-.plano.dest b i,.plano.dest small{color:#2a2214}
-.plano span{font-weight:700;font-size:14px;color:var(--ouro)}
-.plano b{font-family:var(--titulo);font-weight:900;font-size:36px;line-height:1;color:var(--ouro-claro);white-space:nowrap}
-.plano b sup{font-size:.5em;vertical-align:super}
-.plano b i{display:block;font-style:normal;font-family:var(--texto);font-size:14px;color:var(--cinza);font-weight:600;margin-top:4px}
-.plano small{color:var(--cinza);font-size:12px;line-height:1.35}
-a.plano{display:flex;flex-direction:column;position:relative;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-a.plano small{margin-bottom:10px}
-a.plano::after{content:'';position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--ouro-claro);opacity:0;transition:opacity .2s ease-out;pointer-events:none}
-a.plano:hover,a.plano:focus-visible{transform:translateY(-4px)}
-a.plano:hover::after,a.plano:focus-visible::after{opacity:1}
-a.plano:active{transform:scale(.97)}
-a.plano .pl-esc::after{content:'→';display:inline-block;margin-left:6px;transition:transform .2s ease-out}
-a.plano:hover .pl-esc::after{transform:translateX(3px)}
-a.plano:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.pl-esc{display:block;margin-top:auto;padding:9px 10px;border:1px solid var(--ouro);border-radius:10px;text-align:center;font-style:normal;font-weight:700;font-size:14px;color:var(--ouro-claro);transition:transform .15s ease-out}
-.plano.dest .pl-esc{background:var(--preto);border-color:var(--preto);color:var(--ouro-claro)}
-
-.anual{font-size:14px;color:var(--branco);margin:0 0 6px;line-height:1.4}
-.anual b{color:var(--ouro-claro)}
-@media (max-width:360px){.planos{grid-template-columns:1fr}}
 .minhas{margin:18px 0 6px}.mb-h{font-size:14px;color:var(--cinza);margin:0 0 10px;font-weight:700}
 .mb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--carvao)}
 .mb-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--grafite);color:var(--ouro);font-weight:800}.mb-ic img{width:100%;height:100%;object-fit:cover}
@@ -294,8 +268,6 @@ h1{line-height:42px}.lista-tit{line-height:32px}@media (min-width:960px){h1{line
 .pl{border-top-width:1px}
 .recursos li{background:none;border-width:0 0 1px;border-radius:0;padding:14px 0}.recursos li>i{background:var(--grafite);color:var(--branco)}
 @media (min-width:760px){.recursos{column-gap:28px}}
-.plano.dest{background:var(--grafite);color:inherit}.plano span,.plano.dest span{color:var(--branco)}.plano b,.plano.dest b{color:var(--branco)}.plano.dest b i,.plano.dest small{color:var(--cinza)}
-.pl-esc,.plano.dest .pl-esc{min-height:44px;display:flex;align-items:center;justify-content:center;background:none;border-color:var(--linha);color:var(--branco)}.plano.dest .pl-esc{border-color:var(--ouro)}
 .anual b{color:var(--branco)}
 .rodape{align-items:center}.rodape a:hover{color:var(--branco)}
 /* o mapa e a navegação ficam com as cores de antes: o desenho deles só muda com aprovação à parte */
@@ -313,6 +285,32 @@ h1{line-height:42px}.lista-tit{line-height:32px}@media (min-width:960px){h1{line
 .para-barbeiro{background:var(--carvao);border-color:var(--linha);color:var(--branco)}.para-barbeiro b{font-family:var(--texto);font-weight:700;font-size:18px}.para-barbeiro span{color:var(--cinza)}.para-barbeiro svg{color:var(--ouro)}.para-barbeiro:hover{border-color:var(--ouro)}
 @media (prefers-contrast:more){:root{--linha:#8f8574;--linha-2:#8f8574;--cinza:#d9d2c5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* mesmo estilo do app: bloco se separa pela cor do fundo, botão em pílula. O mapa e a navegação (.mapa-w, .nav) não entram aqui */
+:root{--carvao:#1b1814;--carvao-2:#1b1814;--grafite:#292420}
+.topo{border-bottom-color:transparent}
+.abas{border-color:transparent;border-radius:999px}.abas a,.abas .trilho{border-radius:999px}.abas .trilho{background:var(--branco)}.abas a.on{color:var(--preto)}
+.wrap .btn,.wrap .acoes .btn.ouro{border-radius:999px;padding:0 20px}.wrap .btn.sec{border-color:transparent;background:var(--grafite)}.wrap .btn.sec:hover{background:var(--linha)}.wrap .btn.ic-only{padding:0}
+.busca{border-radius:999px;padding-left:18px}.gps{border-radius:999px;border-color:transparent;background:var(--grafite)}
+.chip{border-color:transparent;background:var(--carvao)}
+.card{border-color:transparent;border-radius:20px;padding:18px}.sk,.mb-l li{border-color:transparent;border-radius:20px}
+.logo{border-radius:50%}.prox{border-color:transparent;border-radius:14px}.prox b{font:700 16px/1.2 var(--texto)}.svc .d{border:0}
+.para-barbeiro{border-color:transparent;border-radius:20px}
+/* planos: três quadros, a pessoa lê só o quadro */
+.pl-sec{margin-top:20px}.quadros{display:grid;gap:12px;margin:0 0 12px}
+.quadro{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:var(--carvao);border:2px solid transparent;color:var(--branco);text-decoration:none;touch-action:manipulation;transition:transform .2s ease-out}
+.quadro.dest{border-color:var(--ouro)}.quadro:hover{transform:translateY(-3px)}.quadro:active{transform:scale(.98)}
+.quadro h3{font:700 18px/1.2 var(--texto);margin:0;color:var(--branco)}
+.qd-p{display:flex;align-items:baseline;gap:4px;margin:0;color:var(--cinza);font-size:14px}.qd-p b{font:700 30px/1 var(--texto);letter-spacing:-.02em;color:var(--branco)}
+.quadro ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;align-content:start}
+.quadro li{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35}.quadro li svg{flex:none;margin-top:3px;color:#7ed7a4}
+.quadro li.nao,.quadro li.nao svg{color:var(--cinza)}
+.qd-b{display:grid;place-items:center;min-height:48px;border-radius:999px;background:var(--grafite);font-style:normal;font-weight:700}.quadro.dest .qd-b{background:var(--ouro);color:var(--sobre-ouro)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pl-sec .acoes-pl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--cinza);font-size:14px}.pl-sec .acoes-pl p{margin:0;max-width:60ch}
+.add{margin-top:28px;display:block!important}
+@media(max-width:759px){.quadro.dest{order:-2}.quadro:nth-child(2){order:-1}.acoes-pl .btn{width:100%}}
+@media(min-width:760px){.quadros{grid-template-columns:repeat(3,minmax(0,1fr))}.add .recursos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.quadro{transition:none}.quadro:hover{transform:none}}
 </style><script>(function(){var p=location.pathname,h=location.hostname;if(/painel|admin/.test(p)||!/dreewsolution\.(com\.br|vercel\.app)$/.test(h))return;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-NZRKWW8KV1";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-NZRKWW8KV1")})();</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dreewsolution.com.br/#org", "name": "DreewSolution", "url": "https://dreewsolution.com.br/buscar", "logo": "https://dreewsolution.com.br/icon-512.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-92793-1815", "contactType": "customer support", "availableLanguage": "Portuguese"}}, {"@type": "WebSite", "@id": "https://dreewsolution.com.br/#site", "name": "DreewSolution", "url": "https://dreewsolution.com.br/buscar", "inLanguage": "pt-BR", "publisher": {"@id": "https://dreewsolution.com.br/#org"}}]}</script></head>
 <body><!--abertura--><div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-logo"><svg class="sp-anel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/></svg><img src="/logo.svg" width="84" height="84" alt=""><span class="sp-brilho"></span></div><p class="sp-nome"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">e</span><span style="--i:3">e</span><span style="--i:4">w</span><em><span style="--i:5">S</span><span style="--i:6">o</span><span style="--i:7">l</span><span style="--i:8">u</span><span style="--i:9">t</span><span style="--i:10">i</span><span style="--i:11">o</span><span style="--i:12">n</span></em></p><p class="sp-sub">Agendamento para barbearias</p></div><div class="sp-barra"><i></i></div></div><style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
@@ -386,7 +384,7 @@ if(document.readyState=='complete')tira();else addEventListener('load',tira);set
       <h2 class="lista-tit" id="lista-tit">Barbearias</h2>
       <p class="qtd" id="qtd"></p>
       <div id="lista" style="margin-top:10px"><div class="sk"><i class="q"></i><div><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div><div class="sk"><i class="q"></i><div><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div></div>
-      <a class="para-barbeiro" href="#adicionar"><div><b>Tem uma barbearia?</b><span>Coloque ela no mapa e receba agendamentos. 15 dias grátis.</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="para-barbeiro" href="#adicionar"><div><b>Tem uma barbearia?</b><span>Coloque ela no mapa e receba agendamentos. 10 dias grátis.</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="aviso">Sua localização é usada só para calcular a distância, neste aparelho. Ela não fica salva.</p>
     </div>
   </div>
@@ -396,18 +394,11 @@ if(document.readyState=='complete')tira();else addEventListener('load',tira);set
   <p class="eyebrow">Para barbearias</p>
   <h1>Sua barbearia <span>no app</span></h1>
   <p class="sub">O cliente encontra sua barbearia no mapa, escolhe o serviço e o horário, e o pedido chega no seu WhatsApp. Você confirma pelo painel.</p>
-  <div class="add" style="margin-top:20px">
-    <div class="pl">
-      <small class="pl-topo">15 dias grátis. Escolha o plano da sua barbearia.</small>
-      <div class="planos">
-        <a class="plano" href="/painel?plano=solo#cadastro"><span>Solo</span><b>R$&nbsp;69<sup>,90</sup><i>/mês</i></b><small>1 barbeiro</small><em class="pl-esc">Escolher</em></a>
-        <a class="plano dest" href="/painel?plano=barbearia#cadastro"><span>Barbearia</span><b>R$&nbsp;89<sup>,90</sup><i>/mês</i></b><small>até 4 barbeiros · R$&nbsp;15 por barbeiro a mais</small><em class="pl-esc">Escolher</em></a>
-      </div>
-      <p class="anual"><b>Plano anual: 2 meses grátis.</b> Pague 10 e use 12, em até 12x no cartão ou no Pix.</p>
-      <small class="pl-topo">Sem fidelidade. Sem limite de clientes.</small>
-      <a class="btn ouro grande" href="/painel#cadastro">Cadastrar minha barbearia</a>
-      <a class="btn sec" href="/painel">Já tenho conta: entrar no painel</a>
+    <div class="pl-sec">
+      <div class="quadros"><a class="quadro" href="/painel?plano=gratis#cadastro"><h3>Grátis</h3><p class="qd-p"><b>R$&nbsp;0</b></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Página da barbearia</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Agenda marcada por você</span></li><li class="nao"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><span class="so-leitor">Não tem: </span>Cliente marcando sozinho</span></li><li class="nao"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><span class="so-leitor">Não tem: </span>WhatsApp automático</span></li></ul><em class="qd-b">Começar</em></a><a class="quadro" href="/painel?plano=solo#cadastro"><h3>Solo</h3><p class="qd-p"><b>R$&nbsp;69,90</b><span>/mês</span></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cliente marca pelo link</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Aviso no WhatsApp</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Barbearia no mapa</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gráficos e clube</span></li></ul><em class="qd-b">Testar 10 dias</em></a><a class="quadro dest" href="/painel?plano=barbearia#cadastro"><h3>Pro</h3><p class="qd-p"><b>R$&nbsp;89,90</b><span>/mês</span></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Até 4 barbeiros</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo do Solo</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Um link por barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>30 dias em destaque no mapa</span></li></ul><em class="qd-b">Testar 10 dias</em></a></div>
+      <div class="acoes-pl"><p>Você cadastra o cartão e só paga depois dos 10 dias. Sem fidelidade. No plano anual, pague 10 meses e use 12.</p><a class="btn sec" href="/painel">Já tenho conta: entrar no painel</a></div>
     </div>
+    <div class="add">
     <ul class="recursos">
       <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></i><div><b>Link próprio</b><span>Um endereço só da sua barbearia para o Instagram e o WhatsApp.</span></div></li>
       <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b>Agenda organizada</b><span>Horários, almoço, folgas e vários barbeiros.</span></div></li>
