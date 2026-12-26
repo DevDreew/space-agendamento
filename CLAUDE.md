@@ -71,6 +71,11 @@ As skills são genéricas (servem para qualquer projeto e área) e, aqui, seguem
 | Banco, segurança e isolamento entre barbearias | saas-multi-tenant |
 | Testar no navegador | agent-browser |
 | Desenhar telas no Penpot | penpot-uiux-design |
+| Criticar e melhorar uma tela | critica-de-design |
+| Corrigir a ordem em que o olho vê a tela | hierarquia-visual |
+| Montar ou reorganizar layout | layout-e-composicao |
+| Criar ou revisar identidade visual | identidade-visual |
+| Criar conceitos de logo | conceito-de-logos |
 | Prompt de design para Lovable, Cursor ou Bolt | design-prompt-generator-v2 |
 | Estrutura do futuro app de loja (React Native) | react-native-architecture |
 | Desempenho do app React Native | vercel-react-native-skills |
