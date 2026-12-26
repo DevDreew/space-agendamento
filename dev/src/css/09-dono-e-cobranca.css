@@ -28,12 +28,12 @@
 .adm-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .adm-sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.adm-sec-t h3{margin:0}.adm-sec-t span{color:var(--cinza);font-size:var(--t2)}
 .adm-atencao ul{list-style:none;padding:0;margin:0;display:grid}
-.adm-atencao li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}
-.adm-atencao li .acoes{grid-column:2;margin:4px 0 0;gap:8px}
-.adm-atencao li b{display:block;font-size:var(--t3)}.adm-atencao li small{color:var(--cinza);font-size:var(--t2)}
-.adm-dot{width:10px;height:10px;border-radius:50%;background:var(--cinza)}
-.adm-atencao .at-ruim .adm-dot{background:var(--ruim)}.adm-atencao .at-aviso .adm-dot{background:var(--espera)}.adm-atencao .at-bom .adm-dot{background:var(--ok)}
-@media(min-width:760px){.adm-atencao li{grid-template-columns:auto 1fr auto}.adm-atencao li .acoes{grid-column:3;margin:0;justify-content:flex-end}}
+.adm-atencao li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e2) var(--e4);align-items:center;padding:12px 0;border-top:1px solid var(--linha)}
+.adm-atencao li .acoes{margin:0;gap:8px}
+.adm-atencao li b{display:block;font-size:var(--t3)}.adm-atencao li small{display:flex;align-items:baseline;gap:var(--e2);color:var(--cinza);font-size:var(--t2);margin-top:2px}
+.adm-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cinza)}
+.adm-atencao small.at-ruim .adm-dot{background:var(--ruim)}.adm-atencao small.at-aviso .adm-dot{background:var(--espera)}.adm-atencao small.at-bom .adm-dot{background:var(--ok)}.adm-atencao small.at-ruim{color:var(--ruim)}
+@media(min-width:760px){.adm-atencao li{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.adm-atencao li .acoes{justify-content:flex-end}}
 .admin>.painel{margin-bottom:18px}
 .adm-atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .adm-atalhos>*{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;padding:14px;border:1px solid var(--linha);border-radius:var(--r3);background:var(--grafite);color:var(--branco);text-decoration:none;min-height:64px;}
@@ -59,7 +59,16 @@
 }
 
 @media(max-width:1023px){.adm-app .admin{padding-top:8px}}
-@media(max-width:1023px){.adm-lado .adm-abas{justify-content:flex-start}.adm-lado .adm-abas button{flex:0 0 auto;min-width:80px}}
+/* celular e tablet: as 7 abas sempre à vista, sem rolar de lado; Ver o app e Sair sobem para a linha da marca */
+@media(max-width:1023px){
+  .adm-lado{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e3)}
+  .adm-marca{margin:0}.adm-pe{grid-column:2;grid-row:1;margin:0;gap:var(--e2);flex-wrap:nowrap}
+  .adm-lado .adm-abas{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;margin:0 0 var(--e3);overflow:visible}
+  .adm-lado .adm-abas button{position:relative;flex-direction:column;gap:3px;padding:6px 2px;min-height:54px;min-width:0;font-size:var(--t1)}
+  .adm-lado .adm-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px}
+}
+@media(min-width:600px) and (max-width:1023px){.adm-lado .adm-abas{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:480px){.adm-pe .btn{width:44px;padding:0;font-size:0;gap:0}}
 /* destaque pago: no celular o botão desce para baixo do texto */
 .vit-l{flex-wrap:wrap;align-items:flex-start}
 .vit-l>div{min-width:0;flex:1 1 200px}

@@ -18,7 +18,7 @@
 .an-leg li b{margin-left:auto;font-variant-numeric:tabular-nums}.an-leg li small{color:var(--cinza);width:38px;text-align:right;font-variant-numeric:tabular-nums}
 .an-cor{width:12px;height:12px;border-radius:3px;flex:none}
 .an-alertas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.an-alertas li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--linha);background:var(--grafite);cursor:pointer}
+.an-alertas li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--linha);background:var(--grafite)}
 .an-alertas li .i{width:20px;height:20px;flex:none;margin-top:2px}
 .an-alertas li div{display:grid;gap:3px}.an-alertas li b{font-size:var(--t3)}.an-alertas li span{font-size:var(--t2);color:var(--cinza)}
 .an-alertas li.ruim{border-color:color-mix(in srgb,var(--ruim) 45%,transparent)}.an-alertas li.ruim .i{color:var(--ruim)}
@@ -41,8 +41,34 @@ dialog.largo h2{font-size:var(--t5);margin:0}
 .an-mini div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
 .an-mini i{display:block;background:var(--ouro);border-radius:3px 3px 0 0}
 .an-mini small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:var(--t1);color:var(--cinza);white-space:nowrap}
-@media (max-width:560px){.adm-abas{gap:2px;padding:3px}.adm-abas button{flex-direction:column;gap:3px;padding:6px 8px;min-height:54px;font-size:var(--t1);flex:1 1 0;min-width:0}.an-topo{align-items:flex-start}}
+@media (max-width:560px){.adm-abas{gap:2px;padding:3px}.an-topo{align-items:flex-start}}
 .kpis.an-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:760px){.kpis.an-k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 dialog .an-alertas li{cursor:default}
-
+.an-alertas li:has(>button){padding:0}
+.an-alertas li>button{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;text-align:left;border-radius:var(--r2)}
+.an-alertas li:has(>button):hover{border-color:var(--ouro)}.an-tx{display:grid;gap:3px;min-width:0}
+.an-tx b{color:var(--branco)}
+.an-abre{min-width:44px;font-weight:600;min-height:44px;text-align:left}.an-abre:hover{text-decoration:underline}
+.kpis.sem-ouro .kpi:first-child b{color:var(--branco)}
+/* cartão da barbearia: o essencial à vista; o resto abre num toque */
+.loja-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.loja-b .btn{justify-content:flex-start;text-align:left;padding:6px 12px;line-height:1.2}
+.loja-mais{margin-top:var(--e2);border-top:1px solid var(--linha)}.loja{align-self:start;padding-bottom:var(--e1)}
+.loja-mais summary{display:flex;align-items:center;gap:var(--e2);min-height:48px;cursor:pointer;list-style:none;font-size:var(--t2);font-weight:600}
+.loja-mais summary::-webkit-details-marker{display:none}.loja-mais summary .i{width:16px;height:16px;color:var(--cinza);transition:transform .15s ease-out}.loja-mais[open] summary .i{transform:rotate(90deg)}
+.loja-mais[open]{padding-bottom:var(--e3)}
+/* filtros do admin: escolhido em branco, como nas outras telas; o dourado fica para a ação */
+.adm-chips .mn-chip.on{background:var(--branco);border-color:var(--branco);color:var(--preto)}.adm-chips small{font-size:var(--t1);opacity:1!important;color:inherit}
+.vg-duo .pill{white-space:normal;text-align:left}.vg-duo .vg-tab :is(th,td){padding-left:6px;padding-right:6px}
+.admin .titulo-sec{font-size:var(--t5);margin:var(--e6) 0 var(--e3)}
+.vg-tab td>a:not(.tel-zap){min-width:44px}
+/* tabela no celular: uma ficha por linha, nada cortado */
+@media(max-width:699px){
+  .vg-tab{overflow:visible}
+  .vg-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vg-tab table,.vg-tab tbody{display:block}
+  .vg-tab tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px var(--e4);padding:var(--e3) 0;border-bottom:1px solid var(--linha)}
+  .vg-tab tbody td{display:block;padding:2px 0;border:0;white-space:normal;text-align:left!important;overflow-wrap:anywhere}
+  .vg-tab tbody td:first-child{grid-column:1/-1;font-weight:600}
+  .vg-tab tbody td[data-r]::before{content:attr(data-r);display:block;font-size:var(--t1);color:var(--cinza);font-weight:400}
+}

@@ -48,6 +48,7 @@ with sync_playwright() as pw:
     def dl(d):
         msgs.append((d.message,d.default_value));d.accept()
     a.on('dialog',dl)
+    card.locator('summary').click()  # etapa 4: ações menos usadas ficam em "Mais dados e ações"
     card.locator('[data-a=adm-senha]').click();a.wait_for_timeout(600)
     a.remove_listener('dialog',dl)
     assert len(msgs)==2 and 'abc234defg' in msgs[1][1], msgs
@@ -69,6 +70,7 @@ with sync_playwright() as pw:
     # suspende
     a=pg('/admin');a.fill('#l-e','dono@app.com');a.fill('#l-s','senha1234');a.click('button[type=submit]');a.wait_for_timeout(900)
     a.click('[data-a=adm-aba][data-v=lojas]');a.wait_for_timeout(300)
+    a.locator('.loja:has-text("Barbearia do Joao") summary').click()
     a.locator('.loja:has-text("Barbearia do Joao") [data-a=adm-status]').click();a.click('[data-a=adm-suspende]');a.wait_for_timeout(500)
     k=pg('/joao');assert 'indispon' in k.inner_text('main').lower(),k.inner_text('main')[:200]
     # dono abre painel do joao
