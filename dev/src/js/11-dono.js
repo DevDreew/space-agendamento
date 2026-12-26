@@ -35,7 +35,7 @@ function alertasLoja(l,dias){const a=[],p=+l.pedidos||0,nome=l.name;
 
 function telaAnalise(){const A=Store.analise;const dias=Store.admDias==null?30:Store.admDias;
  const chips=[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[0,'Tudo']].map(([v,t])=>`<button class="chip${dias==v?' on':''}" data-a="adm-dias" data-v="${v}">${t}</button>`).join('');
- if(!A)return`<div class="an-topo"><div class="chips">${chips}</div></div><p class="dica">Carregando a análise…</p>`;
+ if(!A)return`<div class="an-topo"><div class="chips">${chips}</div></div><p class="carregando" role="status"><i></i><i></i><i></i>Carregando a análise…</p>`;
  const L=A.lojas||[],t=somaLojas(L),canc=t.canc_cliente+t.canc_barbeiro,fez=t.concluido+t.nao_veio;
  const k=(rot,val,sub,cls='')=>`<div class="kpi ${cls}"><span>${rot}</span><b>${val}</b><em>${sub}</em></div>`;
  const seg=FUNIL.map(([c,r,cor])=>t[c]?`<i style="flex:${t[c]};background:${cor}" title="${r}: ${t[c]}"></i>`:'').join('');
@@ -52,7 +52,7 @@ function telaAnalise(){const A=Store.analise;const dias=Store.admDias==null?30:S
  <section class="painel an-bloco"><h3>${I('lightbulb')}O que eu recomendo</h3>${alertas.length?`<ul class="an-alertas">${alertas.slice(0,12).map(([n,txt,acao,id])=>`<li class="${n}" data-a="adm-loja" data-v="${id}">${I(n=='info'?'lightbulb':'triangle-alert')}<div><b>${esc(txt)}</b><span>${esc(acao)}</span></div></li>`).join('')}</ul>${alertas.length>12?`<p class="dica">E mais ${alertas.length-12}. Abra cada barbearia para ver todos.</p>`:''}`:`<p class="push-ok">${I('check')}Tudo em ordem nas barbearias.</p>`}</section>
  <section class="painel an-bloco"><h3>Cada barbearia</h3><p class="q">Toque em uma barbearia para ver barbeiros, clientes, clube e os últimos agendamentos.</p><div class="vg-tab"><table class="an-tab"><thead><tr><th>Barbearia</th><th>Pedidos</th><th>Atendidos</th><th>Cancelados</th><th>Recusados</th><th>Não vieram</th><th>Faturado</th><th>Clientes</th><th>Clube</th><th>Saúde</th></tr></thead><tbody>${L.map(linha).join('')}</tbody></table></div></section>`}
 
-function telaContas(){const C=Store.contas;if(!C)return'<p class="dica">Carregando contas…</p>';
+function telaContas(){const C=Store.contas;if(!C)return'<p class="carregando" role="status"><i></i><i></i><i></i>Carregando contas…</p>';
  const pap={dono:['confirmado','Dono do app'],barbeiro:['pendente','Barbeiro'],sem_loja:['cancelado','Sem barbearia']};
  const n=p=>C.filter(c=>c.papel==p).length;
  return`<section class="kpis an-k4">${[['Contas',C.length,'no total'],['Barbeiros',n('barbeiro'),'com barbearia montada'],['Sem barbearia',n('sem_loja'),'criaram conta e pararam'],['Ativos 7 dias',C.filter(c=>diasDesde(c.ultimo_login)!=null&&diasDesde(c.ultimo_login)<7).length,'entraram no painel']].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${nB(b)}</b><em>${c}</em></div>`).join('')}</section>

@@ -53,7 +53,7 @@ Object.assign(FORMS,{
   ajdRender(true)}
 });
 const chAbertos=()=>(Store.chamados||[]).filter(c=>c.status!='resolvido').length;
-function telaChamados(){const L=Store.chamados;if(!L)return'<p class="dica">Carregando chamados…</p>';
+function telaChamados(){const L=Store.chamados;if(!L)return'<p class="carregando" role="status"><i></i><i></i><i></i>Carregando chamados…</p>';
  const pap={cliente:'Cliente',barbeiro:'Barbeiro',visitante:'Visitante'},st={aberto:['pendente','Aberto'],andamento:['confirmado','Em andamento'],resolvido:['concluido','Resolvido']};
  const contato=c=>{const v=String(c.contato||'');if(!v)return'sem contato';if(/@/.test(v))return`<a href="mailto:${esc(v)}">${esc(v)}</a>`;const t=telZap(v);return t.length>=10?`<a href="${wa(t,'Olá, '+String(c.nome||'').split(' ')[0]+'! Aqui é da equipe DreewSolution, sobre o seu chamado: ')}" target="_blank" rel="noopener">${I('marca-whatsapp')}${esc(fone(t))}</a>`:esc(v)};
  const card=c=>{if(c.origem=='whatsapp')return cardZap(c);const s=st[c.status]||st.aberto,num=String(c.id).slice(0,8).toUpperCase(),conv=Array.isArray(c.conversa)?c.conversa:[];

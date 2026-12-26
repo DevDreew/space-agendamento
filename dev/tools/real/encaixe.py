@@ -5,7 +5,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=CHROME,args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(U) else (r.fulfill(body='',content_type='application/javascript') if 'jsdelivr' in r.request.url else r.abort()))
-    c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
+    c.add_init_script("try{['instalar','push','instalar-cli','push-cli'].forEach(k=>sessionStorage.setItem('ban_'+k,'1'))}catch(e){}");c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
     p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+'/space/painel');p.wait_for_timeout(500);p.click('[data-a=acesso][data-v=cadastro]');p.fill('#l-e','v@b.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(500);p.fill('#c-n','Space Barbearia');p.fill('#c-s','space');p.fill('#c-w','11978996199');p.click('button[type=submit]');p.wait_for_timeout(1200)
     sv=p.evaluate("C().services.map(s=>({id:s.id,n:s.name,d:s.dur,p:s.price}))");corte=[x for x in sv if x['id']=='corte'][0];barba=[x for x in sv if x['id']=='barba'][0]
     p.click('[data-a=manual]');p.wait_for_timeout(300)

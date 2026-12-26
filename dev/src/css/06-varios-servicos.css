@@ -1,13 +1,15 @@
 /* ---------- vários serviços no mesmo horário ---------- */
 .item.multi .ln{align-items:center}
-.item .ck{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--ouro-apagado);display:grid;place-items:center;align-self:center;}
+.item .ck{flex:none;width:26px;height:26px;border-radius:var(--r1);border:2px solid var(--ouro-apagado);display:grid;place-items:center;align-self:center;}
 .item.on .ck{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}
 .item .ck .i{width:16px;height:16px;stroke-width:3}
 .item.multi small{padding-left:34px}
-.svc-barra{position:sticky;bottom:12px;z-index:5;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;background:var(--carvao);border:1px solid var(--ouro-apagado);border-radius:14px;box-shadow:0 10px 30px #0009;animation:sobe .2s ease-out}
+.svc-barra{position:sticky;bottom:calc(68px + var(--base));z-index:5;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;background:var(--carvao);border:1px solid var(--linha);border-radius:var(--r3);box-shadow:0 10px 30px #0009;animation:sobe .2s ease-out}
 .svc-barra div{display:grid;min-width:0}
-.svc-barra small{color:var(--cinza);font-size:13px}
-.svc-barra b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-barra small{color:var(--cinza);font-size:var(--t2)}
+.svc-barra b{font-size:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .svc-barra .btn{flex:none;white-space:nowrap}
 @keyframes sobe{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:420px){.svc-barra{flex-direction:column;align-items:stretch}.svc-barra .btn{width:100%;justify-content:center}}
+@media(min-width:900px){.svc-barra{bottom:var(--e3)}}
+.item.multi.on{border-radius:var(--r2)}.item.multi.on .item-b{padding:14px 12px}.item.multi.on .item-q{padding:0 12px 12px 46px}

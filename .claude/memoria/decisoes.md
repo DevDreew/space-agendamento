@@ -35,3 +35,4 @@ Uma linha por decisão, a mais nova no topo: `- DD/MM/AAAA · decisão · por qu
 - 20/12/2026 · Contato do site (dúvidas, termos, privacidade) é o número do app, com caixa de entrada no /admin. Escolha do Drew (opção 1 + caminho B). O número pessoal do Drew sai do site.
 - 20/12/2026 · Google Analytics só nas páginas públicas e de agendamento, nunca nos painéis de barbearia/admin; privacidade cita o GA. Sem conector pago de GA/Search Console por enquanto: Drew manda prints e o agente de SEO analisa.
 - 21/12/2026 · SEO: endereço oficial de cada barbearia é https://dreewsolution.com.br/<slug>. Os links de `notificar` e `cobranca` continuam no domínio antigo até conferir os modelos do WhatsApp na Meta.
+- 25/12/2026 · Código dividido em `dev/src/js` e `dev/src/css`; dourado só na ação principal, no item ativo e no número mais importante; fonte de placa só em nome, horário e valor; barbearia nova sem dados de exemplo · app premium, etapas 2 e 3

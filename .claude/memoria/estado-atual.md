@@ -136,5 +136,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 ## App premium (branch `app-premium`, em andamento)
 - Pedido do Drew em 24/12/2026: 4 etapas (diagnóstico, código dividido, sistema de design, telas uma por vez), com parada e OK dele em cada uma. Nada vai para a `main` sem ele escrever "aprovo".
-- 25/12: etapa 1 pronta em `dev/premium/etapa-1-diagnostico.md` (problemas, mapa das telas, plano e testes). O app não foi alterado. Prints só na máquina do Drew, em `dev/premium/etapa-1-prints/`, fora do git.
-- Cinco roteiros já falham na `main`: `design`, `plano`, `reagendar`, `teste_real` e `zapauto`. Motivos no diagnóstico; o ajuste espera o OK do Drew.
+- 25/12: etapa 1 (`dev/premium/etapa-1-diagnostico.md`), etapa 2 (`etapa-2-codigo.md`) e etapa 3 (`etapa-3-design.md`) prontas na branch. Etapa 4 (telas uma por vez) ainda não começou. Prints só na máquina do Drew, em `dev/premium/etapa-*-prints/`.
+- Barbearia nova nasce sem barbeiros, serviços e clubes. `faltaBase()` e `checklistLoja()` (`10-notificacoes.js`) cuidam do passo a passo. Teste: `loja_nova.py`.
+- Sistema de design: variáveis em `dev/src/css/01-base.css`; cores do tema também em `04-cor-e-clube.js` (manter iguais). Amostra: `python dev/premium/amostra.py`.
+- Celular: o botão Ajuda fica no topo da página e a janela sobe de baixo.

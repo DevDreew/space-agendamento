@@ -52,7 +52,7 @@ html=f'''<!doctype html>
 '''
 import re as _re
 SPL=(b/'src/splash.html').read_text(encoding='utf-8');SPC=(b/'src/splash.css').read_text(encoding='utf-8')
-html=html.replace('@@SPLASH@@',SPL).replace('</style></head>',SPC+'</style></head>',1)
+html=html.replace('@@SPLASH@@',SPL).replace('</style>',SPC+'</style>',1)
 # a mesma abertura na página inicial (buscar.html), entre os marcadores
 _bp=SAIDA/'buscar.html'
 if _bp.exists():
