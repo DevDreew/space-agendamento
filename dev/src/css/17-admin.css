@@ -43,7 +43,7 @@
 /* botões redondos: o desenho em cima, o nome embaixo */
 .acoes-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--e1);margin:0 0 var(--e5)}
 .acoes-r .btn{display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;min-height:44px;padding:4px 0;border:0;border-radius:18px;background:none;color:var(--branco);font:500 var(--t2)/1.2 var(--texto);text-align:center;white-space:normal}
-.acoes-r .btn svg{box-sizing:border-box;width:52px;height:52px;margin:0;padding:15px;border-radius:50%;background:var(--carvao);color:var(--branco);transition:background-color .15s}
+.acoes-r .btn svg{box-sizing:border-box;width:52px;height:52px;margin:0;padding:15px;border-radius:50%;background:var(--carvao);color:var(--branco)}
 .acoes-r .btn:hover{background:none}.acoes-r .btn:hover svg{background:var(--linha)}.acoes-r .btn:not(.sec) svg{background:var(--ouro);color:var(--sobre-ouro)}
 .loja .acoes-r{margin:var(--e4) 0 var(--e3)}.loja .acoes-r .btn svg{background:var(--grafite)}.loja .acoes-r .btn:not(.sec) svg{background:var(--ouro)}
 .heroi .acoes-r{margin:var(--e4) 0 0}.heroi .acoes-r .btn{color:var(--sobre-ouro)}.heroi .acoes-r .btn svg,.heroi .acoes-r .btn:hover svg{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.heroi .btn:focus-visible{outline-color:var(--sobre-ouro)}
@@ -66,8 +66,10 @@
 @media(min-width:761px){.kpis.an-k3{grid-template-columns:repeat(3,minmax(0,1fr))}.vg-tab table:not(.an-tab):not(.ctl) td:last-child{text-align:right}}
 @media(min-width:900px){.pro .heroi:has(.colm){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:var(--e6)}.pro .heroi:has(.colm)>:not(.colm){grid-column:1}.heroi>.colm{grid-column:2;grid-row:1/span 4;height:140px;padding-top:0}
   .pro .aneis ul{gap:var(--e5)}}
-@media(min-width:1024px){.an-cab{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--e4);margin-bottom:var(--e4)}.an-cab>*{margin:0}.an-cab .heroi{align-content:center}}
+@media(min-width:1240px){.an-cab{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--e4);margin-bottom:var(--e4)}.an-cab>*{margin:0}.an-cab .heroi{align-content:center}}
 .cli-l.com-av .tel-cli.tel-zap{display:flex;width:fit-content;margin:0}
 .ic-r svg,.aj-abre .ic-r svg,.h-ic .ic-r svg{color:var(--branco)}
 /* cliente da vez: as três ações numa linha só, sem sobra embaixo */
 @media(max-width:599px){.ag-card .ag-x{flex-wrap:nowrap;justify-content:space-between;gap:var(--e2)}.ag-card .ag-x>*{white-space:nowrap;font-size:var(--t2)}.ag-card .ag-i:last-child{padding-bottom:0}.ag-card{padding-bottom:var(--e3)}.ag-card+.acoes-r{margin-bottom:var(--e3)}.ag-card+.acoes-r .btn{padding:0}.ag-card+.acoes-r .btn svg{width:48px;height:48px;padding:14px}}
+.vg-tab td .ctl-n a{display:inline-flex;align-items:center;min-height:44px}
+.aneis .an-i{min-width:0}.an-r{min-width:0;overflow-wrap:anywhere}

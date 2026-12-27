@@ -1343,7 +1343,7 @@ small{font-size:max(13px,.8333em)}
 /* botões redondos: o desenho em cima, o nome embaixo */
 .acoes-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--e1);margin:0 0 var(--e5)}
 .acoes-r .btn{display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;min-height:44px;padding:4px 0;border:0;border-radius:18px;background:none;color:var(--branco);font:500 var(--t2)/1.2 var(--texto);text-align:center;white-space:normal}
-.acoes-r .btn svg{box-sizing:border-box;width:52px;height:52px;margin:0;padding:15px;border-radius:50%;background:var(--carvao);color:var(--branco);transition:background-color .15s}
+.acoes-r .btn svg{box-sizing:border-box;width:52px;height:52px;margin:0;padding:15px;border-radius:50%;background:var(--carvao);color:var(--branco)}
 .acoes-r .btn:hover{background:none}.acoes-r .btn:hover svg{background:var(--linha)}.acoes-r .btn:not(.sec) svg{background:var(--ouro);color:var(--sobre-ouro)}
 .loja .acoes-r{margin:var(--e4) 0 var(--e3)}.loja .acoes-r .btn svg{background:var(--grafite)}.loja .acoes-r .btn:not(.sec) svg{background:var(--ouro)}
 .heroi .acoes-r{margin:var(--e4) 0 0}.heroi .acoes-r .btn{color:var(--sobre-ouro)}.heroi .acoes-r .btn svg,.heroi .acoes-r .btn:hover svg{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.heroi .btn:focus-visible{outline-color:var(--sobre-ouro)}
@@ -1366,11 +1366,13 @@ small{font-size:max(13px,.8333em)}
 @media(min-width:761px){.kpis.an-k3{grid-template-columns:repeat(3,minmax(0,1fr))}.vg-tab table:not(.an-tab):not(.ctl) td:last-child{text-align:right}}
 @media(min-width:900px){.pro .heroi:has(.colm){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:var(--e6)}.pro .heroi:has(.colm)>:not(.colm){grid-column:1}.heroi>.colm{grid-column:2;grid-row:1/span 4;height:140px;padding-top:0}
   .pro .aneis ul{gap:var(--e5)}}
-@media(min-width:1024px){.an-cab{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--e4);margin-bottom:var(--e4)}.an-cab>*{margin:0}.an-cab .heroi{align-content:center}}
+@media(min-width:1240px){.an-cab{display:grid;grid-template-columns:320px minmax(0,1fr);gap:var(--e4);margin-bottom:var(--e4)}.an-cab>*{margin:0}.an-cab .heroi{align-content:center}}
 .cli-l.com-av .tel-cli.tel-zap{display:flex;width:fit-content;margin:0}
 .ic-r svg,.aj-abre .ic-r svg,.h-ic .ic-r svg{color:var(--branco)}
 /* cliente da vez: as três ações numa linha só, sem sobra embaixo */
 @media(max-width:599px){.ag-card .ag-x{flex-wrap:nowrap;justify-content:space-between;gap:var(--e2)}.ag-card .ag-x>*{white-space:nowrap;font-size:var(--t2)}.ag-card .ag-i:last-child{padding-bottom:0}.ag-card{padding-bottom:var(--e3)}.ag-card+.acoes-r{margin-bottom:var(--e3)}.ag-card+.acoes-r .btn{padding:0}.ag-card+.acoes-r .btn svg{width:48px;height:48px;padding:14px}}
+.vg-tab td .ctl-n a{display:inline-flex;align-items:center;min-height:44px}
+.aneis .an-i{min-width:0}.an-r{min-width:0;overflow-wrap:anywhere}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
 .sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
@@ -4235,7 +4237,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261227115242";
+const VERSAO = "20261227121245";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4701,6 +4703,7 @@ function assinaturasApp() {
     const m = M[+x.m.split("-")[1] - 1];
     return { r: m, n: x.v, t: `${m} ${brl(x.v)}` };
   }), "Mensalidades recebidas por m\xEAs", true)}</section>${caixaMes(1)}</div>
+ <h2 class="titulo-sec">Assinaturas do app</h2>
  <section class="kpis sem-ouro"><div class="kpi"><span>Assinaturas ativas</span><b>${ativas.length}</b><em>${foraTxt(L)}</em></div><div class="kpi"><span>Recebido desde o in\xEDcio</span><b>${brl(a.recebido_total)}</b><em>todas as mensalidades</em></div></section>
  <section class="painel" style="margin-bottom:18px"><h3>Quem pagou</h3><div class="vg-tab"><table><thead><tr><th>Barbearia</th><th>Valor</th><th>Vence</th><th>Situa\xE7\xE3o</th></tr></thead><tbody>${L.map((l) => `<tr><td><span class="ctl-n">${avatar(l.name)}<b>${esc(l.name)}</b></span></td><td class="num">${brl(l.valor)}</td><td class="num">${esc(brData(l.vence))}</td><td style="text-align:right">${sit(l)}</td></tr>`).join("") || '<tr><td colspan="4">Nenhuma barbearia ainda.</td></tr>'}</tbody></table></div></section>`;
 }

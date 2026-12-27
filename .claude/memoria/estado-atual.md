@@ -155,3 +155,4 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Celular: o botão Ajuda fica no topo da página e a janela sobe de baixo.
 - 26/12: etapa 5 (três planos, modo Grátis, 10 dias de teste, admin SaaS) publicada com o "aprovo" do Drew: banco, cobrança e site, nessa ordem. As 3 barbearias e os 142 pedidos ficaram idênticos (conferido por md5).
 - 26/12: visual novo pedido pelo Drew ("muita cara de AI") está na branch `visual-novo`: preto, cinza neutro, amarelo `#ffc91f` em um bloco cheio por tela, letra Onest. Só vai para a `main` com novo "aprovo".
+- 27/12: a mesma branch tem o visual em todas as abas do admin e no painel do barbeiro (Hoje, Agenda, Clientes, Resultados, Ajustes). Peças comuns em `dev/src/js/07-visuais.js` (anel, colunas, ícone redondo, `cheioDia`) e `dev/src/css/17-admin.css` (`.aneis`, `.acoes-r`, `.dia-res`, `.colm`). Teste: `barbeiro_visuais.py`. Cache `space-v68`, falta o "aprovo".
