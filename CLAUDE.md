@@ -57,6 +57,7 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 4. Mudança no banco: migração pelo Supabase, sempre com aprovação do Drew.
 5. Atualizar a memória do projeto (`.claude/memoria/`).
 6. Publicar: aumentar o `CACHE` do `sw.js`, `git commit` e `git push` na `main`. O Vercel publica sozinho em https://dreewsolution.com.br.
+7. Salvar a versão (pedido do Drew, sempre): depois de publicar, criar a etiqueta com o número do `CACHE` (`git tag -a v69 -m "..."` e `git push origin v69`), somar uma linha em `VERSOES.md` e deixar a pasta do projeto na `main` atualizada. Trabalho não publicado fica salvo em branch no GitHub.
 
 ## Skills e funções (cada uma só faz a sua parte)
 

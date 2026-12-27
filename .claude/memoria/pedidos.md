@@ -36,3 +36,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - 26/12/2026 · Drew · Etapa 4 inteira (cliente, barbearia, admin e site), commit em cada tela e mais acessibilidade · feito e publicado em 26/12 com o "aprovo" (cache space-v65)
 - 26/12/2026 · Drew: aviso de entrega ao barbeiro por notificação do app, notificação padrão para todo cliente e o aviso virar modelo aprovado da Meta · notificação feita e publicada (webhook v29, cache space-v66); modelos prontos para o Drew enviar à Meta
 - 27/12/2026 · Drew · Levar a interface nova para o site todo, com o painel do barbeiro e o admin nos mesmos visuais · feito e publicado em 27/12 com o OK do Drew ("pode publicar nosso app no site oficial, envia para github", cache space-v68)
+- 27/12/2026 · Drew · Testar o mapa no iPhone · o escuro não aparecia no Safari; correção pronta na branch `mapa-iphone` (v69), falta o "aprovo"
