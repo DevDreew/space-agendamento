@@ -1,6 +1,6 @@
 # Etapa 5: aplicativo SaaS, planos e modo gratuito
 
-Branch `app-saas`. Nada publicado. Banco e função de cobrança escritos e não aplicados.
+Publicada em 26/12/2026 com o "aprovo" do Drew: migração 024, função `cobranca` v36 e site (cache `space-v67`).
 
 ## Planos
 

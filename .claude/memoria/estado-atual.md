@@ -9,7 +9,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - SaaS de agendamento para barbearias. PWA em JavaScript puro, um app só para todas as barbearias (nada de código por barbearia).
 - Site: https://dreewsolution.com.br · página inicial com o mapa: `/buscar` · barbearia: `/<slug>` · painel do barbeiro: `/<slug>/painel` · painel do dono: `/admin`.
 - Planos do app: **Solo** (R$ 69,90, 1 barbeiro) e **Pro** (R$ 89,90, até 4 barbeiros; no banco o nome continua `barbearia`, migração 014).
-- **Na branch `app-saas`, ainda não publicado:** plano **Grátis** (status `gratis`: 1 barbeiro, agenda marcada à mão, sem pedido pelo link, sem mapa e sem WhatsApp), teste de 10 dias com cartão e 30 dias de destaque para quem começa no Pro. Depende da migração `024_modo_gratis.sql` e da função `cobranca`, as duas escritas e **não aplicadas**. Barbearias que já existem não mudam. Ordem: banco, função, site.
+- **No ar desde 26/12/2026 (cache `space-v67`, migração 024 e `cobranca` v36):** plano **Grátis** (status `gratis`: 1 barbeiro, agenda marcada à mão, sem pedido pelo link, sem mapa e sem WhatsApp), teste de 10 dias com cartão e 30 dias de destaque para quem começa no Pro. Barbearias que já existiam não mudaram.
 
 ## Barbearias
 
@@ -63,7 +63,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Até 30 dias para frente. Cancelar libera o horário na hora. Testado em 14/12/2026 (marca sábado, cancela, marca outro dia e horário, volta para o mesmo sábado).
 - Limite por barbearia: 20 pedidos novos em 10 minutos (`loja_cheia`).
 
-## Visual do app (etapa 5, branch `app-saas`)
+## Visual do app (etapa 5, no ar desde 26/12/2026)
 
 - Bloco se separa pela cor do fundo, sem borda; cantos de 20 px; botão em pílula; números em Figtree. Fonte de placa só no nome da barbearia e na comanda. Faixa listrada só na comanda. O mapa não mudou.
 - Admin: Início com gráfico de linha ao vivo (`07-graficos.js`, atualiza a cada 20 s), mensalidades do mês e controle das barbearias com Configurar. No celular, barra embaixo com o botão Mais.
@@ -82,7 +82,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Banco e funções: Supabase `yxfhlmgxgyystthnfhfd`. Migrações aplicadas até a 023 (arquivos em `supabase/`).
 - Código: https://github.com/DevDreew/space-agendamento (público). Publicação: push na `main`, Vercel publica sozinho.
 - Código do app: `dev/src/js/*.js` e `dev/src/css/*.css`, um arquivo por assunto, juntados na ordem do número (um script só: função de um arquivo enxerga a do outro).
-- Build: `python3 dev/build.py --real` (Windows: `python`). Para com erro se a conversão falhar. `sw.js` `CACHE` no ar: `space-v65`; na branch `app-saas`: `space-v66`.
+- Build: `python3 dev/build.py --real` (Windows: `python`). Para com erro se a conversão falhar. `sw.js` `CACHE` no ar: `space-v67`.
 - Testes: `python3 dev/tools/todos.py` roda tudo e liga o servidor. Caminhos do computador em `dev/tools/real/ambiente.py`. `auditoria.py` clica em todos os botões. `novos.py` depende da hora do dia.
 
 ## WhatsApp oficial Meta (ligado)
@@ -120,7 +120,7 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 ## Página de vendas para barbeiros /barbearias (19/12/2026)
 - Arquivo `barbearias.html` (editar direto, não passa pelo build), rota `/barbearias` no `vercel.json`. 20/12: refeita com o mesmo CSS e componentes da aba "Adicionar barbearia" do `/buscar` (topo com abas, cartões de plano, lista de recursos), a pedido do Drew ("muita cor e cara de AI"). Não usar degradê, brilho nem cor fora do padrão.
 - Serve para conseguir barbearias novas: link para WhatsApp, bio do Instagram, anúncios, QR em panfleto e Google.
-- Só dados reais: Solo R$ 69,90 (1 barbeiro), Barbearia R$ 89,90 (até 4, +R$ 15 por barbeiro), 15 dias grátis, anual com 2 meses grátis, Destaque R$ 29,90/30 dias, Pix/cartão/débito automático. Sem depoimentos inventados; o celular do topo é "exemplo ilustrativo".
+- Só dados reais: Solo R$ 69,90 (1 barbeiro), Pro R$ 89,90 (até 4, +R$ 15 por barbeiro), 10 dias grátis com cartão, anual com 2 meses grátis, Destaque R$ 29,90/30 dias, Pix/cartão/débito automático. Sem depoimentos inventados; o celular do topo é "exemplo ilustrativo".
 - Botões levam ao cadastro com o plano: `/painel?plano=solo#cadastro` e `/painel?plano=barbearia#cadastro`. Se o preço mudar no app, mudar aqui também.
 - O link "barbearias" não é reservado no banco (`001_schema.sql` só reserva painel, api, admin, index, assets): reservar numa migração futura, com aprovação do Drew.
 
@@ -153,3 +153,5 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Barbearia nova nasce sem barbeiros, serviços e clubes. `faltaBase()` e `checklistLoja()` (`10-notificacoes.js`) cuidam do passo a passo. Teste: `loja_nova.py`.
 - Sistema de design: variáveis em `dev/src/css/01-base.css`; cores do tema também em `04-cor-e-clube.js` (manter iguais). Amostra: `python dev/premium/amostra.py`.
 - Celular: o botão Ajuda fica no topo da página e a janela sobe de baixo.
+- 26/12: etapa 5 (três planos, modo Grátis, 10 dias de teste, admin SaaS) publicada com o "aprovo" do Drew: banco, cobrança e site, nessa ordem. As 3 barbearias e os 142 pedidos ficaram idênticos (conferido por md5).
+- 26/12: visual novo pedido pelo Drew ("muita cara de AI") está na branch `visual-novo`: preto, cinza neutro, amarelo `#ffc91f` em um bloco cheio por tela, letra Onest. Só vai para a `main` com novo "aprovo".

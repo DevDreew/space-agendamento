@@ -1,4 +1,4 @@
--- 024: modo gratuito e teste de 10 dias. ESCRITA E NÃO APLICADA: só com o "aprovo" do Drew.
+-- 024: modo gratuito e teste de 10 dias. Aplicada em 26/12/2026, com o "aprovo" do Drew.
 -- O que muda:
 --   * barbearia NOVA nasce no Grátis (status 'gratis'): 1 barbeiro, agenda marcada à mão, sem pedido pelo link, sem mapa e sem WhatsApp.
 --   * quando o cartão é autorizado no Mercado Pago, vira 'ativo' com 10 dias de teste. Pagando avulso, vira 'ativo' na hora.
