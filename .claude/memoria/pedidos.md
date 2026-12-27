@@ -2,7 +2,7 @@
 
 Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · situação`. Situação: **feito**, **em andamento**, **aguardando o Drew** ou **não vamos fazer** (com motivo). Sem telefone nem dado pessoal de cliente: o repositório é público.
 
-- 26/12/2026 · Drew · Visual igual às fotos de referência, sem cara de IA; conferir em todos os aparelhos e procurar bugs de cadastro, conta e API · em andamento (branch `visual-novo`, aguardando aprovação da prévia)
+- 26/12/2026 · Drew · Visual igual às fotos de referência, sem cara de IA; conferir em todos os aparelhos e procurar bugs de cadastro, conta e API · feito e publicado em 27/12 (branch `visual-novo`, aguardando aprovação da prévia)
 - 26/12/2026 · Drew · App com cara de SaaS: admin com gráfico ao vivo e controle das barbearias, gráfico fácil para o barbeiro, visual novo do cliente e do site, três planos com modo grátis, agentes e skills de design · feito e publicado em 26/12 com o "aprovo" (cache space-v67)
 - 24/12/2026 · Drew · App premium em 4 etapas (diagnóstico, fundação do código, sistema de design, telas) · feito (publicado em 26/12)
 - 19/12/2026 · Drew · Barbeiro saber se a confirmação chegou ao cliente (status no painel, aviso de volta, botão falar com o cliente) · feito
@@ -35,4 +35,4 @@ Uma linha por pedido, o mais novo no topo: `- DD/MM/AAAA · quem · pedido · si
 - 25/12/2026 · Drew · Etapas 2 e 3 do app premium sem parar entre elas, com todas as sugestões aceitas · feito e publicado em 25/12 com o "aprovo" (cache space-v64)
 - 26/12/2026 · Drew · Etapa 4 inteira (cliente, barbearia, admin e site), commit em cada tela e mais acessibilidade · feito e publicado em 26/12 com o "aprovo" (cache space-v65)
 - 26/12/2026 · Drew: aviso de entrega ao barbeiro por notificação do app, notificação padrão para todo cliente e o aviso virar modelo aprovado da Meta · notificação feita e publicada (webhook v29, cache space-v66); modelos prontos para o Drew enviar à Meta
-- 27/12/2026 · Drew · Levar a interface nova para o site todo, com o painel do barbeiro e o admin nos mesmos visuais · pronto na prévia (`visual-novo`), falta o "aprovo"
+- 27/12/2026 · Drew · Levar a interface nova para o site todo, com o painel do barbeiro e o admin nos mesmos visuais · feito e publicado em 27/12 com o OK do Drew ("pode publicar nosso app no site oficial, envia para github", cache space-v68)

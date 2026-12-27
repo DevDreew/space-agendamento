@@ -65,3 +65,4 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 26/12/2026 · Os registros do Supabase neste plano só guardam 24 h: "sem erro" em dias mais antigos não quer dizer nada · para achar bug de cadastro, olhar no mesmo dia. Safari se testa com o WebKit do Playwright (`playwright install webkit`).
 - 27/12/2026 · Bloco novo no Hoje empurra a "Fila de hoje": o `atendimento.py` exige que ela comece até a 2ª tela do celular · compactar o que está acima em vez de afrouxar o teste
 - 27/12/2026 · Teste que falha "às vezes" pode ser defeito real: o redesenho da tela perdia o foco do teclado nos títulos dos Ajustes, porque `guardaFoco` não conhecia `data-aj-abre` · repetir e investigar antes de culpar a lentidão
+- 27/12/2026 · Conferir só posição e fundo do mapa não basta: borda, zoom, cor e letra herdadas tinham mudado um pouco · antes de publicar, comparar todas as peças do `.mapa-w` com a versão da `main`
