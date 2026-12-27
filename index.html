@@ -12,24 +12,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DreewSolution">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Sistema de design do DreewSolution. Guia e exemplos: dev/premium/etapa-3-design.md
-   Quadro de preços de barbearia em preto quente, com a comanda branca como peça central.
+   Preto e cinza neutros, um bloco amarelo cheio por tela e a comanda branca.
    Dourado (ou a cor da barbearia): só na ação principal, no item ativo e no número mais importante.
-   Fonte de placa (--titulo): só no nome da barbearia e na comanda. Números são --texto. O resto é --texto. */
+   Uma família de letra só: Onest. */
 :root{
   /* cores: 04-cor-e-clube.js troca estas variáveis conforme o tema e a cor da barbearia */
-  color-scheme:dark;--barra:#13100df2;--pend-bg:#2a2314;
-  --preto:#0d0b09;--carvao:#1b1814;--grafite:#292420;--tile:rgba(247,243,234,.07);--linha:#3b352c;
-  --branco:#f7f3ea;--cinza:#b1a99b;
-  --ouro:#d4ab5f;--ouro-claro:#efd59f;--ouro-apagado:#6e5a35;--sobre-ouro:#14110a;--ouro-rgb:212,171,95;
-  --papel:#fbf8f1;--tinta:#151515;--tinta-2:#5d584e;
-  --ok:#7ed7a4;--espera:#f4c95d;--ruim:#f39488;--neutro:#b5b1a8;
+  color-scheme:dark;--barra:#000000f2;--pend-bg:#2a2208;
+  --preto:#000000;--carvao:#1a1a1a;--grafite:#2b2b2b;--tile:#262626;--linha:#333333;
+  --branco:#ffffff;--cinza:#a6a6a6;
+  --ouro:#ffc91f;--ouro-claro:#ffdd70;--ouro-apagado:#454545;--sobre-ouro:#111111;--ouro-rgb:255,201,31;
+  --papel:#ffffff;--tinta:#151515;--tinta-2:#5d584e;
+  --ok:#5fd38d;--espera:#ffc91f;--ruim:#ff8a7a;--neutro:#b0b0b0;
   --bg-ouro:color-mix(in srgb,var(--ouro) 10%,var(--carvao));--bg-ruim:color-mix(in srgb,var(--ruim) 10%,var(--carvao));
   /* letra */
-  --titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --texto:"Figtree","Segoe UI",system-ui,sans-serif;
-  --t1:12px;--t2:14px;--t3:16px;--t4:18px;--t5:22px;--t6:28px;--t7:36px;--t8:48px;
+  --titulo:"Onest","Segoe UI",system-ui,sans-serif;
+  --texto:"Onest","Segoe UI",system-ui,sans-serif;
+  --t1:13px;--t2:14px;--t3:16px;--t4:18px;--t5:22px;--t6:28px;--t7:36px;--t8:48px;
   /* espaço */
   --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;--e7:32px;--e8:48px;
   /* raio: marca e etiqueta, campo, bloco e janela, botão em pílula. Bloco se separa pela cor do fundo (--carvao), sem borda; o que se toca usa --tile */
@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 button:disabled{cursor:not-allowed}
 a{color:inherit}
-h1,h2,h3{font-family:var(--texto);font-weight:700;line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--texto);font-weight:600;line-height:1.2;text-wrap:balance;letter-spacing:-.02em}
 :focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px;border-radius:var(--r1)}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -385,7 +385,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .vg-tab{overflow-x:auto}.vg-tab table{width:100%;border-collapse:collapse;font-size:var(--t2)}
 .vg-tab th{text-align:left;font-weight:600;color:var(--cinza);font-size:var(--t1);padding:8px 10px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .vg-tab td{padding:10px;border-bottom:1px solid var(--linha);white-space:nowrap}.vg-tab td a{color:inherit}
-.vg-tab th:not(:first-child),.vg-tab td.num{text-align:right}
+.vg-tab th:not(:first-child),.vg-tab td.num{text-align:right}.an-tab th:nth-child(-n+5){text-align:left}
 .vg-duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:18px}
 .vg-lista{list-style:none;margin:0;padding:0}.vg-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:var(--t2)}
 .vg-lista li span{overflow-wrap:anywhere}.vg-lista li small{color:var(--cinza);white-space:nowrap}
@@ -429,7 +429,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
   .aj .painel h3{font-size:var(--t3)}.aj .aj-grupo{margin:var(--e6) 0 var(--e1);color:var(--cinza);font-size:var(--t2);font-weight:600}.aj .aj-grupo:first-child{margin-top:0}
 }
 /* o botão Ajuda fica no canto de cima: a faixa da mensalidade deixa o lugar dele livre */
-@media(max-width:899px){.pro main>:is(.assin-resumo,.banner-pag):first-child{margin-right:52px}}
+
 .ag-x .tel-zap{font-size:var(--t2)}
 /* ---------- painel do dono: abas e análise ---------- */
 .adm-abas{display:flex;gap:6px;overflow-x:auto;margin:0 0 20px;padding:4px;background:var(--carvao);border:1px solid transparent;border-radius:var(--r3);scrollbar-width:none}
@@ -1190,20 +1190,128 @@ a.btn.feito{opacity:.7}
 .trancado>span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--grafite);color:var(--ouro)}.trancado p{margin:0;color:var(--cinza);max-width:36ch}.trancado h2{font-size:var(--t5)}
 .so-vitrine .sb-end{margin:var(--e4) 0}.sv-l{list-style:none;margin:0 0 var(--e5);padding:var(--e2) var(--e4);border-radius:var(--r3);background:var(--carvao)}
 .sv-l li{display:flex;justify-content:space-between;align-items:center;gap:var(--e3);padding:var(--e3) 0}.sv-l li+li{border-top:1px solid var(--linha)}.sv-l small{display:block;color:var(--cinza);font-size:var(--t2)}
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0c;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
+/* ---------- blocos principais ----------
+   Cada tela tem um bloco amarelo cheio (.heroi, .ag-card, .hl-1, .caixa-mes, .quadro.dest). O resto é cinza e quieto. */
+.av-l{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grafite);color:var(--branco);font:600 var(--t2)/1 var(--texto)}
+.heroi{display:grid;gap:2px;margin:0 0 var(--e4);padding:var(--e5) var(--e5) var(--e4);border-radius:24px;background:var(--ouro);color:var(--sobre-ouro)}
+.heroi span{font-size:var(--t3);font-weight:500}.heroi b{font:600 44px/1.1 var(--texto);letter-spacing:-.04em}.heroi p{margin:var(--e2) 0 0;font-size:var(--t2);font-weight:500}
+.heroi em{font-style:normal;font-size:var(--t2);font-weight:600;display:inline-flex;align-items:center;gap:4px}.heroi em svg{width:16px;height:16px}
+
+/* topo do celular: casa à esquerda, ajustes à direita (o botão de ajuda fica no canto) */
+.m-topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);padding:var(--e3) 66px 0 18px;min-height:60px}
+.m-topo p{display:flex;align-items:center;gap:var(--e3);min-width:0;margin:0}.m-topo b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-topo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.m-aj{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--carvao);color:var(--branco)}.m-aj.on{background:var(--branco);color:var(--preto)}
+@media(min-width:900px){.m-topo{display:none}}
+
+/* barra: item ativo pela cor, + amarelo no meio */
+.tabbar{background:var(--preto);border-radius:0;border-top:1px solid var(--carvao)}
+.tabbar a,.tabbar button{color:var(--cinza);font-weight:500}
+.tabbar .on{color:var(--branco);font-weight:600}.tabbar .on>svg{padding:0;margin:0;background:none;color:var(--ouro)}
+.tabbar.pro-b .tab-mais{align-content:center;padding:0;flex:0 0 76px}
+.tabbar.pro-b .tab-mais svg{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.4}
+
+/* menu do computador: preto, item ativo branco */
+@media(min-width:900px){
+  .lado{background:var(--preto);border-right:1px solid var(--carvao)}
+  .lado-n{font-weight:600;font-size:var(--t5);letter-spacing:-.02em}
+  .lado a{font-weight:500}.lado a.on,.lado a.on:hover{background:var(--branco);color:var(--preto);font-weight:600}.lado a.on svg{color:var(--preto)}
+  .marca{background:var(--preto);border-right:1px solid var(--carvao)}
+}
+
+/* listas: cada linha é um bloco baixo com avatar */
+.fila{gap:var(--e2)}
+.linha{grid-template-columns:44px minmax(0,1fr) auto;gap:var(--e3);padding:10px 14px 10px 10px;border:0;border-radius:18px;background:var(--carvao)}
+.linha:hover{background:var(--grafite)}
+.linha .av-l{background:var(--grafite)}.linha:hover .av-l{background:var(--linha)}
+.li-d{display:grid;justify-items:end;gap:2px}.linha b.t{font:600 var(--t4)/1.2 var(--texto)}
+.linha.prox{background:var(--carvao);border-radius:18px}.linha.prox .av-l{background:var(--ouro);color:var(--sobre-ouro)}
+.cli-l{padding:10px 14px;border:0;border-radius:18px;background:var(--carvao)}
+.li-d .pill{padding:0;background:none;border:0;font-size:var(--t2);min-height:0}
+.bloco>h2,.painel h3,.gl-topo h2{font-weight:600}
+.pedido,.painel,.kpis,.vazio,.leitura{border-radius:20px}
+
+/* agora: o cliente da vez é o bloco amarelo */
+.ag-card{border-radius:24px;padding:var(--e5);background:var(--ouro);color:var(--sobre-ouro)}
+.ag-card h2,.ag-card h2 small,.ag-card .ag-n small,.ag-card .ag-dep,.ag-card .ag-dep b,.ag-card .link,.ag-card .tel-zap{color:var(--sobre-ouro)}
+.ag-card h2{font-size:var(--t3);font-weight:500}
+.ag-card .ag-c{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e3)}
+.ag-card .ag-c .t{grid-column:1;font:600 48px/1 var(--texto);letter-spacing:-.04em}.ag-card .ag-c .ag-n{grid-column:1/-1;grid-row:2;margin-top:var(--e2)}.ag-card .ag-n b{font-size:var(--t4);font-weight:600}
+.ag-card .pill{align-self:center;background:var(--sobre-ouro);color:var(--no-bloco,#fff);border:0;padding:0 14px;min-height:32px}
+.ag-card .btn{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.ag-card .btn:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}.ag-card .btn.sec{background:none;border:1.5px solid var(--sobre-ouro);color:var(--sobre-ouro)}
+.ag-card .ag-i{border-color:color-mix(in srgb,var(--sobre-ouro) 25%,transparent)}
+.ag-card :focus-visible{outline-color:var(--sobre-ouro)}
+.pedido .btn:not(.sec){background:var(--branco);color:var(--preto)}
+
+/* números e gráficos: barra cinza, só a maior acesa com a etiqueta branca */
+.kpi b,.kpis .kpi:first-child b{color:var(--branco);font-weight:600}
+.colunas .b{width:min(100%,56px);border-radius:8px}.colunas .c.top .b{background:var(--ouro)}.colunas{border:0}
+.colunas .v{font-weight:500;color:var(--cinza)}.colunas .c.top .v{padding:4px 10px;border-radius:8px;background:var(--branco);color:var(--preto);font-weight:600}
+.barra .t{height:10px;border-radius:var(--r-pill)}.barra .t i{border-radius:var(--r-pill);background:var(--ouro-apagado)}.barra:first-child .t i{background:var(--ouro)}
+.seg{display:flex;flex-wrap:nowrap;gap:0;padding:4px;border-radius:16px;background:var(--carvao)}.seg .chip{flex:1;border-radius:12px;background:none}.seg .chip.on{background:var(--grafite);color:var(--branco);border-color:transparent}
+@media(min-width:900px){.seg{max-width:420px}}
+
+/* cliente */
+.marca h1{font-weight:600;letter-spacing:-.04em;font-size:clamp(34px,10vw,44px);line-height:1.05}
+@media(max-width:899px){.marca .capa{margin-bottom:var(--e5)}.marca .capa .fachada{border-radius:0;aspect-ratio:2/1;max-height:220px}}
+@media(min-width:900px){.marca h1{font-size:44px}}
+.hl-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hl-c{border-radius:18px;min-height:76px}
+.hl-c.hl-1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;gap:0 var(--e3);min-height:104px;padding:var(--e4) var(--e5);border-radius:24px;background:var(--ouro);text-align:left}
+.hl-1 small,.hl-1 b,.hl-1 em{color:var(--sobre-ouro)!important}.hl-1 small{grid-column:1;font-size:var(--t3)!important;font-weight:500}.hl-1 b{grid-column:1;font:600 44px/1.05 var(--texto)!important;letter-spacing:-.04em}.hl-1 em{grid-column:2;grid-row:1/3;align-self:center;font-size:var(--t3)!important;font-weight:600}
+.hl-1:hover{background:var(--ouro-claro)}
+.tabela{gap:0;padding:var(--e1) var(--e4);border-radius:20px;background:var(--carvao)}
+.tabela .item{padding:14px 0;border:0;border-radius:0;background:none}.tabela .item+.item{border-top:1px solid var(--linha)}.tabela .item:hover{background:none}
+.item .nm{font-weight:500}.item .pr{font:600 var(--t4)/1 var(--texto)}.item.on .pr{color:var(--branco)}
+.tabela .item .ck{background:var(--grafite);color:var(--branco);border:0}.tabela .item.on .ck{background:var(--ouro);color:var(--sobre-ouro)}
+
+/* dono do app */
+.caixa-mes{background:var(--ouro);color:var(--sobre-ouro);border-radius:24px}
+.caixa-mes h2{font-weight:500;font-size:var(--t3)}.caixa-mes>b{color:var(--sobre-ouro);font-weight:600;font-size:44px;letter-spacing:-.04em}.caixa-mes>small,.caixa-mes dt{color:var(--sobre-ouro)}
+.caixa-barra{background:color-mix(in srgb,var(--sobre-ouro) 20%,transparent)}.caixa-barra i{background:var(--sobre-ouro)}
+.caixa-mes dl div{border-color:color-mix(in srgb,var(--sobre-ouro) 25%,transparent)}.caixa-mes .btn.sec{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.caixa-mes .btn.sec:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
+@media(max-width:1023px){.caixa-mes{order:-1}.adm-lado .adm-abas{border-radius:0;background:var(--preto);border-top:1px solid var(--carvao)}.adm-lado .adm-abas button.on{color:var(--branco)}.adm-lado .adm-abas button.on svg{color:var(--ouro)}}
+@media(min-width:1024px){.adm-lado{background:var(--preto);border-right:1px solid var(--carvao)}.adm-lado .adm-abas button.on,.adm-lado .adm-abas button.on:hover{background:var(--branco);color:var(--preto)}.adm-lado .adm-abas button.on svg{color:var(--preto)}.adm-lado .adm-abas button.on::before{display:none}.adm-grade{grid-template-columns:320px minmax(0,1fr)}.caixa-mes{order:-1}}
+
+/* planos: o Pro é o bloco amarelo */
+.quadro{border:0;border-radius:24px;padding:var(--e6) var(--e5)}.qd-p b{font:600 40px/1 var(--texto);letter-spacing:-.04em}
+.quadro.dest{background:var(--ouro)!important;color:var(--sobre-ouro)}.quadro.dest :is(.qd-p,.qd-p b,li,li svg){color:var(--sobre-ouro)}
+.quadro.dest .btn{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.quadro.dest .btn:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
+
+/* números grandes com espaço natural; largura fixa só em coluna de tabela e relógio */
+.kpi b,.heroi b,.mov-n b,.gl-leg b,.ag-card .t,.hl-c b,.pedido .qdo,.caixa-mes>b,.qd-p b,.item .pr,.tel-zap,.linha b.t,.gl-x,.gl-y{font-variant-numeric:normal!important}
+.ag-card .pill{border-radius:var(--r-pill)}
+.ped-topo{border:0;border-radius:24px;background:var(--carvao);padding:var(--e4) var(--e4) var(--e2) var(--e5)}.ped-topo .btn{background:var(--branco);color:var(--preto)}
+.tabela .item-b{padding:14px 0;min-height:68px}.tabela .item{padding:0;min-height:0}.tabela .item.multi.on .item-q{padding:0 0 14px}
+@media(max-width:899px){
+  /* o + da barra já é o Novo horário: no celular o topo fica só com o que ele não faz */
+  .topo-pro .topo-b [data-a=manual]{display:none}
+  .topo-pro h1{font-size:32px}.topo-pro .topo-b{flex:1 1 100%}.topo-pro .topo-b .btn{flex:1 1 0;min-height:48px}
+}
+.cli-l{margin-bottom:var(--e2)}.bloco .fila .cli-l{margin-bottom:0}
+
+/* escolha do plano no cadastro: uma linha por plano no celular, para o preço caber */
+@media(max-width:599px){.planos-esc{grid-template-columns:1fr!important}.planos-esc .pe span{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;text-align:left}.planos-esc .pe small:last-child{grid-column:1/-1}}
+/* ações do pedido: sempre duas por linha no celular, a última sozinha ocupa a linha */
+@media(max-width:599px){.dt-alt{grid-template-columns:1fr 1fr}.dt-alt .dt-b:last-child:nth-child(odd){grid-column:1/-1}}
+/* texto de apoio nunca abaixo de 13 px */
+small{font-size:max(13px,.8333em)}
+/* tablet em pé: topo do cliente em coluna, foto na largura toda */
+@media(min-width:600px) and (max-width:899px){.marca{grid-template-columns:1fr}.marca .capa{grid-column:1/-1;margin:-24px -32px var(--e4)}.marca .capa .fachada{width:100%;max-height:260px;aspect-ratio:auto;height:260px}.cli:not(.compacto) .marca .info{grid-column:1;grid-row:auto;text-align:left;justify-items:start}}
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
 .sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
 .sp-logo{position:relative;width:120px;height:120px;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .sp-anel{position:absolute;inset:0;width:120px;height:120px;rotate:-90deg;opacity:0;animation:spAnel .9s .05s cubic-bezier(.65,0,.35,1) forwards}
-.sp-anel circle{fill:none;stroke:#d4ab5f;stroke-width:1.5;stroke-linecap:round}
-.sp-logo img{position:relative;border-radius:22px;box-shadow:0 10px 26px #000c;animation:spLogo .7s .15s cubic-bezier(.2,.9,.25,1.15) both}
+.sp-anel circle{fill:none;stroke:#ffc91f;stroke-width:1.5;stroke-linecap:round}
+.sp-logo img{position:relative;border-radius:22px;animation:spLogo .7s .15s cubic-bezier(.2,.9,.25,1.15) both}
 .sp-brilho{position:absolute;width:84px;height:84px;border-radius:22px;overflow:hidden}
-.sp-nome{margin:0;font-family:'Big Shoulders Display',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:.05em;text-transform:uppercase;color:#f7f5f0;display:flex}
-.sp-nome em{font-style:normal;color:#d4ab5f;display:flex}
+.sp-nome{margin:0;font-family:Onest,system-ui,sans-serif;font-weight:600;font-size:30px;letter-spacing:-.02em;color:#fff;display:flex}
+.sp-nome em{font-style:normal;color:#ffc91f;display:flex}
 .sp-nome span{display:inline-block;opacity:0;translate:0 10px;animation:spLetra .45s calc(.45s + var(--i)*.04s) cubic-bezier(.2,.8,.2,1) forwards}
-.sp-sub{margin:0;font:500 13px/1.2 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a39d90;opacity:0;animation:spSub .6s 1s ease forwards}
+.sp-sub{margin:0;font:500 15px/1.3 Onest,system-ui,sans-serif;color:#a6a6a6;opacity:0;animation:spSub .6s 1s ease forwards}
 .sp-barra{position:absolute;left:50%;bottom:calc(12vh + env(safe-area-inset-bottom));translate:-50% 0;width:140px;height:2px;border-radius:2px;background:#232325;overflow:hidden}
-.sp-barra i{position:absolute;inset:0;background:#d4ab5f;transform-origin:left;scale:0 1;animation:spBarra 1.7s .1s cubic-bezier(.4,0,.2,1) forwards}
+.sp-barra i{position:absolute;inset:0;background:#ffc91f;transform-origin:left;scale:0 1;animation:spBarra 1.7s .1s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes spAnel{from{opacity:0;transform:rotate(-120deg) scale(.86)}to{opacity:1;transform:none}}
 @keyframes spLogo{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes spLetra{to{opacity:1;translate:0 0}}
@@ -2525,10 +2633,11 @@ const pii = (x) => {
 };
 const barbeiro = (id) => C().barbers.find((b) => b.id == id) || { name: "Barbeiro", id };
 const ativos = () => C().barbers.filter((b) => b.active);
-const CORES = [["Ouro", "#d4ab5f"], ["Prata", "#c9cdd3"], ["Cobre", "#c8794a"], ["Vermelho", "#e0533d"], ["Azul", "#4f9be8"], ["Verde", "#4fbf86"], ["Roxo", "#a685f0"], ["Rosa", "#ec6fa5"]];
+const CORES = [["Amarelo", "#ffc91f"], ["Prata", "#c9cdd3"], ["Cobre", "#c8794a"], ["Vermelho", "#e0533d"], ["Azul", "#4f9be8"], ["Verde", "#4fbf86"], ["Roxo", "#a685f0"], ["Rosa", "#ec6fa5"]];
 const hex2 = (h) => {
   h = String(h || "").replace("#", "");
-  if (!/^[0-9a-f]{6}$/i.test(h)) h = "d4ab5f";
+  if (!/^[0-9a-f]{6}$/i.test(h)) h = "ffc91f";
+  if (h.toLowerCase() == "d4ab5f") h = "ffc91f";
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 };
 const mix = (a, b, t) => "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("");
@@ -2540,8 +2649,8 @@ const lum = (c) => {
   return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
 };
 const TEMAS = {
-  escuro: { "--preto": "#0d0b09", "--carvao": "#1b1814", "--grafite": "#292420", "--tile": "rgba(247,243,234,.07)", "--linha": "#3b352c", "--branco": "#f7f3ea", "--cinza": "#b1a99b", "--ok": "#7ed7a4", "--espera": "#f4c95d", "--ruim": "#f39488", "--neutro": "#b5b1a8", "--barra": "#13100df2", "--pend-bg": "#2a2314", "--zap": "#25D366" },
-  claro: { "--preto": "#f5f2ec", "--carvao": "#ffffff", "--grafite": "#ebe6dc", "--tile": "rgba(23,22,20,.06)", "--linha": "#d8d0c1", "--branco": "#171614", "--cinza": "#5e584d", "--ok": "#1d7a4b", "--espera": "#8a5a00", "--ruim": "#b3362a", "--neutro": "#6b665c", "--barra": "#fffffff2", "--pend-bg": "#fbf1d9", "--zap": "#0f7a3d" }
+  escuro: { "--preto": "#000000", "--carvao": "#1a1a1a", "--grafite": "#2b2b2b", "--tile": "#262626", "--linha": "#333333", "--branco": "#ffffff", "--cinza": "#a6a6a6", "--ok": "#5fd38d", "--espera": "#ffc91f", "--ruim": "#ff8a7a", "--neutro": "#b0b0b0", "--barra": "#000000f2", "--pend-bg": "#2a2208", "--zap": "#25D366" },
+  claro: { "--preto": "#f2f2f2", "--carvao": "#ffffff", "--grafite": "#e6e6e6", "--tile": "#ececec", "--linha": "#d6d6d6", "--branco": "#111111", "--cinza": "#595959", "--ok": "#1d7a4b", "--espera": "#8a5a00", "--ruim": "#b3362a", "--neutro": "#6b665c", "--barra": "#fffffff2", "--pend-bg": "#fbf1d9", "--zap": "#0f7a3d" }
 };
 function aplicaCor(h) {
   const tema = TEMAS[U.temaPrevia || C().tema] ? U.temaPrevia || C().tema : "escuro", cl = tema == "claro", r0 = document.documentElement;
@@ -2557,8 +2666,9 @@ function aplicaCor(h) {
   r.setProperty("--ouro-rgb", c.join(","));
   r.setProperty("--ouro", "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""));
   r.setProperty("--ouro-claro", cl ? mix(c, [0, 0, 0], 0.15) : mix(c, [255, 255, 255], 0.4));
-  r.setProperty("--ouro-apagado", cl ? mix(c, [255, 255, 255], 0.55) : mix(c, [11, 11, 12], 0.55));
+  r.setProperty("--ouro-apagado", cl ? "#cfcfcf" : "#454545");
   r.setProperty("--sobre-ouro", (lum(c) + 0.05) / 0.0556 >= 1.05 / (lum(c) + 0.05) ? "#111111" : "#ffffff");
+  r.setProperty("--no-bloco", r.getPropertyValue("--sobre-ouro") == "#ffffff" ? r.getPropertyValue("--ouro") : "#ffffff");
   const m = document.querySelector("meta[name=theme-color]");
   if (m) m.content = TEMAS[tema]["--preto"];
 }
@@ -2755,7 +2865,7 @@ function horariosLivres() {
   const v = proximosLivres(3);
   if (!v.length) return "";
   const varios = ativos().length > 1 && !(BARB_LINK && U.barber != "any");
-  return `<section class="hl" aria-labelledby="hl-t"><h2 id="hl-t" class="hl-t">Hor\xE1rios livres</h2><p class="hl-sub">Toque num hor\xE1rio e depois escolha o servi\xE7o.</p><div class="hl-grade">${v.map((x) => `<button class="hl-c" data-a="rapido" data-v="${x.k}|${x.s}|${esc(x.b.id)}"><small>${esc(dataCurta(x.k))}</small><b class="num">${hm(x.s)}</b>${varios ? `<em>${esc(x.b.name.split(" ")[0])}</em>` : ""}</button>`).join("")}<button class="hl-c hl-todos" data-a="hr-todos"><b>${I("calendar-days")}</b><small>Ver todos os hor\xE1rios</small></button></div></section>`;
+  return `<section class="hl" aria-labelledby="hl-t"><h2 id="hl-t" class="hl-t">Hor\xE1rios livres</h2><p class="hl-sub">Toque num hor\xE1rio e depois escolha o servi\xE7o.</p><div class="hl-grade">${v.map((x, i) => `<button class="hl-c${i ? "" : " hl-1"}" data-a="rapido" data-v="${x.k}|${x.s}|${esc(x.b.id)}"><small>${i ? "" : "Pr\xF3ximo: "}${esc(dataCurta(x.k))}</small><b class="num">${hm(x.s)}</b>${varios ? `<em>${esc(x.b.name.split(" ")[0])}</em>` : ""}</button>`).join("")}<button class="hl-c hl-todos" data-a="hr-todos"><b>${I("calendar-days")}</b><small>Ver todos os hor\xE1rios</small></button></div></section>`;
 }
 function passo1() {
   if (!U.marcados) U.marcados = U.svc ? String(U.svc).split("+").filter((i) => servico(i)) : [];
@@ -2900,14 +3010,7 @@ function glCaminho(v, mx) {
   if (!n) return "";
   const X = (i) => n == 1 ? 100 : i / (n - 1) * 100, Y = (k) => 100 - k / mx * 100;
   if (n == 1) return `M0 ${Y(v[0])}L100 ${Y(v[0])}`;
-  const h = 100 / (n - 1), d = [], m = [];
-  for (let i = 0; i < n - 1; i++) d.push((v[i + 1] - v[i]) / h);
-  m[0] = d[0];
-  m[n - 1] = d[n - 2];
-  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
-  let s = `M0 ${Y(v[0]).toFixed(2)}`;
-  for (let i = 0; i < n - 1; i++) s += `C${(X(i) + h / 3).toFixed(2)} ${Y(v[i] + m[i] * h / 3).toFixed(2)} ${(X(i + 1) - h / 3).toFixed(2)} ${Y(v[i + 1] - m[i + 1] * h / 3).toFixed(2)} ${X(i + 1).toFixed(2)} ${Y(v[i + 1]).toFixed(2)}`;
-  return s;
+  return v.map((k, i) => (i ? "L" : "M") + X(i).toFixed(2) + " " + Y(k).toFixed(2)).join("");
 }
 function grafLinha(id, o) {
   const mx = glTeto(Math.max(1, ...o.series.flatMap((s) => s.v))), ant = GL[id], n = o.dias.length, f = o.fmt || nB;
@@ -3308,8 +3411,9 @@ function shellPro(miolo) {
   miolo = bannerAssin(U.rota == "ajustes") + (REAL && Store.assin && Store.assin.status == "suspenso" && !Store.adminVendo && U.rota != "ajustes" ? bloqueio() : miolo);
   const p = pendentes().length;
   const link = ([r, n, ic]) => `<a href="#${r}" ${aqui(U.rota == r)}>${I(ic)}${n}${r == "hoje" && p ? `<span class="badge">${p}<span class="sr"> ${p == 1 ? "pedido" : "pedidos"} para responder</span></span>` : ""}</a>`;
-  return `<div class="pro"><aside class="lado"><p class="lado-n">${esc(C().name)}</p>${NAV.map(link).join("")}<div class="esp"></div><a href="${REAL ? "/" + esc(SLUG) : "#agendar"}" target="${REAL ? "_blank" : "_self"}" rel="noopener">${I("scissors")}Ver como cliente</a>${REAL && Store.ehAdmin && !Store.adminVendo ? `<a href="/admin">${I("lock")}Painel do dono</a>` : ""}${REAL ? `<a href="#" data-a="sair">${I("x")}Sair</a>` : ""}</aside><main id="conteudo">${miolo}</main><nav class="tabbar" aria-label="Painel">${NAV.map(link).join("")}</nav></div>`;
+  return `<div class="pro"><aside class="lado"><p class="lado-n">${esc(C().name)}</p>${NAV.map(link).join("")}<div class="esp"></div><a href="${REAL ? "/" + esc(SLUG) : "#agendar"}" target="${REAL ? "_blank" : "_self"}" rel="noopener">${I("scissors")}Ver como cliente</a>${REAL && Store.ehAdmin && !Store.adminVendo ? `<a href="/admin">${I("lock")}Painel do dono</a>` : ""}${REAL ? `<a href="#" data-a="sair">${I("x")}Sair</a>` : ""}</aside><div class="m-topo"><p>${C().logo ? `<img src="${esc(C().logo)}" alt="">` : avatar(C().name)}<b>${esc(C().name)}</b></p><a class="m-aj" href="#ajustes" ${aqui(U.rota == "ajustes")} aria-label="Ajustes">${I("settings")}</a></div><main id="conteudo">${miolo}</main><nav class="tabbar pro-b" aria-label="Painel">${NAV.slice(0, 2).map(link).join("")}<button class="tab-mais" data-a="manual" aria-label="Novo hor\xE1rio">${I("plus")}</button>${NAV.slice(2, 4).map(link).join("")}</nav></div>`;
 }
+const avatar = (n) => `<span class="av-l" aria-hidden="true">${esc(String(n || "?").trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase())}</span>`;
 const filtroB = (x) => U.pb == "todos" || x.b == U.pb;
 const chipsB = () => `<div class="filtros" role="group" aria-label="Filtrar por barbeiro">${[{ id: "todos", name: "Todos" }, ...C().barbers].map((b) => `<button class="chip ${U.pb == b.id ? "on" : ""}" data-a="pb" data-v="${esc(b.id)}" aria-pressed="${U.pb == b.id}">${esc(b.name)}</button>`).join("")}</div>`;
 const nomeCli = (x) => x.st == "bloqueado" ? x.n || "Bloqueado" : pii(x).name || "Cliente";
@@ -3339,7 +3443,7 @@ function viewHoje() {
     }).join("")}</section>`;
   })();
   const p1 = agora && ped[0], topoPed = p1 ? `<section class="ped-topo" aria-label="Pedido esperando resposta"><div><small>Pedido esperando resposta</small><b>${esc(nomeCli(p1))}</b><small>${esc(dataCurta(p1.d))}, ${hm(p1.s)} \xB7 ${esc(p1.n)} \xB7 ${esc(barbeiro(p1.b).name)}</small></div><button class="btn" data-a="aceitar" data-v="${esc(p1.o + "|" + p1.id)}" aria-label="Aceitar o pedido de ${esc(nomeCli(p1))}">${I("check")}Aceitar</button><button class="link" data-a="ver-pedidos">${ped.length > 1 ? `Ver os ${ped.length} pedidos` : "Ver o pedido"}</button></section>` : "";
-  const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}"><b class="t">${hm(x.s)}</b><div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div>${x == prox ? `<span class="pill confirmado">${x.s <= n ? "Na cadeira" : "Pr\xF3ximo"}</span>` : pill(x.st)}</button>`;
+  const linha = (x) => `<button class="linha ${x == prox ? "prox" : ""} ${x.s + x.dur < n && x.st != "confirmado" ? "pass" : ""}" data-a="detalhe" data-v="${esc(x.o + "|" + x.id)}">${avatar(nomeCli(x))}<div><b>${esc(nomeCli(x))}</b><small>${esc(x.n)} \xB7 ${esc(barbeiro(x.b).name)} \xB7 ${brl(x.p)}</small>${selos(x, 1)}</div><span class="li-d"><b class="t">${hm(x.s)}</b>${x == prox ? `<span class="pill confirmado">${x.s <= n ? "Na cadeira" : "Pr\xF3ximo"}</span>` : pill(x.st)}</span></button>`;
   const resumoDia = `<section class="kpis" aria-label="Resumo do dia"><div class="kpi"><span>Previsto hoje</span><b>${brl(vl)}</b><em class="${d == null ? "" : d >= 0 ? "sobe" : "desce"}">${d == null ? "sem base da semana passada" : `${I(d >= 0 ? "trending-up" : "trending-down")}${d >= 0 ? "+" : ""}${d}% vs. ${semana(k)} passada`}</em></div>
  <div class="kpi"><span>Atendidos</span><b>${feitos} de ${tot}</b><em>${tot - feitos} para atender</em></div>
  <div class="kpi ${ped.length ? "alerta" : ""}"><span>Pedidos para responder</span><b>${ped.length}</b><em>${ped.length ? I("hourglass") + "cliente aguardando" : "tudo respondido"}</em></div>${REAL && produtos().length ? (() => {
@@ -3482,6 +3586,7 @@ function viewResultados() {
   const delta = (a, b, inv, pts) => {
     if (!b) return "<em>sem per\xEDodo anterior</em>";
     const d = pts ? Math.round(a - b) : Math.round((a - b) / b * 100), bom = inv ? d <= 0 : d >= 0;
+    if (!d) return `<em>igual aos ${p} dias antes</em>`;
     return `<em class="${bom ? "sobe" : "desce"}">${I(d >= 0 ? "trending-up" : "trending-down")}${d >= 0 ? "+" : ""}${d}${pts ? " p.p." : "%"} vs. ${p} dias antes</em>`;
   };
   const dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "S\xE1b", "Dom"], porDia = dias.map(() => 0);
@@ -3504,10 +3609,10 @@ function viewResultados() {
   };
   const nomeD = { Seg: "Segunda", Ter: "Ter\xE7a", Qua: "Quarta", Qui: "Quinta", Sex: "Sexta", S\u00E1b: "S\xE1bado", Dom: "Domingo" };
   return shellPro(`<header class="topo-pro"><div><small>S\xF3 atendimentos marcados como atendidos</small><h1>Resultados</h1></div></header>${chipsB()}
- <div class="filtros" role="group" aria-label="Per\xEDodo">${[7, 30, 90].map((v) => `<button class="chip ${p == v ? "on" : ""}" aria-pressed="${p == v}" data-a="per" data-v="${v}">${v} dias</button>`).join("")}</div>
- ${movimento(base, ini, fim, p)}
+ <div class="filtros seg" role="group" aria-label="Per\xEDodo">${[7, 30, 90].map((v) => `<button class="chip ${p == v ? "on" : ""}" aria-pressed="${p == v}" data-a="per" data-v="${v}">${v} dias</button>`).join("")}</div>
+ <section class="heroi" aria-label="Faturado no per\xEDodo"><span>Faturado</span><b class="num">${brl(fat)}</b><p>${cur.length} ${cur.length == 1 ? "atendimento" : "atendimentos"} em ${p} dias</p>${delta(fat, fat0)}</section>${movimento(base, ini, fim, p)}
  ${cur.length ? `<p class="leitura">${nomeD[dias[iTop]]} \xE9 o dia que mais fatura: <b>${brl(porDia[iTop])}</b> nos \xFAltimos ${p} dias, ${Math.round(porDia[iTop] / fat * 100)}% do total.</p>` : ""}
- <section class="kpis"><div class="kpi"><span>Faturado</span><b>${brl(fat)}</b>${delta(fat, fat0)}</div><div class="kpi"><span>Atendimentos</span><b>${cur.length}</b>${delta(cur.length, old.length)}</div><div class="kpi"><span>Ticket m\xE9dio</span><b>${brl(tk)}</b>${delta(tk, tk0)}</div><div class="kpi"><span>Clube por m\xEAs</span><b>${brl(Object.values(C().assinantes || {}).reduce((t, a) => t + (((C().planos || []).find((p2) => p2.id == a.plano) || {}).price || 0), 0))}</b><em>${Object.keys(C().assinantes || {}).length} assinantes, dinheiro garantido</em></div><div class="kpi"><span>Faltas</span><b>${Math.round(fl)}%</b>${delta(fl, fl0 || 0, true, true)}</div>${REAL && ((C().produtos || []).length || vendas().length) ? (() => {
+ <section class="kpis"><div class="kpi"><span>Atendimentos</span><b>${cur.length}</b>${delta(cur.length, old.length)}</div><div class="kpi"><span>Ticket m\xE9dio</span><b>${brl(tk)}</b>${delta(tk, tk0)}</div><div class="kpi"><span>Clube por m\xEAs</span><b>${brl(Object.values(C().assinantes || {}).reduce((t, a) => t + (((C().planos || []).find((p2) => p2.id == a.plano) || {}).price || 0), 0))}</b><em>${Object.keys(C().assinantes || {}).length} assinantes, dinheiro garantido</em></div><div class="kpi"><span>Faltas</span><b>${Math.round(fl)}%</b>${delta(fl, fl0 || 0, true, true)}</div>${REAL && ((C().produtos || []).length || vendas().length) ? (() => {
     const v = vendas().filter((y) => y.day >= ini && y.day <= fim), v0 = vendas().filter((y) => y.day >= i0 && y.day <= f0);
     return `<div class="kpi"><span>Produtos vendidos</span><b>${brl(totVendas(v))}</b>${delta(totVendas(v), totVendas(v0))}</div>`;
   })() : ""}</section>
@@ -3560,7 +3665,7 @@ function viewAjustes() {
   var _a, _b, _c, _d, _e, _f;
   const c = C(), ds = ["Domingo", "Segunda", "Ter\xE7a", "Quarta", "Quinta", "Sexta", "S\xE1bado"], ordem = [1, 2, 3, 4, 5, 6, 0];
   const tem = todos().some((x) => x.ex || String(x.o).startsWith("ex-"));
-  const cor = U.corPrevia || c.cor || "#d4ab5f", tema = U.temaPrevia || c.tema || "escuro", nm = (s) => s.map((i) => (servico(i) || {}).name).filter(Boolean).join(", ");
+  const cor = U.corPrevia || (c.cor && c.cor.toLowerCase() != "#d4ab5f" ? c.cor : "#ffc91f"), tema = U.temaPrevia || c.tema || "escuro", nm = (s) => s.map((i) => (servico(i) || {}).name).filter(Boolean).join(", ");
   return shellPro(`<header class="topo-pro"><div><small>S\xF3 voc\xEA v\xEA esta \xE1rea</small><h1>Ajustes</h1></div></header><div class="aj">
  <h2 class="aj-grupo">Principal</h2>
  <section class="painel"><h3>Divulgue seu link</h3><p class="q">Toque na rede e compartilhe. O link para os clientes marcarem j\xE1 vai pronto.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:12px">${esc(location.origin + "/" + SLUG)}</p><div class="compartilha"><button class="btn sec" data-a="comp" data-v="whatsapp">${I("marca-whatsapp")}WhatsApp</button><button class="btn sec" data-a="comp" data-v="instagram">${I("marca-instagram")}Instagram</button><button class="btn sec" data-a="comp" data-v="facebook">${I("marca-facebook")}Facebook</button>${navigator.share ? `<button class="btn sec" data-a="comp" data-v="mais">${I("share-2")}Mais op\xE7\xF5es</button>` : ""}<button class="btn sec" data-a="copiar">${I("copy")}Copiar link</button></div>${c.instagram ? "" : `<p class="dica" style="margin:10px 0 0">Coloque o Instagram da barbearia em Barbearia, logo abaixo, para o bot\xE3o abrir direto a sua conta.</p>`}</section>${""}${REAL ? `<section class="painel"><h3>Seu acesso</h3><p class="q">O painel abre s\xF3 com o seu email e senha. Clientes nunca veem esta \xE1rea.</p><p class="num" style="font-weight:600;word-break:break-all;margin-bottom:10px">${esc(location.origin + "/" + SLUG + "/painel")}</p><button class="btn sec peq" data-a="sair">${I("x")}Sair da conta</button>${Store.adminVendo ? "" : Store.exclusao ? `<div class="excl-pedida" role="status"><b>${I("hourglass")}Exclus\xE3o pedida em ${esc(new Date(Store.exclusao).toLocaleDateString("pt-BR"))}</b><p>Sua barbearia, a agenda, os clientes, o hist\xF3rico e o seu acesso ser\xE3o apagados em at\xE9 7 dias. At\xE9 l\xE1, tudo continua funcionando.</p><button class="btn sec peq" data-a="cancelar-exclusao">Cancelar o pedido</button></div>` : `<div class="excl-zona"><p class="q" style="margin:16px 0 8px">Quer sair do app de vez? Voc\xEA pode apagar a conta e todos os dados da barbearia.</p><button class="btn perigo peq" data-a="excluir-conta">${I("trash-2")}Excluir minha conta</button></div>`}</section>` : ""}<section class="painel"><h3>Barbearia</h3><p class="q">Nome e contato que o cliente v\xEA.</p><form data-f="casa"><div class="campo"><label for="a-nome">Nome</label><input id="a-nome" name="name" value="${esc(c.name)}" required></div><div class="campo"><label for="a-end">Endere\xE7o</label><input id="a-end" name="address" value="${esc(c.address)}"></div><div class="campo"><label for="a-wa">WhatsApp da barbearia</label><input id="a-wa" name="whatsapp" inputmode="tel" value="${esc(fone(c.whatsapp))}"></div><label class="ck" style="display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px"><input type="checkbox" name="whatsapp_opt_in" ${c.whatsapp_opt_in === false ? "" : "checked"}>Este n\xFAmero aceita receber avisos autom\xE1ticos de agendamento no WhatsApp</label><div class="campo"><label for="a-ig">Instagram da barbearia</label><input id="a-ig" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@suabarbearia" value="${c.instagram ? "@" + esc(c.instagram) : ""}"></div><button class="btn peq" type="submit">Salvar</button></form>
@@ -4003,7 +4108,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261226181356";
+const VERSAO = "20261226184903";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4197,7 +4302,7 @@ const quandoFoi = (t) => {
   if (d == 1) return "ontem";
   return `h\xE1 ${d} dias`;
 };
-const FUNIL = [["concluido", "Atendidos", "#7ed7a4"], ["confirmado", "Confirmados", "var(--ouro)"], ["pendente", "Aguardando", "#f4c95d"], ["canc_cliente", "Cliente cancelou", "#9c97ad"], ["canc_barbeiro", "Barbeiro cancelou", "#c98a6a"], ["recusado", "Recusados", "#f39488"], ["nao_veio", "N\xE3o vieram", "#b98cf0"]];
+const FUNIL = [["concluido", "Atendidos", "#5fd38d"], ["confirmado", "Confirmados", "var(--ouro)"], ["pendente", "Aguardando", "#ffffff"], ["canc_cliente", "Cliente cancelou", "#a6a6a6"], ["canc_barbeiro", "Barbeiro cancelou", "#c98a6a"], ["recusado", "Recusados", "#ff8a7a"], ["nao_veio", "N\xE3o vieram", "#707070"]];
 const somaLojas = (L) => {
   const t = {};
   ["pedidos", "pendente", "confirmado", "concluido", "nao_veio", "canc_cliente", "canc_barbeiro", "recusado", "faturado", "previsto", "sem_baixa", "clientes", "novos", "recorrentes", "contas_clientes", "contas_novas", "assinantes", "receita_clube"].forEach((k) => t[k] = L.reduce((s, l) => s + +(l[k] || 0), 0));
@@ -4345,7 +4450,7 @@ function telaAdmin() {
  <div class="adm-pe"><a class="btn sec peq" href="/" target="_blank" rel="noopener">${I("external-link")}Ver o app</a><button class="btn sec peq" data-a="sair">${I("log-out")}Sair</button></div></aside>
  <main class="admin" id="conteudo"><header class="adm-topo"><div><small>${esc((/* @__PURE__ */ new Date()).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }))}</small><h1>${tit}</h1></div>${["inicio", "analise"].includes(aba) && Store.analise ? seloVivo() : ""}</header>
  ${aba == "inicio" ? telaAdmInicio(L) : ""}${aba == "chamados" ? telaChamados() : ""}${aba == "analise" ? telaAnalise() : ""}${aba == "contas" ? telaContas() : ""}${aba == "financeiro" ? visaoGeral() : ""}${aba == "ajustes" ? `
- <section class="painel" style="margin-bottom:18px"><h3>Cobran\xE7a</h3><p class="q">Valem para todas as barbearias que n\xE3o tiverem um link pr\xF3prio.</p><form data-f="admconf"><div class="campo"><label for="ac-l">Seu link de pagamento (cr\xE9dito, d\xE9bito, Pix)</label><input id="ac-l" name="link" type="url" placeholder="https://link.mercadopago.com.br/..." value="${esc(c.link_pagamento || "")}"><span class="ajuda">Crie no Mercado Pago, InfinitePay, PagSeguro ou Stripe e cole aqui.</span></div><input type="hidden" name="mens" value="${esc(c.mensalidade || "80")}"><div class="campo"><span class="lbl">Planos das barbearias novas</span><p class="ajuda" style="margin:4px 0 0">Solo, 1 barbeiro: R$&nbsp;69,90 \xB7 Barbearia, at\xE9 4: R$&nbsp;89,90 \xB7 R$&nbsp;15 por barbeiro a mais \xB7 plano anual: 10 mensalidades por 12 meses. A barbearia escolhe o plano no cadastro e pode trocar em Ajustes; no Solo n\xE3o d\xE1 para cadastrar um segundo barbeiro. No Barbearia, o valor sobe sozinho a partir do 5\xBA barbeiro. Barbearias que j\xE1 existiam, como a Space, mant\xEAm o valor que pagam. Para dar um pre\xE7o especial a uma barbearia, edite a mensalidade dela: esse valor fica fixo.</p></div><div class="campo"><label for="ac-w">Seu WhatsApp de suporte</label><input id="ac-w" name="wa" inputmode="tel" value="${esc(fone(c.contato_suporte || ""))}"><span class="ajuda">O barbeiro toca em "J\xE1 paguei" e fala com voc\xEA.</span></div><div class="campo"><label for="ac-s">Pausar a agenda depois de quantos dias de atraso</label><input id="ac-s" name="susp" type="number" min="0" max="60" value="${esc((_a = c.dias_suspensao) != null ? _a : "5")}"><span class="ajuda">Todo dia ao meio-dia o app avisa quem vence em 3 dias e quem atrasou, e pausa a agenda depois desse prazo. Coloque 0 para nunca pausar sozinho.</span></div><button class="btn peq" type="submit">Salvar</button></form></section>
+ <section class="painel" style="margin-bottom:18px"><h3>Cobran\xE7a</h3><p class="q">Valem para todas as barbearias que n\xE3o tiverem um link pr\xF3prio.</p><form data-f="admconf"><div class="campo"><label for="ac-l">Seu link de pagamento (cr\xE9dito, d\xE9bito, Pix)</label><input id="ac-l" name="link" type="url" placeholder="https://link.mercadopago.com.br/..." value="${esc(c.link_pagamento || "")}"><span class="ajuda">Crie no Mercado Pago, InfinitePay, PagSeguro ou Stripe e cole aqui.</span></div><input type="hidden" name="mens" value="${esc(c.mensalidade || "80")}"><div class="campo"><span class="lbl">Planos das barbearias novas</span><p class="ajuda" style="margin:4px 0 0">Gr\xE1tis: R$&nbsp;0, s\xF3 agenda manual \xB7 Solo, 1 barbeiro: R$&nbsp;69,90 \xB7 Pro, at\xE9 4: R$&nbsp;89,90 \xB7 R$&nbsp;15 por barbeiro a mais \xB7 plano anual: 10 mensalidades por 12 meses. A barbearia escolhe o plano no cadastro e pode trocar em Ajustes; no Gr\xE1tis e no Solo n\xE3o d\xE1 para cadastrar um segundo barbeiro. No Pro, o valor sobe sozinho a partir do 5\xBA barbeiro. Barbearias que j\xE1 existiam, como a Space, mant\xEAm o valor que pagam. Para dar um pre\xE7o especial a uma barbearia, edite a mensalidade dela: esse valor fica fixo.</p></div><div class="campo"><label for="ac-w">Seu WhatsApp de suporte</label><input id="ac-w" name="wa" inputmode="tel" value="${esc(fone(c.contato_suporte || ""))}"><span class="ajuda">O barbeiro toca em "J\xE1 paguei" e fala com voc\xEA.</span></div><div class="campo"><label for="ac-s">Pausar a agenda depois de quantos dias de atraso</label><input id="ac-s" name="susp" type="number" min="0" max="60" value="${esc((_a = c.dias_suspensao) != null ? _a : "5")}"><span class="ajuda">Todo dia ao meio-dia o app avisa quem vence em 3 dias e quem atrasou, e pausa a agenda depois desse prazo. Coloque 0 para nunca pausar sozinho.</span></div><button class="btn peq" type="submit">Salvar</button></form></section>
  <section class="painel" style="margin-bottom:18px"><h3>Recebimento autom\xE1tico</h3><p class="q">Com a sua chave do Mercado Pago, o barbeiro paga com cr\xE9dito, d\xE9bito ou Pix, e a conta \xE9 liberada sozinha por mais um m\xEAs assim que o pagamento \xE9 aprovado.</p>
  ${(Store.mp || {}).conectado ? `<p class="push-ok">${I("check")}Mercado Pago conectado (chave terminando em ${esc(Store.mp.final)}${Store.mp.teste ? ", modo de teste" : ""}).</p>` : `<p class="dica" style="margin:0 0 12px">Ainda n\xE3o conectado. Enquanto isso, o bot\xE3o de pagar usa o link de pagamento acima.</p>`}
  <form data-f="admmp" autocomplete="off"><div class="campo"><label for="mp-t">Access Token de produ\xE7\xE3o do Mercado Pago</label><input id="mp-t" name="t" type="password" placeholder="APP_USR-..." autocomplete="off"><span class="ajuda">No Mercado Pago Developers: Suas integra\xE7\xF5es, crie uma aplica\xE7\xE3o e abra Credenciais de produ\xE7\xE3o. Copie o Access Token. A chave fica guardada s\xF3 no servidor e n\xE3o aparece de novo.</span></div><div class="acoes"><button class="btn peq" type="submit">Salvar chave</button>${(Store.mp || {}).conectado ? `<button class="btn sec peq" type="button" data-a="adm-mp-testar">Testar conex\xE3o</button><button class="btn perigo peq" type="button" data-a="adm-mp-remover">Desconectar</button>` : ""}</div></form></section>

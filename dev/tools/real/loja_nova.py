@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         assert p.evaluate('[C().barbers,C().services,C().planos].map(x=>x.length).join()')=='0,0,0'
         t=p.inner_text('main');assert 'Comece por aqui' in t and 'Rafael' not in t,t[:400]
         p.screenshot(path=TMP+f'/nova-{plano}.png',full_page=True)
-        p.locator('[data-a=manual]').first.click();p.wait_for_timeout(200);assert 'primeiro barbeiro' in p.inner_text('#toast')
+        p.locator('[data-a=manual]:visible').first.click();p.wait_for_timeout(200);assert 'primeiro barbeiro' in p.inner_text('#toast')
         for r in('agenda','clientes','resultados','ajustes'):
             p.evaluate(f"location.hash='{r}'");p.wait_for_timeout(250);assert p.evaluate('document.documentElement.scrollWidth-innerWidth')<=0,r
             if r=='agenda':assert 'cadastre o primeiro barbeiro' in p.inner_text('main').lower()

@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     c.add_init_script("try{['instalar','push','instalar-cli','push-cli'].forEach(k=>sessionStorage.setItem('ban_'+k,'1'))}catch(e){}");c.add_init_script(MOCK);c.add_init_script('window._pediuAviso=1')
     p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+'/space/painel');p.wait_for_timeout(500);p.click('[data-a=acesso][data-v=cadastro]');p.fill('#l-e','v@b.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(500);p.fill('#c-n','Space Barbearia');p.fill('#c-s','space');p.fill('#c-w','11978996199');p.click('button[type=submit]');p.wait_for_timeout(1200)
     sv=p.evaluate("C().services.map(s=>({id:s.id,n:s.name,d:s.dur,p:s.price}))");corte=[x for x in sv if x['id']=='corte'][0];barba=[x for x in sv if x['id']=='barba'][0]
-    p.click('[data-a=manual]');p.wait_for_timeout(300)
+    p.click('[data-a=manual]:visible');p.wait_for_timeout(300)
     p.fill('#m-nome','João Pai');p.fill('#m-tel','11988887777')
     p.click('[data-a=mn-svc][data-v=corte]');p.click('[data-a=mn-mais][data-v=corte]');p.click('[data-a=mn-svc][data-v=barba]');p.wait_for_timeout(200)
     tot=p.inner_text('.mn-tot');print(tot);assert '2× Corte + Barba' in tot
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     bk=p.evaluate("__st().bookings.find(x=>x.client_name=='João Pai')");print(bk['svc'],bk['dur'],bk['price'],bk['start_min'])
     assert bk['svc']=='corte+corte+barba' and bk['dur']==2*corte['d']+barba['d'] and bk['price']==2*corte['p']+barba['p']
     # encaixe no mesmo horário do João -> sugere
-    p.click('[data-a=manual]');p.wait_for_timeout(300);p.fill('#m-nome','Cliente Balcão')
+    p.click('[data-a=manual]:visible');p.wait_for_timeout(300);p.fill('#m-nome','Cliente Balcão')
     p.click('[data-a=mn-svc][data-v=corte]');p.click('[data-a=mn-dia]:has-text("Amanhã")')
     if DIA:p.fill('#m-d2',DIA);p.dispatch_event('#m-d2','change');p.wait_for_timeout(250)
     p.click('[data-a=mn-modo][data-v=livre]');p.wait_for_timeout(200)
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     p.uncheck('#dlg input[name=zap]');p.click('#dlg button[type=submit]');p.wait_for_timeout(900)
     bk2=p.evaluate("__st().bookings.find(x=>x.client_name=='Cliente Balcão')");print('encaixe',bk2['start_min'],bk2['dur']);assert bk2['start_min']==bk['start_min']+bk['dur']
     # encaixe fora do horário (21:30)
-    p.click('[data-a=manual]');p.wait_for_timeout(300);p.fill('#m-nome','Tarde da Noite')
+    p.click('[data-a=manual]:visible');p.wait_for_timeout(300);p.fill('#m-nome','Tarde da Noite')
     p.click('[data-a=mn-svc][data-v=corte]');p.click('[data-a=mn-modo][data-v=livre]');p.fill('#m-hora','21:30');p.dispatch_event('#m-hora','change');p.wait_for_timeout(200)
     assert 'fora do horário normal' in p.inner_text('#dlg')
     p.fill('#m-valor','40');p.uncheck('#dlg input[name=zap]');p.click('#dlg button[type=submit]');p.wait_for_timeout(900)

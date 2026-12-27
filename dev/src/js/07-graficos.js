@@ -5,10 +5,9 @@
 var GL={};
 const semMov=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const glTeto=m=>{if(m<=4)return 4;const p=10**Math.floor(Math.log10(m)),d=m/p;return[1,2,3,4,5,6,8,10].find(x=>x>=d&&(p>1||x%2==0||x==10))*p};
-/* curva que nunca passa do valor real (monotônica): entre um dia 0 e outro 0 a linha não inventa barriga */
+/* linha reta de um valor real ao outro */
 function glCaminho(v,mx){const n=v.length;if(!n)return'';const X=i=>n==1?100:i/(n-1)*100,Y=k=>100-k/mx*100;if(n==1)return`M0 ${Y(v[0])}L100 ${Y(v[0])}`;
- const h=100/(n-1),d=[],m=[];for(let i=0;i<n-1;i++)d.push((v[i+1]-v[i])/h);m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
- let s=`M0 ${Y(v[0]).toFixed(2)}`;for(let i=0;i<n-1;i++)s+=`C${(X(i)+h/3).toFixed(2)} ${Y(v[i]+m[i]*h/3).toFixed(2)} ${(X(i+1)-h/3).toFixed(2)} ${Y(v[i+1]-m[i+1]*h/3).toFixed(2)} ${X(i+1).toFixed(2)} ${Y(v[i+1]).toFixed(2)}`;return s}
+ return v.map((k,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+Y(k).toFixed(2)).join('')}
 function grafLinha(id,o){const mx=glTeto(Math.max(1,...o.series.flatMap(s=>s.v))),ant=GL[id],n=o.dias.length,f=o.fmt||nB;
  const mesmo=ant&&ant.chave==o.chave&&ant.o.dias.length==n&&ant.o.series.length==o.series.length;
  const igual=mesmo&&ant.mx==mx&&JSON.stringify(ant.o.series.map(s=>s.v))==JSON.stringify(o.series.map(s=>s.v));

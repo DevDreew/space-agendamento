@@ -1,20 +1,20 @@
 /* Sistema de design do DreewSolution. Guia e exemplos: dev/premium/etapa-3-design.md
-   Quadro de preços de barbearia em preto quente, com a comanda branca como peça central.
+   Preto e cinza neutros, um bloco amarelo cheio por tela e a comanda branca.
    Dourado (ou a cor da barbearia): só na ação principal, no item ativo e no número mais importante.
-   Fonte de placa (--titulo): só no nome da barbearia e na comanda. Números são --texto. O resto é --texto. */
+   Uma família de letra só: Onest. */
 :root{
   /* cores: 04-cor-e-clube.js troca estas variáveis conforme o tema e a cor da barbearia */
-  color-scheme:dark;--barra:#13100df2;--pend-bg:#2a2314;
-  --preto:#0d0b09;--carvao:#1b1814;--grafite:#292420;--tile:rgba(247,243,234,.07);--linha:#3b352c;
-  --branco:#f7f3ea;--cinza:#b1a99b;
-  --ouro:#d4ab5f;--ouro-claro:#efd59f;--ouro-apagado:#6e5a35;--sobre-ouro:#14110a;--ouro-rgb:212,171,95;
-  --papel:#fbf8f1;--tinta:#151515;--tinta-2:#5d584e;
-  --ok:#7ed7a4;--espera:#f4c95d;--ruim:#f39488;--neutro:#b5b1a8;
+  color-scheme:dark;--barra:#000000f2;--pend-bg:#2a2208;
+  --preto:#000000;--carvao:#1a1a1a;--grafite:#2b2b2b;--tile:#262626;--linha:#333333;
+  --branco:#ffffff;--cinza:#a6a6a6;
+  --ouro:#ffc91f;--ouro-claro:#ffdd70;--ouro-apagado:#454545;--sobre-ouro:#111111;--ouro-rgb:255,201,31;
+  --papel:#ffffff;--tinta:#151515;--tinta-2:#5d584e;
+  --ok:#5fd38d;--espera:#ffc91f;--ruim:#ff8a7a;--neutro:#b0b0b0;
   --bg-ouro:color-mix(in srgb,var(--ouro) 10%,var(--carvao));--bg-ruim:color-mix(in srgb,var(--ruim) 10%,var(--carvao));
   /* letra */
-  --titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --texto:"Figtree","Segoe UI",system-ui,sans-serif;
-  --t1:12px;--t2:14px;--t3:16px;--t4:18px;--t5:22px;--t6:28px;--t7:36px;--t8:48px;
+  --titulo:"Onest","Segoe UI",system-ui,sans-serif;
+  --texto:"Onest","Segoe UI",system-ui,sans-serif;
+  --t1:13px;--t2:14px;--t3:16px;--t4:18px;--t5:22px;--t6:28px;--t7:36px;--t8:48px;
   /* espaço */
   --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;--e7:32px;--e8:48px;
   /* raio: marca e etiqueta, campo, bloco e janela, botão em pílula. Bloco se separa pela cor do fundo (--carvao), sem borda; o que se toca usa --tile */
@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 button:disabled{cursor:not-allowed}
 a{color:inherit}
-h1,h2,h3{font-family:var(--texto);font-weight:700;line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--texto);font-weight:600;line-height:1.2;text-wrap:balance;letter-spacing:-.02em}
 :focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px;border-radius:var(--r1)}
 .num{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

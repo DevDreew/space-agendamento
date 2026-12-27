@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         p.click('#dlg [data-a=remarcar]');p.wait_for_timeout(300);p.locator('#dlg [data-a=rm-t]').first.click();p.wait_for_timeout(200);p.locator('#dlg').screenshot(path=O+'08-remarcar.png');p.keyboard.press('Escape')
         p.evaluate(f"detalhe('{x['o']}|{x['id']}')");p.wait_for_timeout(200);p.click('#dlg [data-a=editar]');p.wait_for_timeout(300);p.locator('#dlg').screenshot(path=O+'09-servicos.png');p.keyboard.press('Escape')
     # novo horário
-    p.click('[data-a=manual]');p.wait_for_timeout(300);p.fill('#m-nome','João Silva');p.fill('#m-tel','11988887777');p.click('[data-a=mn-svc][data-v=corte]');p.wait_for_timeout(200)
+    p.click('[data-a=manual]:visible');p.wait_for_timeout(300);p.fill('#m-nome','João Silva');p.fill('#m-tel','11988887777');p.click('[data-a=mn-svc][data-v=corte]');p.wait_for_timeout(200)
     if p.locator('.mn-h:not([disabled])').count():p.locator('.mn-h:not([disabled])').first.click();p.wait_for_timeout(200)
     p.locator('#dlg').screenshot(path=O+'10-novo-horario.png')
     p.click('[data-a=mn-modo][data-v=livre]');p.wait_for_timeout(200);p.fill('#m-hora','19:17');p.dispatch_event('#m-hora','change');p.wait_for_timeout(300);p.locator('#dlg').screenshot(path=O+'11-encaixe.png');p.keyboard.press('Escape')

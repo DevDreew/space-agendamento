@@ -192,7 +192,7 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
 .vg-tab{overflow-x:auto}.vg-tab table{width:100%;border-collapse:collapse;font-size:var(--t2)}
 .vg-tab th{text-align:left;font-weight:600;color:var(--cinza);font-size:var(--t1);padding:8px 10px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .vg-tab td{padding:10px;border-bottom:1px solid var(--linha);white-space:nowrap}.vg-tab td a{color:inherit}
-.vg-tab th:not(:first-child),.vg-tab td.num{text-align:right}
+.vg-tab th:not(:first-child),.vg-tab td.num{text-align:right}.an-tab th:nth-child(-n+5){text-align:left}
 .vg-duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:18px}
 .vg-lista{list-style:none;margin:0;padding:0}.vg-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:var(--t2)}
 .vg-lista li span{overflow-wrap:anywhere}.vg-lista li small{color:var(--cinza);white-space:nowrap}
@@ -236,5 +236,5 @@ dialog .dl dt{color:var(--cinza)}dialog .dl dd{margin:0;text-align:right;font-we
   .aj .painel h3{font-size:var(--t3)}.aj .aj-grupo{margin:var(--e6) 0 var(--e1);color:var(--cinza);font-size:var(--t2);font-weight:600}.aj .aj-grupo:first-child{margin-top:0}
 }
 /* o botão Ajuda fica no canto de cima: a faixa da mensalidade deixa o lugar dele livre */
-@media(max-width:899px){.pro main>:is(.assin-resumo,.banner-pag):first-child{margin-right:52px}}
+
 .ag-x .tel-zap{font-size:var(--t2)}

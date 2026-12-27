@@ -9,9 +9,9 @@ with sync_playwright() as pw:
     p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)));p.goto(U+'/space/painel');p.wait_for_timeout(600)
     p.click('[data-a=acesso][data-v=cadastro]');p.fill('#l-e','dono@app.com');p.fill('#l-s','senha1234');p.click('button[type=submit]');p.wait_for_timeout(400)
     p.fill('#c-n','Space Barbearia');p.fill('#c-s','space');p.fill('#c-w','11978996199');p.click('button[type=submit]');p.wait_for_timeout(900)
-    p.click('.tabbar a[href="#ajustes"]');p.wait_for_timeout(400)
+    p.click('.m-topo a[href="#ajustes"]');p.wait_for_timeout(400)
     assert p.evaluate("document.activeElement.innerText")=='Ajustes','ao trocar de tela o foco vai para o título'
-    assert p.locator('.tabbar a[aria-current=page]').inner_text()=='Ajustes'
+    assert p.locator('.m-topo a[aria-current=page]').get_attribute('aria-label')=='Ajustes'
     bt=p.locator('.aj-abre');n=bt.count();assert n>=14,n
     assert p.locator('.aj .painel:not(.fechado)').count()==0 and not p.locator('#a-nome').is_visible()
     assert p.evaluate('document.documentElement.scrollHeight')<1900,p.evaluate('document.documentElement.scrollHeight')

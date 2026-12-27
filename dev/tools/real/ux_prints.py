@@ -24,5 +24,5 @@ with sync_playwright() as pw:
     p.screenshot(path=OUT+'/1-hoje.png',full_page=True)
     p.evaluate("location.hash='agenda'");p.wait_for_timeout(600);p.screenshot(path=OUT+'/2-agenda.png',full_page=True)
     x=p.evaluate("todos().find(i=>i.st=='confirmado')");p.evaluate(f"detalhe('{x['o']}|{x['id']}')");p.wait_for_timeout(300);p.locator('#dlg').screenshot(path=OUT+'/3-detalhe.png');p.keyboard.press('Escape')
-    p.click('[data-a=manual]');p.wait_for_timeout(400);p.locator('#dlg').screenshot(path=OUT+'/4-marcar.png')
+    p.click('[data-a=manual]:visible');p.wait_for_timeout(400);p.locator('#dlg').screenshot(path=OUT+'/4-marcar.png')
     print('erros',errs);b.close()

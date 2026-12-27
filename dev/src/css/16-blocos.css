@@ -1,0 +1,108 @@
+/* ---------- blocos principais ----------
+   Cada tela tem um bloco amarelo cheio (.heroi, .ag-card, .hl-1, .caixa-mes, .quadro.dest). O resto é cinza e quieto. */
+.av-l{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grafite);color:var(--branco);font:600 var(--t2)/1 var(--texto)}
+.heroi{display:grid;gap:2px;margin:0 0 var(--e4);padding:var(--e5) var(--e5) var(--e4);border-radius:24px;background:var(--ouro);color:var(--sobre-ouro)}
+.heroi span{font-size:var(--t3);font-weight:500}.heroi b{font:600 44px/1.1 var(--texto);letter-spacing:-.04em}.heroi p{margin:var(--e2) 0 0;font-size:var(--t2);font-weight:500}
+.heroi em{font-style:normal;font-size:var(--t2);font-weight:600;display:inline-flex;align-items:center;gap:4px}.heroi em svg{width:16px;height:16px}
+
+/* topo do celular: casa à esquerda, ajustes à direita (o botão de ajuda fica no canto) */
+.m-topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);padding:var(--e3) 66px 0 18px;min-height:60px}
+.m-topo p{display:flex;align-items:center;gap:var(--e3);min-width:0;margin:0}.m-topo b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-topo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.m-aj{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--carvao);color:var(--branco)}.m-aj.on{background:var(--branco);color:var(--preto)}
+@media(min-width:900px){.m-topo{display:none}}
+
+/* barra: item ativo pela cor, + amarelo no meio */
+.tabbar{background:var(--preto);border-radius:0;border-top:1px solid var(--carvao)}
+.tabbar a,.tabbar button{color:var(--cinza);font-weight:500}
+.tabbar .on{color:var(--branco);font-weight:600}.tabbar .on>svg{padding:0;margin:0;background:none;color:var(--ouro)}
+.tabbar.pro-b .tab-mais{align-content:center;padding:0;flex:0 0 76px}
+.tabbar.pro-b .tab-mais svg{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.4}
+
+/* menu do computador: preto, item ativo branco */
+@media(min-width:900px){
+  .lado{background:var(--preto);border-right:1px solid var(--carvao)}
+  .lado-n{font-weight:600;font-size:var(--t5);letter-spacing:-.02em}
+  .lado a{font-weight:500}.lado a.on,.lado a.on:hover{background:var(--branco);color:var(--preto);font-weight:600}.lado a.on svg{color:var(--preto)}
+  .marca{background:var(--preto);border-right:1px solid var(--carvao)}
+}
+
+/* listas: cada linha é um bloco baixo com avatar */
+.fila{gap:var(--e2)}
+.linha{grid-template-columns:44px minmax(0,1fr) auto;gap:var(--e3);padding:10px 14px 10px 10px;border:0;border-radius:18px;background:var(--carvao)}
+.linha:hover{background:var(--grafite)}
+.linha .av-l{background:var(--grafite)}.linha:hover .av-l{background:var(--linha)}
+.li-d{display:grid;justify-items:end;gap:2px}.linha b.t{font:600 var(--t4)/1.2 var(--texto)}
+.linha.prox{background:var(--carvao);border-radius:18px}.linha.prox .av-l{background:var(--ouro);color:var(--sobre-ouro)}
+.cli-l{padding:10px 14px;border:0;border-radius:18px;background:var(--carvao)}
+.li-d .pill{padding:0;background:none;border:0;font-size:var(--t2);min-height:0}
+.bloco>h2,.painel h3,.gl-topo h2{font-weight:600}
+.pedido,.painel,.kpis,.vazio,.leitura{border-radius:20px}
+
+/* agora: o cliente da vez é o bloco amarelo */
+.ag-card{border-radius:24px;padding:var(--e5);background:var(--ouro);color:var(--sobre-ouro)}
+.ag-card h2,.ag-card h2 small,.ag-card .ag-n small,.ag-card .ag-dep,.ag-card .ag-dep b,.ag-card .link,.ag-card .tel-zap{color:var(--sobre-ouro)}
+.ag-card h2{font-size:var(--t3);font-weight:500}
+.ag-card .ag-c{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e3)}
+.ag-card .ag-c .t{grid-column:1;font:600 48px/1 var(--texto);letter-spacing:-.04em}.ag-card .ag-c .ag-n{grid-column:1/-1;grid-row:2;margin-top:var(--e2)}.ag-card .ag-n b{font-size:var(--t4);font-weight:600}
+.ag-card .pill{align-self:center;background:var(--sobre-ouro);color:var(--no-bloco,#fff);border:0;padding:0 14px;min-height:32px}
+.ag-card .btn{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.ag-card .btn:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}.ag-card .btn.sec{background:none;border:1.5px solid var(--sobre-ouro);color:var(--sobre-ouro)}
+.ag-card .ag-i{border-color:color-mix(in srgb,var(--sobre-ouro) 25%,transparent)}
+.ag-card :focus-visible{outline-color:var(--sobre-ouro)}
+.pedido .btn:not(.sec){background:var(--branco);color:var(--preto)}
+
+/* números e gráficos: barra cinza, só a maior acesa com a etiqueta branca */
+.kpi b,.kpis .kpi:first-child b{color:var(--branco);font-weight:600}
+.colunas .b{width:min(100%,56px);border-radius:8px}.colunas .c.top .b{background:var(--ouro)}.colunas{border:0}
+.colunas .v{font-weight:500;color:var(--cinza)}.colunas .c.top .v{padding:4px 10px;border-radius:8px;background:var(--branco);color:var(--preto);font-weight:600}
+.barra .t{height:10px;border-radius:var(--r-pill)}.barra .t i{border-radius:var(--r-pill);background:var(--ouro-apagado)}.barra:first-child .t i{background:var(--ouro)}
+.seg{display:flex;flex-wrap:nowrap;gap:0;padding:4px;border-radius:16px;background:var(--carvao)}.seg .chip{flex:1;border-radius:12px;background:none}.seg .chip.on{background:var(--grafite);color:var(--branco);border-color:transparent}
+@media(min-width:900px){.seg{max-width:420px}}
+
+/* cliente */
+.marca h1{font-weight:600;letter-spacing:-.04em;font-size:clamp(34px,10vw,44px);line-height:1.05}
+@media(max-width:899px){.marca .capa{margin-bottom:var(--e5)}.marca .capa .fachada{border-radius:0;aspect-ratio:2/1;max-height:220px}}
+@media(min-width:900px){.marca h1{font-size:44px}}
+.hl-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hl-c{border-radius:18px;min-height:76px}
+.hl-c.hl-1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;gap:0 var(--e3);min-height:104px;padding:var(--e4) var(--e5);border-radius:24px;background:var(--ouro);text-align:left}
+.hl-1 small,.hl-1 b,.hl-1 em{color:var(--sobre-ouro)!important}.hl-1 small{grid-column:1;font-size:var(--t3)!important;font-weight:500}.hl-1 b{grid-column:1;font:600 44px/1.05 var(--texto)!important;letter-spacing:-.04em}.hl-1 em{grid-column:2;grid-row:1/3;align-self:center;font-size:var(--t3)!important;font-weight:600}
+.hl-1:hover{background:var(--ouro-claro)}
+.tabela{gap:0;padding:var(--e1) var(--e4);border-radius:20px;background:var(--carvao)}
+.tabela .item{padding:14px 0;border:0;border-radius:0;background:none}.tabela .item+.item{border-top:1px solid var(--linha)}.tabela .item:hover{background:none}
+.item .nm{font-weight:500}.item .pr{font:600 var(--t4)/1 var(--texto)}.item.on .pr{color:var(--branco)}
+.tabela .item .ck{background:var(--grafite);color:var(--branco);border:0}.tabela .item.on .ck{background:var(--ouro);color:var(--sobre-ouro)}
+
+/* dono do app */
+.caixa-mes{background:var(--ouro);color:var(--sobre-ouro);border-radius:24px}
+.caixa-mes h2{font-weight:500;font-size:var(--t3)}.caixa-mes>b{color:var(--sobre-ouro);font-weight:600;font-size:44px;letter-spacing:-.04em}.caixa-mes>small,.caixa-mes dt{color:var(--sobre-ouro)}
+.caixa-barra{background:color-mix(in srgb,var(--sobre-ouro) 20%,transparent)}.caixa-barra i{background:var(--sobre-ouro)}
+.caixa-mes dl div{border-color:color-mix(in srgb,var(--sobre-ouro) 25%,transparent)}.caixa-mes .btn.sec{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.caixa-mes .btn.sec:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
+@media(max-width:1023px){.caixa-mes{order:-1}.adm-lado .adm-abas{border-radius:0;background:var(--preto);border-top:1px solid var(--carvao)}.adm-lado .adm-abas button.on{color:var(--branco)}.adm-lado .adm-abas button.on svg{color:var(--ouro)}}
+@media(min-width:1024px){.adm-lado{background:var(--preto);border-right:1px solid var(--carvao)}.adm-lado .adm-abas button.on,.adm-lado .adm-abas button.on:hover{background:var(--branco);color:var(--preto)}.adm-lado .adm-abas button.on svg{color:var(--preto)}.adm-lado .adm-abas button.on::before{display:none}.adm-grade{grid-template-columns:320px minmax(0,1fr)}.caixa-mes{order:-1}}
+
+/* planos: o Pro é o bloco amarelo */
+.quadro{border:0;border-radius:24px;padding:var(--e6) var(--e5)}.qd-p b{font:600 40px/1 var(--texto);letter-spacing:-.04em}
+.quadro.dest{background:var(--ouro)!important;color:var(--sobre-ouro)}.quadro.dest :is(.qd-p,.qd-p b,li,li svg){color:var(--sobre-ouro)}
+.quadro.dest .btn{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.quadro.dest .btn:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
+
+/* números grandes com espaço natural; largura fixa só em coluna de tabela e relógio */
+.kpi b,.heroi b,.mov-n b,.gl-leg b,.ag-card .t,.hl-c b,.pedido .qdo,.caixa-mes>b,.qd-p b,.item .pr,.tel-zap,.linha b.t,.gl-x,.gl-y{font-variant-numeric:normal!important}
+.ag-card .pill{border-radius:var(--r-pill)}
+.ped-topo{border:0;border-radius:24px;background:var(--carvao);padding:var(--e4) var(--e4) var(--e2) var(--e5)}.ped-topo .btn{background:var(--branco);color:var(--preto)}
+.tabela .item-b{padding:14px 0;min-height:68px}.tabela .item{padding:0;min-height:0}.tabela .item.multi.on .item-q{padding:0 0 14px}
+@media(max-width:899px){
+  /* o + da barra já é o Novo horário: no celular o topo fica só com o que ele não faz */
+  .topo-pro .topo-b [data-a=manual]{display:none}
+  .topo-pro h1{font-size:32px}.topo-pro .topo-b{flex:1 1 100%}.topo-pro .topo-b .btn{flex:1 1 0;min-height:48px}
+}
+.cli-l{margin-bottom:var(--e2)}.bloco .fila .cli-l{margin-bottom:0}
+
+/* escolha do plano no cadastro: uma linha por plano no celular, para o preço caber */
+@media(max-width:599px){.planos-esc{grid-template-columns:1fr!important}.planos-esc .pe span{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;text-align:left}.planos-esc .pe small:last-child{grid-column:1/-1}}
+/* ações do pedido: sempre duas por linha no celular, a última sozinha ocupa a linha */
+@media(max-width:599px){.dt-alt{grid-template-columns:1fr 1fr}.dt-alt .dt-b:last-child:nth-child(odd){grid-column:1/-1}}
+/* texto de apoio nunca abaixo de 13 px */
+small{font-size:max(13px,.8333em)}
+/* tablet em pé: topo do cliente em coluna, foto na largura toda */
+@media(min-width:600px) and (max-width:899px){.marca{grid-template-columns:1fr}.marca .capa{grid-column:1/-1;margin:-24px -32px var(--e4)}.marca .capa .fachada{width:100%;max-height:260px;aspect-ratio:auto;height:260px}.cli:not(.compacto) .marca .info{grid-column:1;grid-row:auto;text-align:left;justify-items:start}}
