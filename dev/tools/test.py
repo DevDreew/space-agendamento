@@ -1,6 +1,7 @@
 import pathlib as _pl;RAIZ=str(_pl.Path(__file__).resolve().parents[1])
 import sys as _s;_s.path.insert(0,RAIZ+'/tools/real')
 from ambiente import *
+import subprocess as _sp;_sp.run([_s.executable,RAIZ+'/build.py'],check=True,capture_output=True) # sempre testa a versão atual
 import base64,pathlib,sys,json
 from playwright.sync_api import sync_playwright
 T=pathlib.Path(RAIZ+'/tools/node_modules/@fontsource')
@@ -20,7 +21,7 @@ window.claude={use:async n=>n=='db'?db:n=='user'?user:null}})();
 '''
 errs=[]
 def nova(b,w,h,mock=False):
-    c=b.new_context(viewport={'width':w,'height':h},has_touch=w<500)
+    c=b.new_context(viewport={'width':w,'height':h},has_touch=w<500);c.add_init_script("try{sessionStorage.setItem('aj-abertos','[\"*\"]')}catch(e){}") # Ajustes com todos os assuntos abertos
     c.route('**/*',lambda r: r.continue_() if r.request.url.startswith('file:') else (r.fulfill(body=css,content_type='text/css') if 'fonts.googleapis' in r.request.url else r.abort()))
     if mock:c.add_init_script(MOCK)
     p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)+' @ '+str(e.stack)[:400]));p.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
