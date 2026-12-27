@@ -1298,6 +1298,45 @@ a.btn.feito{opacity:.7}
 small{font-size:max(13px,.8333em)}
 /* tablet em pé: topo do cliente em coluna, foto na largura toda */
 @media(min-width:600px) and (max-width:899px){.marca{grid-template-columns:1fr}.marca .capa{grid-column:1/-1;margin:-24px -32px var(--e4)}.marca .capa .fachada{width:100%;max-height:260px;aspect-ratio:auto;height:260px}.cli:not(.compacto) .marca .info{grid-column:1;grid-row:auto;text-align:left;justify-items:start}}
+/* ---------- painel do dono: ações rápidas, anéis e minigráficos ---------- */
+.caixa-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e1);margin-top:auto}
+.caixa-b button{display:grid;justify-items:center;gap:6px;min-width:0;padding:4px 0;border:0;background:none;color:var(--sobre-ouro);font:500 var(--t2)/1.2 var(--texto);cursor:pointer;touch-action:manipulation}
+.caixa-b button span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sobre-ouro);color:var(--no-bloco,#fff);transition:transform .15s}.caixa-b button:active span{transform:scale(.94)}
+.caixa-b svg{width:22px;height:22px}.caixa-b button:focus-visible{outline-color:var(--sobre-ouro)}
+
+.aneis h2{font-size:var(--t4);margin:0 0 var(--e4)}
+.aneis ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e2);margin:0;padding:0;list-style:none}
+.aneis button{display:grid;justify-items:center;align-content:start;gap:2px;width:100%;height:100%;padding:0;border:0;background:none;color:var(--branco);text-align:center;font:500 var(--t2)/1.25 var(--texto);cursor:pointer}
+.anel{position:relative;display:grid;place-items:center;width:min(92px,100%);aspect-ratio:1;margin-bottom:var(--e2)}
+.anel svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.anel circle{fill:none;stroke-width:3.4}.anel .an-f{stroke:var(--linha)}.anel .an-v{stroke:var(--ouro);stroke-linecap:round}
+.anel b{font:600 var(--t5)/1 var(--texto);letter-spacing:-.02em}.aneis small{color:var(--cinza)}
+
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e3);margin-bottom:var(--e4)}
+.mini{display:flex;flex-direction:column;min-width:0;margin:0!important;padding:var(--e4)}
+.mini h3{margin:0 0 4px;font:500 var(--t2)/1.3 var(--texto);color:var(--cinza)}.mini>b{font:600 var(--t6)/1.1 var(--texto);letter-spacing:-.03em}.mini>small{color:var(--cinza)}.mini .dica{margin:auto 0 0}
+.colm{display:flex;gap:4px;height:112px;margin-top:auto;padding-top:var(--e4)}.colm>div{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 18px;align-items:end;justify-items:center}
+.colm i{display:block;width:100%;max-width:18px;border-radius:6px;background:#5a5a5a}.colm i.pico{background:var(--ouro)}.colm i{justify-self:center}.colm small{overflow:visible;display:flex;justify-content:center;color:var(--cinza);font-size:var(--t1);line-height:18px;white-space:nowrap}
+.barh{display:grid;gap:2px;margin:auto 0 0;padding:var(--e3) 0 0;list-style:none}.barh button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px var(--e2);width:100%;min-height:44px;align-content:center;padding:0;border:0;background:none;color:var(--branco);font:500 var(--t2)/1.2 var(--texto);text-align:left;cursor:pointer}
+.barh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barh b{font-weight:600}.barh i{grid-column:1/-1;height:6px;border-radius:6px;background:var(--linha);overflow:hidden}.barh em{display:block;height:100%;border-radius:6px;background:var(--branco)}.barh li:first-child em{background:var(--ouro)}
+
+.faz{display:grid;gap:var(--e2);margin:var(--e4) 0 0;padding:0;list-style:none}
+.faz :is(button,a){display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:var(--e3);width:100%;min-height:64px;padding:10px 14px 10px 10px;border:0;border-radius:18px;background:var(--grafite);color:var(--branco);font:400 var(--t3)/1.3 var(--texto);text-align:left;text-decoration:none;cursor:pointer}
+.faz :is(button,a):hover{background:var(--linha)}.faz b{display:block;font-weight:600}.faz small{color:var(--cinza)}.faz>li>*>svg{width:20px;height:20px;color:var(--cinza)}
+.faz-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--linha);color:var(--ouro)}.faz-i svg{width:20px;height:20px}.faz .av-l{background:var(--linha)}
+.ctl-n{display:flex;align-items:center;gap:var(--e3);min-width:0}.ctl-n>span:last-child{min-width:0}
+
+@media(min-width:1024px){
+  .adm-grade{grid-template-columns:minmax(320px,360px) minmax(0,1fr)}.adm-grade .aneis{grid-column:1/-1}
+  .adm-grade .gl-corpo{height:220px}
+  .aneis ul{gap:var(--e5)}.aneis button{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--e4);justify-items:start;text-align:left}.anel{grid-row:1/-1;width:84px;margin:0}.an-r{grid-row:2;font-size:var(--t3);font-weight:600}.aneis small{grid-row:3}
+  .minis{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4)}
+  .adm-lado .adm-abas .adm-faz-b{order:-1;justify-content:center;margin-bottom:var(--e3);background:var(--ouro);color:var(--sobre-ouro);font-weight:600;border-radius:var(--r-pill)}.adm-lado .adm-abas .adm-faz-b:hover{background:var(--ouro-claro)}
+}
+@media(max-width:1023px){
+  .adm-lado .adm-abas .adm-faz-b{padding:0;align-content:center;justify-content:center}.adm-faz-b span{display:none}
+  .adm-lado .adm-abas .adm-faz-b svg{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.4}
+}
+@media(max-width:599px){.mini>b{font-size:var(--t5)}.minis .mini:nth-child(2){grid-column:1/-1;order:-1}.minis .mini:first-child{grid-column:1/-1}.colm{gap:3px}}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
 #splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
 .sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
@@ -4108,7 +4147,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261226184903";
+const VERSAO = "20261227112559";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4259,6 +4298,51 @@ function ajustesGratis(h) {
   const r = h.replace(/<section class="painel"[^>]*><h3>([^<]+)<\/h3>[\s\S]*?<\/section>/g, (m, t) => SO_PLANO.includes(t.trim()) ? (n++, "") : m);
   return n ? r + trancado("Mais ferramentas nos planos", "Mapa, clube de assinatura, produtos, sinal no Pix e QR do balc\xE3o.") : r;
 }
+function aneisAdm() {
+  const A = Store.analise;
+  if (!A) return "";
+  const t = somaLojas(A.lojas || []), fez = t.concluido + t.nao_veio, as = ((Store.assins || {}).lista || []).filter((l) => !semCob(l)), pg = as.filter((l) => l.pago_mes).length, per = A.dias ? `em ${A.dias} dias` : "desde o in\xEDcio";
+  const an = (rot, a, b, sub, aba) => {
+    const p = pctB(a, b);
+    return `<li><button data-a="adm-aba" data-v="${aba}"><span class="anel"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="an-f" cx="18" cy="18" r="15.5"/>${b && p ? `<circle class="an-v" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${p} 100"/>` : ""}</svg><b class="num">${b ? p + "%" : "\u2013"}</b></span><span class="an-r">${rot}</span><small>${b ? sub : "ainda sem dados"}</small></button></li>`;
+  };
+  return `<section class="painel aneis"><h2>Como est\xE1 o app</h2><ul>${an("Clientes que vieram", t.concluido, fez, `${nB(t.concluido)} de ${nB(fez)} ${per}`, "analise")}${an("Pedidos respondidos", t.pedidos - t.pendente, t.pedidos, t.pendente ? `${nB(t.pendente)} esperando` : "nenhum esperando", "analise")}${an("Mensalidades pagas", pg, as.length, `${pg} de ${as.length} no m\xEAs`, "financeiro")}</ul></section>`;
+}
+function colunasMini(it, desc, todos2) {
+  const mx = Math.max(0, ...it.map((x) => +x.n || 0)), m = it.findIndex((x) => +x.n == mx);
+  return `<div class="colm" role="img" aria-label="${esc(desc)}: ${esc(it.filter((x) => +x.n).map((x) => x.t).join(", ") || "nenhum")}">${it.map((x, i) => `<div title="${esc(x.t)}"><i class="${mx && i == m ? "pico" : ""}" style="height:${+x.n ? Math.max(6, Math.round(+x.n / mx * 100)) : 0}%"></i><small>${todos2 || i % 5 == 0 ? esc(x.r) : ""}</small></div>`).join("")}</div>`;
+}
+function minisAdm() {
+  const A = Store.analise, a = Store.assins;
+  if (!A) return "";
+  const L = A.lojas || [], M = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], S = ["D", "S", "T", "Q", "Q", "S", "S"], SX = ["Domingo", "Segunda", "Ter\xE7a", "Quarta", "Quinta", "Sexta", "S\xE1bado"];
+  const soma2 = (c, k, ks) => ks.map((v) => L.reduce((t, l) => t + +(((l[c] || []).find((x) => +x[k] == v) || {}).n || 0), 0)), pico = (v) => {
+    const m = Math.max(...v);
+    return m > 0 ? v.indexOf(m) : -1;
+  };
+  const cx = (tit, val, sub, gr) => `<section class="painel mini"><h3>${tit}</h3><b class="num">${val}</b><small>${sub}</small>${gr}</section>`;
+  const pm = a && a.por_mes || [], at = pm.length ? +pm[pm.length - 1].v : 0, an = pm.length > 1 ? +pm[pm.length - 2].v : 0;
+  const sem = soma2("semana", "d", [0, 1, 2, 3, 4, 5, 6]), ps = pico(sem), hs = [...new Set(L.flatMap((l) => (l.horas || []).map((x) => +x.h)))].sort((x, y) => x - y), hr = soma2("horas", "h", hs), ph = hs.length ? pico(hr) : -1;
+  const fat = [...L].map((l) => ({ n: l.name, v: +l.faturado || 0, id: l.id })).sort((x, y) => y.v - x.v), mf = Math.max(1, ...fat.map((x) => x.v)), tf = fat.reduce((t, x) => t + x.v, 0), per = A.dias ? `atendidos em ${A.dias} dias` : "desde o in\xEDcio";
+  return `<div class="minis">${pm.length ? cx("Recebido no m\xEAs", brl(at), pm.length > 1 ? `m\xEAs passado: ${brl(an)}` : "primeiro m\xEAs", colunasMini(pm.map((x) => {
+    const m = M[+x.m.split("-")[1] - 1];
+    return { r: m, n: x.v, t: `${m} ${brl(x.v)}` };
+  }), "Mensalidades recebidas por m\xEAs", true)) : ""}
+ ${cx("Faturado por barbearia", brl(tf), per, tf ? `<ul class="barh">${fat.slice(0, 4).map((x) => `<li><button data-a="adm-loja" data-v="${x.id}"><span>${esc(x.n)}</span><b class="num">${brl(x.v)}</b><i><em style="width:${Math.round(x.v / mf * 100)}%"></em></i></button></li>`).join("")}</ul>` : '<p class="dica">Aparece quando o barbeiro marca Atendido.</p>')}
+ ${cx("Dia mais cheio", ps < 0 ? "\u2013" : SX[ps], ps < 0 ? "ainda sem pedidos" : `${nB(sem[ps])} hor\xE1rios`, ps < 0 ? "" : colunasMini(sem.map((n, i) => ({ r: S[i], n, t: `${SX[i]} ${n}` })), "Hor\xE1rios por dia da semana", true))}
+ ${cx("Hora mais cheia", ph < 0 ? "\u2013" : `${hs[ph]}h`, ph < 0 ? "ainda sem pedidos" : `${nB(hr[ph])} hor\xE1rios`, ph < 0 ? "" : colunasMini(hs.map((h, i) => ({ r: h + "h", n: hr[i], t: `${h}h ${hr[i]}` })), "Hor\xE1rios por hora do dia"))}</div>`;
+}
+const ADM_FAZ = [["adm-cobrar", "wallet", "Cobrar mensalidade", "Valor, vencimento e aviso ao barbeiro", (l) => l.status != "gratis"], ["adm-pago", "check", "Registrar pagamento", "Soma um m\xEAs ao vencimento", (l) => l.status != "gratis"], ["adm-aviso", "bell", "Enviar aviso", "Aparece no painel do barbeiro", () => true], ["adm-liberar", "calendar-days", "Liberar 10 dias", "Para quem est\xE1 no Gr\xE1tis", (l) => l.status == "gratis"], ["adm-destaque", "crown", "P\xF4r em destaque", "No topo da busca", (l) => l.status != "gratis"], ["adm-loja", "chart-column", "Ver n\xFAmeros de uma barbearia", "Clientes, hor\xE1rios e o que fazer", () => true]];
+function dlgFazAdm() {
+  const L = Store.lojas || [];
+  abre(`<h2>O que voc\xEA quer fazer?</h2><ul class="faz">${ADM_FAZ.filter((f) => L.some(f[4])).map(([a, ic, t, s]) => `<li><button data-a="adm-escolhe" data-v="${a}"><span class="faz-i">${I(ic)}</span><span><b>${t}</b><small>${s}</small></span>${I("chevron-right")}</button></li>`).join("")}<li><a href="/painel#cadastro" target="_blank" rel="noopener"><span class="faz-i">${I("store")}</span><span><b>Nova barbearia</b><small>Abre o cadastro em outra aba</small></span>${I("chevron-right")}</a></li></ul>`);
+}
+function dlgEscolheLoja(a) {
+  const f = ADM_FAZ.find((x) => x[0] == a);
+  if (!f) return;
+  const hj = hoje(), L = (Store.lojas || []).filter(f[4]).sort((x, y) => a == "adm-pago" || a == "adm-cobrar" ? (x.vence || "").localeCompare(y.vence || "") : x.name.localeCompare(y.name, "pt-BR"));
+  abre(`<h2>${f[2]}</h2><p class="q">Escolha a barbearia.</p>${L.length ? `<ul class="faz">${L.map((l) => `<li><button data-a="${a}" data-v="${l.id}">${avatar(l.name)}<span><b>${esc(l.name)}</b><small>${l.status == "gratis" ? "No Gr\xE1tis" : `${brl(l.mensalidade)} \xB7 ${l.vence < hj ? "venceu" : "vence"} ${esc(brData(l.vence))}`}</small></span>${I("chevron-right")}</button></li>`).join("")}</ul>` : '<p class="dica">Nenhuma barbearia para esta a\xE7\xE3o agora.</p>'}`);
+}
 const brData = (k) => k ? D(k).toLocaleDateString("pt-BR") : "";
 const semCob = (l) => ["suspenso", "gratis"].includes(l.status);
 const foraTxt = (L) => {
@@ -4371,11 +4455,11 @@ function caixaMes() {
   const a = Store.assins;
   if (!a) return "";
   const L = (a.lista || []).filter((l) => !semCob(l)), pg = L.filter((l) => l.pago_mes), falta = L.filter((l) => !l.pago_mes), so = (x) => x.reduce((t, l) => t + +l.valor, 0), tot = so(L), rec = so(pg);
-  return `<section class="painel caixa-mes"><h2>Mensalidades do m\xEAs</h2><b class="num">${brl(tot)}</b><small>se todas pagarem</small><div class="caixa-barra" role="img" aria-label="${pctB(rec, tot)}% j\xE1 pago"><i style="width:${pctB(rec, tot)}%"></i></div><dl><div><dt>J\xE1 pagaram (${pg.length})</dt><dd class="num">${brl(rec)}</dd></div><div><dt>Falta pagar (${falta.length})</dt><dd class="num">${brl(so(falta))}</dd></div></dl><button class="btn sec" data-a="adm-aba" data-v="financeiro">Ver quem falta</button></section>`;
+  return `<section class="painel caixa-mes"><h2>Mensalidades do m\xEAs</h2><b class="num">${brl(tot)}</b><small>se todas pagarem</small><div class="caixa-barra" role="img" aria-label="${pctB(rec, tot)}% j\xE1 pago"><i style="width:${pctB(rec, tot)}%"></i></div><dl><div><dt>J\xE1 pagaram (${pg.length})</dt><dd class="num">${brl(rec)}</dd></div><div><dt>Falta pagar (${falta.length})</dt><dd class="num">${brl(so(falta))}</dd></div></dl><div class="caixa-b">${[["adm-escolhe", "adm-cobrar", "wallet", "Cobrar"], ["adm-escolhe", "adm-pago", "check", "Registrar"], ["adm-escolhe", "adm-aviso", "bell", "Avisar"], ["adm-aba", "financeiro", "arrow-right", "Ver todas"]].map(([a2, v, ic, t]) => `<button data-a="${a2}" data-v="${v}"><span>${I(ic)}</span>${t}</button>`).join("")}</div></section>`;
 }
 function controleLojas(L) {
   const hj = hoje(), sit = (l) => l.status == "suspenso" ? ["cancelado", "Suspensa"] : l.status == "gratis" ? ["neutro", "Gr\xE1tis"] : l.vence < hj ? ["cancelado", "Vencida"] : l.status == "aviso" ? ["pendente", "Em aviso"] : ["confirmado", "Em dia"], an = (id) => ((Store.analise || {}).lojas || []).find((x) => x.id == id) || {};
-  return `<section class="painel"><div class="gl-topo"><h2>Controle das barbearias</h2><a class="btn sec peq" href="/painel#cadastro" target="_blank" rel="noopener">${I("plus")}Nova barbearia</a></div>${L.length ? `<div class="vg-tab"><table class="ctl"><thead><tr><th>Barbearia</th><th>Situa\xE7\xE3o</th><th>Mensalidade</th><th>Pedidos em 30 dias</th><th>Dono entrou</th><th><span class="sr">A\xE7\xF5es</span></th></tr></thead><tbody>${L.map((l) => `<tr><td><b>${esc(l.name)}</b><small>/${esc(l.slug)}</small></td><td><span class="pill ${sit(l)[0]}">${sit(l)[1]}</span></td><td class="num">${l.status == "gratis" ? "R$&nbsp;0<small>sem cobran\xE7a</small>" : `${brl(l.mensalidade)}<small>vence ${esc(brData(l.vence))}</small>`}</td><td class="num">${nB(l.pedidos_30d)}</td><td>${esc(Store.analise ? quandoFoi(an(l.id).dono_login) : "\u2026")}</td><td class="ctl-a"><div class="acoes"><a class="btn sec peq" href="/${esc(l.slug)}/painel#ajustes" target="_blank" rel="noopener" aria-label="Configurar ${esc(l.name)}">${I("settings")}Configurar</a><button class="btn sec peq" data-a="adm-loja" data-v="${l.id}" aria-label="Ver detalhes de ${esc(l.name)}">Detalhes</button></div></td></tr>`).join("")}</tbody></table></div>` : '<p class="dica">Nenhuma barbearia ainda.</p>'}</section>`;
+  return `<section class="painel"><div class="gl-topo"><h2>Controle das barbearias</h2><a class="btn sec peq" href="/painel#cadastro" target="_blank" rel="noopener">${I("plus")}Nova barbearia</a></div>${L.length ? `<div class="vg-tab"><table class="ctl"><thead><tr><th>Barbearia</th><th>Situa\xE7\xE3o</th><th>Mensalidade</th><th>Pedidos em 30 dias</th><th>Dono entrou</th><th><span class="sr">A\xE7\xF5es</span></th></tr></thead><tbody>${L.map((l) => `<tr><td><span class="ctl-n">${avatar(l.name)}<span><b>${esc(l.name)}</b><small>/${esc(l.slug)}</small></span></span></td><td><span class="pill ${sit(l)[0]}">${sit(l)[1]}</span></td><td class="num">${l.status == "gratis" ? "R$&nbsp;0<small>sem cobran\xE7a</small>" : `${brl(l.mensalidade)}<small>vence ${esc(brData(l.vence))}</small>`}</td><td class="num">${nB(l.pedidos_30d)}</td><td>${esc(Store.analise ? quandoFoi(an(l.id).dono_login) : "\u2026")}</td><td class="ctl-a"><div class="acoes"><a class="btn sec peq" href="/${esc(l.slug)}/painel#ajustes" target="_blank" rel="noopener" aria-label="Configurar ${esc(l.name)}">${I("settings")}Configurar</a><button class="btn sec peq" data-a="adm-loja" data-v="${l.id}" aria-label="Ver detalhes de ${esc(l.name)}">Detalhes</button></div></td></tr>`).join("")}</tbody></table></div>` : '<p class="dica">Nenhuma barbearia ainda.</p>'}</section>`;
 }
 function telaContas() {
   const C2 = Store.contas;
@@ -4441,12 +4525,12 @@ function telaAdmin() {
  <dl class="dl"><dt>WhatsApp</dt><dd>${l.whatsapp ? esc(fone(l.whatsapp)) : "n\xE3o cadastrado"}</dd><dt>\xDAltimo pagamento</dt><dd>${l.ultimo_pagamento ? esc(new Date(l.ultimo_pagamento).toLocaleDateString("pt-BR")) + " \xB7 " + brl(l.ultimo_valor) : "nenhum pelo app"}</dd><dt>D\xE9bito autom\xE1tico</dt><dd>${l.debito_auto == "authorized" ? "Ativo no cart\xE3o" : l.debito_auto == "pending" ? "Esperando cart\xE3o" : "N\xE3o"}</dd><dt>Avisos no celular</dt><dd>${l.avisos_ativos > 0 ? "Ativados" : "N\xE3o ativou"}</dd><dt>Avalia\xE7\xF5es</dt><dd>${+l.avaliacoes > 0 ? esc(String(l.nota).replace(".", ",")) + " de 5 \xB7 " + l.avaliacoes : "nenhuma"}</dd><dt>Selo</dt><dd>${l.verificada ? "Verificada" : "N\xE3o verificada"}</dd><dt>Busca perto</dt><dd>${!l.na_busca ? "Escondida pelo barbeiro" : l.tem_mapa ? dest ? "No mapa \xB7 destaque at\xE9 " + esc(brData(l.destaque_ate)) : "No mapa" : "Sem endere\xE7o no mapa"}</dd></dl>
  <div class="acoes loja-b"><a class="btn sec peq" href="/${esc(l.slug)}" target="_blank" rel="noopener">${I("external-link")}Ver p\xE1gina</a><button class="btn sec peq" data-a="adm-link" data-v="${esc(l.slug)}">${I("copy")}Copiar link</button><button class="btn sec peq" data-a="adm-aviso" data-v="${l.id}">${I("bell")}Enviar aviso</button>${zapOk(l.whatsapp || "") ? `<a class="btn sec peq" href="${wa(telZap(l.whatsapp), msgCobranca(l))}" target="_blank" rel="noopener">${I("message-circle")}Cobrar no WhatsApp</a>` : ""}<button class="btn sec peq" data-a="adm-editar" data-v="${l.id}">${I("pencil")}Valor e vencimento</button><button class="btn sec peq" data-a="adm-verificar" data-v="${l.id}">${I("badge-check")}${l.verificada ? "Remover selo" : "Verificar"}</button><button class="btn sec peq" data-a="adm-destaque" data-v="${l.id}">${I("crown")}${dest ? "Destaque at\xE9 " + esc(brData(l.destaque_ate)) : "P\xF4r em destaque"}</button><button class="btn sec peq" data-a="adm-senha" data-v="${l.id}">${I("lock")}Nova senha</button>${l.status == "suspenso" ? `<button class="btn sec peq" data-a="adm-status" data-v="${l.id}|ativo">${I("check")}Reativar</button>` : `<button class="btn perigo peq" data-a="adm-status" data-v="${l.id}|suspenso">${I("ban")}Suspender</button>`}</div></details></article>`;
   };
-  const aba = Store.admAba || "inicio", abas = [["inicio", "house", "In\xEDcio"], ["lojas", "store", "Barbearias"], ["analise", "chart-column", "An\xE1lise"], ["chamados", "inbox", "Chamados"]], extra = [["financeiro", "wallet", "Mensalidades"], ["contas", "users", "Contas"], ["ajustes", "settings", "Ajustes"]], noExtra = extra.some((x) => x[0] == aba);
+  const aba = Store.admAba || "inicio", abas = [["inicio", "house", "In\xEDcio"], ["lojas", "store", "Barbearias"], ["analise", "chart-column", "An\xE1lise"]], extra = [["chamados", "inbox", "Chamados"], ["financeiro", "wallet", "Mensalidades"], ["contas", "users", "Contas"], ["ajustes", "settings", "Ajustes"]], noExtra = extra.some((x) => x[0] == aba);
   const tit = { inicio: "Vis\xE3o geral", lojas: "Barbearias", chamados: "Chamados", analise: "An\xE1lise", financeiro: "Mensalidades", contas: "Contas", ajustes: "Ajustes do app" }[aba];
   const pend = L.filter((l) => l.destaque_pedido && !(l.destaque_ate && l.destaque_ate >= hj)).length + L.filter((l) => !semCob(l) && l.vence < hj).length;
   const botAba = ([k, ic, t]) => `<button class="${aba == k ? "on" : ""}" data-a="adm-aba" data-v="${k}"${aba == k ? ' aria-current="page"' : ""}>${I(ic)}<span>${t}</span>${k == "inicio" && pend ? `<em class="adm-badge">${pend}</em><span class="sr"> para resolver</span>` : ""}${k == "chamados" && chAbertos() ? `<em class="adm-badge">${chAbertos()}</em><span class="sr"> em aberto</span>` : ""}</button>`;
   return `<div class="adm-app"><aside class="adm-lado"><div class="adm-marca"><img src="/logo.svg" width="34" height="34" alt=""><div><b translate="no">DreewSolution</b><small>Painel do dono</small></div></div>
- <nav class="adm-abas" aria-label="Se\xE7\xF5es do painel">${abas.map(botAba).join("")}<button class="adm-mais-b${noExtra ? " on" : ""}" data-a="adm-mais" aria-expanded="${!!U.admMais}">${I("menu")}<span>Mais</span></button><div class="adm-extra${U.admMais ? " ab" : ""}">${extra.map(botAba).join("")}</div></nav>
+ <nav class="adm-abas" aria-label="Se\xE7\xF5es do painel">${abas.slice(0, 2).map(botAba).join("")}<button class="adm-faz-b" data-a="adm-faz" aria-label="O que voc\xEA quer fazer?">${I("plus")}<span>Nova a\xE7\xE3o</span></button>${abas.slice(2).map(botAba).join("")}<button class="adm-mais-b${noExtra ? " on" : ""}" data-a="adm-mais" aria-expanded="${!!U.admMais}">${I("menu")}<span>Mais</span>${chAbertos() ? `<em class="adm-badge">${chAbertos()}</em><span class="sr"> chamados em aberto</span>` : ""}</button><div class="adm-extra${U.admMais ? " ab" : ""}">${extra.map(botAba).join("")}</div></nav>
  <div class="adm-pe"><a class="btn sec peq" href="/" target="_blank" rel="noopener">${I("external-link")}Ver o app</a><button class="btn sec peq" data-a="sair">${I("log-out")}Sair</button></div></aside>
  <main class="admin" id="conteudo"><header class="adm-topo"><div><small>${esc((/* @__PURE__ */ new Date()).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }))}</small><h1>${tit}</h1></div>${["inicio", "analise"].includes(aba) && Store.analise ? seloVivo() : ""}</header>
  ${aba == "inicio" ? telaAdmInicio(L) : ""}${aba == "chamados" ? telaChamados() : ""}${aba == "analise" ? telaAnalise() : ""}${aba == "contas" ? telaContas() : ""}${aba == "financeiro" ? visaoGeral() : ""}${aba == "ajustes" ? `
@@ -4492,7 +4576,7 @@ function admVendasSec(L) {
   }).join("")}</ul></section>`;
 }
 function telaAdmInicio(L) {
-  const hj = hoje(), at = L.filter((l) => !semCob(l)), fat = L.reduce((t, l) => t + +l.faturado_30d, 0), av = L.filter((l) => +l.avaliacoes > 0), na = av.reduce((t, l) => t + +l.avaliacoes, 0), nm = na ? av.reduce((t, l) => t + +l.nota * +l.avaliacoes, 0) / na : 0;
+  const hj = hoje(), at = L.filter((l) => !semCob(l)), av = L.filter((l) => +l.avaliacoes > 0), na = av.reduce((t, l) => t + +l.avaliacoes, 0), nm = na ? av.reduce((t, l) => t + +l.nota * +l.avaliacoes, 0) / na : 0;
   const dd = (l) => Math.round((D(l.vence) - D(hj)) / 864e5);
   const lst = [];
   (Store.exclusoes || []).forEach((e) => {
@@ -4519,8 +4603,9 @@ function telaAdmInicio(L) {
     g.t.push([n, t]);
     if (!g.b.includes(b)) g.b.push(b);
   });
-  return `<div class="adm-grade"><section class="painel"><div class="gl-topo"><h2>Movimento das barbearias</h2>${chipsDias()}</div>${grafMov()}</section>${caixaMes()}</div>
- <section class="kpis adm-kpis sem-ouro"><div class="kpi"><span>Barbearias ativas</span><b>${at.length}</b><em>${foraTxt(L)}</em></div><div class="kpi"><span>Clientes novos</span><b>${Store.analise ? nB(somaLojas(Store.analise.lojas || []).novos) : "\u2013"}</b><em>${(Store.admDias == null ? 30 : Store.admDias) ? `em ${Store.admDias == null ? 30 : Store.admDias} dias` : "desde o in\xEDcio"}</em></div><div class="kpi"><span>Faturamento das barbearias</span><b>${brl(fat)}</b><em>atendidos em 30 dias</em></div><div class="kpi"><span>Nota m\xE9dia</span><b>${na ? String(Math.round(nm * 10) / 10).replace(".", ",") : "\u2013"}</b><em>${na} ${na == 1 ? "avalia\xE7\xE3o" : "avalia\xE7\xF5es"}</em></div></section>
+  return `<div class="adm-grade"><section class="painel"><div class="gl-topo"><h2>Movimento das barbearias</h2>${chipsDias()}</div>${grafMov()}</section>${caixaMes()}${aneisAdm()}</div>
+ ${minisAdm()}
+ <section class="kpis adm-kpis sem-ouro"><div class="kpi"><span>Barbearias ativas</span><b>${at.length}</b><em>${foraTxt(L)}</em></div><div class="kpi"><span>Clientes novos</span><b>${Store.analise ? nB(somaLojas(Store.analise.lojas || []).novos) : "\u2013"}</b><em>${(Store.admDias == null ? 30 : Store.admDias) ? `em ${Store.admDias == null ? 30 : Store.admDias} dias` : "desde o in\xEDcio"}</em></div><div class="kpi"><span>Clube das barbearias</span><b>${Store.analise ? nB(somaLojas(Store.analise.lojas || []).assinantes) : "\u2013"}</b><em>${Store.analise ? `assinantes \xB7 ${brl(somaLojas(Store.analise.lojas || []).receita_clube)} por m\xEAs` : "assinantes"}</em></div><div class="kpi"><span>Nota m\xE9dia</span><b>${na ? String(Math.round(nm * 10) / 10).replace(".", ",") : "\u2013"}</b><em>${na} ${na == 1 ? "avalia\xE7\xE3o" : "avalia\xE7\xF5es"}</em></div></section>
  <section class="painel adm-atencao"><div class="adm-sec-t"><h3>Precisa de aten\xE7\xE3o</h3><span>${gr.length} ${gr.length == 1 ? "barbearia" : "barbearias"}</span></div>${gr.length ? `<ul>${gr.map((g, i) => `<li class="${cor[g.n]}"><div><b>${esc(g.l.name)}</b>${g.t.map(([n, t]) => `<small class="${cor[n]}"><span class="adm-dot" aria-hidden="true"></span>${n == 0 && /^Pediu/.test(t) ? t : esc(t)}</small>`).join("")}</div><div class="acoes">${g.b.map((b, k) => i || k ? sec(b) : b).join("")}</div></li>`).join("")}</ul>` : `<p class="push-ok">${I("check")}Tudo em dia. Nenhuma barbearia precisa de voc\xEA agora.</p>`}</section>
  ${controleLojas(L)}
  ${admVendasSec(L)}
@@ -5022,6 +5107,12 @@ const ACOES = {
     l.destaque_ate = data;
     toast(data ? "Em destaque at\xE9 " + brData(data) + "." : "Destaque removido.");
     R(true);
+  },
+  "adm-faz"() {
+    dlgFazAdm();
+  },
+  "adm-escolhe"(v) {
+    dlgEscolheLoja(v);
   },
   "adm-mais"() {
     U.admMais = !U.admMais;

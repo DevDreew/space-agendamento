@@ -29,6 +29,7 @@ with sync_playwright() as pw:
         a.evaluate("async()=>{await Store.sb.auth.signUp({email:'dono@teste.com',password:'senha1234'})}")
         a.evaluate("([ch,ms])=>{const s=JSON.parse(localStorage.getItem('__mockdb'));s.chamados=ch;s.chMsgs=ms;localStorage.setItem('__mockdb',JSON.stringify(s))}",[CH,MS])
         a.goto(U+'/admin');a.wait_for_timeout(1200)
+        if mob:a.click('[data-a=adm-mais]')  # no celular, Chamados fica em Mais (o + ocupou o centro da barra)
         a.click('[data-a=adm-aba][data-v=chamados]');a.wait_for_timeout(700)
         t=a.inner_text('main')
         assert 'WhatsApp do app' in t and 'Somos 3 barbeiros' in t and 'Resposta automática' in t,t[:600]
