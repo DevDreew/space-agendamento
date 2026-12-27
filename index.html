@@ -4237,7 +4237,7 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261227121245";
+const VERSAO = "20261227123332";
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
@@ -4824,7 +4824,7 @@ function guardaFoco() {
   if (a.matches("#conteudo h1[tabindex],#conteudo h2[tabindex]:not([id])")) return "@titulo";
   if (a.id) return "#" + CSS.escape(a.id);
   const q = (n) => a.hasAttribute(n) ? `[${n}=${JSON.stringify(a.getAttribute(n))}]` : "";
-  return a.dataset.a ? q("data-a") + q("data-v") : "";
+  return a.dataset.a ? q("data-a") + q("data-v") : q("data-aj-abre");
 }
 function focaTitulo() {
   const h = $("#conteudo h1") || $("#conteudo h2");

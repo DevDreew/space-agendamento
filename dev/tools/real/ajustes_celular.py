@@ -21,6 +21,8 @@ with sync_playwright() as pw:
         s=p.locator('.aj .painel').nth(i);assert s.locator('> :not(h3)').first.is_visible(),bt.nth(i).inner_text()
         assert p.evaluate('document.documentElement.scrollWidth-innerWidth')<=0,bt.nth(i).inner_text()
         bt.nth(i).focus();p.keyboard.press('Enter');assert bt.nth(i).get_attribute('aria-expanded')=='false'
+    # se a tela se redesenha sozinha, o foco do teclado continua no mesmo assunto
+    bt.nth(3).focus();p.evaluate('R()');assert p.evaluate("document.activeElement.matches('.aj-abre')")
     # salvar não fecha o assunto aberto, e ele continua aberto ao recarregar
     p.click('[data-aj-abre="Barbearia"]');p.fill('#a-nome','Space Barbearia Nova');p.click('form[data-f=casa] button[type=submit]');p.wait_for_timeout(700)
     assert p.locator('#a-nome').is_visible() and p.input_value('#a-nome')=='Space Barbearia Nova'
