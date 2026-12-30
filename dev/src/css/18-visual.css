@@ -11,6 +11,26 @@
  .cli:not(.compacto) .marca:not(.tem-capa){position:relative;padding-right:92px}
  .cli:not(.compacto) .marca:not(.tem-capa) .poste{display:block;position:absolute;right:14px;top:62px;width:44px;height:155px}
 }
+/* computador: o mesmo letreiro e o mesmo poste do celular; com foto, a capa ocupa o topo da coluna */
+@media(min-width:900px){
+ .marca{padding:28px 32px 20px;overflow-y:auto;scrollbar-width:none}.marca::-webkit-scrollbar{display:none}
+ .marca>*{flex-shrink:0}
+ .marca h1{font-size:clamp(64px,5.6vw,92px)}
+ .marca:not(.tem-capa) h1,.marca:not(.tem-capa)>small,.marca:not(.tem-capa) .marca-nota{padding-right:76px}
+ .marca:not(.tem-capa) .poste{display:block;position:absolute;right:28px;top:26px;width:54px;height:190px}
+ .marca.tem-capa{padding-top:0}
+ .marca .capa{margin:0 -32px 40px}
+ .marca .capa .fachada{width:100%;height:clamp(170px,30vh,300px);aspect-ratio:auto;border-radius:0;margin:0}
+ .logo-capa{display:block;position:absolute;left:32px;bottom:-26px;width:84px;height:84px;object-fit:cover;border-radius:var(--r3);border:3px solid var(--preto);background:var(--preto)}
+ .marca.tem-capa small:has(.logo) .logo{display:none}
+ .marca .esp{overflow:visible;flex:1 0 auto;justify-content:flex-start;padding:24px 0 16px}
+ .marca .resumo{gap:16px}.rs-h{gap:0}.rs-h li{padding:4px 0}
+ .marca .esp{order:3}
+ .cli .marca .tabbar.c{order:2;position:static;display:flex;flex-direction:row;gap:0;width:100%;margin:20px 0 0;padding:6px;border:0;border-radius:32px;background:#232120}
+ .cli .marca .tabbar.c a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;margin:0;border:0;border-radius:26px;background:none;color:#aaa398;font-size:var(--t2);font-weight:600;white-space:nowrap}
+ .cli .marca .tabbar.c a.on{background:#f5f2ec;color:#141312}.cli .marca .tabbar.c a.on svg{color:#141312}
+ .cli .marca .tabbar.c a:not(.on):hover{color:#f5f2ec}
+}
 .poste .faixa{animation:posteSobe 7s linear infinite}@keyframes posteSobe{to{transform:translateY(-40px)}}
 /* horários e preços na mesma letra do letreiro */
 .hl-c b.num,.dia b.num,.item .pr.num{font-family:var(--titulo);font-weight:800;letter-spacing:0}
