@@ -10,6 +10,8 @@ O app da loja abre o mesmo DreewSolution de https://www.dreewsolution.com.br em 
 ## 1. Colocar os 2 segredos no GitHub (uma vez)
 GitHub > repositório space-agendamento > Settings > Secrets and variables > Actions > New repository secret:
 
+No Windows, abra o arquivo `Criar-chave-do-app.bat` (fica com o Drew): ele cria a chave na pasta Documentos e copia cada valor para colar aqui.
+
 | Nome | Valor |
 | --- | --- |
 | `ANDROID_KEYSTORE_BASE64` | o texto do arquivo `ANDROID_KEYSTORE_BASE64.txt` |
