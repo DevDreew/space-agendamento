@@ -9,7 +9,7 @@ MOCK=open('mock.js').read();U='http://127.0.0.1:8765';errs=[];falhas=[]
 SP=dt.timezone(dt.timedelta(hours=-3))
 CORES=[('Ouro','#d4ab5f'),('Prata','#c9cdd3'),('Cobre','#c8794a'),('Vermelho','#e0533d'),('Azul','#4f9be8'),('Verde','#4fbf86'),('Roxo','#a685f0'),('Rosa','#ec6fa5')]
 MEDE=r'''()=>{
-const rgba=s=>{const m=String(s).match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return [p[0],p[1],p[2],p.length>3?p[3]:1]};
+const rgba=s=>{const q=String(s).match(/color\(srgb ([^)]+)\)/);if(q){const p=q[1].split(/[ \/]+/).filter(Boolean).map(Number);return [p[0]*255,p[1]*255,p[2]*255,p.length>3?p[3]:1]}const m=String(s).match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return [p[0],p[1],p[2],p.length>3?p[3]:1]};
 const lum=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
 const sobre=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3])).concat(1);
 const fundo=e=>{const camadas=[];for(let x=e;x;x=x.parentElement){const s=getComputedStyle(x);if(s.backgroundImage&&s.backgroundImage!='none'&&!/^url/.test(s.backgroundImage))return null;const c=rgba(s.backgroundColor);if(c&&c[3]>0){camadas.push(c);if(c[3]>=1)break}}

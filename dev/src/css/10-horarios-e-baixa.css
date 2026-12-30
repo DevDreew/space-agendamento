@@ -13,7 +13,7 @@
 .hl-todos b svg{width:24px;height:24px}
 .hl-todos small{color:var(--branco);font-weight:600}
 .hl-escolhido{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--ouro);border-radius:var(--r);background:var(--carvao);margin:0 0 22px}
-.hl-ic{flex:none;width:40px;height:40px;border-radius:var(--r3);background:var(--ouro);color:var(--sobre-ouro);display:flex;align-items:center;justify-content:center}
+.hl-ic{flex:none;width:40px;height:40px;border-radius:var(--r3);background:var(--vivo);color:var(--sobre-ouro);display:flex;align-items:center;justify-content:center}
 .hl-ic svg{width:20px;height:20px}
 .hl-tx{flex:1;min-width:0;display:grid}
 .hl-tx small{font-size:var(--t1);color:var(--cinza)}

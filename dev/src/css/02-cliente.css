@@ -36,7 +36,7 @@
 .bb{flex:none;display:grid;justify-items:center;align-content:start;gap:6px;width:80px;padding:4px 0;font-size:var(--t2);font-weight:600;line-height:1.2;color:var(--cinza);text-align:center;overflow-wrap:anywhere}
 .bb .av{width:60px;height:60px;border-radius:50%;background:var(--grafite);color:var(--branco);display:grid;place-items:center;font:700 var(--t5) var(--texto)}
 .bb .av svg{width:24px;height:24px}.bb:hover{color:var(--branco)}
-.bb.on{color:var(--branco)}.bb.on .av{background:var(--ouro);color:var(--sobre-ouro);box-shadow:0 0 0 3px var(--preto),0 0 0 5px var(--ouro)}
+.bb.on{color:var(--branco)}.bb.on .av{background:var(--vivo);color:var(--sobre-ouro);box-shadow:0 0 0 3px var(--preto),0 0 0 5px var(--ouro)}
 .dias{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin:0 -2px}
 .dia{flex:none;width:60px;min-height:74px;border:1px solid transparent;border-radius:var(--r);display:grid;place-content:center;text-align:center;gap:0;background:var(--tile)}
 .dia small{font-size:var(--t1);color:var(--cinza);text-transform:capitalize}
@@ -47,7 +47,7 @@
 .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .hora{min-height:50px;border:1px solid transparent;border-radius:var(--r2);font:700 var(--t4) var(--texto);letter-spacing:-.02em;font-variant-numeric:tabular-nums;;background:var(--tile)}
 .hora:hover:not(:disabled){border-color:var(--ouro)}
-.hora.on{background:var(--ouro);color:var(--sobre-ouro);border-color:var(--ouro)}
+.hora.on{background:var(--vivo);color:var(--sobre-ouro);border-color:var(--ouro)}
 .hora:disabled{color:var(--cinza);opacity:.6;border-style:dashed;text-decoration:line-through}
 .dica{font-size:var(--t2);color:var(--cinza);margin-top:12px}
 .vazio{border-radius:var(--r);background:var(--carvao);padding:var(--e6) var(--e5);text-align:center;color:var(--cinza);display:grid;gap:12px;justify-items:center}

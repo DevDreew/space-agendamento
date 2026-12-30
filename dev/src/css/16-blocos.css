@@ -1,7 +1,7 @@
 /* ---------- blocos principais ----------
    Cada tela tem um bloco amarelo cheio (.heroi, .ag-card, .hl-1, .caixa-mes, .quadro.dest). O resto é cinza e quieto. */
 .av-l{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grafite);color:var(--branco);font:600 var(--t2)/1 var(--texto)}
-.heroi{display:grid;gap:2px;margin:0 0 var(--e4);padding:var(--e5) var(--e5) var(--e4);border-radius:24px;background:var(--ouro);color:var(--sobre-ouro)}
+.heroi{display:grid;gap:2px;margin:0 0 var(--e4);padding:var(--e5) var(--e5) var(--e4);border-radius:24px;background:var(--vivo);color:var(--sobre-ouro)}
 .heroi span{font-size:var(--t3);font-weight:500}.heroi b{font:600 44px/1.1 var(--texto);letter-spacing:-.04em}.heroi p{margin:var(--e2) 0 0;font-size:var(--t2);font-weight:500}
 .heroi em{font-style:normal;font-size:var(--t2);font-weight:600;display:inline-flex;align-items:center;gap:4px}.heroi em svg{width:16px;height:16px}
 
@@ -17,7 +17,7 @@
 .tabbar a,.tabbar button{color:var(--cinza);font-weight:500}
 .tabbar .on{color:var(--branco);font-weight:600}.tabbar .on>svg{padding:0;margin:0;background:none;color:var(--ouro)}
 .tabbar.pro-b .tab-mais{align-content:center;padding:0;flex:0 0 76px}
-.tabbar.pro-b .tab-mais svg{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.4}
+.tabbar.pro-b .tab-mais svg{box-sizing:border-box;width:54px;height:54px;padding:14px;border-radius:50%;background:var(--vivo);color:var(--sobre-ouro);stroke-width:2.4}
 
 /* menu do computador: preto, item ativo branco */
 @media(min-width:900px){
@@ -33,14 +33,14 @@
 .linha:hover{background:var(--grafite)}
 .linha .av-l{background:var(--grafite)}.linha:hover .av-l{background:var(--linha)}
 .li-d{display:grid;justify-items:end;gap:2px}.linha b.t{font:600 var(--t4)/1.2 var(--texto)}
-.linha.prox{background:var(--carvao);border-radius:18px}.linha.prox .av-l{background:var(--ouro);color:var(--sobre-ouro)}
+.linha.prox{background:var(--carvao);border-radius:18px}.linha.prox .av-l{background:var(--vivo);color:var(--sobre-ouro)}
 .cli-l{padding:10px 14px;border:0;border-radius:18px;background:var(--carvao)}
 .li-d .pill{padding:0;background:none;border:0;font-size:var(--t2);min-height:0}
 .bloco>h2,.painel h3,.gl-topo h2{font-weight:600}
 .pedido,.painel,.kpis,.vazio,.leitura{border-radius:20px}
 
 /* agora: o cliente da vez é o bloco amarelo */
-.ag-card{border-radius:24px;padding:var(--e5);background:var(--ouro);color:var(--sobre-ouro)}
+.ag-card{border-radius:24px;padding:var(--e5);background:var(--vivo);color:var(--sobre-ouro)}
 .ag-card h2,.ag-card h2 small,.ag-card .ag-n small,.ag-card .ag-dep,.ag-card .ag-dep b,.ag-card .link,.ag-card .tel-zap{color:var(--sobre-ouro)}
 .ag-card h2{font-size:var(--t3);font-weight:500}
 .ag-card .ag-c{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e3)}
@@ -65,16 +65,16 @@
 @media(min-width:900px){.marca h1{font-size:44px}}
 .hl-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hl-c{border-radius:18px;min-height:76px}
-.hl-c.hl-1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;gap:0 var(--e3);min-height:104px;padding:var(--e4) var(--e5);border-radius:24px;background:var(--ouro);text-align:left}
+.hl-c.hl-1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;gap:0 var(--e3);min-height:104px;padding:var(--e4) var(--e5);border-radius:24px;background:var(--vivo);text-align:left}
 .hl-1 small,.hl-1 b,.hl-1 em{color:var(--sobre-ouro)!important}.hl-1 small{grid-column:1;font-size:var(--t3)!important;font-weight:500}.hl-1 b{grid-column:1;font:600 44px/1.05 var(--texto)!important;letter-spacing:-.04em}.hl-1 em{grid-column:2;grid-row:1/3;align-self:center;font-size:var(--t3)!important;font-weight:600}
 .hl-1:hover{background:var(--ouro-claro)}
 .tabela{gap:0;padding:var(--e1) var(--e4);border-radius:20px;background:var(--carvao)}
 .tabela .item{padding:14px 0;border:0;border-radius:0;background:none}.tabela .item+.item{border-top:1px solid var(--linha)}.tabela .item:hover{background:none}
 .item .nm{font-weight:500}.item .pr{font:600 var(--t4)/1 var(--texto)}.item.on .pr{color:var(--branco)}
-.tabela .item .ck{background:var(--grafite);color:var(--branco);border:0}.tabela .item.on .ck{background:var(--ouro);color:var(--sobre-ouro)}
+.tabela .item .ck{background:var(--grafite);color:var(--branco);border:0}.tabela .item.on .ck{background:var(--vivo);color:var(--sobre-ouro)}
 
 /* dono do app */
-.caixa-mes{background:var(--ouro);color:var(--sobre-ouro);border-radius:24px}
+.caixa-mes{background:var(--vivo);color:var(--sobre-ouro);border-radius:24px}
 .caixa-mes h2{font-weight:500;font-size:var(--t3)}.caixa-mes>b{color:var(--sobre-ouro);font-weight:600;font-size:44px;letter-spacing:-.04em}.caixa-mes>small,.caixa-mes dt{color:var(--sobre-ouro)}
 .caixa-barra{background:color-mix(in srgb,var(--sobre-ouro) 20%,transparent)}.caixa-barra i{background:var(--sobre-ouro)}
 .caixa-mes dl div{border-color:color-mix(in srgb,var(--sobre-ouro) 25%,transparent)}.caixa-mes .btn.sec{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.caixa-mes .btn.sec:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
@@ -83,7 +83,7 @@
 
 /* planos: o Pro é o bloco amarelo */
 .quadro{border:0;border-radius:24px;padding:var(--e6) var(--e5)}.qd-p b{font:600 40px/1 var(--texto);letter-spacing:-.04em}
-.quadro.dest{background:var(--ouro)!important;color:var(--sobre-ouro)}.quadro.dest :is(.qd-p,.qd-p b,li,li svg){color:var(--sobre-ouro)}
+.quadro.dest{background:var(--vivo)!important;color:var(--sobre-ouro)}.quadro.dest :is(.qd-p,.qd-p b,li,li svg){color:var(--sobre-ouro)}
 .quadro.dest .btn{background:var(--sobre-ouro);color:var(--no-bloco,#fff)}.quadro.dest .btn:hover{background:color-mix(in srgb,var(--sobre-ouro) 85%,var(--ouro))}
 
 /* números grandes com espaço natural; largura fixa só em coluna de tabela e relógio */

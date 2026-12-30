@@ -2,7 +2,7 @@
 
 Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não acumule versões antigas aqui; o histórico vai em `decisoes.md`).
 
-Última revisão: 26/12/2026
+Última revisão: 29/12/2026
 
 ## Produto
 
@@ -156,3 +156,15 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - 26/12: etapa 5 (três planos, modo Grátis, 10 dias de teste, admin SaaS) publicada com o "aprovo" do Drew: banco, cobrança e site, nessa ordem. As 3 barbearias e os 142 pedidos ficaram idênticos (conferido por md5).
 - 26/12: visual novo pedido pelo Drew ("muita cara de AI") publicado em 27/12/2026: preto, cinza neutro, amarelo `#ffc91f` em um bloco cheio por tela, letra Onest.
 - 27/12: o visual está em todas as abas do admin e no painel do barbeiro (Hoje, Agenda, Clientes, Resultados, Ajustes). Peças comuns em `dev/src/js/07-visuais.js` (anel, colunas, ícone redondo, `cheioDia`) e `dev/src/css/17-admin.css` (`.aneis`, `.acoes-r`, `.dia-res`, `.colm`). Teste: `barbeiro_visuais.py`. Cache `space-v68`, publicado em 27/12/2026 com o OK do Drew.
+
+## Visual novo, painel do dono e segurança (cache `space-v69`, migração 025, aprovado pelo Drew em 29/12/2026)
+
+- Letra própria no site: `letra-400/600/700.woff2` (Sofia Sans) e `letreiro.woff2` (Sofia Sans Extra Condensed, para nome, hora e preço). Nada vem do Google Fonts.
+- Bibliotecas no próprio site: `lib/leaflet.js` e `lib/supabase-2.45.4.js`. A CSP não libera mais unpkg nem jsDelivr. Para atualizar, troque o arquivo e o nome no `dev/build.py`.
+- Logo do app: a coruja (`coruja.svg`, `logo.svg`, ícones). Abertura: coruja e poste deitado pequeno, 40 px abaixo.
+- Camada visual em `18-visual.css` e `04-visual.js`: menu em pílula, comanda com o horário grande, tema claro ou escuro por aparelho.
+- Barbeiro: link em destaque no Hoje; em Resultados, do valor bruto ao que entrou, perdido, procura por dia e hora e pausas de almoço; em Ajustes, horário por dia em texto com Mudar e preço editável na lista.
+- Dono: custos do mês em Mensalidades; em Ajustes, cadastro de barbearias novas, modo manutenção, aviso geral e registro do que foi mudado (`admin_app_ler`, `admin_app_salvar`, `app_estado`, tabela `admin_log`).
+- Mapa: pino com nome e próximo horário livre, balão claro com endereço e preço do corte, corte primeiro na lista. O desenho das ruas ainda é o do OpenStreetMap com filtro escuro.
+- Páginas: `/termos`, `/privacidade` e `/seguranca` (como reconhecer o app oficial). Falta o CNPJ do MEI e um email de contato nelas.
+- A página da barbearia mostra "Abrindo a barbearia…" enquanto carrega; antes aparecia o cadastro de exemplo.

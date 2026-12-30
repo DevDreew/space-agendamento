@@ -1,0 +1,5 @@
+Contact: https://wa.me/5511927931815
+Expires: 2027-12-29T00:00:00.000Z
+Preferred-Languages: pt
+Canonical: https://dreewsolution.com.br/.well-known/security.txt
+Policy: https://dreewsolution.com.br/seguranca

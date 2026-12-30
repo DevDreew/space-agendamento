@@ -66,3 +66,5 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 27/12/2026 · Bloco novo no Hoje empurra a "Fila de hoje": o `atendimento.py` exige que ela comece até a 2ª tela do celular · compactar o que está acima em vez de afrouxar o teste
 - 27/12/2026 · Teste que falha "às vezes" pode ser defeito real: o redesenho da tela perdia o foco do teclado nos títulos dos Ajustes, porque `guardaFoco` não conhecia `data-aj-abre` · repetir e investigar antes de culpar a lentidão
 - 27/12/2026 · Conferir só posição e fundo do mapa não basta: borda, zoom, cor e letra herdadas tinham mudado um pouco · antes de publicar, comparar todas as peças do `.mapa-w` com a versão da `main`
+
+- **29/12/2026:** `dev/tools/real/atendimento.py` já falhava antes do visual novo ("Fila de hoje" abaixo da segunda tela quando há vez, pedidos e baixas ao mesmo tempo). O `design.py` passou a ler cor no formato `color(srgb …)`.

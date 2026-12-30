@@ -13,7 +13,7 @@
 .ajd-corpo .campo{margin:0}.ajd-corpo textarea{resize:vertical}
 .ajd-m{max-width:88%;padding:10px 12px;border-radius:var(--r3);font-size:var(--t2);line-height:1.45;overflow-wrap:anywhere}
 .ajd-m.ajd-ia{align-self:flex-start;background:var(--grafite);color:var(--branco);border-bottom-left-radius:4px}
-.ajd-m.ajd-eu{align-self:flex-end;background:var(--ouro);color:var(--sobre-ouro);border-bottom-right-radius:4px;font-weight:500}
+.ajd-m.ajd-eu{align-self:flex-end;background:var(--vivo);color:var(--sobre-ouro);border-bottom-right-radius:4px;font-weight:500}
 .ajd-m a{color:inherit;text-decoration:underline}
 .ajd-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.ajd-sug .chip{color:var(--ouro-claro);border-color:var(--ouro-apagado);font-size:var(--t2);min-height:44px}
 .ajd-digitando{display:flex;gap:4px;align-items:center}

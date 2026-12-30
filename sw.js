@@ -1,5 +1,5 @@
 // DreewSolution · notificações no celular e funcionamento com internet fraca
-const CACHE = 'space-v68';
+const CACHE = 'space-v69';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/manifest.webmanifest', '/icon-192.png'])).catch(() => {}));
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Biblioteca do banco, fontes e ícones: usa o que já tem e atualiza por trás.
-  if (u.hostname === 'cdn.jsdelivr.net' || u.hostname.endsWith('gstatic.com') || u.hostname === 'fonts.googleapis.com' || (u.origin === self.location.origin && /\.(png|webmanifest)$/.test(u.pathname))) {
+  if (u.hostname === 'cdn.jsdelivr.net' || u.hostname.endsWith('gstatic.com') || u.hostname === 'fonts.googleapis.com' || (u.origin === self.location.origin && /\.(png|svg|woff2|webmanifest)$/.test(u.pathname))) {
     e.respondWith(caches.open(CACHE).then(k => k.match(r).then(hit => {
       const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') k.put(r, res.clone()); return res; }).catch(() => hit);
       return hit || net;

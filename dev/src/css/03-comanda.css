@@ -32,10 +32,10 @@
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--carvao);border-radius:var(--r3) var(--r3) 0 0;padding-bottom:var(--base);z-index:5}
 .tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;color:var(--branco);font-size:var(--t1);font-weight:600;text-decoration:none;position:relative;min-height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tabbar .on{color:var(--ouro);font-weight:800}
-.tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:var(--r-pill);background:var(--ouro);color:var(--sobre-ouro);stroke-width:2.2}
+.tabbar .on>svg{box-sizing:content-box;padding:4px 16px;margin:-4px 0;border-radius:var(--r-pill);background:var(--vivo);color:var(--sobre-ouro);stroke-width:2.2}
 .tabbar a:active>svg,.tabbar button:active>svg{transform:scale(.92)}
 .tabbar>a>svg,.tabbar>button>svg{transition:transform .15s ease-out}
-.badge{position:absolute;top:4px;left:calc(50% + 12px);box-shadow:0 0 0 2px var(--preto);min-width:18px;height:18px;border-radius:var(--r2);background:var(--ouro);color:var(--sobre-ouro);font-size:var(--t1);font-weight:800;display:grid;place-items:center;padding:0 4px}
+.badge{position:absolute;top:4px;left:calc(50% + 12px);box-shadow:0 0 0 2px var(--preto);min-width:18px;height:18px;border-radius:var(--r2);background:var(--vivo);color:var(--sobre-ouro);font-size:var(--t1);font-weight:800;display:grid;place-items:center;padding:0 4px}
 .titulo-sec{font-size:var(--t6);margin:6px 0 2px}
 
 .campo [aria-invalid=true]{border-color:var(--ruim)}

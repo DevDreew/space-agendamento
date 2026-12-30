@@ -43,11 +43,11 @@ html=f'''<!doctype html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DreewSolution">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/letra-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/letreiro.woff2" as="font" type="font/woff2" crossorigin>
 <style>{junta('css')}</style>'''+(GA if SUPA else '')+f'''</head>
 <body>@@SPLASH@@<a class="pula" href="#conteudo">Pular para o conteúdo</a><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="tip" role="tooltip" aria-hidden="true"></div>
-''' + ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n' if SUPA else '') + f'''<script>const ICONS={json.dumps(ic,ensure_ascii=False)};
+''' + ('<script>window.supabase||document.write("<script src=/lib/supabase-2.45.4.js><\\/script>")</script>\n' if SUPA else '') + f'''<script>const ICONS={json.dumps(ic,ensure_ascii=False)};
 {js}</script></body></html>
 '''
 import re as _re

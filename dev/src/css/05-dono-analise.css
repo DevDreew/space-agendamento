@@ -3,7 +3,7 @@
 .adm-abas::-webkit-scrollbar{display:none}
 .adm-abas button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r2);font-size:var(--t2);font-weight:600;color:var(--cinza);white-space:nowrap}
 .adm-abas button:hover{color:var(--branco)}
-.adm-abas button.on{background:var(--ouro);color:var(--sobre-ouro)}
+.adm-abas button.on{background:var(--vivo);color:var(--sobre-ouro)}
 .adm-abas .i{width:18px;height:18px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .an-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}

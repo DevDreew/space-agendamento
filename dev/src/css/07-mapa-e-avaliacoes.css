@@ -21,7 +21,7 @@
 .perto-item .ok{color:var(--ok);font-weight:600}.perto-item .fe{color:var(--ruim);font-weight:600}
 .perto-item.dest{border-color:var(--ouro)}.perto-item.aqui{opacity:.75}
 .aqui-tag,.dest-tag{margin-left:8px;font-size:var(--t1);font-weight:700;padding:2px 8px;border-radius:var(--r-pill);background:var(--grafite);color:var(--cinza);vertical-align:2px}
-.dest-tag{background:var(--ouro);color:var(--sobre-ouro)}
+.dest-tag{background:var(--vivo);color:var(--sobre-ouro)}
 
 .leaflet-popup.pop-ouro .leaflet-popup-content-wrapper{border:1px solid var(--ouro);border-radius:14px;box-shadow:0 10px 30px #000c}
 .leaflet-popup.pop-ouro .leaflet-popup-tip{border:1px solid var(--ouro)}
@@ -35,7 +35,7 @@
 .pi-info li svg{width:15px;height:15px;flex:none;color:var(--ouro);margin-top:1px}
 .pi-info b{color:var(--branco)}.pi-info .ouro{color:var(--ouro-claro)}.pi-info .ok{color:var(--ok);font-weight:600}.pi-info .fe{color:var(--ruim);font-weight:600}
 .perto-item{align-items:flex-start}
-.pi-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--ouro);color:var(--sobre-ouro)}.pi-ic svg{width:20px;height:20px}
+.pi-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--vivo);color:var(--sobre-ouro)}.pi-ic svg{width:20px;height:20px}
 .pi-txt{flex:1;min-width:0}.pi-nome{font-family:var(--titulo);font-weight:800;font-size:21px;line-height:1.05;color:var(--ouro-claro);text-transform:uppercase}
 .perto-item .btn{align-self:center}
 /* avaliações e selo */

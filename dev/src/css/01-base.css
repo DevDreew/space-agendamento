@@ -1,19 +1,20 @@
 /* Sistema de design do DreewSolution. Guia e exemplos: dev/premium/etapa-3-design.md
    Preto e cinza neutros, um bloco amarelo cheio por tela e a comanda branca.
    Dourado (ou a cor da barbearia): só na ação principal, no item ativo e no número mais importante.
-   Uma família de letra só: Onest. */
+   Letra: Sofia Sans no texto e Sofia Sans Extra Condensed em nome, hora e preço, as duas no próprio site. */
+@font-face{font-family:Letra;font-weight:400 500;font-display:swap;src:url(/letra-400.woff2) format("woff2")}@font-face{font-family:Letra;font-weight:600;font-display:swap;src:url(/letra-600.woff2) format("woff2")}@font-face{font-family:Letra;font-weight:700 800;font-display:swap;src:url(/letra-700.woff2) format("woff2")}
 :root{
   /* cores: 04-cor-e-clube.js troca estas variáveis conforme o tema e a cor da barbearia */
   color-scheme:dark;--barra:#000000f2;--pend-bg:#2a2208;
   --preto:#000000;--carvao:#1a1a1a;--grafite:#2b2b2b;--tile:#262626;--linha:#333333;
   --branco:#ffffff;--cinza:#a6a6a6;
-  --ouro:#ffc91f;--ouro-claro:#ffdd70;--ouro-apagado:#454545;--sobre-ouro:#111111;--ouro-rgb:255,201,31;
+  --ouro:#ffc91f;--vivo:#ffc91f;--ouro-claro:#ffdd70;--ouro-apagado:#454545;--sobre-ouro:#111111;--ouro-rgb:255,201,31;
   --papel:#ffffff;--tinta:#151515;--tinta-2:#5d584e;
   --ok:#5fd38d;--espera:#ffc91f;--ruim:#ff8a7a;--neutro:#b0b0b0;
   --bg-ouro:color-mix(in srgb,var(--ouro) 10%,var(--carvao));--bg-ruim:color-mix(in srgb,var(--ruim) 10%,var(--carvao));
   /* letra */
-  --titulo:"Onest","Segoe UI",system-ui,sans-serif;
-  --texto:"Onest","Segoe UI",system-ui,sans-serif;
+  --titulo:Letra,"Segoe UI",system-ui,sans-serif;
+  --texto:Letra,"Segoe UI",system-ui,sans-serif;
   --t1:13px;--t2:14px;--t3:16px;--t4:18px;--t5:22px;--t6:28px;--t7:36px;--t8:48px;
   /* espaço */
   --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;--e7:32px;--e8:48px;
@@ -42,7 +43,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .aviso.erro{color:var(--ruim)}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 var(--e6);border-radius:var(--r-pill);background:var(--ouro);color:var(--sobre-ouro);font-weight:700;transition:transform .15s ease-out;text-decoration:none;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 var(--e6);border-radius:var(--r-pill);background:var(--vivo);color:var(--sobre-ouro);font-weight:700;transition:transform .15s ease-out;text-decoration:none;text-align:center}
 .btn:hover{background:var(--ouro-claro)}.btn:active{transform:scale(.98)}
 .btn:disabled{background:var(--grafite);color:var(--cinza)}.btn[aria-busy=true]{cursor:progress}
 .btn.sec{;border:1px solid transparent;color:var(--branco);background:var(--tile)}.btn.sec:hover{background:var(--grafite)}

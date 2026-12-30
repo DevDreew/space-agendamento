@@ -1,20 +1,15 @@
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
-#splash.fora{opacity:0}#splash.fora .sp-logo{transform:scale(1.08)}
-.sp-in{position:relative;display:grid;justify-items:center;gap:18px;margin-top:-6vh}
-.sp-logo{position:relative;width:120px;height:120px;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.sp-anel{position:absolute;inset:0;width:120px;height:120px;rotate:-90deg;opacity:0;animation:spAnel .9s .05s cubic-bezier(.65,0,.35,1) forwards}
-.sp-anel circle{fill:none;stroke:#ffc91f;stroke-width:1.5;stroke-linecap:round}
-.sp-logo img{position:relative;border-radius:22px;animation:spLogo .7s .15s cubic-bezier(.2,.9,.25,1.15) both}
-.sp-brilho{position:absolute;width:84px;height:84px;border-radius:22px;overflow:hidden}
-.sp-nome{margin:0;font-family:Onest,system-ui,sans-serif;font-weight:600;font-size:30px;letter-spacing:-.02em;color:#fff;display:flex}
-.sp-nome em{font-style:normal;color:#ffc91f;display:flex}
-.sp-nome span{display:inline-block;opacity:0;translate:0 10px;animation:spLetra .45s calc(.45s + var(--i)*.04s) cubic-bezier(.2,.8,.2,1) forwards}
-.sp-sub{margin:0;font:500 15px/1.3 Onest,system-ui,sans-serif;color:#a6a6a6;opacity:0;animation:spSub .6s 1s ease forwards}
-.sp-barra{position:absolute;left:50%;bottom:calc(12vh + env(safe-area-inset-bottom));translate:-50% 0;width:140px;height:2px;border-radius:2px;background:#232325;overflow:hidden}
-.sp-barra i{position:absolute;inset:0;background:#ffc91f;transform-origin:left;scale:0 1;animation:spBarra 1.7s .1s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes spAnel{from{opacity:0;transform:rotate(-120deg) scale(.86)}to{opacity:1;transform:none}}
-@keyframes spLogo{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes spLetra{to{opacity:1;translate:0 0}}
-@keyframes spSub{to{opacity:1}}
-@keyframes spBarra{to{scale:1 1}}
-@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+#splash.fora{opacity:0}
+.sp-in{display:grid;justify-items:center;margin-top:-6vh}
+.sp-poleiro{display:grid;justify-items:center;animation:spChega .5s .05s cubic-bezier(.2,.8,.2,1) both}
+.sp-poleiro img{display:block}
+.sp-poleiro .deitado{--h:8px;width:84px;margin-top:40px}
+/* poste de barbeiro deitado: preto e dourado, gira enquanto carrega */
+.deitado{position:relative;display:block;height:var(--h,16px)}
+.deitado i{position:absolute;inset:1px 5px;overflow:hidden}
+.deitado i::before{content:"";position:absolute;inset:0 0 0 -16px;background:linear-gradient(#0009,#fff5 28%,#0000 55%,#000a),repeating-linear-gradient(-45deg,#ffc91f 0 5px,#111 5px 10px);animation:poste .7s linear infinite}
+.deitado::before,.deitado::after{content:"";position:absolute;top:-1px;bottom:-1px;width:6px;border-radius:4px 2px 2px 4px;background:linear-gradient(#2a2826,#8a837a 30%,#3a3734 60%,#121111);box-shadow:inset -1px 0 #ffc91f}
+.deitado::before{left:0}.deitado::after{right:0;transform:scaleX(-1)}
+@keyframes poste{to{transform:translateX(14.142px)}}
+@keyframes spChega{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash *::before{animation:none!important}}
