@@ -181,3 +181,8 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 
 - Causa: `sw.js` guardava Termos, Privacidade, Segurança e a página de barbeiros no lugar da cópia da barbearia, e a página do mapa (`buscar.html`) nunca conferia se havia versão nova.
 - Correção: uma cópia por página; `buscar.html` leva a versão em `<meta name="versao">` (carimbada pelo build) e se atualiza sozinha, sem interromper GPS nem formulário; no máximo uma recarga por versão. Teste: `dev/tools/real/versao.py`.
+
+## 30/12/2026, publicado com o "pode aprovar" do Drew (17:04)
+- v72: correção da troca de versão e, no PC, poste, letreiro, capa e menu em pílula iguais aos do celular (18-visual.css).
+- A Barbearia Bryan não tem logo nem foto salvos; o dono envia em Aparência.
+- Voltar atrás: commit 2cc2acd (v71).
