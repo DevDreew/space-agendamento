@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Barbearias perto de você · Agende online | DreewSolution</title><link rel="canonical" href="https://www.dreewsolution.com.br/buscar"><meta property="og:url" content="https://www.dreewsolution.com.br/buscar">
+<meta name="description" content="Encontre barbearias perto de você, compare preços, veja o próximo horário livre e marque pelo celular.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DreewSolution">
+<meta property="og:title" content="Barbearias perto de você · Agende online | DreewSolution">
+<meta property="og:description" content="Compare preços, veja quem está aberto e marque seu horário pelo celular.">
+<meta property="og:image" content="https://www.dreewsolution.com.br/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DreewSolution">
+
+
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+:root{color-scheme:dark;--preto:#000000;--carvao:#1a1a1a;--carvao-2:#1a1a1a;--grafite:#2b2b2b;--linha:#333333;--linha-2:#333333;--branco:#ffffff;--cinza:#a6a6a6;--cinza-2:#a6a6a6;--ouro:#ffc91f;--ouro-claro:#ffdd70;--ouro-esc:#8a6a2e;--sobre-ouro:#111111;--ok:#5fd38d;--ruim:#ff8a7a;
+--titulo:Letra,"Segoe UI",system-ui,sans-serif;--texto:Letra,"Segoe UI",system-ui,sans-serif;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--preto);color:var(--branco);font:400 16px/1.5 var(--texto);-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+a,button,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.chip:active,.gps:active{transform:scale(.97)}
+.pular{position:absolute;left:-9999px;top:8px;z-index:3000;background:var(--vivo);color:var(--sobre-ouro);padding:10px 14px;border-radius:10px;font-weight:700}.pular:focus{left:12px}
+.rodape{margin-top:28px;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--cinza)}.rodape a{color:var(--cinza);text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px}.rodape a:hover{color:var(--ouro-claro)}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px;border-radius:6px}
+svg{flex:none}
+.topo{position:sticky;top:0;z-index:1100;background:var(--preto);border-bottom:1px solid var(--linha-2);padding-top:env(safe-area-inset-top,0px)}
+.topo-in{max-width:1120px;margin:0 auto;padding:12px 16px 10px;display:flex;flex-direction:column;gap:10px}
+.marca{display:flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-family:var(--titulo);font-weight:800;font-size:22px;line-height:1}
+.marca img{width:32px;height:32px;border-radius:9px;display:block}
+.marca b{color:var(--ouro);font-weight:800}
+.abas{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--carvao);border:1px solid var(--linha);border-radius:12px;padding:4px}
+.abas a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:6px;border-radius:9px;font-weight:600;font-size:14px;color:var(--cinza);text-decoration:none;}
+.abas a.on{color:var(--sobre-ouro)}
+.abas .trilho{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--ouro);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.abas[data-a=adicionar] .trilho{transform:translateX(100%)}
+@media (min-width:760px){.topo-in{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px}.abas{width:380px}}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.vista{animation:entra .32s ease-out}
+.vista[hidden]{display:none}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;font-weight:700;color:var(--ouro)}
+h1{font-family:var(--titulo);font-weight:800;font-size:36px;line-height:1;margin:6px 0 6px;text-wrap:balance}
+h1 span{color:var(--ouro)}
+.sub{color:var(--cinza);font-size:16px;max-width:560px}
+.busca{display:flex;align-items:center;gap:8px;margin:16px 0 4px;background:var(--carvao);border:1px solid var(--linha-2);border-radius:14px;padding:6px 6px 6px 14px;}
+.busca:focus-within{border-color:var(--ouro)}
+.busca>svg{color:var(--cinza)}
+.busca input{flex:1;min-width:0;height:44px;background:none;border:0;outline:0;font-size:16px}
+.busca input::placeholder{color:var(--cinza)}
+.busca input::-webkit-search-cancel-button{display:none}
+.gps{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:10px;background:var(--vivo);color:var(--sobre-ouro);font-weight:700;font-size:14px;white-space:nowrap}
+.gps span{display:none}
+@media (min-width:420px){.gps span{display:inline}}
+.onde{display:flex;align-items:center;gap:8px;min-height:22px;font-size:14px;color:var(--cinza);margin:6px 2px 0}
+.onde b{color:var(--branco);font-weight:600}
+.onde button{color:var(--ouro);font-weight:600;font-size:14px}
+.filtros-w{position:relative;margin:14px -16px 14px}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;border:1px solid var(--linha-2);border-radius:999px;padding:0 16px;font-size:14px;font-weight:600;color:var(--cinza);}
+.chip.on{background:var(--vivo);border-color:var(--ouro);color:var(--sobre-ouro)}
+.chip:last-child{margin-right:12px}
+@media (min-width:960px){.filtros-w{margin:14px 0}.filtros{padding:0;-webkit-mask-image:none;mask-image:none;flex-wrap:wrap}}
+.res{display:flex;flex-direction:column;gap:14px}
+.sem-mapa .mapa-w,.sem-mapa #nav-mapa{display:none}
+.aviso-mapa{margin:0;padding:14px 16px;border:1px solid var(--linha);border-radius:var(--r);color:var(--cinza,#aca89e);font-size:14px;line-height:1.45}
+.mapa-w{position:relative;height:clamp(340px,52vh,440px);border-radius:var(--r);border:1px solid var(--linha);overflow:hidden;background:#161616}
+#mapa{position:absolute;inset:0}
+.qtd{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--cinza);min-height:20px}
+.qtd b{color:var(--branco);font-weight:600}
+@media (min-width:960px){
+  .wrap{padding-top:28px}
+  h1{font-size:48px}
+  .busca-w{max-width:640px}
+  .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+  .mapa-w{order:2;position:sticky;top:96px;height:calc(100vh - 120px);max-height:720px}
+  .lista-w{order:1}
+}
+.leaflet-container{background:#1c1d21;font-family:var(--texto)}
+.leaflet-tile-pane{filter:url(#noite)}
+.leaflet-control-zoom{border:1px solid var(--ouro-esc)!important;border-radius:10px!important;overflow:hidden;box-shadow:none!important}
+.leaflet-control-zoom a{background:var(--preto)!important;color:var(--ouro)!important;border-color:var(--linha)!important;width:44px!important;height:44px!important;line-height:42px!important;font-size:18px!important}
+.leaflet-control-zoom a:hover{background:var(--grafite)!important}
+.leaflet-control-attribution{background:var(--preto)!important;color:#77736a!important;font-size:10px!important}.leaflet-control-attribution a{color:#a8a499!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--carvao)!important;color:var(--branco)!important;border:1px solid var(--ouro-esc);box-shadow:0 12px 30px rgba(0,0,0,.6)!important}
+.leaflet-popup-content-wrapper{border-radius:12px!important}
+.leaflet-popup-content{margin:12px 14px!important;font-size:13px;line-height:1.45}
+.leaflet-popup-close-button{color:var(--cinza)!important}
+.pp-n{display:block;font-family:var(--titulo);font-weight:800;font-size:19px;text-transform:uppercase;color:var(--ouro-claro);line-height:1.05;margin-bottom:4px;padding-right:12px}
+.pp-l{color:var(--cinza)}
+.pp-a{display:inline-flex;margin-top:8px;color:var(--ouro)!important;font-weight:700;text-decoration:none}
+.pino{width:36px;height:36px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--ouro);border:2px solid #0b0b0c;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.6);transition:transform .15s}
+.pino svg{transform:rotate(45deg)}
+.pino.top{width:44px;height:44px;border-color:var(--ouro-claro);box-shadow:0 0 0 3px #0b0b0c,0 4px 10px rgba(0,0,0,.6)}
+.pino.sel{transform:rotate(-45deg) scale(1.18)}
+.eu{width:18px;height:18px;border-radius:50%;background:var(--branco);border:4px solid var(--ouro);box-shadow:0 0 0 3px #0b0b0c}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px;border:1px solid var(--linha);border-radius:var(--r);background:var(--carvao);cursor:pointer}
+.card+.card{margin-top:12px}
+.card:hover,.card.sel{border-color:var(--ouro-esc);background:var(--carvao-2)}
+.card.dest{border-color:var(--ouro-esc)}
+.logo{width:52px;height:52px;border-radius:12px;background:var(--vivo);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--titulo);font-weight:900;font-size:22px;color:var(--sobre-ouro)}
+.logo img{width:100%;height:100%;object-fit:cover;background:var(--grafite)}
+.c-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.nome{font-family:var(--titulo);font-weight:800;font-size:22px;line-height:1.02;color:var(--branco);overflow-wrap:anywhere}
+.dist{flex:none;font-size:14px;font-weight:700;color:var(--sobre-ouro);background:var(--vivo);border:1px solid var(--ouro);border-radius:999px;padding:2px 9px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px}
+.tag-d{display:inline-flex;align-items:center;gap:4px;background:var(--vivo);color:var(--sobre-ouro);font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;}
+.selo-v{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ouro-claro);border:1px solid var(--ouro-esc);border-radius:999px;padding:1px 9px 1px 5px}.selo-v svg{width:14px;height:14px;color:var(--ouro)}
+.nota{display:inline-flex;align-items:center;gap:3px;font-size:14px;color:var(--cinza)}.nota b{color:var(--branco);margin-left:3px}
+.es{width:13px;height:13px;fill:#3a3326}.es.on{fill:var(--ouro)}
+.linha{display:flex;align-items:flex-start;gap:7px;font-size:14px;color:var(--cinza);margin-top:4px}
+.linha .ic{width:15px;height:15px;color:var(--ouro);margin-top:2px}
+.st-ab{color:var(--ok);font-weight:600}.st-fe{color:var(--ruim);font-weight:600}
+.prox{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--grafite);font-size:14px;color:var(--cinza)}
+.prox .ic{width:15px;height:15px;color:var(--ouro)}
+.prox b{color:var(--ouro-claro)}
+.svcs{margin-top:12px;border-top:1px solid var(--linha);padding-top:10px;display:grid;gap:5px}
+.svc{display:flex;align-items:baseline;gap:8px;font-size:14px}
+.svc .n{color:var(--branco);font-weight:500;overflow-wrap:anywhere}.svc .t{color:var(--cinza);font-size:13px;white-space:nowrap}.svc .d{flex:1;border-bottom:1px dotted var(--ouro-esc);transform:translateY(-3px);min-width:10px}.svc .p{color:var(--ouro-claro);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mais{color:var(--ouro);font-weight:600;font-size:14px;text-align:left;min-height:44px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;}
+.btn.ouro{background:var(--vivo);color:var(--sobre-ouro)}.btn.ouro:hover{filter:brightness(1.06)}
+.btn.sec{border:1px solid var(--linha-2);background:transparent;color:var(--branco)}.btn.sec:hover{background:var(--grafite)}
+.acoes .btn.ouro{flex:1 1 180px}
+.vazio{text-align:center;padding:36px 16px;color:var(--cinza);border:1px dashed var(--linha-2);border-radius:var(--r)}
+.vazio b{display:block;color:var(--branco);font-size:16px;margin-bottom:4px}
+.sk{border:1px solid var(--linha);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--carvao)}
+.sk+.sk{margin-top:12px}
+.sk i{display:block;border-radius:8px;background:var(--grafite);animation:brilho .9s ease-in-out infinite alternate}
+.sk .q{width:52px;height:52px;border-radius:12px}.sk .l1{height:20px;width:60%;margin-bottom:10px}.sk .l2{height:12px;width:85%;margin-bottom:8px}.sk .l3{height:12px;width:45%}
+@keyframes brilho{from{opacity:.5}to{opacity:1}}
+.para-barbeiro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding:18px;border-radius:var(--r);border:1px solid var(--ouro);background:var(--vivo);color:var(--sobre-ouro);text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.para-barbeiro:hover{transform:translateY(-2px)}.para-barbeiro:active{transform:scale(.98)}
+.para-barbeiro b{display:block;font-family:var(--titulo);font-weight:800;font-size:22px;}
+.para-barbeiro span{display:block;color:#2a2214;font-size:14px;font-weight:500}
+.para-barbeiro svg{color:var(--sobre-ouro)}
+.aviso{font-size:13px;color:var(--cinza);margin-top:14px}
+.add{display:grid;gap:18px}
+.pl{display:grid;gap:10px;background:var(--carvao);border:1px solid var(--linha-2);border-top:4px solid var(--ouro);border-radius:16px;padding:20px}
+.pl-preco small{display:block;color:var(--cinza);font-size:14px}
+.pl-preco b{display:block;font-family:var(--titulo);font-weight:900;font-size:58px;line-height:1;color:var(--ouro-claro);margin:4px 0}.pl-preco b span{font-size:22px;color:var(--cinza);margin-left:4px;font-weight:700}
+.btn.grande{min-height:50px;font-size:16px}
+.recursos{list-style:none;display:grid;gap:10px}
+.recursos li{display:flex;gap:12px;border:1px solid var(--linha-2);border-radius:var(--r);padding:14px 16px;background:var(--carvao)}
+.recursos li>i{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--vivo);color:var(--sobre-ouro)}
+.recursos b{display:block;font-size:16px}.recursos span{color:var(--cinza);font-size:14px}
+@media (min-width:760px){.recursos{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.add{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.add .pl{position:sticky;top:96px;order:2}}
+.lista-tit{font-family:var(--titulo);font-weight:800;font-size:28px;line-height:1;margin:0 0 2px}
+.card{position:relative;display:block;padding:18px;border:1px solid var(--linha-2);border-radius:18px;background:var(--carvao-2);transition:transform .2s;cursor:pointer}
+.card+.card{margin-top:14px}
+.card:hover,.card.sel{border-color:var(--ouro)}
+.card.dest{border-color:var(--ouro);border-width:2px}
+.card .tag-d{position:absolute;top:-1px;right:18px;border-radius:0 0 8px 8px;padding:3px 10px}
+.c-topo{display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;flex:none;border-radius:14px}
+.c-id{min-width:0;flex:1}
+.nome{display:flex;align-items:center;gap:6px;font-family:var(--titulo);font-weight:800;font-size:22px;line-height:1.02;overflow-wrap:anywhere;margin:0}
+.v-ic{display:inline-flex;color:var(--ouro)}.v-ic .vs{width:18px;height:18px}
+.c-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:14px;color:var(--cinza)}
+.c-meta .nota span{color:var(--cinza);margin-left:2px}.c-meta .nota.nova{color:var(--ouro-claro);font-weight:600}
+.c-meta .dist{background:none;border:0;padding:0;margin:0;color:var(--ouro-claro);font-weight:700;font-size:14px}
+.ponto{color:var(--cinza)}
+.c-info{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.c-info li{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--cinza)}
+.c-info .ic{width:16px;height:16px;color:var(--ouro);margin-top:2px}
+.bola{width:8px;height:8px;border-radius:50%;margin:6px 4px 0;flex:none}.bola.ab{background:var(--ok)}.bola.fe{background:var(--ruim)}
+.prox{display:flex;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border-radius:12px;background:var(--grafite);border:1px solid var(--linha-2);border-left:4px solid var(--ouro);font-size:14px;color:var(--branco)}
+.prox b{margin-left:auto;color:var(--ouro-claro);font-weight:700;white-space:nowrap}
+.prox.vazio-h{background:var(--grafite);border-color:var(--linha-2);border-left-color:var(--cinza);color:var(--cinza)}
+.prox.carregando i{display:block;height:14px;width:60%;border-radius:6px;background:#34343a;animation:brilho .9s ease-in-out infinite alternate}
+.svcs{margin-top:14px;border-top:0;padding-top:0}
+.svcs-t{font-size:13px;font-weight:700;color:var(--cinza);margin:0 0 6px}
+.acoes{display:flex;gap:10px;margin-top:16px}
+.acoes .btn.ouro{flex:1;min-height:48px;font-size:16px;border-radius:12px}
+.acoes .btn.ouro .ic{width:18px;height:18px;color:var(--sobre-ouro);margin:0}
+.btn.ic-only{width:48px;min-height:48px;padding:0;flex:none;border-radius:12px}
+.btn.ic-only .ir{width:20px;height:20px;color:var(--ouro)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%) translateY(8px);background:var(--branco);color:var(--preto);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:2000}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}:not(#splash,#splash *),:not(#splash,#splash *)::before,:not(#splash,#splash *)::after{animation:none!important}}
+/* ===== popup do mapa ===== */
+.leaflet-popup-content{min-width:200px}
+.pp-bts{display:grid;gap:8px;margin-top:12px}
+.pp-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;font:700 14px/1 var(--texto,inherit);text-decoration:none!important;text-align:center;width:100%;cursor:pointer}
+.pp-b svg{width:17px;height:17px;flex:none}
+.pp-b.ouro{background:var(--vivo);color:var(--sobre-ouro)!important}
+.pp-b.ouro:hover{filter:brightness(1.06)}
+.pp-b.sec{background:transparent;border:1px solid var(--linha-2);color:var(--branco)!important}
+.pp-b.sec:hover{background:var(--grafite)}
+/* ===== navegação GPS ===== */
+body.nav-on{overflow:hidden}
+.nav{position:fixed;inset:0;z-index:5000;background:#0b0b0c;display:flex;flex-direction:column}
+.nav[hidden]{display:none}
+#nav-mapa{position:absolute;inset:0}
+.nav-topo{position:absolute;z-index:1000;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;align-items:center;gap:14px;background:var(--carvao-2);border:1px solid var(--ouro);border-radius:16px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.nav-seta{flex:none;width:54px;height:54px;border-radius:14px;background:var(--vivo);color:var(--sobre-ouro);display:flex;align-items:center;justify-content:center}
+.nav-seta svg{width:32px;height:32px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nav-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nav-txt b{font-family:var(--titulo);font-weight:800;font-size:30px;line-height:1;color:var(--ouro-claro);font-variant-numeric:tabular-nums}
+.nav-txt span{font-size:16px;font-weight:600;color:var(--branco);line-height:1.25;overflow-wrap:anywhere}
+.nav-depois{position:absolute;z-index:1000;left:24px;top:calc(env(safe-area-inset-top,0px) + 104px);background:var(--carvao-2);border:1px solid var(--linha-2);border-top:0;border-radius:0 0 12px 12px;padding:6px 12px;font-size:13px;color:var(--cinza);max-width:calc(100% - 48px)}
+.nav-depois[hidden]{display:none}
+.nav-centro{position:absolute;z-index:1000;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 168px);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--preto);border:1px solid var(--ouro);color:var(--ouro-claro);font-weight:700;font-size:14px}
+.nav-centro[hidden]{display:none}
+.nav-centro svg{width:17px;height:17px}
+.nav-base{position:absolute;z-index:1000;left:0;right:0;bottom:0;background:var(--carvao);border-top:2px solid var(--ouro);border-radius:18px 18px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 14px);display:grid;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.nav-l1{display:flex;align-items:center;gap:12px}
+.nav-info{flex:1;min-width:0}
+.nav-info b{display:block;font-family:var(--titulo);font-weight:800;font-size:28px;line-height:1;color:var(--branco);font-variant-numeric:tabular-nums}
+.nav-info span{display:block;font-size:13px;color:var(--cinza);margin-top:4px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-fim{flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:#3a1714;border:1px solid #6b2a23;color:#ffb4a8;font-weight:700;font-size:14px}
+.nav-fim:hover{background:#4a1d19}
+.nav-l2{display:flex;align-items:center;gap:6px}.nav-cred{font-size:11px;color:var(--cinza-2);text-align:right;margin-top:-6px}.nav-cred a{color:var(--cinza-2)}
+.nav-modo{display:flex;background:var(--carvao-2);border:1px solid var(--linha);border-radius:999px;padding:3px}
+.nav-modo button{min-height:38px;padding:0 10px;border-radius:999px;font-weight:700;font-size:13px;color:var(--cinza);display:flex;align-items:center;gap:6px}
+.nav-modo button svg{width:16px;height:16px}
+.nav-modo button[aria-pressed=true]{background:var(--vivo);color:var(--sobre-ouro)}
+.nb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 11px;border-radius:999px;border:1px solid var(--linha-2);color:var(--branco);font-weight:600;font-size:13px;text-decoration:none;background:transparent}
+.nb:hover{background:var(--grafite)}
+.nb svg{width:17px;height:17px}
+.nb[aria-pressed=false]{color:var(--cinza-2)}
+.nav-l2 .esp{flex:1}
+.nav-eu{width:46px;height:46px;display:flex;align-items:center;justify-content:center}
+.nav-eu i{display:block;width:46px;height:46px;transition:transform .4s ease}
+.nav-dest{width:44px;height:44px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--ouro);border:2px solid #0b0b0c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--ouro-claro)}
+.nav-dest svg{transform:rotate(45deg);width:20px;height:20px;color:#0b0b0c}
+
+.nav-chegou{position:absolute;inset:auto 0 0 0;z-index:1100;background:var(--carvao-2);border-top:2px solid var(--ouro);border-radius:20px 20px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;display:grid;gap:10px}
+.nav-chegou[hidden]{display:none}
+.nav-chegou small{color:var(--ouro);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.nav-chegou h2{font-family:var(--titulo);font-weight:800;font-size:32px;text-transform:uppercase;line-height:1;color:var(--branco);text-wrap:balance}
+.nav-chegou .btn{width:100%}.nav-chegou .btn svg,.nav-base svg{flex:none}.nav-chegou .btn svg{width:18px;height:18px}
+@media (min-width:760px){.nav-topo{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px))}.nav-depois{left:calc(50% - 268px)}.nav-base,.nav-chegou{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);bottom:16px;border-radius:18px;border:1px solid var(--ouro-esc)}.nav-centro{bottom:200px}}
+@media (prefers-reduced-motion:reduce){.nav-seta svg,.nav-eu i{transition:none}}
+#toast{z-index:6000}
+
+/* gestos do mapa */
+.mapa-dica{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(8,8,9,.62);color:#fff;font-weight:700;font-size:15px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.mapa-dica.on{opacity:1}.mapa-dica span{display:grid;gap:4px}.mapa-dica b{font-size:16px}.mapa-dica small{font-weight:500;font-size:13px;color:#d9d4c7}
+.mapa-w.segurando{box-shadow:0 0 0 2px var(--ouro)}
+.mapa-w.segurando .leaflet-container{cursor:grabbing}
+.mapa-w .leaflet-container{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.mapa-dica{transition:none}}
+
+/* planos */
+.minhas{margin:18px 0 6px}.mb-h{font-size:14px;color:var(--cinza);margin:0 0 10px;font-weight:700}
+.mb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mb-l li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linha);border-radius:14px;background:var(--carvao)}
+.mb-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--grafite);color:var(--ouro);font-weight:800}.mb-ic img{width:100%;height:100%;object-fit:cover}
+.mb-tx{flex:1;min-width:0}.mb-tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb-tx small{display:block;color:var(--cinza);font-size:14px}
+/* sistema de design (dev/premium/etapa-3-design.md): Figtree nos textos, placa só em nome de barbearia, horário e valor; dourado só na ação principal e no item ativo */
+.marca{font:700 20px/1 var(--texto);gap:0}.marca img{margin-right:10px}.marca b{color:inherit;font-weight:700}
+.eyebrow{color:var(--cinza);font-weight:600;font-size:14px}
+h1,h2,.lista-tit{font-family:var(--texto);font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}h1 span{color:inherit}
+/* altura em pixels inteiros: com meia fração o navegador deixa linhas finas entre os quadros do mapa */
+h1{line-height:42px}.lista-tit{line-height:32px}@media (min-width:960px){h1{line-height:56px}}
+.sub{font-size:16px}
+.pl{border-top-width:1px}
+.recursos li{background:none;border-width:0 0 1px;border-radius:0;padding:14px 0}.recursos li>i{background:var(--grafite);color:var(--branco)}
+@media (min-width:760px){.recursos{column-gap:28px}}
+.anual b{color:var(--branco)}
+.rodape{align-items:center}.rodape a:hover{color:var(--branco)}
+/* o mapa e a navegação ficam com as cores de antes: o desenho deles só muda com aprovação à parte */
+.mapa-w,.nav{--preto:#0b0b0c;--carvao:#141415;--carvao-2:#1a1a1b;--grafite:#232325;--linha:#2e2b25;--linha-2:#3d382e;--branco:#f7f5f0;--cinza:#a8a499;--cinza-2:#8f8a80;}
+.nome{font-size:28px;line-height:1.05}
+.chip.on{background:var(--branco);border-color:var(--branco);color:var(--preto)}
+.gps{background:none;border:1px solid var(--linha);color:var(--branco)}.gps:hover{border-color:var(--ouro)}
+.onde button,.mais{color:var(--branco);text-decoration:underline;text-underline-offset:3px}.onde button,.qtd button{min-height:44px;font-size:14px}
+.card{border-radius:var(--r);padding:16px}.card.dest{border-width:1px}
+.c-info .ic,.btn.ic-only .ir,.v-ic{color:var(--cinza)}.v-ic{color:var(--ouro)}
+.c-meta .dist,.c-meta .nota.nova{color:var(--branco)}
+.svc .d{border-bottom-color:var(--linha)}.svc .p{color:var(--branco)}
+.prox{border-left:1px solid var(--linha)}.prox b{color:var(--branco);font:800 18px/1 var(--titulo);font-size:20px}
+.logo{background:var(--grafite);color:var(--branco)}
+.para-barbeiro{background:var(--carvao);border-color:var(--linha);color:var(--branco)}.para-barbeiro b{font-family:var(--texto);font-weight:700;font-size:18px}.para-barbeiro span{color:var(--cinza)}.para-barbeiro svg{color:var(--ouro)}.para-barbeiro:hover{border-color:var(--ouro)}
+@media (prefers-contrast:more){:root{--linha:#8f8574;--linha-2:#8f8574;--cinza:#d9d2c5}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* mesmo estilo do app: bloco se separa pela cor do fundo, botão em pílula. O mapa e a navegação (.mapa-w, .nav) não entram aqui */
+:root{--carvao:#1a1a1a;--carvao-2:#1a1a1a;--grafite:#2b2b2b}
+.topo{border-bottom-color:transparent}
+.abas{border-color:transparent;border-radius:999px}.abas a,.abas .trilho{border-radius:999px}.abas .trilho{background:var(--branco)}.abas a.on{color:var(--preto)}
+.wrap .btn,.wrap .acoes .btn.ouro{border-radius:999px;padding:0 20px}.wrap .btn.sec{border-color:transparent;background:var(--grafite)}.wrap .btn.sec:hover{background:var(--linha)}.wrap .btn.ic-only{padding:0}
+.busca{border-radius:999px;padding-left:18px}.gps{border-radius:999px;border-color:transparent;background:var(--grafite)}
+.chip{border-color:transparent;background:var(--carvao)}
+.card{border-color:transparent;border-radius:20px;padding:18px}.sk,.mb-l li{border-color:transparent;border-radius:20px}
+.logo{border-radius:50%}.prox{border-color:transparent;border-radius:14px}.prox b{font:700 16px/1.2 var(--texto)}.svc .d{border:0}
+.para-barbeiro{border-color:transparent;border-radius:20px}
+/* planos: três quadros, a pessoa lê só o quadro */
+.pl-sec{margin-top:20px}.quadros{display:grid;gap:12px;margin:0 0 12px}
+.quadro{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;background:var(--carvao);border:2px solid transparent;color:var(--branco);text-decoration:none;touch-action:manipulation;transition:transform .2s ease-out}
+.quadro.dest{border-color:var(--ouro)}.quadro:hover{transform:translateY(-3px)}.quadro:active{transform:scale(.98)}
+.quadro h3{font:700 18px/1.2 var(--texto);margin:0;color:var(--branco)}
+.qd-p{display:flex;align-items:baseline;gap:4px;margin:0;color:var(--cinza);font-size:14px}.qd-p b{font:700 30px/1 var(--texto);letter-spacing:-.02em;color:var(--branco)}
+.quadro ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;align-content:start}
+.quadro li{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.35}.quadro li svg{flex:none;margin-top:3px;color:#7ed7a4}
+.quadro li.nao,.quadro li.nao svg{color:var(--cinza)}
+.qd-b{display:grid;place-items:center;min-height:48px;border-radius:999px;background:var(--grafite);font-style:normal;font-weight:700}.quadro.dest .qd-b{background:var(--vivo);color:var(--sobre-ouro)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pl-sec .acoes-pl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--cinza);font-size:14px}.pl-sec .acoes-pl p{margin:0;max-width:60ch}
+.add{margin-top:28px;display:block!important}
+@media(max-width:759px){.quadro.dest{order:-2}.quadro:nth-child(2){order:-1}.acoes-pl .btn{width:100%}}
+@media(min-width:760px){.quadros{grid-template-columns:repeat(3,minmax(0,1fr))}.add .recursos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.quadro{transition:none}.quadro:hover{transform:none}}
+
+/* visual de blocos: igual ao app (dev/src/css/16-blocos.css) */
+h1,h2,.lista-tit,.quadro h3{font-weight:600;letter-spacing:-.03em}h1{font-size:40px;line-height:1.08}
+.quadro{border:0;border-radius:24px;padding:24px 20px}.qd-p b{font:600 40px/1 var(--texto);letter-spacing:-.04em}
+.quadro.dest{background:var(--vivo);color:var(--sobre-ouro)}.quadro.dest :is(h3,.qd-p,.qd-p b,li,li svg){color:var(--sobre-ouro)}
+.quadro.dest .qd-b{background:var(--sobre-ouro);color:#fff}
+.recursos li>i{display:none}.recursos b{font-weight:600}
+.nome,.para-barbeiro b,.marca{font-weight:600;letter-spacing:-.02em}
+@media(min-width:760px){h1{font-size:52px}}
+/* o mapa não muda sem prévia aprovada pelo Drew: aqui dentro valem as cores e letras de antes */
+.mapa-w{color:#f7f3ea;font-family:var(--texto);--preto:#0b0b0c;--carvao:#141415;--carvao-2:#1a1a1b;--grafite:#232325;--linha:#2e2b25;--linha-2:#3d382e;--branco:#f7f5f0;--cinza:#a8a499;--cinza-2:#8f8a80;--ouro:#d4ab5f;--ouro-claro:#efd59f;--ouro-esc:#8a6a2e;--sobre-ouro:#14110a;--ok:#7ed7a4;--ruim:#f39488;--titulo:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--texto:"Figtree","Segoe UI",system-ui,sans-serif;}
+</style><script>(function(){var p=location.pathname,h=location.hostname;if(/painel|admin/.test(p)||!/dreewsolution\.(com\.br|vercel\.app)$/.test(h))return;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-NZRKWW8KV1";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-NZRKWW8KV1")})();</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.dreewsolution.com.br/#org", "name": "DreewSolution", "url": "https://www.dreewsolution.com.br/buscar", "logo": "https://www.dreewsolution.com.br/icon-512.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-92793-1815", "contactType": "customer support", "availableLanguage": "Portuguese"}}, {"@type": "WebSite", "@id": "https://www.dreewsolution.com.br/#site", "name": "DreewSolution", "url": "https://www.dreewsolution.com.br/buscar", "inLanguage": "pt-BR", "publisher": {"@id": "https://www.dreewsolution.com.br/#org"}}]}</script></head>
+<style id="tema-css">
+/* tema claro ou escuro por aparelho (mesma escolha das páginas das barbearias). O mapa não muda. */
+@font-face{font-family:Letra;font-weight:400 500;font-display:swap;src:url(letra-400.woff2) format("woff2")}@font-face{font-family:Letra;font-weight:600;font-display:swap;src:url(letra-600.woff2) format("woff2")}@font-face{font-family:Letra;font-weight:700 800;font-display:swap;src:url(letra-700.woff2) format("woff2")}@font-face{font-family:Letreiro;font-weight:800;font-display:swap;src:url(letreiro.woff2) format("woff2")}
+:root{--vivo:var(--ouro)}.mapa-w,.nav{--vivo:var(--ouro)}
+main h1{font-family:Letreiro,"Arial Narrow",sans-serif;font-weight:800;font-size:clamp(50px,15vw,84px);line-height:.88;letter-spacing:-.005em}
+:root.claro{color-scheme:light;--preto:#f2f2f2;--carvao:#ffffff;--carvao-2:#ffffff;--grafite:#e6e6e6;--linha:#d6d6d6;--linha-2:#d6d6d6;--branco:#111111;--cinza:#595959;--cinza-2:#595959;--ouro:#7a5c00;--vivo:#ffc91f;--ouro-claro:#5c4500;--ok:#1d7a4b;--ruim:#b3362a}
+#tema-aviso{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 6px 0 16px;background:var(--carvao);color:var(--branco);font-size:14px;line-height:1.25}
+#tema-aviso .x{width:44px;height:44px;flex:none;color:var(--cinza);font-size:20px;background:none;border:0;cursor:pointer}
+.tema-pe{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--cinza)}
+.chave{position:relative;flex:none;width:56px;height:44px;background:none;border:0;padding:0;cursor:pointer}
+.chave::before{content:"";position:absolute;inset:7px 2px;border-radius:15px;background:var(--grafite);box-shadow:inset 0 0 0 1px var(--linha)}
+.chave i{position:absolute;top:10px;left:5px;width:24px;height:24px;border-radius:50%;background:var(--branco);color:var(--preto);display:grid;place-items:center;transition:transform .2s}
+.chave[aria-checked=true] i{transform:translateX(22px)}
+.chave svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.chave i{transition:none}}
+/* pino com nome e próximo horário */
+.leaflet-tooltip.rot{background:none;border:0;box-shadow:none;padding:0;color:#fff;font:700 15px/1.15 Letra,sans-serif;text-align:left;text-shadow:0 0 3px #111,0 0 3px #111,0 0 5px #111,0 0 9px #111;pointer-events:none}.leaflet-tooltip.rot::before{display:none}.rot small{display:block;font-size:13px;font-weight:600;color:#ffd866}.rot small.fe{color:#d0cabf}.rot.some{visibility:hidden}
+.toque{position:absolute;z-index:500;right:10px;top:10px;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:19px;background:#f5f2ec;color:#141312;font-weight:600;font-size:14px;pointer-events:none}.toque[hidden]{display:none}
+.svc .p,.prox b{font-family:Letreiro,sans-serif;font-weight:800;font-size:21px;line-height:1}
+/* dourado da marca no mapa e balão claro, como aprovado em 29/12/2026 */
+.mapa-w,.mapa-w :is(.leaflet-container,.rot,.toque,.leaflet-popup-content,.pp-b){font-family:Letra,system-ui,sans-serif}
+.mapa-w{--ouro:#ffc91f;--vivo:#ffc91f;border:0}.mapa-w .leaflet-control-zoom{border-color:#33302c!important}
+.pino{background:#ffc91f}.pino.top{border-color:#0b0b0c;box-shadow:0 0 0 2px #fff,0 4px 10px #0009}.pino.sel{box-shadow:0 0 0 2px #fff,0 4px 10px #0009}
+.mapa-w .leaflet-popup-content-wrapper,.mapa-w .leaflet-popup-tip{background:#f5f2ec!important;color:#141312!important;border:0}.mapa-w .leaflet-popup-content-wrapper{border-radius:20px!important}.mapa-w .leaflet-popup-content{font-size:15px}
+.mapa-w .pp-n{font:800 29px/1 Letreiro,sans-serif;text-transform:none;color:#141312}.mapa-w .pp-l{color:#4f4a42}.mapa-w .pp-l b{color:#141312!important}.mapa-w .pp-l .st-ab{color:#17713f}.mapa-w .pp-l .st-fe{color:#b0301f}.mapa-w .leaflet-popup-close-button{width:40px;height:40px;font:22px/40px sans-serif;color:#4f4a42!important}
+.mapa-w .pp-b{border-radius:23px;min-height:46px;font-size:16px}.mapa-w .pp-b.sec{border:0;background:#e2ddd3;color:#141312!important}.mapa-w .pp-b.sec:hover{background:#d5cfc3}
+/* ruas desenhadas na cor da marca: sem o filtro das imagens */
+.ruas .leaflet-tile-pane{filter:none}.mapa-w,.leaflet-container{background:#1b1a17}
+.nav{--ouro:#ffc91f;--ouro-claro:#ffdd70;--vivo:#ffc91f;--titulo:Letreiro,sans-serif;--texto:Letra,system-ui,sans-serif;font-family:Letra,system-ui,sans-serif}
+/* computador: busca e lista à esquerda, mapa grande à direita acompanhando a rolagem */
+@media (min-width:960px){
+ .wrap:has(#v-encontrar:not([hidden])),.topo-in{max-width:1560px}
+ #v-encontrar:not([hidden]){display:grid;grid-template-columns:440px minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:24px}
+ #v-encontrar>*{grid-column:1}#v-encontrar>.res{display:contents}#v-encontrar .lista-w{grid-column:1;order:0}
+ #v-encontrar .mapa-w{grid-column:2;grid-row:1/8;order:0;top:92px;height:calc(100vh - 116px);min-height:520px;max-height:none;border-radius:26px}
+ #v-encontrar h1{font-size:46px;line-height:46px}#v-encontrar .busca-w{max-width:none}
+}
+</style><script>try{if(localStorage.getItem('dreew-tema')=='claro')document.documentElement.classList.add('claro')}catch(e){}</script>
+<body><!--abertura--><div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-poleiro"><img src="/coruja.svg" width="106" height="130" alt=""><span class="deitado"><i></i></span></div></div></div>
+<style>#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
+#splash.fora{opacity:0}
+.sp-in{display:grid;justify-items:center;margin-top:-6vh}
+.sp-poleiro{display:grid;justify-items:center;animation:spChega .5s .05s cubic-bezier(.2,.8,.2,1) both}
+.sp-poleiro img{display:block}
+.sp-poleiro .deitado{--h:8px;width:84px;margin-top:40px}
+/* poste de barbeiro deitado: preto e dourado, gira enquanto carrega */
+.deitado{position:relative;display:block;height:var(--h,16px)}
+.deitado i{position:absolute;inset:1px 5px;overflow:hidden}
+.deitado i::before{content:"";position:absolute;inset:0 0 0 -16px;background:linear-gradient(#0009,#fff5 28%,#0000 55%,#000a),repeating-linear-gradient(-45deg,#ffc91f 0 5px,#111 5px 10px);animation:poste .7s linear infinite}
+.deitado::before,.deitado::after{content:"";position:absolute;top:-1px;bottom:-1px;width:6px;border-radius:4px 2px 2px 4px;background:linear-gradient(#2a2826,#8a837a 30%,#3a3734 60%,#121111);box-shadow:inset -1px 0 #ffc91f}
+.deitado::before{left:0}.deitado::after{right:0;transform:scaleX(-1)}
+@keyframes poste{to{transform:translateX(14.142px)}}
+@keyframes spChega{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash *::before{animation:none!important}}
+</style><script>(function(){var s=document.getElementById('splash');if(!s)return;
+// Abertura: o cliente vê a animação inteira (1,6 s) quando abre o app; voltando na mesma sessão, entra direto.
+// No painel o barbeiro vê a abertura na primeira vez do dia; nas outras vezes do dia entra direto para atender.
+var visto=false,hojeVisto=false,painel=/\/painel(\/|$)/.test(location.pathname)||/^\/admin(\/|$)/.test(location.pathname),dia=new Date().toDateString();
+try{visto=sessionStorage.getItem('dreew-abertura')=='1';sessionStorage.setItem('dreew-abertura','1')}catch(e){}
+try{hojeVisto=painel&&localStorage.getItem('dreew-abertura-dia')==dia;if(painel)localStorage.setItem('dreew-abertura-dia',dia)}catch(e){}
+var min=(visto||hojeVisto)?0:1600,t0=performance.now();function tira(){var f=min-(performance.now()-t0);if(f>0)return setTimeout(tira,f);if(s.dataset.fora)return;s.dataset.fora=1;s.classList.add('fora');setTimeout(function(){s.remove()},480)}
+if(min==0){s.remove();return}
+if(document.readyState=='complete')tira();else addEventListener('load',tira);setTimeout(function(){min=0;tira()},4000)})();
+</script><!--/abertura-->
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="/" aria-label="DreewSolution, início"><img src="logo.svg" width="32" height="32" alt="">Dreew<b>Solution</b></a>
+    <nav class="abas" aria-label="Seções" data-a="encontrar">
+      <span class="trilho" aria-hidden="true"></span>
+      <a href="#encontrar" data-aba="encontrar" class="on">Encontrar barbearia</a>
+      <a href="#adicionar" data-aba="adicionar">Adicionar barbearia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- v1.5: cores do mapa em modo noturno (grafite, ruas claras, nomes claros). Só cor; nada de comportamento. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="noite" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/><feFuncG type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/><feFuncB type="table" tableValues="0.92 0.9 0.88 0.86 0.84 0.8 0.74 0.66 0.58 0.5 0.42 0.36 0.31 0.27 0.24 0.22 0.2 0.17 0.13 0.11 0.42"/></feComponentTransfer><feColorMatrix type="matrix" values="0.95 0 0 0 0  0 0.98 0 0 0  0 0 1.06 0 0  0 0 0 1 0"/></filter></svg>
+<main class="wrap" id="conteudo" tabindex="-1">
+<section id="v-encontrar" class="vista">
+  <p class="eyebrow">Barbearias com agenda online</p>
+  <h1>Seu próximo corte <span>a um toque</span></h1>
+  <p class="sub">Compare preços, veja quem tem horário hoje e marque sem trocar mensagem.</p>
+  <section class="minhas" id="minhas" hidden aria-labelledby="mb-t"><h2 class="mb-h" id="mb-t">Minhas barbearias</h2><ul class="mb-l" id="mb-l"></ul></section>
+  <div class="busca-w">
+    <form class="busca" id="fbusca" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="CEP, bairro ou cidade…" aria-label="Buscar por CEP, bairro ou cidade">
+      <button class="gps" id="gps" type="button" aria-label="Perto de mim: usar minha localização"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Perto de mim</span></button>
+    </form>
+    <p class="onde" id="onde"></p>
+  </div>
+  <div class="filtros-w">
+    <div class="filtros" role="group" aria-label="Filtros">
+      <button class="chip" data-f="aberto" type="button" aria-pressed="false">Aberto agora</button>
+      <button class="chip" data-f="hoje" type="button" aria-pressed="false">Horário hoje</button>
+      <button class="chip" data-f="ate50" type="button" aria-pressed="false">Corte até R$ 50</button>
+      <button class="chip" data-f="nota" type="button" aria-pressed="false">Mais bem avaliadas</button>
+      <button class="chip" data-f="perto" type="button" aria-pressed="false">Até 5 km</button>
+    </div>
+  </div>
+  <div class="res">
+    <div class="mapa-w"><div id="mapa" role="region" aria-label="Mapa das barbearias"></div><p class="toque" id="toque" hidden>Toque em uma barbearia</p></div>
+    <div class="lista-w">
+      <h2 class="lista-tit" id="lista-tit">Barbearias</h2>
+      <p class="qtd" id="qtd"></p>
+      <div id="lista" style="margin-top:10px"><div class="sk"><i class="q"></i><div><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div><div class="sk"><i class="q"></i><div><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div></div>
+      <a class="para-barbeiro" href="#adicionar"><div><b>Tem uma barbearia?</b><span>Coloque ela no mapa e receba agendamentos. 10 dias grátis.</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="aviso">Sua localização é usada só para calcular a distância, neste aparelho. Ela não fica salva.</p>
+    </div>
+  </div>
+</section>
+
+<section id="v-adicionar" class="vista" hidden>
+  <p class="eyebrow">Para barbearias</p>
+  <h1>Sua barbearia <span>no app</span></h1>
+  <p class="sub">O cliente encontra sua barbearia no mapa, escolhe o serviço e o horário, e o pedido chega no seu WhatsApp. Você confirma pelo painel.</p>
+    <div class="pl-sec">
+      <div class="quadros"><a class="quadro" href="/painel?plano=gratis#cadastro"><h3>Grátis</h3><p class="qd-p"><b>R$&nbsp;0</b></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Página da barbearia</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Agenda marcada por você</span></li><li class="nao"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><span class="so-leitor">Não tem: </span>Cliente marcando sozinho</span></li><li class="nao"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><span class="so-leitor">Não tem: </span>WhatsApp automático</span></li></ul><em class="qd-b">Começar</em></a><a class="quadro" href="/painel?plano=solo#cadastro"><h3>Solo</h3><p class="qd-p"><b>R$&nbsp;69,90</b><span>/mês</span></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cliente marca pelo link</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Aviso no WhatsApp</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Barbearia no mapa</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gráficos e clube</span></li></ul><em class="qd-b">Testar 10 dias</em></a><a class="quadro dest" href="/painel?plano=barbearia#cadastro"><h3>Pro</h3><p class="qd-p"><b>R$&nbsp;89,90</b><span>/mês</span></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Até 4 barbeiros</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo do Solo</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Um link por barbeiro</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>30 dias em destaque no mapa</span></li></ul><em class="qd-b">Testar 10 dias</em></a></div>
+      <div class="acoes-pl"><p>Você cadastra o cartão e só paga depois dos 10 dias. Sem fidelidade. No plano anual, pague 10 meses e use 12.</p><a class="btn sec" href="/painel">Já tenho conta: entrar no painel</a></div>
+    </div>
+    <div class="add">
+    <ul class="recursos">
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></i><div><b>Link próprio</b><span>Um endereço só da sua barbearia para o Instagram e o WhatsApp.</span></div></li>
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b>Agenda organizada</b><span>Horários, almoço, folgas e vários barbeiros.</span></div></li>
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 7.7 19.6z"/></svg></i><div><b>Pedido no WhatsApp</b><span>Cada agendamento chega no seu número com os dados do cliente.</span></div></li>
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6M4 7h10M4 17h4"/><path d="m14 15 3 3 5-6"/></svg></i><div><b>Vários serviços</b><span>O cliente marca corte e barba juntos. O app soma tempo e valor.</span></div></li>
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><div><b>Mapa e avaliações</b><span>Apareça para quem procura barbearia perto e mostre a nota dos clientes.</span></div></li>
+      <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></i><div><b>Resultados</b><span>Atendimentos, faturamento, faltas e clientes que sumiram.</span></div></li>
+    </ul>
+  </div>
+  <p class="aviso" style="margin-top:20px">Dúvidas? Fale com a DreewSolution pelo <a href="https://wa.me/5511927931815?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20app%20de%20agendamento." target="_blank" rel="noopener">WhatsApp (11) 92793-1815</a>.</p>
+</section>
+<footer class="rodape"><span translate="no">DreewSolution</span><a href="/privacidade">Privacidade</a><a href="/termos">Termos de uso</a><a href="/seguranca">Segurança</a><a href="https://wa.me/5511927931815?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20DreewSolution%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener">Contato</a><a href="/barbearias">Agenda online para barbearias</a></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/ruas.js"></script>
+<script>
+/* Sem a biblioteca do mapa (internet fraca ou site fora do ar): a página continua funcionando, só sem o mapa. */
+if(!window.L){
+  const nada=new Proxy(function(){},{get:(a,k)=>k===Symbol.toPrimitive?()=>0:k==='then'?undefined:nada,apply:()=>nada,construct:()=>nada});
+  window.L=nada;window.SEM_MAPA=true;document.documentElement.classList.add('sem-mapa');
+  const w=document.querySelector('.mapa-w');
+  if(w)w.insertAdjacentHTML('afterend','<p class="aviso-mapa" role="status">O mapa não carregou agora. A lista de barbearias abaixo funciona normalmente.</p>');
+}
+</script>
+<script>
+const SB_URL='https://yxfhlmgxgyystthnfhfd.supabase.co',SB_KEY='sb_publishable_BrrNsjOH5oRuGHHVCEG1mA_aJeX5mbL';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const dia=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const somaDia=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dia(d)};
+const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const km=d=>d==null?'':d<1?Math.round(d*100)*10+' m':d.toFixed(1).replace('.',',')+' km';
+let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3000)};
+async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok)throw new Error(await r.text());return r.json()}
+
+const S={pos:null,onde:'',lojas:[],filtros:new Set(),prox:{},abertos:new Set(),sel:null};
+const agora=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const horarioDe=(l,k)=>{const h=l.hours&&l.hours[new Date(k+'T12:00:00').getDay()];return Array.isArray(h)?h:null};
+const fechadoDia=(l,k,b)=>(l.fechados||[]).some(f=>f.d==k&&(f.b=='todos'||(b&&f.b==b)));
+function situacao(l){const k=dia(),h=horarioDe(l,k),n=agora();
+  if(h&&!fechadoDia(l,k)&&n>=h[0]&&n<h[1]){const al=l.lunch&&n>=l.lunch[0]&&n<l.lunch[1];return al?{ab:false,t:'No almoço · volta '+hm(l.lunch[1])}:{ab:true,t:'Aberto agora · fecha '+hm(h[1])}}
+  for(let i=0;i<8;i++){const kk=somaDia(k,i),hh=horarioDe(l,kk);if(!hh||fechadoDia(l,kk))continue;if(i==0&&n>=hh[0])continue;return{ab:false,t:'Fechado · abre '+(i==0?'hoje':i==1?'amanhã':DS[new Date(kk+'T12:00:00').getDay()])+' '+hm(hh[0])}}
+  return{ab:false,t:'Fechado'}}
+async function proximoLivre(l){const k0=dia();let oc=[];try{oc=await rpc('horarios_ocupados',{p_slug:l.slug,p_de:k0,p_ate:somaDia(k0,13)})}catch(e){return null}
+  const n=agora(),st=l.step||40,bs=l.barbers||[];
+  for(let i=0;i<14;i++){const k=somaDia(k0,i),h=horarioDe(l,k);if(!h||fechadoDia(l,k))continue;const dw=new Date(k+'T12:00:00').getDay();
+    for(let s=h[0];s+st<=h[1];s+=st){if(i==0&&s<=n+10)continue;if(l.lunch&&s<l.lunch[1]&&s+st>l.lunch[0])continue;
+      for(const b of bs){if(Array.isArray(b.dias)&&b.dias.length&&!b.dias.includes(dw))continue;if(fechadoDia(l,k,b.id))continue;
+        if(!oc.some(o=>o.barber_id==b.id&&o.day==k&&o.start_min<s+st&&o.start_min+o.dur>s))return{k,s,i,b:b.name}}}}
+  return null}
+const quando=p=>p.i==0?'hoje':p.i==1?'amanhã':DS[new Date(p.k+'T12:00:00').getDay()]+' '+p.k.slice(8)+'/'+p.k.slice(5,7);
+const svg=(d,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={selo:svg('<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>','vs'),rota:svg('<path d="M3 11l19-9-9 19-2-8-8-2z"/>','ir'),pin:svg('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),rel:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),cal:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')};
+const estrelas=n=>{let h='';for(let i=1;i<=5;i++)h+=`<svg class="es${n>=i-.25?' on':''}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>`;return h};
+const selo=`<span class="selo-v">${svg('<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>','')}Verificada</span>`;
+const icTes='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#14110a" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>';
+const durTxt=m=>m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min';
+
+const mapa=L.map('mapa',{zoomControl:true,attributionControl:true,minZoom:5,maxZoom:19,zoomSnap:.5,scrollWheelZoom:false,touchZoom:true,bounceAtZoomLimits:false}).setView([-23.51,-46.88],12);
+/* Gestos do mapa: a página rola normal por cima do mapa.
+   Celular e tablet: segure o mapa por um instante (ou use dois dedos) para mover.
+   Computador: arraste com o mouse; zoom com Ctrl + rolagem (ou pelos botões + e −). */
+(()=>{const box=document.querySelector('.mapa-w'),el=mapa.getContainer(),toque=matchMedia('(pointer:coarse)').matches,mac=/Mac|iPhone|iPad/.test(navigator.platform||'');
+  const dica=document.createElement('div');dica.className='mapa-dica';dica.setAttribute('aria-hidden','true');box.appendChild(dica);
+  let tDica=0;const mostra=(t,u)=>{dica.innerHTML=`<span><b>${t}</b>${u?`<small>${u}</small>`:''}</span>`;dica.classList.add('on');clearTimeout(tDica);tDica=setTimeout(()=>dica.classList.remove('on'),1500)};
+  if(toque){
+    mapa.dragging.disable();
+    let ini=null,arm=false,timer=0,ult=null,aviso=0;
+    el.addEventListener('touchstart',e=>{clearTimeout(timer);if(e.touches.length!=1){ini=null;arm=false;box.classList.remove('segurando');return}
+      const t=e.touches[0];ini={x:t.clientX,y:t.clientY};ult={x:t.clientX,y:t.clientY};arm=false;
+      timer=setTimeout(()=>{if(!ini)return;arm=true;box.classList.add('segurando');dica.classList.remove('on');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},260)},{passive:true});
+    el.addEventListener('touchmove',e=>{if(!ini||e.touches.length!=1)return;const t=e.touches[0];
+      if(arm){e.preventDefault();mapa.panBy([ult.x-t.clientX,ult.y-t.clientY],{animate:false});ult={x:t.clientX,y:t.clientY};return}
+      if(Math.hypot(t.clientX-ini.x,t.clientY-ini.y)>10){clearTimeout(timer);ini=null;if(Date.now()-aviso>4000){aviso=Date.now();mostra('Segure o mapa para mover','ou use dois dedos')}}},{passive:false});
+    const fim=()=>{clearTimeout(timer);ini=null;arm=false;box.classList.remove('segurando')};
+    el.addEventListener('touchend',fim,{passive:true});el.addEventListener('touchcancel',fim,{passive:true});
+    el.addEventListener('contextmenu',e=>e.preventDefault());
+  }else{
+    let acum=0,quando=0;
+    el.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();acum+=e.deltaY;if(Math.abs(acum)<40&&Date.now()-quando<120)return;quando=Date.now();const z=mapa.getZoom()+(acum>0?-.5:.5);acum=0;mapa.setZoomAround(mapa.mouseEventToContainerPoint(e),Math.max(mapa.getMinZoom(),Math.min(mapa.getMaxZoom(),z)))}
+      else mostra(`${mac?'⌘':'Ctrl'} + rolagem para dar zoom`,'ou use os botões + e −')},{passive:false});
+  }
+})();
+
+mapa.attributionControl.setPrefix('');
+if(window.RUAS)RUAS(mapa);
+const camada=L.layerGroup().addTo(mapa);let euMk=null;
+
+function visiveis(){const f=S.filtros;let v=S.lojas.filter(l=>{if(f.has('aberto')&&!situacao(l).ab)return false;if(f.has('ate50')&&!(l.preco_min!=null&&l.preco_min<=50))return false;if(f.has('perto')&&!(l.dist_km!=null&&l.dist_km<=5))return false;if(f.has('hoje')){const p=S.prox[l.slug];if(!p||p.i!=0)return false}return true});
+  if(f.has('nota'))v=v.slice().sort((a,b)=>(+b.nota||0)-(+a.nota||0)||(+b.avaliacoes||0)-(+a.avaliacoes||0));return v}
+function precos(l){const sv=(l.services||[]).filter(v=>v&&v.name).map((v,i)=>[ordemSv(v.name),i,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);if(!sv.length)return'';const aberto=S.abertos.has(l.slug),ver=aberto?sv:sv.slice(0,4);
+ return`<div class="svcs" aria-label="Preços"><p class="svcs-t">Serviços e preços</p>${ver.map(v=>`<div class="svc"><span class="n">${esc(v.name)}</span><span class="t">${v.dur?durTxt(v.dur):''}</span><span class="d"></span><span class="p">${brl(v.price)}</span></div>`).join('')}${sv.length>4?`<button class="mais" type="button" data-precos="${esc(l.slug)}">${aberto?'Mostrar menos':'Ver todos os '+sv.length+' serviços'}</button>`:''}</div>`}
+function card(l){const sit=situacao(l),p=S.prox[l.slug],ini=esc((l.name||'?').trim()[0]||'?');const dest=`https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
+  const nota=+l.avaliacoes>0?`<span class="nota">${estrelas(+l.nota)}<b>${String(l.nota).replace('.',',')}</b><span>(${l.avaliacoes})</span></span>`:'<span class="nota nova">Nova no app</span>';
+  return`<article class="card${l.destaque?' dest':''}${S.sel==l.slug?' sel':''}" id="c-${esc(l.slug)}" data-sel="${esc(l.slug)}">
+  ${l.destaque?'<span class="tag-d">Destaque</span>':''}
+  <div class="c-topo"><div class="logo">${l.logo?`<img src="${esc(l.logo)}" alt="" width="56" height="56" loading="lazy">`:ini}</div>
+   <div class="c-id"><h3 class="nome">${esc(l.name)}${l.verificada?`<span class="v-ic" title="Barbearia verificada" aria-label="Verificada">${IC.selo}</span>`:''}</h3><div class="c-meta">${nota}${l.dist_km!=null?`<span class="ponto" aria-hidden="true">·</span><span class="dist">${km(l.dist_km)}</span>`:''}</div></div></div>
+  <ul class="c-info">
+   <li><span class="bola ${sit.ab?'ab':'fe'}" aria-hidden="true"></span><span class="${sit.ab?'st-ab':'st-fe'}">${esc(sit.t)}</span></li>
+   ${l.address?`<li>${IC.pin}<span>${esc(l.address).replace(/(\d{5})-(\d{3})/,'$1&#8209;$2')}</span></li>`:''}
+  </ul>
+  ${p===undefined?'<div class="prox carregando"><i></i></div>':p?`<div class="prox">${IC.cal}<span>Próximo horário livre</span><b>${quando(p)}, ${hm(p.s)}</b></div>`:'<div class="prox vazio-h">Agenda cheia nas próximas 2 semanas</div>'}
+  ${precos(l)}
+  <div class="acoes"><a class="btn ouro" href="/${encodeURIComponent(l.slug)}">${IC.cal}Agendar horário</a>${l.lat!=null?`<button type="button" class="btn sec ic-only" data-ir="${esc(l.slug)}" aria-label="Ir até ${esc(l.name)} com GPS" title="Ir até lá com GPS">${IC.rota}</button>`:`<a class="btn sec ic-only" href="${dest}" target="_blank" rel="noopener" aria-label="Como chegar em ${esc(l.name)}" title="Como chegar">${IC.rota}</a>`}</div></article>`}
+let ajustou=false;
+function desenha(){const v=visiveis();
+  $('#lista-tit').textContent=S.pos?'Perto de você':'Barbearias';
+  $('#qtd').innerHTML=S.lojas.length?`<span><b>${v.length}</b> ${v.length==1?'barbearia':'barbearias'}${S.pos?' em até 60 km':' com agenda online'}</span>${S.filtros.size?'<button type="button" id="limpa" style="color:var(--ouro);font-weight:600;font-size:13px">Limpar filtros</button>':''}`:'';
+  $('#lista').innerHTML=!S.lojas.length?`<div class="vazio"><b>Nenhuma barbearia ${S.pos?'perto de você ainda':'cadastrada ainda'}</b>Conhece uma? Mostre o app para ela.</div>`:v.length?v.map(card).join(''):'<div class="vazio"><b>Nada com esses filtros</b>Tente tirar algum filtro.</div>';
+  const lb=$('#limpa');if(lb)lb.onclick=()=>{S.filtros.clear();document.querySelectorAll('.chip').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});desenha()};
+  camada.clearLayers();const pts=[];
+  v.forEach(l=>{if(l.lat==null)return;const sel=S.sel==l.slug,t=l.destaque?44:36;const ic=L.divIcon({className:'',html:`<div class="pino${l.destaque?' top':''}${sel?' sel':''}">${icTes}</div>`,iconSize:[t,t],iconAnchor:[Math.round(t*.15),t],popupAnchor:[Math.round(t*.35),-t+4]});
+    const p=S.prox[l.slug],sit=situacao(l);
+    L.marker([l.lat,l.lng],{icon:ic,zIndexOffset:sel?3000:l.destaque?1000:0,title:l.name,riseOnHover:true}).bindPopup(`<span class="pp-n">${esc(l.name)}</span><span class="pp-l">${l.dist_km!=null?km(l.dist_km)+' · ':''}<span class="${sit.ab?'st-ab':'st-fe'}">${esc(sit.t)}</span>${l.address?'<br>'+esc(l.address):''}${(c=>c?'<br>Corte: <b>'+brl(c.price)+'</b>':l.preco_min!=null?'<br>A partir de '+brl(l.preco_min):'')((l.services||[]).find(v=>v&&ordemSv(v.name)<2))}${p?`<br>Próximo livre: <b style="color:var(--ouro-claro)">${quando(p)}, ${hm(p.s)}</b>`:''}</span><div class="pp-bts"><a class="pp-b ouro" href="/${encodeURIComponent(l.slug)}">${IC.cal}Agendar horário</a><button type="button" class="pp-b sec" data-ir="${esc(l.slug)}">${IC.rota}Ir até lá com GPS</button></div>`,{maxWidth:Math.min(260,Math.max(200,mapa.getSize().x-56)),autoPanPaddingTopLeft:[12,56],autoPanPaddingBottomRight:[12,28],keepInView:false}).on('click',()=>marca(l.slug)).bindTooltip(`${esc(l.name)}<small class="${sit.ab?'':'fe'}">${p?'Livre '+quando(p)+' '+hm(p.s):sit.ab?'Aberto agora':'Fechado'}</small>`,{permanent:true,direction:'right',className:'rot',offset:[l.destaque?34:28,l.destaque?-26:-21],interactive:false}).addTo(camada);pts.push([l.lat,l.lng])});
+  $('#toque').hidden=!v.some(l=>l.lat!=null)||!!S.sel||!!window.SEM_MAPA;setTimeout(arrumaNomes,0);
+  if(S.pos)pts.push([S.pos.lat,S.pos.lng]);
+  if(!ajustou&&pts.length){ajustou=true;if(pts.length>1)mapa.fitBounds(pts,{paddingTopLeft:[56,64],paddingBottomRight:[56,36],maxZoom:15});else mapa.setView(pts[0],15)}}
+/* nome que bate em outro nome some; volta quando a pessoa aproxima o mapa */
+function arrumaNomes(){const ok=[];const nomes=[];camada.eachLayer(k=>{const t=k.getTooltip&&k.getTooltip(),e=t&&t.getElement();if(e&&e.isConnected)nomes.push(e)});nomes.forEach(e=>{e.classList.remove('some');e.style.marginLeft='';let r=e.getBoundingClientRect();const m=document.getElementById('mapa').getBoundingClientRect();if(r.right>m.right-4&&r.left-m.left>r.width+50){e.style.marginLeft=-(r.width+58)+'px';e.style.textAlign='right';r=e.getBoundingClientRect()}else e.style.textAlign='';if(ok.some(o=>r.left<o.right+4&&r.right>o.left-4&&r.top<o.bottom+2&&r.bottom>o.top-2))e.classList.add('some');else ok.push(r)})}
+if(!window.SEM_MAPA)mapa.on('zoomend moveend',arrumaNomes);
+/* corte primeiro: é o que quase todo mundo procura. A ordem do resto não muda */
+const ordemSv=n=>{const t=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();return t=='corte'?0:/^corte\b/.test(t)&&!/[+]| e /.test(t)?1:t=='barba'?2:/^corte.*barba/.test(t)?3:4};
+function marca(slug){S.sel=slug;$('#toque').hidden=true;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.sel==slug))}
+async function carrega(){try{S.lojas=await rpc('busca_barbearias',S.pos?{p_lat:S.pos.lat,p_lng:S.pos.lng,p_raio_km:60}:{})}catch(e){$('#lista').innerHTML='<div class="vazio"><b>Não foi possível carregar agora</b>Verifique a internet e tente de novo.</div>';return}
+  ajustou=false;desenha();for(const l of S.lojas.slice(0,20)){if(S.prox[l.slug]!==undefined)continue;proximoLivre(l).then(p=>{S.prox[l.slug]=p;desenha()})}}
+let euCirc=null;
+function marcaEu(){if(!S.pos){if(euMk)euMk.remove();if(euCirc)euCirc.remove();euMk=euCirc=null;return}
+  if(euMk)euMk.setLatLng([S.pos.lat,S.pos.lng]);else euMk=L.marker([S.pos.lat,S.pos.lng],{icon:L.divIcon({className:'',html:'<div class="eu"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:'Você',interactive:false,keyboard:false,zIndexOffset:2000}).addTo(mapa);
+  const acc=S.gps&&S.pos.acc?Math.min(S.pos.acc,300):0;if(acc>15){if(euCirc)euCirc.setLatLng([S.pos.lat,S.pos.lng]).setRadius(acc);else euCirc=L.circle([S.pos.lat,S.pos.lng],{radius:acc,color:'#d4ab5f',weight:1,opacity:.6,fillOpacity:.08,interactive:false}).addTo(mapa)}else if(euCirc){euCirc.remove();euCirc=null}}
+function defineOnde(t){S.onde=t;$('#onde').innerHTML=t?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4ab5f" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perto de <b>${esc(t)}</b></span><button type="button" id="tira">Limpar</button>`:'';const b=$('#tira');if(b)b.onclick=()=>{paraDeAcompanhar();S.pos=null;defineOnde('');$('#q').value='';marcaEu();carrega()}}
+$('#gps').onclick=()=>{if(!navigator.geolocation)return toast('Seu navegador não libera localização. Digite o CEP.');toast('Buscando sua localização…');
+  navigator.geolocation.getCurrentPosition(p=>{S.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};S.gps=true;defineOnde('você');marcaEu();carrega();acompanha()},()=>toast('Não foi possível pegar a localização. Libere no navegador ou digite o CEP.'),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
+/* Tempo real: com o GPS ligado, a posição e as distâncias acompanham o cliente andando. */
+const kmEntre=(a,b)=>{const R=x=>x*Math.PI/180,dl=R(b.lat-a.lat),dn=R(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(R(a.lat))*Math.cos(R(b.lat))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+let vigia=null,ultCarga=null;
+function acompanha(){if(vigia!=null||!navigator.geolocation)return;ultCarga={lat:S.pos.lat,lng:S.pos.lng};
+  vigia=navigator.geolocation.watchPosition(p=>{if(!S.gps)return;const n={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};if(S.pos&&kmEntre(S.pos,n)<.04)return;S.pos=n;marcaEu();
+    if(ultCarga&&kmEntre(ultCarga,n)>2){ultCarga={lat:n.lat,lng:n.lng};carrega();return}
+    for(const l of S.lojas)if(l.lat!=null)l.dist_km=+kmEntre(n,{lat:+l.lat,lng:+l.lng}).toFixed(2);S.lojas.sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)||(a.dist_km??1e9)-(b.dist_km??1e9));desenha()},()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:30000})}
+function paraDeAcompanhar(){if(vigia!=null){navigator.geolocation.clearWatch(vigia);vigia=null}S.gps=false}
+/* Aberto ou fechado muda com o relógio: atualiza a cada minuto; horários livres e barbearias novas a cada 5 minutos. */
+setInterval(()=>{if(document.visibilityState=='visible'&&S.lojas&&S.lojas.length)desenha()},60000);
+setInterval(()=>{if(document.visibilityState=='visible'){S.prox={};carrega()}},300000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.lojas&&S.lojas.length)desenha()});
+const nom=async q=>{try{const r=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=br&limit=1&addressdetails=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'pt-BR'}})).json();return r[0]||null}catch(e){return null}};
+$('#q').addEventListener('input',e=>{const v=e.target.value;if(/^\d{5,}-?\d*$/.test(v)){const d=v.replace(/\D/g,'').slice(0,8);e.target.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d}});
+$('#fbusca').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return toast('Digite um CEP, bairro ou cidade.');$('#q').blur();toast('Procurando…');let lat=null,lng=null,nome=q;const c=q.replace(/\D/g,'');
+  try{if(/^\d{8}$/.test(c)&&/^[\d\s-]+$/.test(q)){const j=await(await fetch('https://brasilapi.com.br/api/cep/v2/'+c)).json();const co=j&&j.location&&j.location.coordinates;if(co&&co.latitude){lat=+co.latitude;lng=+co.longitude}
+      if(lat==null&&j&&j.city){let r=await nom([j.street,j.neighborhood,j.city+' - '+j.state].filter(Boolean).join(', '));if(!r)r=await nom((j.neighborhood?j.neighborhood+', ':'')+j.city+' - '+j.state);if(r){lat=+r.lat;lng=+r.lon}}
+      nome=[j&&j.neighborhood,j&&j.city].filter(Boolean).join(', ')||q}
+    else{const r=await nom(q);if(r){lat=+r.lat;lng=+r.lon;const a=r.address||{};nome=[a.suburb||a.neighbourhood||a.quarter,a.city||a.town||a.municipality].filter(Boolean).join(', ')||q}}
+    if(lat==null)return toast('Não encontramos esse local. Confira e tente de novo.');paraDeAcompanhar();S.pos={lat,lng};defineOnde(nome);marcaEu();carrega()}catch(err){toast('Não encontramos esse local. Confira e tente de novo.')}};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f=='perto'&&!S.pos)return toast('Use sua localização ou digite o CEP para filtrar por distância.');S.filtros.has(f)?S.filtros.delete(f):S.filtros.add(f);b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));desenha()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-precos]');if(b){const k=b.dataset.precos;S.abertos.has(k)?S.abertos.delete(k):S.abertos.add(k);desenha();return}
+  const c=e.target.closest('.card');if(c&&!e.target.closest('a,button')){const l=S.lojas.find(x=>x.slug==c.dataset.sel);if(l&&l.lat!=null){marca(l.slug);desenha();mapa.flyTo([l.lat,l.lng],Math.max(mapa.getZoom(),15),{duration:.5});if(innerWidth<960)document.querySelector('.mapa-w').scrollIntoView({behavior:'smooth',block:'center'})}}});
+function aba(){const a=location.hash=='#adicionar'?'adicionar':'encontrar';$('.abas').dataset.a=a;document.querySelectorAll('.abas a').forEach(x=>{x.classList.toggle('on',x.dataset.aba==a);if(x.dataset.aba==a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('#v-encontrar').hidden=a!='encontrar';$('#v-adicionar').hidden=a!='adicionar';if(a=='encontrar')setTimeout(()=>mapa.invalidateSize(),60);document.title=a=='adicionar'?'DreewSolution · Adicione sua barbearia':'DreewSolution · Encontre sua barbearia'}
+addEventListener('hashchange',()=>{aba();scrollTo({top:0})});aba();
+addEventListener('resize',()=>mapa.invalidateSize());
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+/* ===== GPS dentro do app: leva o cliente até a barbearia, com a rota desenhada e instruções em português ===== */
+const NAV={l:null,modo:'carro',pos:null,ult:null,head:null,rota:null,cum:[],total:0,dur:0,passos:[],seguir:true,watch:null,lock:null,voz:true,falou:{},ultRota:0,fora:0,buscando:false,chegou:false,mapa:null,linha:null,casca:null,eu:null,dest:null,aberto:false};
+const RT={carro:'https://routing.openstreetmap.de/routed-car/route/v1/driving/',pe:'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'};
+const R2=x=>x*Math.PI/180;
+const dist=(a,b)=>{const dl=R2(b[0]-a[0]),dn=R2(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(R2(a[0]))*Math.cos(R2(b[0]))*Math.sin(dn/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
+const rumo=(a,b)=>{const y=Math.sin(R2(b[1]-a[1]))*Math.cos(R2(b[0])),x=Math.cos(R2(a[0]))*Math.sin(R2(b[0]))-Math.sin(R2(a[0]))*Math.cos(R2(b[0]))*Math.cos(R2(b[1]-a[1]));return(Math.atan2(y,x)*180/Math.PI+360)%360};
+const nsv=(p,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${c}>${p}</svg>`;
+const NIC={seta:'<path d="M12 20V5"/><path d="m5 11 7-7 7 7"/>',volta:'<path d="M9 20V9a5 5 0 0 1 10 0v2"/><path d="m5 16 4 4 4-4"/>',rot:'<circle cx="12" cy="12" r="5"/><path d="M12 7V2"/><path d="m9 4 3-2 3 2"/>',chegada:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',carro:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',pe:'<circle cx="13" cy="4" r="2"/><path d="m9 21 2-6 3 3v3"/><path d="m8 12 3-4 3 2 3 1"/><path d="m11 15-1-4"/>',voz:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/>',mudo:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',mira:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>',tes:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>'};
+const ANG={straight:0,'slight right':45,right:90,'sharp right':135,uturn:180,'sharp left':-135,left:-90,'slight left':-45};
+const LADO={left:'à esquerda','slight left':'levemente à esquerda','sharp left':'bem à esquerda',right:'à direita','slight right':'levemente à direita','sharp right':'bem à direita',straight:'em frente',uturn:'em retorno'};
+const mts=m=>m<1000?(m<100?Math.max(10,Math.round(m/10)*10):Math.round(m/50)*50)+' m':(m/1000).toFixed(1).replace('.',',')+' km';
+const fala=m=>m<1000?(m<100?Math.max(10,Math.round(m/10)*10):Math.round(m/50)*50)+' metros':(m/1000).toFixed(1).replace('.',',').replace(',0','')+' quilômetros';
+const tempo=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const relogio=s=>new Date(Date.now()+s*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function frase(p){const n=p.nome?` na ${p.nome}`:'',m=p.mod||'straight';
+  switch(p.tipo){
+    case'arrive':return`Chegada na ${NAV.l.name}`;
+    case'roundabout':case'rotary':case'roundabout turn':return`Na rotatória, pegue a ${p.saida||1}ª saída`+(p.nome?` para ${p.nome}`:'');
+    case'fork':return`Na bifurcação, fique ${m.includes('left')?'à esquerda':'à direita'}`+(p.nome?` para ${p.nome}`:'');
+    case'merge':return`Entre ${m.includes('left')?'à esquerda':'à direita'}${n}`;
+    case'on ramp':return`Pegue o acesso ${m.includes('left')?'à esquerda':'à direita'}`+(p.nome?` para ${p.nome}`:'');
+    case'off ramp':return`Pegue a saída ${m.includes('left')?'à esquerda':'à direita'}`+(p.nome?` para ${p.nome}`:'');
+    case'continue':case'new name':return m=='straight'?`Siga em frente${n}`:`Continue ${LADO[m]||''}${n}`;
+    default:if(m=='uturn')return`Faça o retorno${n}`;if(m=='straight')return`Siga em frente${n}`;return`Vire ${LADO[m]||''}${n}`}}
+function icone(p){if(!p)return nsv(NIC.seta);if(p.tipo=='arrive')return nsv(NIC.chegada);if(/roundabout|rotary/.test(p.tipo))return nsv(NIC.rot);if(p.mod=='uturn')return nsv(NIC.volta);return nsv(NIC.seta,`style="transform:rotate(${ANG[p.mod||'straight']||0}deg)"`)}
+function falar(t){if(!NAV.voz||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.04;const v=speechSynthesis.getVoices().find(v=>/^pt(-|_)BR/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function montaNav(){if(NAV.mapa)return;
+  const d=document.createElement('div');d.id='nav';d.className='nav';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','GPS até a barbearia');
+  d.innerHTML=`<div id="nav-mapa" role="region" aria-label="Mapa com a rota"></div>
+  <div class="nav-topo"><div class="nav-seta" id="nav-seta">${nsv(NIC.seta)}</div><div class="nav-txt" aria-live="polite"><b id="nav-dist">—</b><span id="nav-inst">Buscando sua localização…</span></div></div>
+  <div class="nav-depois" id="nav-depois" hidden></div>
+  <button type="button" class="nav-centro" id="nav-centro" hidden>${nsv(NIC.mira)}Centralizar</button>
+  <div class="nav-base" id="nav-base">
+    <div class="nav-l1"><div class="nav-info"><b id="nav-eta">—</b><span id="nav-resto">Calculando a rota</span></div><button type="button" class="nav-fim" id="nav-fim">Encerrar</button></div>
+    <div class="nav-l2"><div class="nav-modo" role="group" aria-label="Como você vai"><button type="button" data-m="carro" aria-pressed="true">${nsv(NIC.carro)}Carro</button><button type="button" data-m="pe" aria-pressed="false">${nsv(NIC.pe)}A pé</button></div>
+      <span class="esp"></span><button type="button" class="nb" id="nav-voz" aria-pressed="true" aria-label="Voz ligada">${nsv(NIC.voz)}</button><a class="nb" id="nav-waze" target="_blank" rel="noopener">Waze</a><a class="nb" id="nav-gm" target="_blank" rel="noopener">Maps</a></div>
+    <div class="nav-cred">Mapa e rota: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+  </div>
+  <div class="nav-chegou" id="nav-chegou" hidden><small>Você chegou</small><h2 id="nav-chegou-n"></h2><a class="btn ouro" id="nav-agendar">${IC.cal}Agendar horário</a><button type="button" class="btn sec" id="nav-sair">Fechar o GPS</button></div>`;
+  document.body.appendChild(d);
+  NAV.mapa=L.map('nav-mapa',{zoomControl:false,attributionControl:false,minZoom:5,maxZoom:19,zoomSnap:.25}).setView([-23.51,-46.88],15);
+  if(window.RUAS)RUAS(NAV.mapa);
+  NAV.mapa.on('dragstart',()=>{NAV.seguir=false;$('#nav-centro').hidden=false});
+  $('#nav-centro').onclick=()=>{NAV.seguir=true;$('#nav-centro').hidden=true;if(NAV.pos)NAV.mapa.flyTo(NAV.pos,Math.max(NAV.mapa.getZoom(),17),{duration:.6})};
+  $('#nav-fim').onclick=()=>history.state&&history.state.nav?history.back():fechaNav();
+  $('#nav-sair').onclick=$('#nav-fim').onclick;
+  $('#nav-voz').onclick=e=>{NAV.voz=!NAV.voz;const b=e.currentTarget;b.setAttribute('aria-pressed',NAV.voz);b.setAttribute('aria-label',NAV.voz?'Voz ligada':'Voz desligada');b.innerHTML=nsv(NAV.voz?NIC.voz:NIC.mudo);if(!NAV.voz&&'speechSynthesis' in window)speechSynthesis.cancel();try{localStorage.setItem('gps_voz',NAV.voz?'1':'0')}catch(e){}};
+  d.querySelectorAll('.nav-modo button').forEach(b=>b.onclick=()=>{if(NAV.modo==b.dataset.m)return;NAV.modo=b.dataset.m;d.querySelectorAll('.nav-modo button').forEach(x=>x.setAttribute('aria-pressed',x==b));links();try{localStorage.setItem('gps_modo',NAV.modo)}catch(e){}if(NAV.pos)tracaRota(true)});
+  d.addEventListener('keydown',e=>{if(e.key=='Escape')$('#nav-fim').click()})}
+function links(){const l=NAV.l;$('#nav-waze').href=`https://waze.com/ul?ll=${l.lat},${l.lng}&navigate=yes`;$('#nav-gm').href=`https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}&travelmode=${NAV.modo=='pe'?'walking':'driving'}`}
+async function trava(){try{if('wakeLock' in navigator&&document.visibilityState=='visible')NAV.lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(NAV.aberto&&document.visibilityState=='visible')trava()});
+function navegar(slug){const l=S.lojas.find(x=>x.slug==slug);if(!l||l.lat==null)return toast('Essa barbearia ainda não marcou o endereço no mapa.');
+  montaNav();mapa.closePopup();Object.assign(NAV,{l,rota:null,cum:[],passos:[],falou:{},fora:0,chegou:false,seguir:true,buscando:false,head:null,ult:null});
+  try{NAV.modo=localStorage.getItem('gps_modo')||'carro';NAV.voz=localStorage.getItem('gps_voz')!='0'}catch(e){}
+  const n=$('#nav');n.querySelectorAll('.nav-modo button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==NAV.modo));const vb=$('#nav-voz');vb.setAttribute('aria-pressed',NAV.voz);vb.innerHTML=nsv(NAV.voz?NIC.voz:NIC.mudo);
+  links();$('#nav-chegou').hidden=true;$('#nav-base').hidden=false;$('#nav-centro').hidden=true;$('#nav-depois').hidden=true;$('#nav-dist').textContent='—';$('#nav-inst').textContent='Buscando sua localização…';$('#nav-eta').textContent='—';$('#nav-resto').textContent=l.name;$('#nav-seta').innerHTML=nsv(NIC.seta);
+  n.hidden=false;document.body.classList.add('nav-on');NAV.aberto=true;history.pushState({nav:1},'');
+  setTimeout(()=>{NAV.mapa.invalidateSize();NAV.mapa.setView([l.lat,l.lng],16);$('#nav-fim').focus()},30);
+  if(NAV.dest)NAV.dest.remove();NAV.dest=L.marker([l.lat,l.lng],{icon:L.divIcon({className:'',html:`<div class="nav-dest">${nsv(NIC.tes)}</div>`,iconSize:[44,44],iconAnchor:[6,44]}),title:l.name,interactive:false,keyboard:false}).addTo(NAV.mapa);
+  [NAV.linha,NAV.casca].forEach(x=>x&&x.remove());NAV.linha=NAV.casca=null;trava();
+  if(S.pos)posicao({coords:{latitude:S.pos.lat,longitude:S.pos.lng,heading:null,speed:null}});
+  if(!navigator.geolocation){semGps();return}
+  NAV.watch=navigator.geolocation.watchPosition(posicao,e=>{if(!NAV.pos)semGps(e&&e.code==1)},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
+function semGps(negou){$('#nav-dist').textContent='GPS';$('#nav-inst').textContent=negou?'Libere a localização para o GPS funcionar, ou abra no Waze ou no Maps.':'Não foi possível achar sua localização. Abra no Waze ou no Maps.';$('#nav-resto').textContent=NAV.l.name}
+function fechaNav(){NAV.aberto=false;if(NAV.watch!=null)navigator.geolocation.clearWatch(NAV.watch);NAV.watch=null;try{NAV.lock&&NAV.lock.release()}catch(e){}NAV.lock=null;if('speechSynthesis' in window)speechSynthesis.cancel();const n=$('#nav');if(n)n.hidden=true;document.body.classList.remove('nav-on')}
+addEventListener('popstate',()=>{if(NAV.aberto)fechaNav()});
+function posicao(g){if(!NAV.aberto)return;const p=[g.coords.latitude,g.coords.longitude];
+  if(g.coords.heading!=null&&!isNaN(g.coords.heading)&&(g.coords.speed||0)>1)NAV.head=g.coords.heading;else if(NAV.ult&&dist(NAV.ult,p)>4)NAV.head=rumo(NAV.ult,p);
+  if(!NAV.ult||dist(NAV.ult,p)>4)NAV.ult=p;NAV.pos=p;
+  const seta=`<i style="transform:rotate(${NAV.head||0}deg)"><svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="20" fill="#0b0b0c" stroke="#d4ab5f" stroke-width="2"/><path d="M23 8 34 34 23 28 12 34z" fill="#d4ab5f" stroke="#f7f5f0" stroke-width="2.5" stroke-linejoin="round"/></svg></i>`;
+  if(!NAV.eu)NAV.eu=L.marker(p,{icon:L.divIcon({className:'',html:`<div class="nav-eu">${seta}</div>`,iconSize:[46,46],iconAnchor:[23,23]}),interactive:false,keyboard:false,zIndexOffset:3000}).addTo(NAV.mapa);
+  else{NAV.eu.setLatLng(p);const i=NAV.eu.getElement()&&NAV.eu.getElement().querySelector('i');if(i&&NAV.head!=null)i.style.transform=`rotate(${NAV.head}deg)`}
+  if(!NAV.rota){if(!NAV.buscando)tracaRota(false);return}
+  progresso(p)}
+async function tracaRota(nova){const l=NAV.l,p=NAV.pos;if(!p)return;NAV.buscando=true;NAV.ultRota=Date.now();if(nova)$('#nav-inst').textContent='Calculando a rota…';
+  try{const r=await fetch(`${RT[NAV.modo]}${p[1]},${p[0]};${l.lng},${l.lat}?overview=full&geometries=geojson&steps=true`);const j=await r.json();const rt=j.routes&&j.routes[0];if(!rt)throw 0;
+    NAV.rota=rt.geometry.coordinates.map(c=>[c[1],c[0]]);NAV.cum=[0];for(let i=1;i<NAV.rota.length;i++)NAV.cum.push(NAV.cum[i-1]+dist(NAV.rota[i-1],NAV.rota[i]));NAV.total=NAV.cum[NAV.cum.length-1];NAV.dur=rt.duration;
+    NAV.passos=[];let k=0;for(const s of rt.legs[0].steps){if(s.maneuver.type=='depart')continue;const pr=projeta([s.maneuver.location[1],s.maneuver.location[0]]);NAV.passos.push({id:k++,al:pr.al,tipo:s.maneuver.type,mod:s.maneuver.modifier,nome:s.name||s.ref||'',saida:s.maneuver.exit})}
+    NAV.falou={};NAV.fora=0;
+    if(!NAV.casca){NAV.casca=L.polyline(NAV.rota,{color:'#0b0b0c',weight:12,opacity:.85,lineCap:'round',lineJoin:'round',interactive:false}).addTo(NAV.mapa);NAV.linha=L.polyline(NAV.rota,{color:'#f0c96a',weight:7,opacity:1,lineCap:'round',lineJoin:'round',className:'nav-linha',interactive:false}).addTo(NAV.mapa)}
+    else{NAV.casca.setLatLngs(NAV.rota);NAV.linha.setLatLngs(NAV.rota)}
+    if(!nova){NAV.seguir=false;NAV.mapa.fitBounds(L.latLngBounds(NAV.rota),{paddingTopLeft:[30,130],paddingBottomRight:[30,190],maxZoom:17});setTimeout(()=>{if(NAV.aberto&&$('#nav-centro').hidden){NAV.seguir=true;NAV.mapa.flyTo(NAV.pos,17,{duration:1})}},2200)}
+    progresso(p,true)}
+  catch(e){NAV.rota=null;$('#nav-dist').textContent=mts(dist(p,[l.lat,l.lng]));$('#nav-inst').textContent='Não foi possível traçar a rota agora. Abra no Waze ou no Maps.';$('#nav-resto').textContent='em linha reta até '+l.name}
+  finally{NAV.buscando=false}}
+function projeta(p){const g=NAV.rota,c=Math.cos(R2(p[0])),k=111320;let b={d:1e12,al:0,i:0,t:0};
+  for(let i=0;i<g.length-1;i++){const ax=(g[i][1]-p[1])*k*c,ay=(g[i][0]-p[0])*k,dx=(g[i+1][1]-g[i][1])*k*c,dy=(g[i+1][0]-g[i][0])*k,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(ax+t*dx,ay+t*dy);if(d<b.d)b={d,al:NAV.cum[i]+t*(NAV.cum[i+1]-NAV.cum[i]),i,t}}
+  return b}
+function progresso(p,inicio){if(NAV.chegou)return;const pr=projeta(p),l=NAV.l,ate=dist(p,[l.lat,l.lng]),lim=NAV.modo=='pe'?35:55;
+  if(pr.d>lim){if(++NAV.fora>=3&&Date.now()-NAV.ultRota>8000&&!NAV.buscando){falar('Recalculando a rota');tracaRota(true);return}}else NAV.fora=0;
+  const resto=Math.max(0,NAV.total-pr.al);
+  if(ate<30||resto<20)return chegou();
+  const g=NAV.rota,i=pr.i,ponto=[g[i][0]+(g[i+1]?(g[i+1][0]-g[i][0])*pr.t:0),g[i][1]+(g[i+1]?(g[i+1][1]-g[i][1])*pr.t:0)];
+  const falta=[ponto].concat(g.slice(i+1));NAV.linha.setLatLngs(falta);NAV.casca.setLatLngs(falta);
+  const ps=NAV.passos.filter(s=>s.al>pr.al+6),px=ps[0],dep=ps[1];
+  const dm=px?px.al-pr.al:resto;$('#nav-dist').textContent=mts(dm);$('#nav-inst').textContent=px?frase(px):`Siga até a ${l.name}`;$('#nav-seta').innerHTML=icone(px);
+  const dv=$('#nav-depois');if(dep&&dep.al-px.al<250&&dep.tipo!='arrive'){dv.hidden=false;dv.textContent='Depois: '+frase(dep)}else dv.hidden=true;
+  const rs=NAV.total?NAV.dur*resto/NAV.total:0;$('#nav-eta').textContent=tempo(rs);$('#nav-resto').textContent=`${mts(resto)} · chega às ${relogio(rs)}`;
+  if(inicio)falar(px?(dm>(NAV.modo=='pe'?60:200)?`Siga por ${fala(dm)}. Depois, ${frase(px).toLowerCase()}`:frase(px)):`Siga até a ${l.name}`);
+  else if(px){const longe=NAV.modo=='pe'?90:400,perto=NAV.modo=='pe'?20:70;
+    if(dm<=longe&&dm>perto*2&&!NAV.falou[px.id+'a']){NAV.falou[px.id+'a']=1;falar(`Em ${fala(dm)}, ${frase(px).toLowerCase()}`)}
+    else if(dm<=perto&&!NAV.falou[px.id+'b']){NAV.falou[px.id+'a']=NAV.falou[px.id+'b']=1;falar(frase(px))}}
+  if(NAV.seguir&&!inicio)NAV.mapa.panTo(p,{animate:true,duration:.8})}
+function chegou(){NAV.chegou=true;const l=NAV.l;$('#nav-base').hidden=true;$('#nav-depois').hidden=true;$('#nav-dist').textContent='Chegou';$('#nav-inst').textContent=l.name;$('#nav-seta').innerHTML=nsv(NIC.chegada);
+  [NAV.linha,NAV.casca].forEach(x=>x&&x.setLatLngs([]));$('#nav-chegou-n').textContent=l.name;$('#nav-agendar').href='/'+encodeURIComponent(l.slug);$('#nav-chegou').hidden=false;NAV.mapa.flyTo([l.lat,l.lng],18,{duration:.8});
+  falar(`Você chegou na ${l.name}`);if(NAV.watch!=null){navigator.geolocation.clearWatch(NAV.watch);NAV.watch=null}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){e.preventDefault();e.stopPropagation();navegar(b.dataset.ir)}},true);
+
+carrega();
+</script>
+<script>
+// Cliente com conta: mostra as barbearias dele no topo (a conta vale em todas).
+(async()=>{let c=null;try{c=JSON.parse(localStorage.getItem('dreew-conta')||'null')}catch(e){}if(!c||!c.sessao)return;
+ let l;try{const r=await fetch(SB_URL+'/rest/v1/rpc/cliente_barbearias',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_sessao:c.sessao})});if(!r.ok)throw new Error(await r.text());l=await r.json()}catch(e){if(/sessao_invalida/.test(e.message||''))try{localStorage.removeItem('dreew-conta')}catch(x){}return}
+ if(!l||!l.length)return;const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const dt=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.',''),hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ document.getElementById('mb-l').innerHTML=l.map(x=>`<li><span class="mb-ic">${x.logo?`<img src="${esc(x.logo)}" alt="" width="40" height="40">`:esc(String(x.name||'?').trim().charAt(0).toUpperCase())}</span><div class="mb-tx"><b>${esc(x.name)}</b><small>${x.prox_dia?`Próximo: ${esc(dt(x.prox_dia))} às ${hm(x.prox_min)}`:(+x.visitas?`${+x.visitas} ${+x.visitas==1?'visita':'visitas'}`:'Ainda sem visitas')}</small></div><a class="btn sec" href="/${esc(x.slug)}">Agendar</a></li>`).join('');
+ document.getElementById('minhas').hidden=false})();
+</script>
+<script id="tema-js">(function(){var H=document.documentElement,SOL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>',LUA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg>',L=function(k){try{return localStorage.getItem(k)}catch(e){}},G=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+function chave(){var c=H.classList.contains('claro');return'<button type="button" class="chave" role="switch" aria-checked="'+c+'" aria-label="Tema claro"><i>'+(c?SOL:LUA)+'</i></button>'}
+var pe=document.querySelector('footer,.rodape')||document.getElementById('conteudo'),l=document.createElement('p');l.className='tema-pe';l.innerHTML='<span>Tema claro</span>'+chave();pe.parentNode.insertBefore(l,pe.nextSibling);
+if(L('dreew-tema-aviso')!='1'){var a=document.createElement('div');a.id='tema-aviso';a.setAttribute('role','region');a.setAttribute('aria-label','Tema do app');a.innerHTML='<span>Prefere o app claro ou escuro?</span>'+chave()+'<button type="button" class="x" aria-label="Fechar aviso">&times;</button>';var t=document.querySelector('header.topo');t.parentNode.insertBefore(a,t)}
+document.addEventListener('click',function(e){var b=e.target.closest('.chave');if(b){var c=H.classList.toggle('claro');G('dreew-tema',c?'claro':'escuro');document.querySelectorAll('.chave').forEach(function(x){x.setAttribute('aria-checked',c);x.firstElementChild.innerHTML=c?SOL:LUA});return}
+if(e.target.closest('#tema-aviso .x')){G('dreew-tema-aviso','1');document.getElementById('tema-aviso').remove()}})})();</script>
+</body></html>
