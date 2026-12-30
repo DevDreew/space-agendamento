@@ -71,7 +71,7 @@ export function metaConfig(env: Record<string, string | undefined>): MetaConfig 
     // Modelos confirmacao_entregue_barbeiro e confirmacao_nao_chegou_barbeiro: chegam mesmo com a
     // conversa do barbeiro fechada (texto livre só vale 24 h). Só ligar depois de aprovados na Meta.
     barberDeliveryTemplateApproved: truthy(env.META_WHATSAPP_BARBER_DELIVERY_TEMPLATE_APPROVED),
-    // Mensagem escrita para o número do app vira chamado no /admin. A resposta automática
+    // Chamado do WhatsApp só abre com um toque (link do site ou botão "Abrir chamado"). A resposta automática
     // ("Recebemos sua mensagem") sai uma vez por chamado novo; META_WHATSAPP_AUTO_RESPOSTA=false desliga.
     inboxAutoReply: String(env.META_WHATSAPP_AUTO_RESPOSTA ?? "true").trim().toLowerCase() !== "false",
   };
@@ -409,6 +409,7 @@ export type WebhookInboundMessage = {
   name: string; // nome do perfil do WhatsApp, se a Meta mandar
   kind: string; // text, audio, image, video, document, sticker, location, contacts...
   text: string; // texto escrito ou uma descrição curta do que foi enviado
+  openTicket?: boolean; // tocou no botão "Abrir chamado"
   at: string; // ISO
 };
 
@@ -443,6 +444,7 @@ export function extractInboundMessages(body: any): WebhookInboundMessage[] {
         // Toque em botão de Confirmar/Recusar já é tratado como decisão.
         const payload = m?.button?.payload || m?.interactive?.button_reply?.id || "";
         if (parseBarberDecisionPayload(payload)) continue;
+        const openTicket = payload === ABRIR_CHAMADO_ID;
         let text = "";
         if (kind === "text") text = String(m?.text?.body || "");
         else if (kind === "button") text = String(m?.button?.text || "");
@@ -460,12 +462,44 @@ export function extractInboundMessages(body: any): WebhookInboundMessage[] {
           name: names.get(String(m.from)) || "",
           kind,
           text,
+          ...(openTicket ? { openTicket } : {}),
           at: new Date(Number.isFinite(ts) && ts > 0 ? ts * 1000 : Date.now()).toISOString(),
         });
       }
     }
   }
   return out;
+}
+
+/** Botão que a pessoa toca para abrir o chamado. Robô e resposta automática de outra empresa não tocam. */
+export const ABRIR_CHAMADO_ID = "chamado:abrir";
+export const CHAMADO_CONVITE =
+  "Olá! Aqui é a DreewSolution, o app de agendamento. Para falar com a nossa equipe ou fazer uma reclamação, toque em Abrir chamado. " +
+  "Se for sobre um horário, fale direto com a sua barbearia.";
+
+export function inviteTicketPayload(to: string) {
+  return {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "interactive",
+    interactive: {
+      type: "button",
+      body: { text: CHAMADO_CONVITE },
+      action: { buttons: [{ type: "reply", reply: { id: ABRIR_CHAMADO_ID, title: "Abrir chamado" } }] },
+    },
+  };
+}
+
+/** Textos prontos dos links do site: quem chega com eles tocou em "Contato" ou "WhatsApp" numa página nossa. */
+const TEXTOS_DO_SITE = [
+  "ola! vim pelo site da dreewsolution",
+  "ola! quero saber mais sobre o app de agendamento",
+  "ola! quero fazer um pedido sobre meus dados",
+];
+export function cameFromSite(text: unknown) {
+  const t = String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return TEXTOS_DO_SITE.some((x) => t.startsWith(x));
 }
 
 /** Resposta automática, uma vez por chamado novo (texto livre: a conversa acabou de abrir). */

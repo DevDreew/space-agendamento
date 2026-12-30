@@ -1,5 +1,5 @@
 // Webhook oficial da Meta: recebe Confirmar/Recusar do barbeiro e guarda mensagens escritas
-// para o número do app como chamado no /admin (migração 023).
+// para o número do app. Chamado no /admin só abre com um toque da pessoa (migrações 023 e 026).
 // Publicar com --no-verify-jwt: quem autentica é a assinatura X-Hub-Signature-256.
 // A alteração do agendamento é atômica/idempotente na RPC meta_whatsapp_decidir;
 // a mudança de status dispara o gatilho existente que chama `notificar`.
@@ -10,8 +10,10 @@ import {
   barberDeliveryTemplatePayload,
   barberDeliveryText,
   barberPhoneAndOptIn,
+  cameFromSite,
   handleMetaWebhook,
   INBOX_AUTO_REPLY,
+  inviteTicketPayload,
   metaConfig,
   normalizePhoneBR,
   samePhoneBR,
@@ -115,12 +117,32 @@ async function quemEscreveu(from: string): Promise<{ papel: string; slug: string
   return { papel: "visitante", slug: null };
 }
 
-// Mensagem escrita para o número do app (migração 023): vira chamado no /admin.
+// Mensagem escrita para o número do app. Só vira chamado se a pessoa tocou: no link do site
+// (texto pronto) ou no botão "Abrir chamado". Com chamado já aberto, entra na mesma conversa.
+// Fora isso (resposta automática de empresa, "ok", figurinha), recebe o botão, no máximo uma vez por dia.
 // No primeiro contato de cada chamado, responde uma vez: "Recebemos sua mensagem".
 async function guardarEntrada(config: ReturnType<typeof metaConfig>, m: WebhookInboundMessage) {
+  let texto = m.text;
+  if (m.openTicket) {
+    const { data: antes } = await sb.rpc("whatsapp_espera_retirar", { p_from: m.from });
+    texto = antes || "Tocou em Abrir chamado.";
+  } else if (!cameFromSite(m.text)) {
+    const { data: aberto, error: e1 } = await sb.from("chamados").select("id").eq("origem", "whatsapp")
+      .eq("contato", m.from).neq("status", "resolvido").limit(1).maybeSingle();
+    if (e1) { console.error("chamado aberto? falhou", e1.code || "erro"); return; }
+    if (!aberto) {
+      const { data: convidar, error: e2 } = await sb.rpc("whatsapp_espera_guardar", { p_from: m.from, p_texto: m.text, p_wamid: m.messageId });
+      if (e2) { console.error("whatsapp_espera falhou", e2.code || "erro"); return; }
+      if (convidar === true) {
+        const r = await sendMetaTemplate(config, inviteTicketPayload(m.from));
+        if (!r.ok) console.error("convite_chamado", r.error);
+      }
+      return;
+    }
+  }
   const quem = await quemEscreveu(m.from);
   const { data, error } = await sb.rpc("whatsapp_entrada", {
-    p_wamid: m.messageId, p_from: m.from, p_nome: m.name, p_texto: m.text,
+    p_wamid: m.messageId, p_from: m.from, p_nome: m.name, p_texto: texto,
     p_papel: quem.papel, p_slug: quem.slug, p_em: m.at,
   });
   if (error) { console.error("whatsapp_entrada falhou", error.code || "erro"); return; }

@@ -9,6 +9,8 @@ import {
   clientReminderPayload,
   clientTemplatePayload,
   extractDecisionEvents,
+  cameFromSite,
+  inviteTicketPayload,
   extractInboundMessages,
   inboxWindowOpen,
   extractStatusEvents,
@@ -296,4 +298,17 @@ test("aviso de entrega ao barbeiro como modelo aprovado e como notificação", (
   assert.equal(p.url, "/loja/painel#hoje");
   assert.equal(p.tag, "entrega-b1");
   assert.match(p.title, /não chegou/);
+});
+
+test("chamado só abre com toque: botão e link do site", () => {
+  const id = inviteTicketPayload("5511999999999").interactive.action.buttons[0].reply;
+  assert.ok(id.title.length <= 20);
+  const msg = (m: any) => extractInboundMessages({ entry: [{ changes: [{ value: { messages: [{ id: "w", from: "5511999999999", timestamp: "1766000000", ...m }] } }] }] })[0];
+  assert.equal(msg({ type: "interactive", interactive: { type: "button_reply", button_reply: id } }).openTicket, true);
+  assert.equal(msg({ type: "text", text: { body: "Abrir chamado" } }).openTicket, undefined);
+  assert.equal(cameFromSite("Olá! Vim pelo site da DreewSolution e preciso de ajuda. Meu app travou"), true);
+  assert.equal(cameFromSite("Olá! Quero saber mais sobre o app de agendamento."), true);
+  assert.equal(cameFromSite("Olá! Quero fazer um pedido sobre meus dados."), true);
+  assert.equal(cameFromSite("Olá! Tudo bem? A Oliveira Clean agora é BRABOS Studio Automotivo! Agende online"), false);
+  assert.equal(cameFromSite(""), false);
 });
