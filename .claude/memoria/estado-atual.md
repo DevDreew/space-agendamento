@@ -165,6 +165,15 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Camada visual em `18-visual.css` e `04-visual.js`: menu em pílula, comanda com o horário grande, tema claro ou escuro por aparelho.
 - Barbeiro: link em destaque no Hoje; em Resultados, do valor bruto ao que entrou, perdido, procura por dia e hora e pausas de almoço; em Ajustes, horário por dia em texto com Mudar e preço editável na lista.
 - Dono: custos do mês em Mensalidades; em Ajustes, cadastro de barbearias novas, modo manutenção, aviso geral e registro do que foi mudado (`admin_app_ler`, `admin_app_salvar`, `app_estado`, tabela `admin_log`).
-- Mapa: pino com nome e próximo horário livre, balão claro com endereço e preço do corte, corte primeiro na lista. O desenho das ruas ainda é o do OpenStreetMap com filtro escuro.
+- Mapa: pino com nome e próximo horário livre, balão claro com endereço e preço do corte, corte primeiro na lista. O desenho das ruas mudou em 30/12 (veja abaixo).
 - Páginas: `/termos`, `/privacidade` e `/seguranca` (como reconhecer o app oficial). Falta o CNPJ do MEI e um email de contato nelas.
 - A página da barbearia mostra "Abrindo a barbearia…" enquanto carrega; antes aparecia o cadastro de exemplo.
+
+## Mapa nítido e endereço único (30/12/2026, cache `space-v70`)
+
+- Ruas em `lib/ruas.js`: dados do OpenFreeMap (vetorial, sem chave), desenhados em canvas por `lib/protomaps-leaflet-5.1.0.js`, com as cores da marca. Não usa WebGL, então funciona em PC sem aceleração gráfica. Se o serviço não responder em 8 s, volta para as imagens do OpenStreetMap com o filtro `#noite`. Vale para o mapa do `/buscar` e para o GPS.
+- O crédito "OpenFreeMap © OpenMapTiles · Dados: OpenStreetMap" é obrigatório. A CSP libera `https://tiles.openfreemap.org` em `connect-src`.
+- Computador (960 px ou mais): busca e lista em 440 px à esquerda, mapa grande à direita.
+- Endereço oficial: `https://www.dreewsolution.com.br`. `space-agendamento.vercel.app` e `dreewsolution.vercel.app` só redirecionam (menos `/.well-known/`). Não apagar: há links antigos em mensagens do WhatsApp e o botão dos modelos da Meta usa `dreewsolution.vercel.app`.
+- O projeto Android continua em `dreewsolution.vercel.app`; refazer antes de publicar na loja.
+- Pendente: chamado do WhatsApp só com toque (migração 026 e função `meta-whatsapp-webhook`), no ramo `chamado-so-com-toque`. Falta o Drew confirmar a mudança no banco. Ordem: migração, depois função.

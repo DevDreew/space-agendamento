@@ -1,14 +1,25 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?!\\.well-known/).*)",
       "has": [
         {
           "type": "host",
           "value": "space-agendamento.vercel.app"
         }
       ],
-      "destination": "https://dreewsolution.com.br/:path*",
+      "destination": "https://www.dreewsolution.com.br/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dreewsolution.vercel.app"
+        }
+      ],
+      "destination": "https://www.dreewsolution.com.br/:path",
       "permanent": true
     },
     {
@@ -78,7 +89,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://yxfhlmgxgyystthnfhfd.supabase.co wss://yxfhlmgxgyystthnfhfd.supabase.co https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://brasilapi.com.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://yxfhlmgxgyystthnfhfd.supabase.co wss://yxfhlmgxgyystthnfhfd.supabase.co https://tiles.openfreemap.org https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://brasilapi.com.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",

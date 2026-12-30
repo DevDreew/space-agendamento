@@ -4,4 +4,4 @@ Disallow: /painel
 Disallow: /*/painel
 Disallow: /admin
 
-Sitemap: https://dreewsolution.com.br/sitemap.xml
+Sitemap: https://www.dreewsolution.com.br/sitemap.xml

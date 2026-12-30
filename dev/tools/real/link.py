@@ -8,8 +8,8 @@ with sync_playwright() as pw:
     k=c.new_page();k.goto(U+'/space/diego');k.wait_for_timeout(700);k.click('.item >> nth=0');k.click('[data-a=svc-ok]');k.wait_for_timeout(200)
     print('barbeiro escolhido:',k.inner_text('.bb.on'));assert 'Diego' in k.inner_text('.bb.on')
     can=lambda g:g.eval_on_selector_all('link[rel=canonical]','e=>e.map(x=>x.href)')
-    assert can(k)==['https://dreewsolution.com.br/space'],can(k)
-    for u,esp in [('/space',['https://dreewsolution.com.br/space']),('/space/painel',[]),('/naoexiste-x',[])]:
+    assert can(k)==['https://www.dreewsolution.com.br/space'],can(k)
+    for u,esp in [('/space',['https://www.dreewsolution.com.br/space']),('/space/painel',[]),('/naoexiste-x',[])]:
         g=c.new_page();g.goto(U+u);g.wait_for_timeout(900);assert can(g)==esp,(u,can(g));g.close()
     print('canonical ok')
     b.close()
