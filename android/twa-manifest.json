@@ -1,6 +1,6 @@
 {
   "packageId": "com.dreewsolution.app",
-  "host": "dreewsolution.vercel.app",
+  "host": "www.dreewsolution.com.br",
   "name": "DreewSolution",
   "launcherName": "Dreew",
   "display": "standalone",
@@ -13,18 +13,18 @@
   "backgroundColor": "#0B0B0C",
   "enableNotifications": true,
   "startUrl": "/buscar",
-  "iconUrl": "https://dreewsolution.vercel.app/icon-512.png",
-  "maskableIconUrl": "https://dreewsolution.vercel.app/icon-512.png",
+  "iconUrl": "https://www.dreewsolution.com.br/icon-512.png",
+  "maskableIconUrl": "https://www.dreewsolution.com.br/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "dreew"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.1.0",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-core",
-  "webManifestUrl": "https://dreewsolution.vercel.app/manifest.webmanifest",
+  "webManifestUrl": "https://www.dreewsolution.com.br/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -33,7 +33,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://dreewsolution.vercel.app/",
+  "fullScopeUrl": "https://www.dreewsolution.com.br/",
   "minSdkVersion": 24,
   "orientation": "portrait",
   "fingerprints": [],
@@ -43,5 +43,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "1.1.0"
 }

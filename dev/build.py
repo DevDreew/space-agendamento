@@ -38,8 +38,8 @@ html=f'''<!doctype html>
 <meta name="description" content="Agende seu corte e barba pelo celular, sem cadastro.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DreewSolution"><meta property="og:description" content="Escolha o serviço, veja o próximo horário livre e marque pelo celular, sem cadastro."><meta property="og:image" content="https://www.dreewsolution.com.br/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DreewSolution">

@@ -14,7 +14,7 @@ Os agentes aprendem o projeto com o tempo pela pasta `.claude/memoria/` (skill `
 
 **O projeto**
 - SaaS de agendamento para barbearias. Hoje é um app web instalável (PWA) em JavaScript puro: código em `dev/src/js` e `dev/src/css`, e `buscar.html` (página inicial com o mapa).
-- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site oficial: https://dreewsolution.com.br (Vercel; https://dreewsolution.vercel.app continua valendo para o app Android). Código: repositório DevDreew/space-agendamento.
+- Banco e funções: Supabase, projeto `yxfhlmgxgyystthnfhfd`. Site oficial: https://www.dreewsolution.com.br (Vercel; os endereços .vercel.app só redirecionam). Código: repositório DevDreew/space-agendamento.
 - Antes de mudar qualquer coisa: ler o código e o banco atuais, manter o que já funciona, não recriar do zero e testar antes de dizer que está pronto.
 
 **Dados e acesso**

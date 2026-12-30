@@ -142,7 +142,6 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Agente "SEO semanal DreewSolution" (segunda 9h07) atualizado com domínio novo, sitemap, robots e GA; segue só leitura.
 - 21/12: rodapé do `/buscar` tem link para `/barbearias`; `/termos` e `/privacidade` têm og:image; `space-agendamento.vercel.app` redireciona direto para dreewsolution.com.br.
 - 21/12: canonical das páginas de barbearia: `canonico()`, chamado em `R()`, sempre `https://dreewsolution.com.br/<slug>` (também em `/slug/barbeiro`); painel, admin, loja suspensa ou inexistente ficam sem. Teste em `dev/tools/real/link.py`. Barbearias ainda não estão no sitemap.
-- O app Android (android/twa-manifest.json) continua em dreewsolution.vercel.app: não trocar sem refazer o assetlinks e a Play Store.
 
 ## App premium (4 etapas publicadas)
 - Pedido do Drew em 24/12/2026: 4 etapas (diagnóstico, código dividido, sistema de design, telas uma por vez), com parada e OK dele em cada uma. Nada vai para a `main` sem ele escrever "aprovo".
@@ -175,5 +174,5 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - O crédito "OpenFreeMap © OpenMapTiles · Dados: OpenStreetMap" é obrigatório. A CSP libera `https://tiles.openfreemap.org` em `connect-src`.
 - Computador (960 px ou mais): busca e lista em 440 px à esquerda, mapa grande à direita.
 - Endereço oficial: `https://www.dreewsolution.com.br`. `space-agendamento.vercel.app` e `dreewsolution.vercel.app` só redirecionam (menos `/.well-known/`). Não apagar: há links antigos em mensagens do WhatsApp e o botão dos modelos da Meta usa `dreewsolution.vercel.app`.
-- O projeto Android continua em `dreewsolution.vercel.app`; refazer antes de publicar na loja.
+- 30/12: projeto Android (versão 1.1.0, código 2) já abre `www.dreewsolution.com.br` e usa a coruja no ícone, na abertura e na notificação. Ícone da aba: `favicon.ico` e `favicon-96.png`; ao trocar a arte, aumente o `?v=` nos links e no manifesto. Depois do envio à loja, incluir em `assetlinks.json` a impressão SHA-256 da chave de assinatura da Play.
 - Pendente: chamado do WhatsApp só com toque (migração 026 e função `meta-whatsapp-webhook`), no ramo `chamado-so-com-toque`. Falta o Drew confirmar a mudança no banco. Ordem: migração, depois função.

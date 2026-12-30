@@ -1,6 +1,6 @@
 # App Android do DreewSolution (Play Store)
 
-O app da loja abre o mesmo DreewSolution de https://dreewsolution.vercel.app em tela cheia, sem barra de endereço
+O app da loja abre o mesmo DreewSolution de https://www.dreewsolution.com.br em tela cheia, sem barra de endereço
 (Trusted Web Activity). Tudo o que muda no site já aparece no app, sem publicar versão nova na loja.
 
 - Pacote: `com.dreewsolution.app`
@@ -29,7 +29,7 @@ GitHub > aba Actions > "App Android" > Run workflow. Em uns 5 minutos aparece em
 2. Criar app > nome DreewSolution, idioma português (Brasil), app, gratuito.
 3. Teste > Teste interno > Criar versão > envie o `app-release.aab`.
 4. Preencha a ficha da loja (descrição, ícone 512, prints do celular), a política de privacidade
-   (https://dreewsolution.vercel.app/privacidade) e os questionários de conteúdo.
+   (https://www.dreewsolution.com.br/privacidade) e os questionários de conteúdo.
 5. Em Configuração > Integridade do app > Assinatura de apps, copie a "impressão digital do certificado SHA-256"
    da chave de assinatura do app e mande para o Claude: ela precisa entrar em `/.well-known/assetlinks.json`.
    Sem isso, o app da loja mostra uma barra de endereço no topo.

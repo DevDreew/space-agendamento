@@ -1,8 +1,8 @@
 // DreewSolution · notificações no celular e funcionamento com internet fraca
-const CACHE = 'space-v70';
+const CACHE = 'space-v71';
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/manifest.webmanifest', '/icon-192.png'])).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/manifest.webmanifest', '/icon-192.png?v=2'])).catch(() => {}));
 });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -30,7 +30,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch (x) { d = { title: 'DreewSolution', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'DreewSolution', {
-    body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png',
+    body: d.body || '', icon: '/icon-192.png?v=2', badge: '/icon-192.png?v=2',
     tag: d.tag, renotify: !!d.tag, vibrate: [120, 60, 120], data: { url: d.url || '/' }
   }));
 });
