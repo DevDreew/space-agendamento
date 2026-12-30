@@ -9,7 +9,9 @@ async function registraPush(sub,papel){const j=sub.toJSON();const r=papel=='barb
 async function checaPush(){if(!temPush()){U.push='sem';return}if(Notification.permission=='denied'){U.push='negado';return R()}const s=swReg&&await swReg.pushManager.getSubscription();U.push=s&&Notification.permission=='granted'?'ativo':'off';
  if(U.push=='ativo'&&s){if(PAINEL&&Store.admin)registraPush(s,'barbeiro').catch(()=>{});else if(!PAINEL&&!U.balcao&&(Store.tokens||[]).length)registraPush(s,'cliente').catch(()=>{})}R()}
 const VERSAO='__VERSAO__';
-function confereVersao(){if(!REAL||editando()||(dlg()&&dlg().open)||U.step==3)return;fetch('/versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(/^\d{14}$/.test(v)&&v!=VERSAO)location.reload()}).catch(()=>{})}
+/* uma recarga por versão: se a cópia antiga insistir, não entra em ciclo */
+function podeRecarregar(v){try{if(sessionStorage.getItem('dreew-recarga')==v)return false;sessionStorage.setItem('dreew-recarga',v);return true}catch(e){return false}}
+function confereVersao(){if(!REAL||editando()||(dlg()&&dlg().open)||U.step==3)return;fetch('/versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(/^\d{14}$/.test(v)&&v!=VERSAO&&podeRecarregar(v))location.reload()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)confereVersao()});setInterval(()=>{if(!document.hidden)confereVersao()},300000);
 function faixaRede(){let f=document.getElementById('sem-rede');if(navigator.onLine){if(f)f.remove();return}if(!f){f=document.createElement('div');f.id='sem-rede';f.setAttribute('role','status');f.textContent='Sem internet. Assim que a conexão voltar, o app atualiza sozinho.';document.body.appendChild(f)}}
 addEventListener('offline',faixaRede);addEventListener('online',()=>{faixaRede();try{if(REAL&&Store.mode=='painel')Store.recarregaPainel().then(atualiza);else if(REAL&&Store.recarregaCliente)Store.recarregaCliente().then(atualiza)}catch(e){}});

@@ -60,6 +60,7 @@ if _bp.exists():
     _bloco='<!--abertura-->'+SPL+'<style>'+SPC+'</style><script>'+(b/'src/splash.js').read_text(encoding='utf-8')+'</script><!--/abertura-->'
     if '<!--abertura-->' in _t:_t=_re.sub(r'<!--abertura-->.*?<!--/abertura-->',lambda m:_bloco,_t,flags=_re.S)
     else:_t=_t.replace('<body>','<body>'+_bloco,1) if '<body>' in _t else _re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+_bloco,_t,count=1)
+    if SUPA:_t=_re.sub(r'(<meta name="versao" content=")\d*',lambda m:m.group(1)+VER,_t,count=1)
     _bp.write_text(_t,encoding='utf-8')
 (b/('index-real.html' if SUPA else 'index.html')).write_text(html,encoding='utf-8')
 if SUPA:

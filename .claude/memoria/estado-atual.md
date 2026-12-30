@@ -176,3 +176,8 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - Endereço oficial: `https://www.dreewsolution.com.br`. `space-agendamento.vercel.app` e `dreewsolution.vercel.app` só redirecionam (menos `/.well-known/`). Não apagar: há links antigos em mensagens do WhatsApp e o botão dos modelos da Meta usa `dreewsolution.vercel.app`.
 - 30/12: projeto Android (versão 1.1.0, código 2) já abre `www.dreewsolution.com.br` e usa a coruja no ícone, na abertura e na notificação. Ícone da aba: `favicon.ico` e `favicon-96.png`; ao trocar a arte, aumente o `?v=` nos links e no manifesto. Depois do envio à loja, incluir em `assetlinks.json` a impressão SHA-256 da chave de assinatura da Play.
 - Pendente: chamado do WhatsApp só com toque (migração 026 e função `meta-whatsapp-webhook`), no ramo `chamado-so-com-toque`. Falta o Drew confirmar a mudança no banco. Ordem: migração, depois função.
+
+## Troca de versão no aparelho (30/12/2026, cache `space-v72`)
+
+- Causa: `sw.js` guardava Termos, Privacidade, Segurança e a página de barbeiros no lugar da cópia da barbearia, e a página do mapa (`buscar.html`) nunca conferia se havia versão nova.
+- Correção: uma cópia por página; `buscar.html` leva a versão em `<meta name="versao">` (carimbada pelo build) e se atualiza sozinha, sem interromper GPS nem formulário; no máximo uma recarga por versão. Teste: `dev/tools/real/versao.py`.

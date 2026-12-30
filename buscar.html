@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="versao" content="20261230160046"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Barbearias perto de você · Agende online | DreewSolution</title><link rel="canonical" href="https://www.dreewsolution.com.br/buscar"><meta property="og:url" content="https://www.dreewsolution.com.br/buscar">
 <meta name="description" content="Encontre barbearias perto de você, compare preços, veja o próximo horário livre e marque pelo celular.">
@@ -609,6 +609,11 @@ function aba(){const a=location.hash=='#adicionar'?'adicionar':'encontrar';$('.a
 addEventListener('hashchange',()=>{aba();scrollTo({top:0})});aba();
 addEventListener('resize',()=>mapa.invalidateSize());
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+/* versão nova no ar: a página do mapa se atualiza sozinha, sem interromper GPS nem formulário */
+const VERSAO=(document.querySelector('meta[name=versao]')||{}).content||'';
+function confereVersao(){if(!VERSAO||document.hidden||NAV.aberto||location.hash=='#adicionar'||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+  fetch('/versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!/^\d{14}$/.test(v)||v==VERSAO)return;try{if(sessionStorage.getItem('dreew-recarga')==v)return;sessionStorage.setItem('dreew-recarga',v)}catch(e){return}location.reload()}).catch(()=>{})}
+document.addEventListener('visibilitychange',confereVersao);setInterval(confereVersao,300000);setTimeout(confereVersao,3000);
 /* ===== GPS dentro do app: leva o cliente até a barbearia, com a rota desenhada e instruções em português ===== */
 const NAV={l:null,modo:'carro',pos:null,ult:null,head:null,rota:null,cum:[],total:0,dur:0,passos:[],seguir:true,watch:null,lock:null,voz:true,falou:{},ultRota:0,fora:0,buscando:false,chegou:false,mapa:null,linha:null,casca:null,eu:null,dest:null,aberto:false};
 const RT={carro:'https://routing.openstreetmap.de/routed-car/route/v1/driving/',pe:'https://routing.openstreetmap.de/routed-foot/route/v1/driving/'};

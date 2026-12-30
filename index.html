@@ -4485,12 +4485,21 @@ async function checaPush() {
   }
   R();
 }
-const VERSAO = "20261230091612";
+const VERSAO = "20261230160046";
+function podeRecarregar(v) {
+  try {
+    if (sessionStorage.getItem("dreew-recarga") == v) return false;
+    sessionStorage.setItem("dreew-recarga", v);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 function confereVersao() {
   if (!REAL || editando() || dlg() && dlg().open || U.step == 3) return;
   fetch("/versao.txt", { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((v) => {
     v = (v || "").trim();
-    if (/^\d{14}$/.test(v) && v != VERSAO) location.reload();
+    if (/^\d{14}$/.test(v) && v != VERSAO && podeRecarregar(v)) location.reload();
   }).catch(() => {
   });
 }

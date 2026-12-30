@@ -1,8 +1,8 @@
 // DreewSolution · notificações no celular e funcionamento com internet fraca
-const CACHE = 'space-v71';
+const CACHE = 'space-v72';
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/manifest.webmanifest', '/icon-192.png?v=2'])).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/buscar.html', '/manifest.webmanifest', '/icon-192.png?v=2'])).catch(() => {}));
 });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -13,8 +13,10 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   // Páginas do app: tenta a internet primeiro; se cair, abre a última versão guardada.
   if (r.mode === 'navigate' && u.origin === self.location.origin) {
-    const chave = (u.pathname === '/' || u.pathname === '/buscar' || u.pathname === '/buscar.html') ? '/buscar.html' : '/index.html';
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(chave, c)); } return res; })
+    // Cada página guarda a própria cópia. Antes, Termos e outras caíam na cópia da barbearia.
+    const p = u.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    const chave = (p === '' || p === '/buscar') ? '/buscar.html' : ['/termos', '/privacidade', '/seguranca', '/barbearias'].includes(p) ? p + '.html' : '/index.html';
+    e.respondWith(fetch(r).then(res => { if (res.ok && !res.redirected) { const c = res.clone(); caches.open(CACHE).then(k => k.put(chave, c)); } return res; })
       .catch(() => caches.match(chave)));
     return;
   }
