@@ -156,8 +156,12 @@ android {
             def ks = file('../android.keystore')
             if (ks.exists()) {
                 storeFile ks
+                storeType 'PKCS12'
                 storePassword System.getenv('KEYSTORE_PASSWORD')
-                keyAlias 'dreew'
+                // O nome da chave dentro do arquivo varia conforme quem gerou (keytool ou Windows): lê o que estiver lá.
+                def cofre = java.security.KeyStore.getInstance('PKCS12')
+                ks.withInputStream { cofre.load(it, System.getenv('KEYSTORE_PASSWORD').toCharArray()) }
+                keyAlias cofre.aliases().toList().find { cofre.isKeyEntry(it) }
                 keyPassword System.getenv('KEY_PASSWORD')
             }
         }
