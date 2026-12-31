@@ -68,3 +68,5 @@ O que deu errado ou surpreendeu, e como evitar de novo. Uma linha por aprendizad
 - 27/12/2026 · Conferir só posição e fundo do mapa não basta: borda, zoom, cor e letra herdadas tinham mudado um pouco · antes de publicar, comparar todas as peças do `.mapa-w` com a versão da `main`
 
 - **29/12/2026:** `dev/tools/real/atendimento.py` já falhava antes do visual novo ("Fila de hoje" abaixo da segunda tela quando há vez, pedidos e baixas ao mesmo tempo). O `design.py` passou a ler cor no formato `color(srgb …)`.
+- 31/12/2026 · Quem fazia o teste com cartão não conseguia pagar o anual: a tela escondia o botão e a função recusava (`tem_debito_automatico`) · ao anunciar um caminho no site, conferir se ele existe para quem já tem cartão ativo.
+- 31/12/2026 · `atendimento.py` já falha na v72: "Fila de hoje" começa em y=1833, abaixo da 2ª tela · problema antigo, ainda sem correção.

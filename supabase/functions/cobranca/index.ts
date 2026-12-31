@@ -2,7 +2,7 @@
 // acao "link": pagamento avulso da mensalidade (Pix, débito ou crédito) pelo Checkout Pro.
 // acao "assinar": débito automático mensal no cartão de crédito (assinatura do Mercado Pago). Barbearia no Grátis ganha 10 dias antes da primeira cobrança.
 // acao "cancelar_auto": cancela o débito automático.
-// acao "anual": paga 12 meses de uma vez pelo preço de 10 (Pix, débito ou crédito).
+// acao "anual": paga 12 meses de uma vez pelo preço de 10 (Pix, débito ou crédito). Quem tem débito automático também pode: ele só é cancelado depois que o pagamento do ano é aprovado.
 // acao "destaque": pagamento do destaque no topo da busca (30 dias). Não mexe na mensalidade.
 // acao "sincronizar": confere no Mercado Pago os pagamentos da barbearia (ou de todas, se for o dono do app).
 // acao "testar": o dono do app confere se a chave funciona.
@@ -98,6 +98,21 @@ async function lojaDoPagamento(p: any): Promise<string | null> {
   return null;
 }
 
+// Plano anual pago: encerra o débito automático mensal, para a barbearia não pagar duas vezes.
+// Só encerra assinatura criada antes do pagamento do ano; a que o barbeiro ligar depois continua valendo.
+// Pode rodar várias vezes: se o Mercado Pago falhar, o próximo aviso ou a conferência diária tenta de novo.
+async function encerrarDebitoMensal(shopId: string, pagoEm: string | undefined, token: string) {
+  const { data: shop } = await adm.from("shops").select("mp_assinatura_id,mp_assinatura_status").eq("id", shopId).maybeSingle();
+  if (!shop || !shop.mp_assinatura_id || shop.mp_assinatura_status === "cancelled") return false;
+  const id = String(shop.mp_assinatura_id);
+  const s = await mp(`/preapproval/${encodeURIComponent(id)}`, token);
+  if (!["authorized", "pending", "paused"].includes(s.status)) return false;
+  if (!(Date.parse(s.date_created) <= Date.parse(pagoEm || ""))) return false;
+  await mp(`/preapproval/${encodeURIComponent(id)}`, token, { method: "PUT", body: JSON.stringify({ status: "cancelled" }) });
+  await adm.from("shops").update({ mp_assinatura_status: "cancelled", mp_proxima: null }).eq("mp_assinatura_id", id);
+  return true;
+}
+
 async function confirmarPagamento(id: string, token: string) {
   const p = await mp(`/v1/payments/${encodeURIComponent(id)}`, token);
   if (p.status !== "approved") return { status: p.status };
@@ -110,7 +125,8 @@ async function confirmarPagamento(id: string, token: string) {
   if (ref.startsWith("anual:")) {
     const shopId = ref.slice(6);
     if (!/^[0-9a-f-]{36}$/i.test(shopId)) return { ignorado: "referencia_invalida" };
-    return { liberado: await registrar(shopId, String(p.id), Number(p.transaction_amount), "anual", p.date_approved, 12) };
+    const liberado = await registrar(shopId, String(p.id), Number(p.transaction_amount), "anual", p.date_approved, 12);
+    return { liberado, debito_encerrado: await encerrarDebitoMensal(shopId, p.date_approved, token) };
   }
   const shop = await lojaDoPagamento(p);
   if (!shop) return { ignorado: "sem_barbearia" };
@@ -167,6 +183,7 @@ async function sincronizar(shop: any, token: string) {
     const r = await mp(`/v1/payments/search?external_reference=${encodeURIComponent("anual:" + shop.id)}&status=approved&sort=date_created&criteria=desc&limit=30`, token);
     for (const p of r.results || []) {
       if (await registrar(shop.id, String(p.id), Number(p.transaction_amount), "anual", p.date_approved, 12)) novos++;
+      await encerrarDebitoMensal(shop.id, p.date_approved, token);
     }
   } catch (e) { console.error("sync anual", e); }
   return novos;
@@ -252,7 +269,6 @@ Deno.serve(async (req) => {
       return json({ ok: true, url: pref.init_point, preco: DESTAQUE_PRECO, dias: DESTAQUE_DIAS });
     }
     if (body.acao === "anual") {
-      if (shop.mp_assinatura_id && shop.mp_assinatura_status === "authorized") return json({ erro: "tem_debito_automatico" }, 400);
       const sg = await adm.from("platform_config").select("valor").eq("chave", "anual_meses_pagos").maybeSingle();
       const pagos = Number((sg.data && sg.data.valor) || 10) || 10;
       const valor = Math.round(Number(shop.mensalidade) * pagos * 100) / 100;

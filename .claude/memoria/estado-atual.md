@@ -186,3 +186,4 @@ Como o projeto funciona **hoje**. Quando algo mudar, edite a linha certa (não a
 - v72: correção da troca de versão e, no PC, poste, letreiro, capa e menu em pílula iguais aos do celular (18-visual.css).
 - A Barbearia Bryan não tem logo nem foto salvos; o dono envia em Aparência.
 - Voltar atrás: commit 2cc2acd (v71).
+- 31/12/2026 (ramificação `anual-com-cartao`, NÃO publicada, espera o "aprovo"; feita em cima de `planos-mensal-anual`): "Pagar o ano" aparece também com débito automático ativo. A função `cobranca` só cancela o débito mensal depois que o ano é aprovado (`encerrarDebitoMensal`), e não mexe em assinatura criada depois do pagamento. Publicar primeiro a função, depois o site. Testes: `node dev/tools/cobranca-anual.test.mjs` e `plano.py`.

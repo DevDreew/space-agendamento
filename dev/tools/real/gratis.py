@@ -54,5 +54,5 @@ with sync_playwright() as pw:
     # 8) quadros também nas páginas do site
     for pag in ['/barbearias.html','/buscar.html#adicionar']:
         k.goto(U+pag);k.wait_for_timeout(700);q=k.locator('.quadro');assert q.count()==3,(pag,q.count());t=k.inner_text('.quadros');assert '69,90' in t and '89,90' in t
-        assert '15 dias' not in k.content(),pag;assert [re.search('plano=(\\w+)',a.get_attribute('href')).group(1) for a in q.all()]==['gratis','solo','barbearia'];sem_rolagem(k,pag)
+        assert '15 dias' not in k.content(),pag;assert [re.search('plano=(\\w+)',a.get_attribute('href')).group(1) for a in k.locator('a.quadro,.quadro a[href*="plano="]').all()]==['gratis','solo','barbearia'];sem_rolagem(k,pag)
     print('erros',errs);assert not errs;b.close();print('GRATIS OK')

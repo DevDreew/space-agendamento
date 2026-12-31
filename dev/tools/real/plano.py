@@ -17,4 +17,13 @@ with sync_playwright() as pw:
     assert 'Plano Solo' in t and '69,90' in t and 'Plano anual' in t and '699' in t
     p.locator('.banner-pag').screenshot(path=TMP+'/plano.png')
     p.click('[data-a=pagar-anual]');p.wait_for_url('**mercadopago**',timeout=6000);print('anual abre MP')
+    # Com débito automático ativo (teste de 10 dias com cartão) o anual continua disponível e avisa que o mensal é cancelado.
+    p.goto(U+'/space/painel#ajustes');p.wait_for_timeout(800)
+    p.evaluate("""()=>{for(const k of Object.keys(localStorage)){try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.shops){s.auto='authorized';localStorage.setItem(k,JSON.stringify(s))}}catch(e){}}}""")
+    p.reload();p.wait_for_timeout(1500)
+    p.locator('.assin-resumo summary').click();p.wait_for_timeout(200)
+    t=p.inner_text('.banner-pag');print(t.replace('\n',' | '))
+    assert 'Débito automático ativo' in t and 'Plano anual' in t and 'cancelado sozinho' in t
+    p.locator('.banner-pag').screenshot(path=TMP+'/plano-cartao.png')
+    p.click('[data-a=pagar-anual]');p.wait_for_url('**mercadopago**',timeout=6000);print('anual com cartão abre MP')
     print('erros',errs);assert not errs;print('PLANO OK')
