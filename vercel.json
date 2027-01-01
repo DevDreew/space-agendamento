@@ -54,6 +54,10 @@
       "destination": "/barbearias.html"
     },
     {
+      "source": "/links",
+      "destination": "/links.html"
+    },
+    {
       "source": "/painel",
       "destination": "/index.html"
     },

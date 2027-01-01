@@ -1,5 +1,5 @@
 // DreewSolution · notificações no celular e funcionamento com internet fraca
-const CACHE = 'space-v73';
+const CACHE = 'space-v74';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/index.html', '/buscar.html', '/manifest.webmanifest', '/icon-192.png?v=2'])).catch(() => {}));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate' && u.origin === self.location.origin) {
     // Cada página guarda a própria cópia. Antes, Termos e outras caíam na cópia da barbearia.
     const p = u.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-    const chave = (p === '' || p === '/buscar') ? '/buscar.html' : ['/termos', '/privacidade', '/seguranca', '/barbearias'].includes(p) ? p + '.html' : '/index.html';
+    const chave = (p === '' || p === '/buscar') ? '/buscar.html' : ['/termos', '/privacidade', '/seguranca', '/barbearias', '/links'].includes(p) ? p + '.html' : '/index.html';
     e.respondWith(fetch(r).then(res => { if (res.ok && !res.redirected) { const c = res.clone(); caches.open(CACHE).then(k => k.put(chave, c)); } return res; })
       .catch(() => caches.match(chave)));
     return;
